@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -65,34 +65,34 @@ namespace Content.Shared.Magic;
 /// <summary>
 /// Handles learning and using spells (actions)
 /// </summary>
-public abstract class SharedMagicSystem : EntitySystem
+public abstract partial class SharedMagicSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!; // Goobstation
-    [Dependency] private readonly ISerializationManager _seriMan = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedGunSystem _gunSystem = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedDoorSystem _door = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!; // Goobstation
-    [Dependency] private readonly NpcFactionSystem _faction = default!; // Goobstation
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly ExamineSystemShared _examine= default!;
+    [Dependency] IGameTiming _timing = default!; // Goobstation
+    [Dependency] ISerializationManager _seriMan = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedGunSystem _gunSystem = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedDoorSystem _door = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] LockSystem _lock = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] DamageableSystem _damageable = default!; // Goobstation
+    [Dependency] NpcFactionSystem _faction = default!; // Goobstation
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] SharedChargesSystem _charges = default!;
+    [Dependency] ExamineSystemShared _examine= default!;
 
     public override void Initialize()
     {

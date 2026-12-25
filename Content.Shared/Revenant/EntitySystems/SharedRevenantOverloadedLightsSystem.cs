@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Beam;
 using Content.Shared.Revenant.Components;
@@ -8,9 +8,9 @@ namespace Content.Shared.Revenant.EntitySystems;
 /// <summary>
 /// This handles...
 /// </summary>
-public abstract class SharedRevenantOverloadedLightsSystem : EntitySystem
+public abstract partial class SharedRevenantOverloadedLightsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBeamSystem _beam = default!; // Goobstation
+    [Dependency] SharedBeamSystem _beam = default!; // Goobstation
 
     public override void Update(float frameTime)
     {

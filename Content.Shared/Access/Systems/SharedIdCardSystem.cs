@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Globalization;
 using Content.Shared.Access.Components;
@@ -17,16 +17,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Access.Systems;
 
-public abstract class SharedIdCardSystem : EntitySystem
+public abstract partial class SharedIdCardSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAccessSystem _access = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAccessSystem _access = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] MetaDataSystem _metaSystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
 
     // CCVar.
     private int _maxNameLength;

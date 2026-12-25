@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -27,18 +27,18 @@ using Robust.Shared.Utility;
 namespace Content.Server.DeviceNetwork.Systems;
 
 [UsedImplicitly]
-public sealed class NetworkConfiguratorSystem : SharedNetworkConfiguratorSystem
+public sealed partial class NetworkConfiguratorSystem : SharedNetworkConfiguratorSystem
 {
-    [Dependency] private readonly DeviceListSystem _deviceListSystem = default!;
-    [Dependency] private readonly DeviceLinkSystem _deviceLinkSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly AccessReaderSystem _accessSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly AudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] DeviceListSystem _deviceListSystem = default!;
+    [Dependency] DeviceLinkSystem _deviceLinkSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] AccessReaderSystem _accessSystem = default!;
+    [Dependency] SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] AudioSystem _audioSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
 
     public override void Initialize()
     {

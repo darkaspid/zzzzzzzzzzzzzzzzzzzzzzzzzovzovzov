@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Shared.CCVar;
@@ -12,10 +12,10 @@ namespace Content.Shared.Nutrition.EntitySystems;
 /// <summary>
 ///     Deals with flavor profiles when you eat something.
 /// </summary>
-public sealed class FlavorProfileSystem : EntitySystem
+public sealed partial class FlavorProfileSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
 
     private const string BackupFlavorMessage = "flavor-profile-unknown";
 
@@ -116,7 +116,7 @@ public sealed class FlavorProfileSystem : EntitySystem
     }
 }
 
-public sealed class FlavorProfileModificationEvent : EntityEventArgs
+public sealed partial class FlavorProfileModificationEvent : EntityEventArgs
 {
     public FlavorProfileModificationEvent(EntityUid user, HashSet<string> flavors)
     {

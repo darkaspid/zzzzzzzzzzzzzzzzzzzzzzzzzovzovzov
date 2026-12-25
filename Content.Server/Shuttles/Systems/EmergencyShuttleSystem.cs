@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -50,28 +50,28 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
      * Handles the escape shuttle + CentCom.
      */
 
-    [Dependency] private readonly IAdminLogManager _logger = default!;
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly AccessReaderSystem _reader = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly CommunicationsConsoleSystem _commsConsole = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-    [Dependency] private readonly DockingSystem _dock = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly IdCardSystem _idSystem = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly MapLoaderSystem _loader = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ShuttleSystem _shuttle = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!; // Goob edit
+    [Dependency] IAdminLogManager _logger = default!;
+    [Dependency] IAdminManager _admin = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] AccessReaderSystem _reader = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] CommunicationsConsoleSystem _commsConsole = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] DockingSystem _dock = default!;
+    [Dependency] GameTicker _ticker = default!;
+    [Dependency] IdCardSystem _idSystem = default!;
+    [Dependency] NavMapSystem _navMap = default!;
+    [Dependency] MapLoaderSystem _loader = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] RoundEndSystem _roundEnd = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ShuttleSystem _shuttle = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] TransformSystem _transformSystem = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] ExplosionSystem _explosion = default!; // Goob edit
 
     private const float ShuttleSpawnBuffer = 1f;
 
@@ -678,7 +678,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
     /// A result of a shuttle dock operation done by <see cref="EmergencyShuttleSystem.DockSingleEmergencyShuttle"/>.
     /// </summary>
     /// <seealso cref="ShuttleDockResultType"/>
-    public sealed class ShuttleDockResult
+    public sealed partial class ShuttleDockResult
     {
         /// <summary>
         /// The station for which the emergency shuttle got docked.

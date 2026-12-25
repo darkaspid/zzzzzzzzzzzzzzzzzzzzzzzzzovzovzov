@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Items;
 using Content.Client.Light.Components;
@@ -10,10 +10,10 @@ using Content.Client.Light.EntitySystems;
 
 namespace Content.Client.Light;
 
-public sealed class HandheldLightSystem : SharedHandheldLightSystem
+public sealed partial class HandheldLightSystem : SharedHandheldLightSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly LightBehaviorSystem _lightBehavior = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] LightBehaviorSystem _lightBehavior = default!;
 
     public override void Initialize()
     {

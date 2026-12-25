@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.Actions;
@@ -77,42 +77,42 @@ namespace Content.Server._DV.CosmicCult;
 /// <summary>
 /// Where all the main stuff for Cosmic Cultists happens.
 /// </summary>
-public sealed class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponent>
+public sealed partial class CosmicCultRuleSystem : GameRuleSystem<CosmicCultRuleComponent>
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly EmergencyShuttleSystem _emergency = default!;
-    [Dependency] private readonly EuiManager _euiMan = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IRobustRandom _rand = default!;
-    [Dependency] private readonly IVoteManager _votes = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly MonumentSystem _monument = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly ServerGlobalSoundSystem _sound = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly VisibilitySystem _visibility = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly CuffableSystem _cuffable = default!; // goob edit
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] DamageableSystem _damage = default!;
+    [Dependency] EmergencyShuttleSystem _emergency = default!;
+    [Dependency] EuiManager _euiMan = default!;
+    [Dependency] GhostSystem _ghost = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] IRobustRandom _rand = default!;
+    [Dependency] IVoteManager _votes = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] MonumentSystem _monument = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] RoundEndSystem _roundEnd = default!;
+    [Dependency] ServerGlobalSoundSystem _sound = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
+    [Dependency] VisibilitySystem _visibility = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] CuffableSystem _cuffable = default!; // goob edit
 
     private ISawmill _sawmill = default!;
     private TimeSpan _t3RevealDelay = default!;

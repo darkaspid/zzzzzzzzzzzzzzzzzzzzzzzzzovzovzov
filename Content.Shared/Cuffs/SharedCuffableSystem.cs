@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -48,21 +48,21 @@ namespace Content.Shared.Cuffs
     // TODO remove all the IsServer() checks.
     public abstract partial class SharedCuffableSystem : EntitySystem
     {
-        [Dependency] private readonly INetManager _net = default!;
-        [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-        [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-        [Dependency] private readonly AlertsSystem _alerts = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedContainerSystem _container = default!;
-        [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-        [Dependency] private readonly SharedHandsSystem _hands = default!;
-        [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
-        [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly UseDelaySystem _delay = default!;
-        [Dependency] private readonly SharedHulkSystem _hulk = default!;
-        [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
+        [Dependency] INetManager _net = default!;
+        [Dependency] ISharedAdminLogManager _adminLog = default!;
+        [Dependency] ActionBlockerSystem _actionBlocker = default!;
+        [Dependency] AlertsSystem _alerts = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] SharedContainerSystem _container = default!;
+        [Dependency] SharedDoAfterSystem _doAfter = default!;
+        [Dependency] SharedHandsSystem _hands = default!;
+        [Dependency] SharedVirtualItemSystem _virtualItem = default!;
+        [Dependency] SharedInteractionSystem _interaction = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] UseDelaySystem _delay = default!;
+        [Dependency] SharedHulkSystem _hulk = default!;
+        [Dependency] SharedCombatModeSystem _combatMode = default!;
 
         public override void Initialize()
         {
@@ -903,7 +903,7 @@ namespace Content.Shared.Cuffs
     /// Relayed to their held items.
     /// </summary>
     [ByRefEvent]
-    public record struct TargetHandcuffedEvent : IInventoryRelayEvent
+    public partial record struct TargetHandcuffedEvent : IInventoryRelayEvent
     {
         /// <summary>
         /// All slots to relay to

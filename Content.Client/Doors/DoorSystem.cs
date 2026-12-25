@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
@@ -9,12 +9,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Doors;
 
-public sealed class DoorSystem : SharedDoorSystem
+public sealed partial class DoorSystem : SharedDoorSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animationSystem = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] AnimationPlayerSystem _animationSystem = default!;
+    [Dependency] IComponentFactory _componentFactory = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

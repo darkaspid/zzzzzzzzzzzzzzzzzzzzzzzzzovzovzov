@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Client._Funkystation.Radio;
 using Content.Client.Chat.UI;
 using Content.Client.Popups;
@@ -123,7 +123,7 @@ public sealed partial class CustomizationTab : Control
 /// One color slider per radio channel, stored together in <see cref="GoobCVars.RadioChannelColors"/>.
 /// Only channels whose color differs from the channel's own color are saved.
 /// </summary>
-public sealed class OptionRadioChannelColors : BaseOption
+public sealed partial class OptionRadioChannelColors : BaseOption
 {
     private readonly IConfigurationManager _cfg;
     private readonly List<(RadioChannelPrototype Channel, OptionColorSlider Slider)> _sliders = new();

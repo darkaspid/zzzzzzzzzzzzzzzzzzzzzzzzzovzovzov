@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Managers;
@@ -39,25 +39,25 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Administration.Systems;
 
-public sealed class AdminSystem : EntitySystem
+public sealed partial class AdminSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MindSystem _minds = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _playTime = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StationRecordsSystem _stationRecords = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] SharedJobSystem _jobs = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] MindSystem _minds = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] PhysicsSystem _physics = default!;
+    [Dependency] PlayTimeTrackingManager _playTime = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] StationRecordsSystem _stationRecords = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     private readonly Dictionary<NetUserId, PlayerInfo> _playerList = new();
 
@@ -468,4 +468,4 @@ public sealed class AdminSystem : EntitySystem
 /// </summary>
 /// <param name="PlayerNetUserId">NetUserId of the player that was the target of the Erase</param>
 [ByRefEvent]
-public record struct EraseEvent(NetUserId PlayerNetUserId);
+public partial record struct EraseEvent(NetUserId PlayerNetUserId);

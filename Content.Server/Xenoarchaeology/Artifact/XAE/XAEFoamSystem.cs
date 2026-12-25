@@ -1,4 +1,4 @@
-using Content.Server.Fluids.EntitySystems;
+﻿using Content.Server.Fluids.EntitySystems;
 using Content.Server.Xenoarchaeology.Artifact.XAE.Components;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reaction;
@@ -13,12 +13,12 @@ namespace Content.Server.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact effect that starts Foam chemical reaction with random-ish reagents inside.
 /// </summary>
-public sealed class XAEFoamSystem : BaseXAESystem<XAEFoamComponent>
+public sealed partial class XAEFoamSystem : BaseXAESystem<XAEFoamComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager= default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SmokeSystem _smoke = default!;
+    [Dependency] IPrototypeManager _prototypeManager= default!;
+    [Dependency] MetaDataSystem _metaData = default!;
 
     /// <inheritdoc />
     public override void Initialize()

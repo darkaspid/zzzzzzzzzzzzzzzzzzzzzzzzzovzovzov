@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
@@ -12,7 +12,7 @@ namespace Content.Client.Anomaly.Ui;
 [GenerateTypedNameReferences]
 public sealed partial class AnomalyScannerMenu : FancyWindow
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public FormattedMessage LastMessage = new();
     public TimeSpan? NextPulseTime;

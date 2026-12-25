@@ -1,15 +1,15 @@
-using Content.Shared.Trigger.Components.Effects;
+﻿using Content.Shared.Trigger.Components.Effects;
 using Content.Shared.Weather;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Trigger.Systems;
 
-public sealed class WeatherTriggerSystem : XOnTriggerSystem<WeatherOnTriggerComponent>
+public sealed partial class WeatherTriggerSystem : XOnTriggerSystem<WeatherOnTriggerComponent>
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedWeatherSystem _weather = default!;
 
     protected override void OnTrigger(Entity<WeatherOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {

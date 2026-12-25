@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Light.Components;
@@ -17,10 +17,10 @@ namespace Content.Client.Weather;
 
 public sealed partial class WeatherSystem : SharedWeatherSystem // Goob edit - made partial
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] MapSystem _mapSystem = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

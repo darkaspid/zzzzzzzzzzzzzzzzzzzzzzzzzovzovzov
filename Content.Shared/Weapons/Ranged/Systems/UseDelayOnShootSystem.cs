@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Timing;
 using Content.Shared.Weapons.Ranged.Components;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
-public sealed class UseDelayOnShootSystem : EntitySystem
+public sealed partial class UseDelayOnShootSystem : EntitySystem
 {
-    [Dependency] private readonly UseDelaySystem _delay = default!;
+    [Dependency] UseDelaySystem _delay = default!;
 
     public override void Initialize()
     {

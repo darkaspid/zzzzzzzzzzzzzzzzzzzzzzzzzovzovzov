@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Globalization;
 using System.Linq;
@@ -20,12 +20,12 @@ using DebugMessage = Content.Shared.Atmos.EntitySystems.SharedAtmosDebugOverlayS
 namespace Content.Client.Atmos.Overlays;
 
 
-public sealed class AtmosDebugOverlay : Overlay
+public sealed partial class AtmosDebugOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
-    [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IInputManager _input = default!;
+    [Dependency] IUserInterfaceManager _ui = default!;
+    [Dependency] IResourceCache _cache = default!;
     private readonly SharedTransformSystem _transform;
     private readonly AtmosDebugOverlaySystem _system;
     private readonly SharedMapSystem _map;

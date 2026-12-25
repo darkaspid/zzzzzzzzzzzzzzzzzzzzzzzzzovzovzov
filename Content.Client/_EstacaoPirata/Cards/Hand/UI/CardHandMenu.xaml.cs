@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Popups;
@@ -16,8 +16,8 @@ namespace Content.Client._EstacaoPirata.Cards.Hand.UI;
 [GenerateTypedNameReferences]
 public sealed partial class CardHandMenu : RadialMenu
 {
-    [Dependency] private readonly EntityManager _entManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] EntityManager _entManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     private readonly SpriteSystem _spriteSystem;
     private readonly SharedPopupSystem _popup;
@@ -93,7 +93,7 @@ public sealed partial class CardHandMenu : RadialMenu
     }
 }
 
-public sealed class CardMenuButton : RadialMenuButtonWithSector
+public sealed partial class CardMenuButton : RadialMenuButtonWithSector
 {
     public CardMenuButton()
     {

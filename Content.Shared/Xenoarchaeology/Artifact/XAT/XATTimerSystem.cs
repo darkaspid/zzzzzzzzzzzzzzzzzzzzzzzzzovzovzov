@@ -8,9 +8,9 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAT;
 /// <summary>
 /// System for xeno artifact trigger that activates from time to time on schedule.
 /// </summary>
-public sealed class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent>
+public sealed partial class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent>
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
 
     /// <inheritdoc />
     public override void Initialize()
@@ -29,7 +29,7 @@ public sealed class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent>
         var timerQuery = EntityQueryEnumerator<XATTimerComponent>();
         while (timerQuery.MoveNext(out var uid, out var timer))
         {
-            if (Timing.CurTime < timer.NextActivation)
+            if (_timing.CurTime < timer.NextActivation)
                 continue;
             timer.NextActivation += GetNextDelay(timer);
             Dirty(uid, timer);
@@ -39,14 +39,14 @@ public sealed class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent>
     /// <inheritdoc />
     protected override void UpdateXAT(Entity<XenoArtifactComponent> artifact, Entity<XATTimerComponent, XenoArtifactNodeComponent> node, float frameTime)
     {
-        if (Timing.CurTime > node.Comp1.NextActivation)
+        if (_timing.CurTime > node.Comp1.NextActivation)
             Trigger(artifact, node);
     }
 
     private void OnMapInit(Entity<XATTimerComponent> ent, ref MapInitEvent args)
     {
         var delay = GetNextDelay(ent);
-        ent.Comp.NextActivation = Timing.CurTime + delay;
+        ent.Comp.NextActivation = _timing.CurTime + delay;
         Dirty(ent);
     }
 
@@ -57,7 +57,7 @@ public sealed class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent>
 
         args.PushMarkup(
             Loc.GetString("xenoarch-trigger-examine-timer",
-            ("time", MathF.Ceiling((float) (node.Comp1.NextActivation - Timing.CurTime).TotalSeconds)))
+            ("time", MathF.Ceiling((float) (node.Comp1.NextActivation - _timing.CurTime).TotalSeconds)))
         );
     }
 

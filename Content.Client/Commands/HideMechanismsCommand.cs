@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Body.Organ;
 using Robust.Client.GameObjects;
@@ -7,10 +7,10 @@ using Robust.Shared.Containers;
 
 namespace Content.Client.Commands;
 
-public sealed class HideMechanismsCommand : LocalizedEntityCommands
+public sealed partial class HideMechanismsCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SpriteSystem _spriteSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SpriteSystem _spriteSystem = default!;
 
     public override string Command => "hidemechanisms";
 

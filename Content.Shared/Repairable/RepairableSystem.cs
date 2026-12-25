@@ -1,4 +1,4 @@
-using Content.Shared.Administration.Logs;
+﻿using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -14,10 +14,10 @@ namespace Content.Shared.Repairable;
 
 public sealed partial class RepairableSystem : EntitySystem
 {
-    [Dependency] private readonly SharedToolSystem _toolSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedToolSystem _toolSystem = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-using Content.Server.Radio.EntitySystems;
+﻿using Content.Server.Radio.EntitySystems;
 using Content.Server.Pinpointer;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Trigger;
@@ -8,11 +8,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Trigger.Systems;
 
-public sealed class RattleOnTriggerSystem : EntitySystem
+public sealed partial class RattleOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] RadioSystem _radio = default!;
+    [Dependency] NavMapSystem _navMap = default!;
 
     public override void Initialize()
     {

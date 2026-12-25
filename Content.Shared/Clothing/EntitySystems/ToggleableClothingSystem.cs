@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2023 TemporalOroboros <TemporalOroboros@gmail.com>
@@ -51,21 +51,21 @@ using System.Linq;
 namespace Content.Shared.Clothing.EntitySystems;
 
 // GOOBSTATION - MODSUITS - THIS SYSTEM FULLY CHANGED
-public sealed class ToggleableClothingSystem : EntitySystem
+public sealed partial class ToggleableClothingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedStrippableSystem _strippable = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly ClothingSystem _clothing = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedStrippableSystem _strippable = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] IPrototypeManager _prototypes = default!;
+    [Dependency] ClothingSystem _clothing = default!;
 
     public override void Initialize()
     {
@@ -842,7 +842,7 @@ public sealed partial class AttachClothingDoAfterEvent : SimpleDoAfterEvent
 /// <summary>
 ///     Event raises on toggleable clothing when someone trying to toggle it
 /// </summary>
-public sealed class ToggleClothingAttemptEvent(EntityUid user, EntityUid target, bool multiple)
+public sealed partial class ToggleClothingAttemptEvent(EntityUid user, EntityUid target, bool multiple)
     : CancellableEntityEventArgs
 {
     public EntityUid User { get; } = user;
@@ -862,7 +862,7 @@ public enum ToggleableClothingAttachedStatus : byte
     AllToggled
 }
 
-public sealed class OnAttachedUnequipAttemptEvent(
+public sealed partial class OnAttachedUnequipAttemptEvent(
     EntityUid toggleable,
     EntityUid attached,
     EntityUid unequiptarget,
@@ -876,7 +876,7 @@ public sealed class OnAttachedUnequipAttemptEvent(
     public bool Multiple { get; } = multiple;
 }
 
-public sealed class OnToggleableUnequipAttemptEvent(
+public sealed partial class OnToggleableUnequipAttemptEvent(
     EntityUid toggleable,
     EntityUid attached,
     EntityUid unequiptarget,

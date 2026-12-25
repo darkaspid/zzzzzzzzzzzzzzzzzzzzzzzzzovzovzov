@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Atmos.Components;
@@ -17,12 +17,12 @@ using Content.Shared.Mobs.Components;
 
 namespace Content.Server._EinsteinEngines.Atmos.EntitySystems;
 
-public sealed class IgniteFromGasSystem : EntitySystem
+public sealed partial class IgniteFromGasSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] FlammableSystem _flammable = default!;
 
     // All ignitions tick at the same time because FlammableSystem is also the same
     private const float UpdateTimer = 1f;

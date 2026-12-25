@@ -1,0 +1,34 @@
+- type: entity
+  id: ActionCreateStalinium
+  name: Create stalinium
+  description: Conjure sheets of stalinium out of thin air.
+  components:
+  - type: Action
+    useDelay: 3
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Goobstation/Ussp/Materials/stalinium.rsi
+      state: stalinium_3
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/rped.ogg
+  - type: InstantAction
+    event: !type:CreateStaliniumEvent
+
+- type: entity
+  id: ActionRaiseStaliniumWall
+  name: Stalinium bastion
+  description: Click a free tile to raise a stalinium wall. Click a stalinium wall to take it down.
+  components:
+  - type: Action
+    useDelay: 2
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Goobstation/Ussp/Structures/wall.rsi
+      state: full
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/deconstruct.ogg
+  - type: TargetAction
+    range: 5
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:RaiseStaliniumWallEvent

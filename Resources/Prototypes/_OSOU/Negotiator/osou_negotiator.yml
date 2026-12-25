@@ -1,0 +1,363 @@
+# Сгенерировано Install-OsouNegotiator.ps1: собственные прототипы ОСОУ (не перекраска чужих) и эффекты.
+
+- type: entity
+  parent: ClothingOuterBase
+  id: OsouClothingSuit
+  name: 'скафандр КС-6П «Бастион-П»'
+  description: 'Облегчённый скафандр ОСОУ с пластинами КЗ-3. Динамическая защита, энергощит, автоинъекторы, экзоскелет, маскировка, телепорт.'
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Hardsuits/spatio.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Hardsuits/spatio.rsi
+  - type: Item
+    sprite: Clothing/OuterClothing/Hardsuits/spatio.rsi
+    size: Huge
+  - type: OsouSuit
+  - type: ActionGrant
+    actions:
+    - OsouActionCloak
+    - OsouActionTeleportShuttle
+    - OsouActionTeleportFar
+    - OsouActionFlashlight
+    - OsouActionFlash
+    - OsouActionSuitStatus
+  - type: ItemActionGrant
+    activeIfWorn: true
+    restrictedSlots:
+    - OUTERCLOTHING
+    actions:
+    - OsouActionCloak
+    - OsouActionTeleportShuttle
+    - OsouActionTeleportFar
+    - OsouActionFlashlight
+    - OsouActionFlash
+    - OsouActionSuitStatus
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.8
+        Heat: 0.85
+        Caustic: 0.9
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: PressureProtection
+    highPressureMultiplier: 0.6
+    lowPressureMultiplier: 1000
+
+- type: entity
+  parent: ClothingEyesBase
+  id: OsouClothingVisor
+  name: 'визор ТД-3П «Диалог»'
+  description: 'Тонированный визор: подсветка угроз, тепловизор и ночное видение, зум, Smart-Link и тактические метки.'
+  components:
+  - type: Sprite
+    sprite: Clothing/Eyes/Glasses/commandglasses.rsi
+  - type: Clothing
+    sprite: Clothing/Eyes/Glasses/commandglasses.rsi
+  - type: Item
+    sprite: Clothing/Eyes/Glasses/commandglasses.rsi
+    size: Small
+  - type: OsouVisor
+  - type: ActionGrant
+    actions:
+    - OsouActionVisionCycle
+  - type: ItemActionGrant
+    activeIfWorn: true
+    restrictedSlots:
+    - EYES
+    actions:
+    - OsouActionVisionCycle
+- type: entity
+  parent: ClothingShoesBase
+  id: OsouClothingBoots
+  name: 'магнитные ботинки ОСОУ'
+  description: 'Продвинутые магнитные ботинки: джетпак, заземление, притягивание оружия, подзарядка скафандра от кабелей.'
+  components:
+  - type: Sprite
+    sprite: Clothing/Shoes/Boots/magboots-advanced.rsi
+  - type: Clothing
+    sprite: Clothing/Shoes/Boots/magboots-advanced.rsi
+  - type: Item
+    sprite: Clothing/Shoes/Boots/magboots-advanced.rsi
+    size: Normal
+  - type: SpeedModifierImmunity
+  - type: OsouBoots
+  - type: ActionGrant
+    actions:
+    - OsouActionJetpack
+    - OsouActionWallGrip
+    - OsouActionAutoMagnet
+  - type: ItemActionGrant
+    activeIfWorn: true
+    restrictedSlots:
+    - FEET
+    actions:
+    - OsouActionJetpack
+    - OsouActionWallGrip
+    - OsouActionAutoMagnet
+
+- type: entity
+  parent: ClothingHeadset
+  id: OsouClothingHeadset
+  name: 'гарнитура РС-11П «Нексус-П»'
+  description: 'Закрытая гарнитура: шумоподавление, запись переговоров, анализатор стресса собеседника.'
+  components:
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/command.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/command.rsi
+  - type: Item
+    sprite: Clothing/Ears/Headsets/command.rsi
+    size: Tiny
+  - type: OsouHeadset
+  - type: ActionGrant
+    actions:
+    - OsouActionReadLog
+    - OsouActionToggleRecording
+    - OsouActionToggleStress
+  - type: ItemActionGrant
+    activeIfWorn: true
+    restrictedSlots:
+    - EARS
+    actions:
+    - OsouActionReadLog
+    - OsouActionToggleRecording
+    - OsouActionToggleStress
+
+- type: entity
+  parent: ClothingUniformBase
+  id: OsouClothingUniform
+  name: 'униформа «Ф-14 Дипломат»'
+  description: 'Тёмно-синий огнеупорный костюм с нашивкой «ОСОУ-Переговоры» и белой светоотражающей лентой на левом рукаве.'
+  components:
+  - type: Sprite
+    sprite: Clothing/Uniforms/Jumpsuit/security_blue.rsi
+  - type: Clothing
+    sprite: Clothing/Uniforms/Jumpsuit/security_blue.rsi
+  - type: Item
+    sprite: Clothing/Uniforms/Jumpsuit/security_blue.rsi
+    size: Normal
+
+- type: entity
+  parent: BaseItem
+  id: OsouMegaphone
+  name: 'громкоговоритель ОСОУ'
+  description: 'Мощный мегафон переговорщика: усиливает голос и глушит чужую речь поблизости.'
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/signaller.rsi
+    state: signaller
+  - type: Item
+    sprite: Objects/Devices/signaller.rsi
+    size: Small
+  - type: OsouMegaphone
+
+- type: entity
+  parent: BaseItem
+  id: OsouWhiteFlag
+  name: 'белый флаг'
+  description: 'Древко с белым полотнищем. Знак того, что вы пришли говорить.'
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/Handy_Flags/blank_handy_flag.rsi
+  - type: Item
+    sprite: Objects/Misc/Handy_Flags/blank_handy_flag.rsi
+    size: Normal
+  - type: OsouWhiteFlag
+
+- type: entity
+  parent: BaseItem
+  id: OsouBeacon
+  name: 'аварийный маяк ОСОУ'
+  description: 'Полевой маяк для тактических меток и вызова эвакуации.'
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/gps.rsi
+  - type: Item
+    sprite: Objects/Devices/gps.rsi
+    size: Small
+  - type: OsouBeacon
+
+- type: entity
+  parent: BaseItem
+  id: OsouNotebook
+  name: 'блокнот переговорщика'
+  description: 'Блокнот в жёсткой обложке с бирюзовым корешком и резинкой.'
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/plastic_clipboard.rsi
+    layers:
+    - state: clipboard
+    - state: clipboard_over
+  - type: Item
+    sprite: Objects/Misc/plastic_clipboard.rsi
+    size: Small
+  - type: Paper
+  - type: OsouNotebook
+
+- type: entity
+  id: OsouFxShieldHit
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: shield
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.36
+  - type: PointLight
+    color: "#2fe0d0"
+    radius: 2.8
+    energy: 1.6
+    castShadows: false
+
+- type: entity
+  id: OsouFxShieldUp
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: shield-up
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.36
+  - type: PointLight
+    color: "#9ffcf4"
+    radius: 3.2
+    energy: 2
+    castShadows: false
+
+- type: entity
+  id: OsouFxShieldBreak
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: break
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.42
+  - type: PointLight
+    color: "#f2b84b"
+    radius: 3.4
+    energy: 2.4
+    castShadows: false
+
+- type: entity
+  id: OsouFxTeleport
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: teleport
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.56
+  - type: PointLight
+    color: "#7ff5ea"
+    radius: 4
+    energy: 3
+    castShadows: false
+
+- type: entity
+  id: OsouFxHeal
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: heal
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.48
+  - type: PointLight
+    color: "#5dff9c"
+    radius: 2.2
+    energy: 1.2
+    castShadows: false
+
+- type: entity
+  id: OsouFxZap
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: zap
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.36
+  - type: PointLight
+    color: "#bff8ff"
+    radius: 3.2
+    energy: 2.6
+    castShadows: false
+
+- type: entity
+  id: OsouFxCloakOn
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: cloak-on
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.36
+  - type: PointLight
+    color: "#b8c8ff"
+    radius: 2
+    energy: 0.8
+    castShadows: false
+
+- type: entity
+  id: OsouFxCloakOff
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: cloak-off
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.36
+  - type: PointLight
+    color: "#b8c8ff"
+    radius: 2
+    energy: 0.8
+    castShadows: false
+
+- type: entity
+  id: OsouFxSpark
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _OSOU/Negotiator/effects.rsi
+    state: spark
+    drawdepth: Effects
+    noRot: true
+  - type: TimedDespawn
+    lifetime: 0.32
+  - type: PointLight
+    color: "#ffe27a"
+    radius: 1.6
+    energy: 1
+    castShadows: false
+

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Gameplay;
 using Content.Client._Shitmed.UserInterface.Systems.Targeting.Widgets;
@@ -10,11 +10,11 @@ using Robust.Client.Player;
 
 namespace Content.Client._Shitmed.UserInterface.Systems.Targeting;
 
-public sealed class TargetingUIController : UIController, IOnStateEntered<GameplayState>, IOnSystemChanged<TargetingSystem>
+public sealed partial class TargetingUIController : UIController, IOnStateEntered<GameplayState>, IOnSystemChanged<TargetingSystem>
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IEntityNetworkManager _net = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IEntityNetworkManager _net = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     private TargetingComponent? _targetingComponent;
     private TargetingControl? TargetingControl => UIManager.GetActiveUIWidgetOrNull<TargetingControl>();

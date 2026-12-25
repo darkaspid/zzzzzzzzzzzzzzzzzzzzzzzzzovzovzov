@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Server.Worldgen.Components;
@@ -14,12 +14,12 @@ namespace Content.Server.Worldgen.Systems;
 /// <summary>
 ///     This handles putting together chunk entities and notifying them about important changes.
 /// </summary>
-public sealed class WorldControllerSystem : EntitySystem
+public sealed partial class WorldControllerSystem : EntitySystem
 {
-    [Dependency] private readonly TransformSystem _xformSys = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] TransformSystem _xformSys = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
 
     private const int PlayerLoadRadius = 2;
 

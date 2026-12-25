@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -6,9 +6,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.Spawn)]
-    public sealed class DeleteComponent : LocalizedEntityCommands
+    public sealed partial class DeleteComponent : LocalizedEntityCommands
     {
-        [Dependency] private readonly IComponentFactory _compFactory = default!;
+        [Dependency] IComponentFactory _compFactory = default!;
 
         public override string Command => "deletecomponent";
 

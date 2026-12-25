@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Wires;
 using Robust.Client.GameObjects;
 
 namespace Content.Client.Wires.Visualizers
 {
-    public sealed class WiresVisualizerSystem : VisualizerSystem<WiresVisualsComponent>
+    public sealed partial class WiresVisualizerSystem : VisualizerSystem<WiresVisualsComponent>
     {
-        [Dependency] private readonly SpriteSystem _sprite = default!;
+        [Dependency] SpriteSystem _sprite = default!;
 
         protected override void OnAppearanceChange(EntityUid uid, WiresVisualsComponent component, ref AppearanceChangeEvent args)
         {

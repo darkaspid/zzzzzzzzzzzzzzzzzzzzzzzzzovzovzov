@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Chat.Systems;
 using Content.Shared.Administration;
@@ -9,9 +9,9 @@ using Robust.Shared.Enums;
 namespace Content.Server.Chat.Commands
 {
     [AnyCommand]
-    internal sealed class MeCommand : LocalizedEntityCommands
+    internal sealed partial class MeCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly ChatSystem _chatSystem = default!;
+        [Dependency] ChatSystem _chatSystem = default!;
 
         public override string Command => "me";
 

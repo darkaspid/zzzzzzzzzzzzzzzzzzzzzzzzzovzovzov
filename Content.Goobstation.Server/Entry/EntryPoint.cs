@@ -3,6 +3,7 @@ using Content.Goobstation.Server.IoC;
 using Content.Goobstation.Server.VoiceChat;
 using Content.Goobstation.Common.JoinQueue;
 using Content.Goobstation.Common.ServerCurrency;
+using Content.Goobstation.Server.TTS;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -37,6 +38,9 @@ public sealed class EntryPoint : GameServer
 
         _curr = IoCManager.Resolve<ICommonCurrencyManager>();
         _curr.Initialize();
+
+        var ttsManager = IoCManager.Resolve<TTSManager>();
+        ttsManager.Initialize();
     }
 
     public override void Update(ModUpdateLevel level, FrameEventArgs frameEventArgs)

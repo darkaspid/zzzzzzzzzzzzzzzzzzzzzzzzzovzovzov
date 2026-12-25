@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Wizard.Components;
 using Robust.Shared;
@@ -6,10 +6,10 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 namespace Content.Client._Goobstation.Wizard.Systems;
 
-public sealed class CurseOfByondSystem : EntitySystem
+public sealed partial class CurseOfByondSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
     public bool InitPredict;
 
     public override void Initialize()

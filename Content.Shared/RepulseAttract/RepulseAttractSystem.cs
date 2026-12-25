@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Physics;
 using Content.Shared.Throwing;
@@ -14,13 +14,13 @@ using Content.Shared.Weapons.Melee;
 
 namespace Content.Shared.RepulseAttract;
 
-public sealed class RepulseAttractSystem : EntitySystem
+public sealed partial class RepulseAttractSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ThrowingSystem _throw = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedTransformSystem _xForm = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] ThrowingSystem _throw = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedTransformSystem _xForm = default!;
+    [Dependency] UseDelaySystem _delay = default!;
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private HashSet<EntityUid> _entSet = new();

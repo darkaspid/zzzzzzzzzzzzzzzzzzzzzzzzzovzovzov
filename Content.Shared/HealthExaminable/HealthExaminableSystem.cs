@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Examine; // Goobstation Change
 using Content.Shared.Damage.Components;
@@ -10,9 +10,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.HealthExaminable;
 
-public sealed class HealthExaminableSystem : EntitySystem
+public sealed partial class HealthExaminableSystem : EntitySystem
 {
-    [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
+    [Dependency] ExamineSystemShared _examineSystem = default!;
 
     public override void Initialize()
     {
@@ -110,7 +110,7 @@ public sealed class HealthExaminableSystem : EntitySystem
 ///     in order to add special text that is not handled by the
 ///     damage thresholds.
 /// </summary>
-public sealed class HealthBeingExaminedEvent
+public sealed partial class HealthBeingExaminedEvent
 {
     public FormattedMessage Message;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Audio;
 using Content.Shared.Salvage;
@@ -8,10 +8,10 @@ using Robust.Shared.GameStates;
 
 namespace Content.Client.Salvage;
 
-public sealed class SalvageSystem : SharedSalvageSystem
+public sealed partial class SalvageSystem : SharedSalvageSystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly ContentAudioSystem _audio = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] ContentAudioSystem _audio = default!;
 
     public override void Initialize()
     {

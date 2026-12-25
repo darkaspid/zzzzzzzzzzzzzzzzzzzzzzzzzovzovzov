@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.IO;
 using System.Numerics;
@@ -19,14 +19,14 @@ using Color = Robust.Shared.Maths.Color;
 
 namespace Content.Client.Sprite;
 
-public sealed class ContentSpriteSystem : EntitySystem
+public sealed partial class ContentSpriteSystem : EntitySystem
 {
-    [Dependency] private readonly IClientAdminManager _adminManager = default!;
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IResourceManager _resManager = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
-    [Dependency] private readonly IRuntimeLog _runtimeLog = default!;
+    [Dependency] IClientAdminManager _adminManager = default!;
+    [Dependency] IClyde _clyde = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IResourceManager _resManager = default!;
+    [Dependency] IUserInterfaceManager _ui = default!;
+    [Dependency] IRuntimeLog _runtimeLog = default!;
 
     private ContentSpriteControl _control = new();
 
@@ -141,11 +141,11 @@ public sealed class ContentSpriteSystem : EntitySystem
     /// This is horrible. I asked PJB if there's an easy way to render straight to a texture outside of the render loop
     /// and she also mentioned this as a bad possibility.
     /// </summary>
-    private sealed class ContentSpriteControl : Control
+    private sealed partial class ContentSpriteControl : Control
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly ILogManager _logMan = default!;
-        [Dependency] private readonly IResourceManager _resManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
+        [Dependency] ILogManager _logMan = default!;
+        [Dependency] IResourceManager _resManager = default!;
 
         internal Queue<(
             IRenderTexture Texture,

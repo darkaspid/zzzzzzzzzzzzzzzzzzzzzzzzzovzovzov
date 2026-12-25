@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -12,11 +12,11 @@ using Robust.Shared.Console;
 namespace Content.Server.Roles
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class RemoveRoleCommand : LocalizedEntityCommands
+    public sealed partial class RemoveRoleCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly SharedJobSystem _jobs = default!;
-        [Dependency] private readonly SharedRoleSystem _roles = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] SharedJobSystem _jobs = default!;
+        [Dependency] SharedRoleSystem _roles = default!;
 
         public override string Command => "rmrole";
 

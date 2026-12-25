@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Chemistry.Components;
 using Robust.Client.Animations;
@@ -10,10 +10,10 @@ namespace Content.Client.Chemistry.Visualizers;
 /// <summary>
 /// The system responsible for ensuring <see cref="FoamVisualsComponent"/> plays the animation it's meant to when the foam dissolves.
 /// </summary>
-public sealed class FoamVisualizerSystem : VisualizerSystem<FoamVisualsComponent>
+public sealed partial class FoamVisualizerSystem : VisualizerSystem<FoamVisualsComponent>
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

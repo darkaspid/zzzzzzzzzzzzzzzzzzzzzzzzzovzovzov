@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Chemistry.Components;
@@ -25,16 +25,16 @@ namespace Content.Server.Chemistry.EntitySystems
     /// <seealso cref="ReagentDispenserComponent"/>
     /// </summary>
     [UsedImplicitly]
-    public sealed class ReagentDispenserSystem : EntitySystem
+    public sealed partial class ReagentDispenserSystem : EntitySystem
     {
-        [Dependency] private readonly AudioSystem _audioSystem = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly SolutionTransferSystem _solutionTransferSystem = default!;
-        [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly OpenableSystem _openable = default!;
-        [Dependency] private readonly HandsSystem _handsSystem = default!;
+        [Dependency] AudioSystem _audioSystem = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] SolutionTransferSystem _solutionTransferSystem = default!;
+        [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+        [Dependency] UserInterfaceSystem _userInterfaceSystem = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] OpenableSystem _openable = default!;
+        [Dependency] HandsSystem _handsSystem = default!;
 
         public override void Initialize()
         {

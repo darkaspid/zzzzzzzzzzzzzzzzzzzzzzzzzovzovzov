@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Cuffs;
@@ -10,10 +10,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Cuffs;
 
-public sealed class CuffableSystem : SharedCuffableSystem
+public sealed partial class CuffableSystem : SharedCuffableSystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later+
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later+
 
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Body.Systems;
@@ -14,7 +14,7 @@ namespace Content.Shared.EntityEffects.Effects;
 
 public sealed partial class AddReagentToBloodSystem : EntityEffectSystem<BloodstreamComponent, AddReagentToBlood> // TODO Goobstation move this to goobmod
 {
-    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] SharedBloodstreamSystem _bloodstream = default!;
 
     protected override void Effect(Entity<BloodstreamComponent> entity, ref EntityEffectEvent<AddReagentToBlood> args)
     {

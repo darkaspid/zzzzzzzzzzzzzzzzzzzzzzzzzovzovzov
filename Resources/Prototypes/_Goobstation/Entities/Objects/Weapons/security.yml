@@ -21,6 +21,14 @@
     aoeFlashDuration: 10.0
     slowTo: 0.2
     range: 15
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 4
+    paralyzeBonus: 3
+    knockdownBonus: 6
+    damageBonus: 20
+    damageType: Blunt
+    slowTo: 0.15
+    slowDuration: 10
   - type: MeleeWeapon
     wideAnimationRotation: 180
     damage:

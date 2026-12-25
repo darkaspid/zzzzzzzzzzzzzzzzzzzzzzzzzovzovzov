@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Robust.Client.Graphics;
@@ -9,11 +9,11 @@ namespace Content.Client.Light;
 /// <summary>
 /// This exists just to copy <see cref="BeforeLightTargetOverlay"/> to the light render target
 /// </summary>
-public sealed class AfterLightTargetOverlay : Overlay
+public sealed partial class AfterLightTargetOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
-    [Dependency] private readonly IOverlayManager _overlay = default!;
+    [Dependency] IOverlayManager _overlay = default!;
 
     public const int ContentZIndex = LightBlurOverlay.ContentZIndex + 1;
 

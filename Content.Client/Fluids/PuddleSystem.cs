@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Fluids;
@@ -10,7 +10,7 @@ namespace Content.Client.Fluids;
 
 public sealed partial class PuddleSystem : SharedPuddleSystem // Goob
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

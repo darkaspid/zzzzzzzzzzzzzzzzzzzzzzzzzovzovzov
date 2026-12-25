@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Audio;
@@ -26,19 +26,19 @@ namespace Content.Shared.Fluids.EntitySystems;
 /// <summary>
 /// Handles the draining of solutions from containers into drains.
 /// </summary>
-public sealed class DrainSystem : EntitySystem
+public sealed partial class DrainSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSound = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAmbientSoundSystem _ambientSound = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedPuddleSystem _puddle = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private readonly HashSet<Entity<PuddleComponent>> _puddles = [];
 

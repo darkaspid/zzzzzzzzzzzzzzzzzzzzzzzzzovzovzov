@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Standing;
@@ -8,10 +8,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._White.Animations;
 
-public abstract class SharedFlipOnHitSystem : EntitySystem
+public abstract partial class SharedFlipOnHitSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly StandingStateSystem _standingState = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] StandingStateSystem _standingState = default!;
 
     public override void Initialize()
     {
@@ -41,7 +41,7 @@ public abstract class SharedFlipOnHitSystem : EntitySystem
 }
 
 [Serializable, NetSerializable]
-public sealed class FlipOnHitEvent(NetEntity user) : EntityEventArgs
+public sealed partial class FlipOnHitEvent(NetEntity user) : EntityEventArgs
 {
     public NetEntity User = user;
 }

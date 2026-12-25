@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.VentCrawler.Tube.Components;
@@ -7,9 +7,9 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Shared._Starlight.VentCrawling;
 
-public sealed class SharedVentTubeSystem : EntitySystem
+public sealed partial class SharedVentTubeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
 
     public EntityUid? NextTubeFor(EntityUid target, Direction nextDirection, VentCrawlerTubeComponent? targetTube = null)
     {

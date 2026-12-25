@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Client.Launcher;
@@ -35,21 +35,21 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Replay;
 
-public sealed class ContentReplayPlaybackManager
+public sealed partial class ContentReplayPlaybackManager
 {
-    [Dependency] private readonly IStateManager _stateMan = default!;
-    [Dependency] private readonly IClientGameTiming _timing = default!;
-    [Dependency] private readonly IReplayLoadManager _loadMan = default!;
-    [Dependency] private readonly IGameController _controller = default!;
-    [Dependency] private readonly IClientEntityManager _entMan = default!;
-    [Dependency] private readonly IUserInterfaceManager _uiMan = default!;
-    [Dependency] private readonly IReplayPlaybackManager _playback = default!;
-    [Dependency] private readonly IClientConGroupController _conGrp = default!;
-    [Dependency] private readonly IClientAdminManager _adminMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IBaseClient _client = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IResourceManager _resMan = default!;
+    [Dependency] IStateManager _stateMan = default!;
+    [Dependency] IClientGameTiming _timing = default!;
+    [Dependency] IReplayLoadManager _loadMan = default!;
+    [Dependency] IGameController _controller = default!;
+    [Dependency] IClientEntityManager _entMan = default!;
+    [Dependency] IUserInterfaceManager _uiMan = default!;
+    [Dependency] IReplayPlaybackManager _playback = default!;
+    [Dependency] IClientConGroupController _conGrp = default!;
+    [Dependency] IClientAdminManager _adminMan = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IBaseClient _client = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IResourceManager _resMan = default!;
 
     /// <summary>
     /// UI state to return to when stopping a replay or loading fails.

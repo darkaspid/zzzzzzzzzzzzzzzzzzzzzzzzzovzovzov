@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
@@ -14,12 +14,12 @@ using System.Linq;
 
 namespace Content.Server.Silicons.Laws;
 
-public sealed class IonStormSystem : EntitySystem
+public sealed partial class IonStormSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SiliconLawSystem _siliconLaw = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SiliconLawSystem _siliconLaw = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
 
     // funny
     private static readonly ProtoId<DatasetPrototype> Threats = "IonStormThreats";

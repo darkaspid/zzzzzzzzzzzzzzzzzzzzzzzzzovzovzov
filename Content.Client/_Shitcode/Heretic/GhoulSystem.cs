@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Heretic;
@@ -8,10 +8,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class GhoulSystem : EntitySystem
+public sealed partial class GhoulSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     public override void Initialize()
     {

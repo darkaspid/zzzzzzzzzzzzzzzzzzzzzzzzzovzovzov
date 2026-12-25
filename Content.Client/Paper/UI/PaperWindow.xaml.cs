@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.RichText;
@@ -23,8 +23,8 @@ namespace Content.Client.Paper.UI
     {
         private PaperComponent.PaperBoundUserInterfaceState _currentState = default!; // starlight-edit
         private string _currentRawText = string.Empty; // starlight-edit
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IResourceCache _resCache = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IResourceCache _resCache = default!;
 
         private static Color DefaultTextColor = new(25, 25, 25);
 

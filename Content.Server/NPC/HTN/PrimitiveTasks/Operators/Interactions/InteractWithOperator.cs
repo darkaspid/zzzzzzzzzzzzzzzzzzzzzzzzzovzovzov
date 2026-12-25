@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Interaction;
 using Content.Shared.CombatMode;
@@ -9,7 +9,7 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators.Interactions;
 
 public sealed partial class InteractWithOperator : HTNOperator
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
     private SharedDoAfterSystem _doAfterSystem = default!;
 
     public override void Initialize(IEntitySystemManager sysManager)

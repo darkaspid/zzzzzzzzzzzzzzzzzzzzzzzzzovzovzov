@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Administration.Logs;
@@ -24,18 +24,18 @@ using ChunkIndicesEnumerator = Robust.Shared.Map.Enumerators.ChunkIndicesEnumera
 
 namespace Content.Server.Decals
 {
-    public sealed class DecalSystem : SharedDecalSystem
+    public sealed partial class DecalSystem : SharedDecalSystem
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IParallelManager _parMan = default!;
-        [Dependency] private readonly ChunkingSystem _chunking = default!;
-        [Dependency] private readonly IConfigurationManager _conf = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly TurfSystem _turf = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] IParallelManager _parMan = default!;
+        [Dependency] ChunkingSystem _chunking = default!;
+        [Dependency] IConfigurationManager _conf = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] SharedMapSystem _mapSystem = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] TurfSystem _turf = default!;
 
         private readonly Dictionary<NetEntity, HashSet<Vector2i>> _dirtyChunks = new();
         private readonly Dictionary<ICommonSession, Dictionary<NetEntity, HashSet<Vector2i>>> _previousSentChunks = new();
@@ -596,7 +596,7 @@ namespace Content.Server.Decals
         /// <summary>
         /// Updates per-player data for decals.
         /// </summary>
-        private record struct UpdatePlayerJob : IParallelRobustJob
+        private partial record struct UpdatePlayerJob : IParallelRobustJob
         {
             public int BatchSize => 2;
 

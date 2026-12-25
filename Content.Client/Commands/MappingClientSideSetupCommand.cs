@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Actions;
 using Content.Client.Markers;
@@ -8,12 +8,12 @@ using Robust.Shared.Console;
 
 namespace Content.Client.Commands;
 
-internal sealed class MappingClientSideSetupCommand : LocalizedEntityCommands
+internal sealed partial class MappingClientSideSetupCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly ILightManager _lightManager = default!;
-    [Dependency] private readonly ActionsSystem _actionSystem = default!;
-    [Dependency] private readonly MarkerSystem _markerSystem = default!;
-    [Dependency] private readonly SubFloorHideSystem _subfloorSystem = default!;
+    [Dependency] ILightManager _lightManager = default!;
+    [Dependency] ActionsSystem _actionSystem = default!;
+    [Dependency] MarkerSystem _markerSystem = default!;
+    [Dependency] SubFloorHideSystem _subfloorSystem = default!;
 
     public override string Command => "mappingclientsidesetup";
 

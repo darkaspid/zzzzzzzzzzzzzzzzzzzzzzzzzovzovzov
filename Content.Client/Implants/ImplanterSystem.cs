@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Implants.UI;
 using Content.Client.Items;
@@ -8,10 +8,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Implants;
 
-public sealed class ImplanterSystem : SharedImplanterSystem
+public sealed partial class ImplanterSystem : SharedImplanterSystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public override void Initialize()
     {

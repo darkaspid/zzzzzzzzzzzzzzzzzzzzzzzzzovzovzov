@@ -1,0 +1,19 @@
+- type: soundCollection
+  id: SoapBubblePopSmall
+  files:
+  - /Audio/_Goobstation/Effects/Bubbles/pop_s1.ogg
+  - /Audio/_Goobstation/Effects/Bubbles/pop_s2.ogg
+  - /Audio/_Goobstation/Effects/Bubbles/pop_s3.ogg
+
+- type: soundCollection
+  id: SoapBubblePopMedium
+  files:
+  - /Audio/_Goobstation/Effects/Bubbles/pop_m1.ogg
+  - /Audio/_Goobstation/Effects/Bubbles/pop_m2.ogg
+  - /Audio/_Goobstation/Effects/Bubbles/pop_m3.ogg
+
+- type: soundCollection
+  id: SoapBubblePopLarge
+  files:
+  - /Audio/_Goobstation/Effects/Bubbles/pop_l1.ogg
+  - /Audio/_Goobstation/Effects/Bubbles/pop_l2.ogg

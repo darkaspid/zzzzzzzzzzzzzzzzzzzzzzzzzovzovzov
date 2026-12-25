@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos;
@@ -16,7 +16,7 @@ public sealed partial class HereticFlamesComponent : Component
 
 public sealed partial class HereticFlamesSystem : EntitySystem
 {
-    [Dependency] private readonly HereticAbilitySystem _has = default!;
+    [Dependency] HereticAbilitySystem _has = default!;
 
     public override void Update(float frameTime)
     {

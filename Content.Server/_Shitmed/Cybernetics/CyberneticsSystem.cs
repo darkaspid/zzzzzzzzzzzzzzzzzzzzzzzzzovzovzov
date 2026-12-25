@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Emp;
 using Content.Shared._Shitmed.Body.Organ;
@@ -16,11 +16,11 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Server._Shitmed.Cybernetics;
 
-internal sealed class CyberneticsSystem : EntitySystem
+internal sealed partial class CyberneticsSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] IPrototypeManager _prototypes = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedBodySystem _body = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<CyberneticsComponent, EmpPulseEvent>(OnEmpPulse);

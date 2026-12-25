@@ -1,0 +1,4 @@
+- files: ["pop_s1.ogg", "pop_s2.ogg", "pop_s3.ogg", "pop_m1.ogg", "pop_m2.ogg", "pop_m3.ogg", "pop_l1.ogg", "pop_l2.ogg", "blow.ogg", "puff.ogg", "dip.ogg", "mode.ogg"]
+  license: "CC0-1.0"
+  copyright: "Procedurally generated for the Goob Station bubble wand contribution."
+  source: "https://github.com/Goob-Station/Goob-Station"

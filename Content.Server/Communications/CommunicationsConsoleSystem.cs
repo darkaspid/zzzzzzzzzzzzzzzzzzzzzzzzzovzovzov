@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Goobstation.Shared.AlertLevel;
@@ -26,20 +26,20 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server.Communications
 {
-    public sealed class CommunicationsConsoleSystem : EntitySystem
+    public sealed partial class CommunicationsConsoleSystem : EntitySystem
     {
-        [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-        [Dependency] private readonly AlertLevelSystem _alertLevelSystem = default!;
-        [Dependency] private readonly ChatSystem _chatSystem = default!;
-        [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-        [Dependency] private readonly EmagSystem _emag = default!;
-        [Dependency] private readonly EmergencyShuttleSystem _emergency = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly RoundEndSystem _roundEndSystem = default!;
-        [Dependency] private readonly StationSystem _stationSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+        [Dependency] AccessReaderSystem _accessReaderSystem = default!;
+        [Dependency] AlertLevelSystem _alertLevelSystem = default!;
+        [Dependency] ChatSystem _chatSystem = default!;
+        [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+        [Dependency] EmagSystem _emag = default!;
+        [Dependency] EmergencyShuttleSystem _emergency = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] RoundEndSystem _roundEndSystem = default!;
+        [Dependency] StationSystem _stationSystem = default!;
+        [Dependency] UserInterfaceSystem _uiSystem = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
 
         private const float UIUpdateInterval = 5.0f;
 
@@ -386,7 +386,7 @@ namespace Content.Server.Communications
     /// Raised on announcement
     /// </summary>
     [ByRefEvent]
-    public record struct CommunicationConsoleAnnouncementEvent(EntityUid Uid, CommunicationsConsoleComponent Component, string Text, EntityUid? Sender)
+    public partial record struct CommunicationConsoleAnnouncementEvent(EntityUid Uid, CommunicationsConsoleComponent Component, string Text, EntityUid? Sender)
     {
         public EntityUid Uid = Uid;
         public CommunicationsConsoleComponent Component = Component;
@@ -398,7 +398,7 @@ namespace Content.Server.Communications
     /// Raised on shuttle call attempt. Can be cancelled
     /// </summary>
     [ByRefEvent]
-    public record struct CommunicationConsoleCallShuttleAttemptEvent(EntityUid Uid, CommunicationsConsoleComponent Component, EntityUid? Sender)
+    public partial record struct CommunicationConsoleCallShuttleAttemptEvent(EntityUid Uid, CommunicationsConsoleComponent Component, EntityUid? Sender)
     {
         public bool Cancelled = false;
         public EntityUid Uid = Uid;

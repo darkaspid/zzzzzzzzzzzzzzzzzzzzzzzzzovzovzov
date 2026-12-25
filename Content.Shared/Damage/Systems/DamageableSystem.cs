@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Shared.Chemistry;
 using Content.Shared.Damage.Components;
 using Content.Shared.Explosion.EntitySystems;
@@ -13,13 +13,13 @@ namespace Content.Shared.Damage.Systems;
 
 public sealed partial class DamageableSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedChemistryGuideDataSystem _chemistryGuideData = default!;
-    [Dependency] private readonly SharedExplosionSystem _explosion = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] MobThresholdSystem _mobThreshold = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] SharedChemistryGuideDataSystem _chemistryGuideData = default!;
+    [Dependency] SharedExplosionSystem _explosion = default!;
 
     private EntityQuery<AppearanceComponent> _appearanceQuery;
     private EntityQuery<DamageableComponent> _damageableQuery;

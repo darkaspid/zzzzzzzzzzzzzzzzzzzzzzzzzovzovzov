@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Interaction;
@@ -14,15 +14,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Light.EntitySystems
 {
-    public sealed class MatchstickSystem : SharedMatchstickSystem // Shitmed Change
+    public sealed partial class MatchstickSystem : SharedMatchstickSystem // Shitmed Change
     {
-        [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedItemSystem _item = default!;
-        [Dependency] private readonly SharedPointLightSystem _lights = default!;
-        [Dependency] private readonly TransformSystem _transformSystem = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] SharedItemSystem _item = default!;
+        [Dependency] SharedPointLightSystem _lights = default!;
+        [Dependency] TransformSystem _transformSystem = default!;
+        [Dependency] IGameTiming _timing = default!;
 
         private readonly Dictionary<Entity<MatchstickComponent>, TimeSpan> _litMatches = new();
         private readonly List<Entity<MatchstickComponent>> _burntMatches = new();

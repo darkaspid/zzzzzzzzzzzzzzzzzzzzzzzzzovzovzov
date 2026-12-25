@@ -4,7 +4,7 @@ namespace Content.Server.Lathe;
 
 public sealed partial class LatheSystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
+    [Dependency] IComponentFactory _factory = default!;
 
     /// <summary>
     /// Produces 0-time items that output into the storage automatically.

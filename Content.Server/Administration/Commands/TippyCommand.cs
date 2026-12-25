@@ -1,4 +1,4 @@
-using Content.Shared.Administration;
+﻿using Content.Shared.Administration;
 using Content.Shared.Tips;
 using Robust.Server.Player;
 using Robust.Shared.Console;
@@ -8,11 +8,11 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class TippyCommand : LocalizedEntityCommands
+public sealed partial class TippyCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SharedTipsSystem _tips = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] SharedTipsSystem _tips = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     public override string Command => "tippy";
 
@@ -89,9 +89,9 @@ public sealed class TippyCommand : LocalizedEntityCommands
 }
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class TipCommand : LocalizedEntityCommands
+public sealed partial class TipCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SharedTipsSystem _tips = default!;
+    [Dependency] SharedTipsSystem _tips = default!;
 
     public override string Command => "tip";
 

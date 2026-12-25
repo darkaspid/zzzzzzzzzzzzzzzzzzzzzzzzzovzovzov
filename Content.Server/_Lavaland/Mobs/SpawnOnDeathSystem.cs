@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.EntityTable;
 using Content.Shared.Mobs;
@@ -10,11 +10,11 @@ using Content.Shared.Whitelist;
 // ReSharper disable EnforceIfStatementBraces
 namespace Content.Server._Lavaland.Mobs;
 
-public sealed class SpawnOnDeathSystem : EntitySystem
+public sealed partial class SpawnOnDeathSystem : EntitySystem
 {
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] EntityTableSystem _entityTable = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] MobStateSystem _mobState = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Mining.Components;
@@ -11,11 +11,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Mining;
 
-public sealed class MiningOverlay : Overlay
+public sealed partial class MiningOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _player = default!;
     private readonly EntityLookupSystem _lookup;
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _xform;

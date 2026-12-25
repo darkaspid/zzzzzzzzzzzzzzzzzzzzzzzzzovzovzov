@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Administration.Logs;
@@ -12,13 +12,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.DeviceLinking;
 
-public abstract class SharedDeviceLinkSystem : EntitySystem
+public abstract partial class SharedDeviceLinkSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
 
     public const string InvokedPort = "link_port";
 

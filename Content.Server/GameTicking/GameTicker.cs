@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -35,37 +35,37 @@ namespace Content.Server.GameTicking
 {
     public sealed partial class GameTicker : SharedGameTicker
     {
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly IBanManager _banManager = default!;
-        [Dependency] private readonly IBaseServer _baseServer = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly IConsoleHost _consoleHost = default!;
-        [Dependency] private readonly IGameMapManager _gameMapManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IRobustRandom _robustRandom = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] IBanManager _banManager = default!;
+        [Dependency] IBaseServer _baseServer = default!;
+        [Dependency] IChatManager _chatManager = default!;
+        [Dependency] IConsoleHost _consoleHost = default!;
+        [Dependency] IGameMapManager _gameMapManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] ILogManager _logManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IRobustRandom _robustRandom = default!;
 #if EXCEPTION_TOLERANCE
-        [Dependency] private readonly IRuntimeLog _runtimeLog = default!;
+        [Dependency] IRuntimeLog _runtimeLog = default!;
 #endif
-        [Dependency] private readonly IServerPreferencesManager _prefsManager = default!;
-        [Dependency] private readonly IServerDbManager _db = default!;
-        [Dependency] private readonly ChatSystem _chatSystem = default!;
-        [Dependency] private readonly MapLoaderSystem _loader = default!;
-        [Dependency] private readonly SharedMapSystem _map = default!;
-        [Dependency] private readonly GhostSystem _ghost = default!;
-        [Dependency] private readonly SharedMindSystem _mind = default!;
-        [Dependency] private readonly PlayTimeTrackingSystem _playTimeTrackings = default!;
-        [Dependency] private readonly PvsOverrideSystem _pvsOverride = default!;
-        [Dependency] private readonly ServerUpdateManager _serverUpdates = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly StationJobsSystem _stationJobs = default!;
-        [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly UserDbDataManager _userDb = default!;
-        [Dependency] private readonly MetaDataSystem _metaData = default!;
-        [Dependency] private readonly SharedRoleSystem _roles = default!;
-        [Dependency] private readonly ServerDbEntryManager _dbEntryManager = default!;
+        [Dependency] IServerPreferencesManager _prefsManager = default!;
+        [Dependency] IServerDbManager _db = default!;
+        [Dependency] ChatSystem _chatSystem = default!;
+        [Dependency] MapLoaderSystem _loader = default!;
+        [Dependency] SharedMapSystem _map = default!;
+        [Dependency] GhostSystem _ghost = default!;
+        [Dependency] SharedMindSystem _mind = default!;
+        [Dependency] PlayTimeTrackingSystem _playTimeTrackings = default!;
+        [Dependency] PvsOverrideSystem _pvsOverride = default!;
+        [Dependency] ServerUpdateManager _serverUpdates = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] StationJobsSystem _stationJobs = default!;
+        [Dependency] StationSpawningSystem _stationSpawning = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] UserDbDataManager _userDb = default!;
+        [Dependency] MetaDataSystem _metaData = default!;
+        [Dependency] SharedRoleSystem _roles = default!;
+        [Dependency] ServerDbEntryManager _dbEntryManager = default!;
 
         [ViewVariables] private bool _initialized;
         [ViewVariables] private bool _postInitialized;

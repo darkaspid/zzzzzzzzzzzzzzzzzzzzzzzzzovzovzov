@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.BanList;
@@ -14,12 +14,12 @@ namespace Content.Server.Administration.Commands;
 ///     Lists someones active Ban Ids or opens a window to see them.
 /// </summary>
 [AdminCommand(AdminFlags.Ban)]
-public sealed class BanListCommand : LocalizedCommands
+public sealed partial class BanListCommand : LocalizedCommands
 {
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
-    [Dependency] private readonly EuiManager _eui = default!;
+    [Dependency] IPlayerLocator _locator = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IServerDbManager _dbManager = default!;
+    [Dependency] EuiManager _eui = default!;
 
     public override string Command => "banlist";
 

@@ -1,4 +1,4 @@
-using Content.Server.Atmos.EntitySystems;
+﻿using Content.Server.Atmos.EntitySystems;
 using Content.Server.Xenoarchaeology.Artifact.XAE.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Xenoarchaeology.Artifact;
@@ -10,10 +10,10 @@ namespace Content.Server.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact effect that changes atmospheric temperature on adjacent tiles.
 /// </summary>
-public sealed class XAETemperatureSystem : BaseXAESystem<XAETemperatureComponent>
+public sealed partial class XAETemperatureSystem : BaseXAESystem<XAETemperatureComponent>
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
+    [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] TransformSystem _transformSystem = default!;
 
     /// <inheritdoc />
     protected override void OnActivated(Entity<XAETemperatureComponent> ent, ref XenoArtifactNodeActivatedEvent args)

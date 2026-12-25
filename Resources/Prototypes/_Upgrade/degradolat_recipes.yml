@@ -1,0 +1,356 @@
+# Явные рецепты Деградолата. Всё, чего здесь нет, разбирается по составу материалов, органам и содержимому.
+# Продукты: листы металла/стекла, частицы робастности, деградолатная пыль, слёзы клоуна.
+
+# ---- инструменты ----
+- type: degradolatRecipe
+  id: DegradolatWrench
+  source: Wrench
+  products:
+    SheetSteel1: 1
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatScrewdriver
+  source: Screwdriver
+  products:
+    SheetSteel1: 1
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatWirecutter
+  source: Wirecutter
+  products:
+    SheetSteel1: 1
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatWelder
+  source: Welder
+  products:
+    SheetSteel1: 3
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatCrowbar
+  source: Crowbar
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatCrowbarRed
+  source: CrowbarRed
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatFireAxe
+  source: FireAxe
+  products:
+    SheetSteel1: 3
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatLighter
+  source: Lighter
+  products:
+    DegradolatScrap: 2
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatCigarette
+  source: Cigarette
+  products:
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatSprayBottle
+  source: SprayBottle
+  products:
+    DegradolatScrap: 1
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatSprayPainter
+  source: SprayPainter
+  products:
+    SheetSteel1: 1
+    DegradolatScrap: 2
+
+- type: degradolatRecipe
+  id: DegradolatRadioHandheld
+  source: RadioHandheld
+  products:
+    SheetSteel1: 1
+    RobustnessParticle: 2
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatAnomalyScanner
+  source: AnomalyScanner
+  products:
+    SheetSteel1: 2
+    SheetGlass1: 1
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatClothingBackpack
+  source: ClothingBackpack
+  products:
+    DegradolatScrap: 3
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatFireExtinguisher
+  source: FireExtinguisher
+  products:
+    SheetSteel1: 2
+    DegradolatScrap: 2
+
+- type: degradolatRecipe
+  id: DegradolatBaseSyringe
+  source: BaseSyringe
+  products:
+    SheetGlass1: 2
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatHypopen
+  source: Hypopen
+  products:
+    SheetGlass1: 1
+    DegradolatScrap: 1
+    RobustnessParticle: 1
+
+# ---- оружие и безопасность ----
+- type: degradolatRecipe
+  id: DegradolatStunprod
+  source: Stunprod
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatStunbaton
+  source: Stunbaton
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatEnergySword
+  source: EnergySword
+  products:
+    SheetSteel1: 3
+    SheetPlasma: 1
+    RobustnessParticle: 3
+
+- type: degradolatRecipe
+  id: DegradolatEnergyDagger
+  source: EnergyDagger
+  products:
+    SheetSteel1: 2
+    SheetPlasma: 1
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatCombatKnife
+  source: CombatKnife
+  products:
+    SheetSteel1: 1
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatRiotShield
+  source: RiotShield
+  products:
+    SheetSteel1: 4
+    SheetGlass1: 1
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatWeaponLaserCarbine
+  source: WeaponLaserCarbine
+  products:
+    SheetSteel1: 5
+    SheetPlasma: 1
+    RobustnessParticle: 4
+
+- type: degradolatRecipe
+  id: DegradolatSmokeGrenade
+  source: SmokeGrenade
+  products:
+    SheetSteel1: 1
+    DegradolatScrap: 2
+
+- type: degradolatRecipe
+  id: DegradolatTearGasGrenade
+  source: TearGasGrenade
+  products:
+    SheetSteel1: 1
+    DegradolatScrap: 2
+    RobustnessParticle: 1
+
+# ---- медицина ----
+- type: degradolatRecipe
+  id: DegradolatMedkit
+  source: Medkit
+  products:
+    SheetSteel1: 2
+    SheetGlass1: 3
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatMedkitBrute
+  source: MedkitBrute
+  products:
+    SheetSteel1: 2
+    SheetGlass1: 4
+    RobustnessParticle: 3
+
+- type: degradolatRecipe
+  id: DegradolatMedkitAdvanced
+  source: MedkitAdvanced
+  products:
+    SheetSteel1: 3
+    SheetGlass1: 5
+    RobustnessParticle: 4
+
+- type: degradolatRecipe
+  id: DegradolatMedkitToxin
+  source: MedkitToxin
+  products:
+    SheetSteel1: 2
+    SheetGlass1: 4
+    RobustnessParticle: 3
+
+# ---- продукты и хлам ----
+- type: degradolatRecipe
+  id: DegradolatFoodPotato
+  source: FoodPotato
+  products:
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatFoodBanana
+  source: FoodBanana
+  products:
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatFoodOrange
+  source: FoodOrange
+  products:
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatFoodTomato
+  source: FoodTomato
+  products:
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatFoodCarrot
+  source: FoodCarrot
+  products:
+    DegradolatScrap: 1
+
+- type: degradolatRecipe
+  id: DegradolatPaper
+  source: Paper
+  products:
+    SheetPaper1: 1
+
+# ---- материалы и конструкции ----
+- type: degradolatRecipe
+  id: DegradolatSheetSteel1
+  source: SheetSteel1
+  products:
+    DegradolatScrap: 2
+
+- type: degradolatRecipe
+  id: DegradolatSheetGlass1
+  source: SheetGlass1
+  products:
+    DegradolatScrap: 2
+
+- type: degradolatRecipe
+  id: DegradolatSheetPlasma
+  source: SheetPlasma
+  products:
+    SheetSteel1: 1
+    RobustnessParticle: 3
+
+- type: degradolatRecipe
+  id: DegradolatSheetUranium
+  source: SheetUranium
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 3
+    DegradolatScrap: 2
+
+- type: degradolatRecipe
+  id: DegradolatCableMVStack
+  source: CableMVStack
+  products:
+    DegradolatScrap: 3
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatCableApcStack
+  source: CableApcStack
+  products:
+    DegradolatScrap: 3
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatReinforcedWindow
+  source: ReinforcedWindow
+  products:
+    SheetSteel1: 3
+    SheetGlass1: 2
+    RobustnessParticle: 2
+
+- type: degradolatRecipe
+  id: DegradolatBaseWall
+  source: BaseWall
+  products:
+    SheetSteel1: 5
+    RobustnessParticle: 3
+
+# ---- тулбоксы (как было) ----
+- type: degradolatRecipe
+  id: DegradolatToolboxEmergency
+  source: ToolboxEmergency
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatToolboxMechanical
+  source: ToolboxMechanical
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatToolboxElectrical
+  source: ToolboxElectrical
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatToolboxArtistic
+  source: ToolboxArtistic
+  products:
+    SheetSteel1: 2
+    RobustnessParticle: 1
+
+- type: degradolatRecipe
+  id: DegradolatToolboxSyndicate
+  source: ToolboxSyndicate
+  products:
+    SheetSteel1: 3
+    RobustnessParticle: 2

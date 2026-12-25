@@ -1,11 +1,11 @@
-using Content.Server.Destructible;
+﻿using Content.Server.Destructible;
 using Content.Shared._Shitcode.Heretic.Systems;
 
 namespace Content.Server._Shitcode.Heretic.EntitySystems.PathSpecific;
 
-public sealed class RustChargeSystem : SharedRustChargeSystem
+public sealed partial class RustChargeSystem : SharedRustChargeSystem
 {
-    [Dependency] private readonly DestructibleSystem _destructible = default!;
+    [Dependency] DestructibleSystem _destructible = default!;
 
     protected override void DestroyStructure(EntityUid uid, EntityUid user)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -29,16 +29,16 @@ namespace Content.Server.Players.PlayTimeTracking;
 /// <summary>
 /// Connects <see cref="PlayTimeTrackingManager"/> to the simulation state. Reports trackers and such.
 /// </summary>
-public sealed class PlayTimeTrackingSystem : EntitySystem
+public sealed partial class PlayTimeTrackingSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IAfkManager _afk = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly PlayTimeTrackingManager _tracking = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] IAfkManager _afk = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IServerPreferencesManager _preferencesManager = default!;
+    [Dependency] IPrototypeManager _prototypes = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
+    [Dependency] PlayTimeTrackingManager _tracking = default!;
 
     public override void Initialize()
     {

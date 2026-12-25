@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using Content.Shared.CCVar;
@@ -9,9 +9,9 @@ namespace Content.Client.UserInterface.Systems;
 /// <summary>
 /// This system handles getting an interpolated color based on the value of a cvar.
 /// </summary>
-public sealed class ProgressColorSystem : EntitySystem
+public sealed partial class ProgressColorSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
+    [Dependency] IConfigurationManager _configuration = default!;
 
     private bool _colorBlindFriendly;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Light.Components;
@@ -16,12 +16,12 @@ using Content.Shared.Materials;
 namespace Content.Server.Light.EntitySystems;
 
 [UsedImplicitly]
-public sealed class LightReplacerSystem : SharedLightReplacerSystem
+public sealed partial class LightReplacerSystem : SharedLightReplacerSystem
 {
-    [Dependency] private readonly PoweredLightSystem _poweredLight = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] PoweredLightSystem _poweredLight = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {

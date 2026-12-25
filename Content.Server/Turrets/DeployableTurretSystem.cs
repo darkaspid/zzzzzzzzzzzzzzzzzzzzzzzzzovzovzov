@@ -1,4 +1,4 @@
-using Content.Server.Destructible;
+﻿using Content.Server.Destructible;
 using Content.Server.DeviceNetwork.Systems;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.PrimitiveTasks.Operators.Combat.Ranged;
@@ -24,13 +24,13 @@ namespace Content.Server.Turrets;
 
 public sealed partial class DeployableTurretSystem : SharedDeployableTurretSystem
 {
-    [Dependency] private readonly HTNSystem _htn = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private readonly BatteryWeaponFireModesSystem _fireModes = default!;
-    [Dependency] private readonly TurretTargetSettingsSystem _turretTargetingSettings = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] HTNSystem _htn = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] BatteryWeaponFireModesSystem _fireModes = default!;
+    [Dependency] TurretTargetSettingsSystem _turretTargetingSettings = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

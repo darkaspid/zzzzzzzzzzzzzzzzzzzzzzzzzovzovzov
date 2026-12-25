@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.Salvage.Components;
 using Content.Shared.DragDrop;
@@ -9,10 +9,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Lavaland.OreBag;
 
-public sealed class OreBagSystem : EntitySystem
+public sealed partial class OreBagSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMaterialStorageSystem _materialStorage = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedMaterialStorageSystem _materialStorage = default!;
+    [Dependency] IGameTiming _timing = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<OreBagComponent, AfterInteractEvent>(OnAfterInteract);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.SubFloor;
 using Content.Shared.Wires;
@@ -6,10 +6,10 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.Power.Visualizers;
 
-public sealed class CableVisualizerSystem : EntitySystem
+public sealed partial class CableVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] AppearanceSystem _appearanceSystem = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

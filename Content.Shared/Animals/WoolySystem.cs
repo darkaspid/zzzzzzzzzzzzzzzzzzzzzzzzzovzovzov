@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Mobs.Systems;
@@ -14,12 +14,12 @@ namespace Content.Shared.Animals;
 ///     Gives ability to produce fiber reagents;
 ///     produces endlessly if the owner has no HungerComponent.
 /// </summary>
-public sealed class WoolySystem : EntitySystem
+public sealed partial class WoolySystem : EntitySystem
 {
-    [Dependency] private readonly HungerSystem _hunger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] HungerSystem _hunger = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {

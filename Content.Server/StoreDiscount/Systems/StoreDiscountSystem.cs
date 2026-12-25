@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.Store.Systems;
@@ -16,8 +16,8 @@ public sealed partial class StoreDiscountSystem : EntitySystem
 {
     private static readonly ProtoId<StoreCategoryPrototype> DiscountedStoreCategoryPrototypeKey = "DiscountedItems";
 
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
 
     /// <inheritdoc />
     public override void Initialize()
@@ -288,7 +288,7 @@ public sealed partial class StoreDiscountSystem : EntitySystem
     }
 
     /// <summary> Map for holding discount categories with their calculated cumulative weight.  </summary>
-    private sealed record CategoriesWithCumulativeWeightMap
+    private sealed partial record CategoriesWithCumulativeWeightMap
     {
         private readonly List<DiscountCategoryPrototype> _categories;
         private readonly List<int> _weights;
@@ -388,7 +388,7 @@ public sealed partial class StoreDiscountSystem : EntitySystem
 /// <param name="UseDiscounts">Marker, if store should have discounts.</param>
 /// <param name="Listings">List of available listings items.</param>
 [ByRefEvent]
-public record struct StoreInitializedEvent(
+public partial record struct StoreInitializedEvent(
     EntityUid TargetUser,
     EntityUid Store,
     bool UseDiscounts,

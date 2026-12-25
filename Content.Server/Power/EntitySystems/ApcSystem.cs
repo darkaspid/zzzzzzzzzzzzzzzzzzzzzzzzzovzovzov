@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Emp;
 using Content.Server.Popups;
@@ -20,16 +20,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Power.EntitySystems;
 
-public sealed class ApcSystem : EntitySystem
+public sealed partial class ApcSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] AccessReaderSystem _accessReader = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {
@@ -265,4 +265,4 @@ public sealed class ApcSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct ApcToggleMainBreakerAttemptEvent(bool Cancelled);
+public partial record struct ApcToggleMainBreakerAttemptEvent(bool Cancelled);

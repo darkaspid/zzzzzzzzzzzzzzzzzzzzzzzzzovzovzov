@@ -1194,6 +1194,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("age");
 
+                    b.Property<string>("AnalVirginity")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("anal_virginity");
+
                     b.Property<string>("BarkVoice")
                         .IsRequired()
                         .HasColumnType("TEXT")
@@ -1203,6 +1208,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("char_name");
+
+                    b.Property<string>("Erp")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("erp");
 
                     b.Property<string>("EyeColor")
                         .IsRequired()
@@ -1277,6 +1287,16 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("species");
+
+                    b.Property<string>("TTSVoice")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ttsvoice");
+
+                    b.Property<string>("Virginity")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("virginity");
 
                     b.Property<float>("Width")
                         .HasColumnType("REAL")

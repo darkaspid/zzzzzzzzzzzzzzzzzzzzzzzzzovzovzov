@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Explosion.Components;
 using Content.Shared.Interaction;
@@ -7,11 +7,11 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared.Explosion.EntitySystems;
 
-public abstract class SharedScatteringGrenadeSystem : EntitySystem
+public abstract partial class SharedScatteringGrenadeSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

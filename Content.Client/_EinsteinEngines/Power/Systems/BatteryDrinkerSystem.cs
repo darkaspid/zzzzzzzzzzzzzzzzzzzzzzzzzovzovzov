@@ -1,4 +1,4 @@
-using Content.Shared._EinsteinEngines.Power.Components;
+﻿using Content.Shared._EinsteinEngines.Power.Components;
 using Content.Shared._EinsteinEngines.Power.Systems;
 using Content.Shared._EinsteinEngines.Silicon.Charge;
 using Content.Shared.PowerCell.Components;
@@ -20,9 +20,9 @@ namespace Content.Client._EinsteinEngines.Power.Systems;
 ///     and shouldn't have existed in the first place. Because of this, the logic has to be copied
 ///     and shoved into the client too!
 /// </remarks>
-public sealed class BatteryDrinkerSystem : SharedBatteryDrinkerSystem
+public sealed partial class BatteryDrinkerSystem : SharedBatteryDrinkerSystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Movement.Components;
@@ -12,10 +12,10 @@ using Robust.Client.Timing;
 
 namespace Content.Client.Wieldable;
 
-public sealed class WieldableSystem : SharedWieldableSystem
+public sealed partial class WieldableSystem : SharedWieldableSystem
 {
-    [Dependency] private readonly EyeCursorOffsetSystem _eyeOffset = default!;
-    [Dependency] private readonly IClientGameTiming _gameTiming = default!;
+    [Dependency] EyeCursorOffsetSystem _eyeOffset = default!;
+    [Dependency] IClientGameTiming _gameTiming = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Access.Components;
 using Content.Server.Popups;
@@ -21,16 +21,16 @@ using Content.Shared.PDA;
 
 namespace Content.Server.Access.Systems
 {
-    public sealed class AgentIDCardSystem : SharedAgentIdCardSystem
+    public sealed partial class AgentIDCardSystem : SharedAgentIdCardSystem
     {
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly IdCardSystem _cardSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly ChameleonClothingSystem _chameleon = default!;
-        [Dependency] private readonly ChameleonControllerSystem _chamController = default!;
-        [Dependency] private readonly LockSystem _lock = default!;
-        [Dependency] private readonly SharedNanoChatSystem _nanoChat = default!; // DeltaV
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] IdCardSystem _cardSystem = default!;
+        [Dependency] UserInterfaceSystem _uiSystem = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] ChameleonClothingSystem _chameleon = default!;
+        [Dependency] ChameleonControllerSystem _chamController = default!;
+        [Dependency] LockSystem _lock = default!;
+        [Dependency] SharedNanoChatSystem _nanoChat = default!; // DeltaV
 
         public override void Initialize()
         {

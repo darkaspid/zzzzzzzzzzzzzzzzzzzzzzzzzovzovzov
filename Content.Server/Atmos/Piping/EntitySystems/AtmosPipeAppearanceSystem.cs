@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.Nodes;
@@ -12,8 +12,8 @@ namespace Content.Server.Atmos.Piping.EntitySystems;
 
 public sealed partial class AtmosPipeAppearanceSystem : SharedAtmosPipeAppearanceSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedMapSystem _map = default!;
 
     public override void Initialize()
     {

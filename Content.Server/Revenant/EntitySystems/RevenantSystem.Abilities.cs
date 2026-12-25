@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Popups;
 using Content.Shared.Damage;
@@ -38,16 +38,16 @@ namespace Content.Server.Revenant.EntitySystems;
 
 public sealed partial class RevenantSystem
 {
-    [Dependency] private readonly EmagSystem _emagSystem = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly EntityStorageSystem _entityStorage = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] EmagSystem _emagSystem = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] EntityStorageSystem _entityStorage = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] MobThresholdSystem _mobThresholdSystem = default!;
+    [Dependency] GhostSystem _ghost = default!;
+    [Dependency] TileSystem _tile = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
 
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
 

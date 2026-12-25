@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Shared.Roles;
@@ -12,15 +12,15 @@ namespace Content.Client.Administration.Systems
 {
     public sealed partial class AdminSystem
     {
-        [Dependency] private readonly IOverlayManager _overlayManager = default!;
-        [Dependency] private readonly IResourceCache _resourceCache = default!;
-        [Dependency] private readonly IClientAdminManager _adminManager = default!;
-        [Dependency] private readonly IEyeManager _eyeManager = default!;
-        [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-        [Dependency] private readonly SharedRoleSystem _roles = default!;
-        [Dependency] private readonly IPrototypeManager _proto = default!;
+        [Dependency] IOverlayManager _overlayManager = default!;
+        [Dependency] IResourceCache _resourceCache = default!;
+        [Dependency] IClientAdminManager _adminManager = default!;
+        [Dependency] IEyeManager _eyeManager = default!;
+        [Dependency] EntityLookupSystem _entityLookup = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
+        [Dependency] SharedRoleSystem _roles = default!;
+        [Dependency] IPrototypeManager _proto = default!;
 
         private AdminNameOverlay _adminNameOverlay = default!;
 

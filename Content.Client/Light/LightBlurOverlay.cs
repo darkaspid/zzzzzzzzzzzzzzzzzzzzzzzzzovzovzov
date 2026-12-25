@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Graphics;
 using Robust.Client.Graphics;
@@ -9,12 +9,12 @@ namespace Content.Client.Light;
 /// <summary>
 /// Essentially handles blurring for content-side light overlays.
 /// </summary>
-public sealed class LightBlurOverlay : Overlay
+public sealed partial class LightBlurOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
+    [Dependency] IClyde _clyde = default!;
+    [Dependency] IOverlayManager _overlay = default!;
 
     public const int ContentZIndex = TileEmissionOverlay.ContentZIndex + 1;
 
@@ -55,7 +55,7 @@ public sealed class LightBlurOverlay : Overlay
         base.DisposeBehavior();
     }
 
-    private sealed class CachedResources : IDisposable
+    private sealed partial class CachedResources : IDisposable
     {
         public IRenderTarget? BlurTarget;
 

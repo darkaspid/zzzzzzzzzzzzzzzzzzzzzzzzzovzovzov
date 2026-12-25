@@ -1,4 +1,4 @@
-using Content.Shared.Input;
+﻿using Content.Shared.Input;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Input;
@@ -9,7 +9,7 @@ namespace Content.Client._ES.NamePeek;
 /// <summary>
 /// Shows names (and pronouns) under nearby mobs while the name peek key is held.
 /// </summary>
-public sealed class ESNamePeekSystem : EntitySystem
+public sealed partial class ESNamePeekSystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IPlayerManager _player = default!;

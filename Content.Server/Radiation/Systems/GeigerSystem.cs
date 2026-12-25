@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Radiation.Components;
 using Content.Server.Radiation.Events;
@@ -13,12 +13,12 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Radiation.Systems;
 
-public sealed class GeigerSystem : SharedGeigerSystem
+public sealed partial class GeigerSystem : SharedGeigerSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly RadiationSystem _radiation = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] RadiationSystem _radiation = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     private static readonly float ApproxEqual = 0.01f;
 

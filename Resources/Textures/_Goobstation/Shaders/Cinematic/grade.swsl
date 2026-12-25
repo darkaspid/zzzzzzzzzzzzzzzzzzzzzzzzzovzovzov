@@ -1,0 +1,79 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D bloomTexture;
+uniform highp float bloomStrength;
+uniform highp float halation;
+uniform highp float relief;
+uniform highp float crevice;
+uniform highp float tonemap;
+uniform highp float cold;
+uniform highp float vignette;
+
+highp float bayer2(highp vec2 a) {
+    a = floor(a);
+    return fract(a.x / 2.0 + a.y * a.y * 0.75);
+}
+
+highp float lumaOf(highp vec3 col) {
+    return dot(col, vec3(0.2126, 0.7152, 0.0722));
+}
+
+highp vec3 aces(highp vec3 x) {
+    return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 px = SCREEN_PIXEL_SIZE * 1.5;
+
+    highp vec3 c = zTextureSpec(SCREEN_TEXTURE, uv).rgb;
+    highp float lC = lumaOf(c);
+
+    // 4-tap screen-space luminance gradient for pseudo-3D relief & crevice AO.
+    highp float lL = lumaOf(zTextureSpec(SCREEN_TEXTURE, uv - vec2(px.x, 0.0)).rgb);
+    highp float lR = lumaOf(zTextureSpec(SCREEN_TEXTURE, uv + vec2(px.x, 0.0)).rgb);
+    highp float lD = lumaOf(zTextureSpec(SCREEN_TEXTURE, uv - vec2(0.0, px.y)).rgb);
+    highp float lU = lumaOf(zTextureSpec(SCREEN_TEXTURE, uv + vec2(0.0, px.y)).rgb);
+
+    // Crevice AO: darken tight recessed corners/edges where neighbors are brighter.
+    highp float avgAround = (lL + lR + lD + lU) * 0.25;
+    highp float ao = clamp((avgAround - lC) * 4.5, 0.0, 0.65);
+    c *= 1.0 - ao * crevice;
+
+    // Pseudo-3D directional micro-bevel highlight.
+    highp vec2 grad = vec2(lL - lR, lD - lU);
+    highp float bevel = clamp(dot(grad, vec2(-0.6, 0.8)) * 2.2, 0.0, 0.35);
+    c += c * bevel * relief;
+
+    // Bloom + subtle warm cinema halation around bright lights.
+    highp vec3 glow = texture2D(bloomTexture, uv).rgb;
+    highp float glowLuma = lumaOf(glow);
+    highp vec3 warmHalo = glow * vec3(1.25, 0.72, 0.45) * halation * smoothstep(0.05, 0.5, glowLuma);
+    c += glow * bloomStrength + warmHalo;
+
+    // ACES Filmic Tonemap + subtle vibrance boost.
+    highp float luma = lumaOf(c);
+    c = mix(c, aces(c * 0.9), tonemap * smoothstep(0.08, 0.55, luma));
+
+    highp float maxC = max(c.r, max(c.g, c.b));
+    highp float minC = min(c.r, min(c.g, c.b));
+    highp float sat = maxC - minC;
+    c = mix(vec3(luma), c, 1.0 + (1.0 - sat) * 0.14);
+
+    // Split toning: cool deep shadows, warm highlights.
+    highp float shadow = 1.0 - smoothstep(0.0, 0.25, luma);
+    c *= mix(vec3(1.0), vec3(0.86, 0.94, 1.08), shadow * cold);
+    c *= mix(vec3(1.0), vec3(1.05, 1.01, 0.95), smoothstep(0.35, 0.85, luma) * cold);
+
+    // Soft vignette.
+    highp vec2 center = uv - vec2(0.5);
+    c *= 1.0 - smoothstep(0.14, 0.52, dot(center, center)) * vignette;
+
+    // Bayer dithering in sRGB space to eliminate dark banding.
+    highp vec3 d = zToSrgb(vec4(clamp(c, 0.0, 1.0), 1.0)).rgb;
+    highp float bayer = bayer2(FRAGCOORD.xy * 0.5) * 0.25 + bayer2(FRAGCOORD.xy);
+    d += (bayer - 0.47) / 255.0;
+
+    COLOR = zFromSrgb(vec4(clamp(d, 0.0, 1.0), 1.0));
+}

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Verbs;
 using Content.Shared.Verbs;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Client.Commands;
 
 [UsedImplicitly]
-internal sealed class SetMenuVisibilityCommand : LocalizedCommands
+internal sealed partial class SetMenuVisibilityCommand : LocalizedCommands
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] IEntitySystemManager _entitySystemManager = default!;
 
     public override string Command => "menuvis";
 

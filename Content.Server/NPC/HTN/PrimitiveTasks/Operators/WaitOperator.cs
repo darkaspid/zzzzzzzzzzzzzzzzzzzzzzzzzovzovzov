@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators;
 
@@ -7,7 +7,7 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators;
 /// </summary>
 public sealed partial class WaitOperator : HTNOperator
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
 
     /// <summary>
     /// Blackboard key for the time we'll wait for.

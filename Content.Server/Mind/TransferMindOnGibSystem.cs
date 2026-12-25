@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Shared.Body.Events;
@@ -14,11 +14,11 @@ namespace Content.Server.Mind;
 /// to a different entity when they gib.
 /// used for skeletons.
 /// </summary>
-public sealed class TransferMindOnGibSystem : EntitySystem
+public sealed partial class TransferMindOnGibSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] SharedMindSystem _mindSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

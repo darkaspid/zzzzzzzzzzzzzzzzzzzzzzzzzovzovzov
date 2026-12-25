@@ -66,9 +66,25 @@ public abstract partial class SharedAnimatedEmotesSystem : EntitySystem
 
     private void OnBeforeEmote(Entity<AnimatedEmotesComponent> ent, ref BeforeEmoteEvent args)
     {
+        // New data-driven procedural emotes.
+        if (args.Emote.Event is AnimationEmoteEvent anim)
+        {
+            if (!CanPlayProceduralEmote(ent, anim))
+                args.Cancel();
+
+            return;
+        }
+
         if (args.Emote.ID != "Flip") // todo pending emote for other anims.
             return;
         var uid = ent.Owner;
+
+        // Don't let a long procedural emote (headspin etc.) be chained into a flip dodge window.
+        if (_timing.CurTime < ent.Comp.BusyUntil)
+        {
+            args.Cancel();
+            return;
+        }
 
         if (HasComp<BorgChassisComponent>(uid)
             && TryComp<MobStateComponent>(uid, out var state))
@@ -105,6 +121,27 @@ public abstract partial class SharedAnimatedEmotesSystem : EntitySystem
         var newPending = EnsureComp<PendingAnimatedEmoteComponent>(uid);
         newPending.ExpireTime = _timing.CurTime + FlipDuration;
         Dirty(uid, newPending);
+    }
+
+    private bool CanPlayProceduralEmote(Entity<AnimatedEmotesComponent> ent, AnimationEmoteEvent anim)
+    {
+        var uid = ent.Owner;
+
+        // still busy with a previous animation
+        if (_timing.CurTime < ent.Comp.BusyUntil)
+            return false;
+
+        // dead / crit / etc.
+        if (TryComp<MobStateComponent>(uid, out var mob) && mob.CurrentState != MobState.Alive)
+            return false;
+
+        if (HasComp<BorgChassisComponent>(uid))
+            return anim.AllowBorg;
+
+        if (!TryComp<StandingStateComponent>(uid, out var standing) || !standing.Standing)
+            return false;
+
+        return !HasComp<KnockedDownComponent>(uid) && !HasComp<StunnedComponent>(uid);
     }
 
     public void ApplyFlipEffects(EntityUid uid)

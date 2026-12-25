@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Body.Components;
@@ -18,14 +18,14 @@ namespace Content.Shared._Starlight.VentCrawling;
 /// <summary>
 /// A system that handles the crawling behavior for vent creatures.
 /// </summary>
-public sealed class SharedVentCrawableSystem : EntitySystem
+public sealed partial class SharedVentCrawableSystem : EntitySystem
 {
-    [Dependency] private readonly SharedVentTubeSystem _VentCrawlerTubeSystem = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
+    [Dependency] SharedVentTubeSystem _VentCrawlerTubeSystem = default!;
+    [Dependency] SharedPhysicsSystem _physicsSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SharedTransformSystem _xformSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
 
     public override void Initialize()
     {

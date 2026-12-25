@@ -1,0 +1,189 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: Tag
+  id: VolkssturmFaust
+
+- type: Tag
+  id: VolkssturmMagazine
+
+- type: Tag
+  id: CartridgeVolkssturm20mm
+
+# Not parented to BaseVehicle on purpose: it adds RequireProjectileTarget,
+# which would let bullets fly over the armour.
+- type: entity
+  id: VehicleVolkssturmCarriage
+  name: Volkssturm combat wheelchair VS-45
+  description: An invalid carriage from the last days of a lost war. Boiler plate, a two-stroke motor, a 2 cm autocannon and a Panzerfaust on the side. The paperwork calls it a wunderwaffe.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/carriage.rsi
+    noRot: true
+    drawdepth: Objects
+    layers:
+    - state: carriage
+      map: ["carriage"]
+    - state: faust
+      map: ["enum.VolkssturmVisuals.Faust"]
+    - state: heat
+      shader: unshaded
+      visible: false
+      map: ["enum.VolkssturmVisuals.Hot"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VolkssturmVisuals.Faust:
+        enum.VolkssturmVisuals.Faust:
+          True: { visible: true }
+          False: { visible: false }
+      enum.VolkssturmVisuals.Hot:
+        enum.VolkssturmVisuals.Hot:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Clickable
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 250
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+        hard: true
+  - type: Vehicle
+    overlayPrototype: VolkssturmCarriageOverlay
+    hornSound:
+      collection: BikeHorn
+  - type: VolkssturmCarriage
+    backblastDamage:
+      types:
+        Heat: 30
+        Blunt: 10
+  - type: Strap
+    position: Stand
+    blockMovement: false
+  - type: InputMover
+  - type: MovementSpeedModifier
+    baseAcceleration: 4
+    baseFriction: 0.6
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4.5
+  - type: AmbientSound
+    sound: /Audio/Effects/Vehicle/vehicleengineidle.ogg
+    range: 12
+    volume: -6
+    enabled: false
+  - type: Pullable
+  - type: Access
+  - type: InteractionOutline
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    minAngle: 1
+    maxAngle: 9
+    angleIncrease: 2.5
+    angleDecay: 8
+    cameraRecoilScalar: 2.5
+    projectileSpeed: 35
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/cannon.ogg
+      params:
+        volume: -2
+        variation: 0.08
+  - type: MagazineAmmoProvider
+  - type: ContainerContainer
+    containers:
+      key_slot: !type:ContainerSlot
+      gun_magazine: !type:ContainerSlot
+      faust_tube: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      key_slot:
+        name: vehicle-slot-component-slot-name-keys
+        whitelist:
+          tags:
+          - VehicleKey
+        insertSound:
+          path: /Audio/Effects/Vehicle/vehiclestartup.ogg
+      gun_magazine:
+        name: volkssturm-slot-magazine
+        startingItem: MagazineVolkssturm20mm
+        priority: 2
+        whitelist:
+          tags:
+          - VolkssturmMagazine
+        insertSound:
+          path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound:
+          path: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+      faust_tube:
+        name: volkssturm-slot-faust
+        startingItem: VolkssturmFaust
+        whitelist:
+          tags:
+          - VolkssturmFaust
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 15
+    intensitySlope: 4
+    totalIntensity: 60
+    canCreateVacuum: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 350
+      behaviors:
+      - !type:ExplodeBehavior
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Breakage ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: StaticPrice
+    price: 6000
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+
+- type: entity
+  id: VolkssturmCarriageOverlay
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/carriage.rsi
+    state: overlay
+    noRot: true
+    drawdepth: OverMobs
+
+- type: entity
+  id: ActionVolkssturmFaust
+  name: Fire Panzerfaust
+  description: One shot, forward arc only. Nobody should stand behind you.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    icon: { sprite: _Goobstation/Volkssturm/items.rsi, state: faust }
+    useDelay: 2
+  - type: TargetAction
+    range: -1
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:VolkssturmFaustActionEvent

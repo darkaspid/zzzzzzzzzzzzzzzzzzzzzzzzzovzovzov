@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.UserInterface.Controls;
@@ -18,8 +18,8 @@ namespace Content.Client.CartridgeLoader.Cartridges;
 [GenerateTypedNameReferences]
 public sealed partial class WantedListUiFragment : BoxContainer
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntitySystemManager _entitySystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
     private readonly SpriteSystem _spriteSystem;
 
     private string? _selectedTargetName;
@@ -237,4 +237,4 @@ public sealed partial class WantedListUiFragment : BoxContainer
     }
 }
 
-internal record StatusListData(WantedRecord Record) : ListData;
+internal partial record StatusListData(WantedRecord Record) : ListData;

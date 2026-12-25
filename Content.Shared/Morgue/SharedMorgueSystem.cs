@@ -1,4 +1,4 @@
-using Content.Shared.Mobs.Components;
+﻿using Content.Shared.Mobs.Components;
 using Content.Shared.Storage.Components;
 using Content.Shared.Examine;
 using Content.Shared.Morgue.Components;
@@ -6,9 +6,9 @@ using Robust.Shared.Player;
 
 namespace Content.Shared.Morgue;
 
-public abstract class SharedMorgueSystem : EntitySystem
+public abstract partial class SharedMorgueSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

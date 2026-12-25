@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Climbing.Systems;
 using Content.Shared.Movement.Events;
@@ -8,8 +8,8 @@ namespace Content.Shared.Containers;
 
 public sealed partial class ExitContainerOnMoveSystem : EntitySystem // Goob - partial
 {
-    [Dependency] private readonly ClimbSystem _climb = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] ClimbSystem _climb = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

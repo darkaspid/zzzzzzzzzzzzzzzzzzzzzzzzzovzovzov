@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.IO;
 using System.Linq;
@@ -28,17 +28,17 @@ using YamlDotNet.RepresentationModel;
 namespace Content.Client.Actions
 {
     [UsedImplicitly]
-    public sealed class ActionsSystem : SharedActionsSystem
+    public sealed partial class ActionsSystem : SharedActionsSystem
     {
         public delegate void OnActionReplaced(EntityUid actionId);
 
-        [Dependency] private readonly SharedChargesSystem _sharedCharges = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IPrototypeManager _proto = default!;
-        [Dependency] private readonly IResourceManager _resources = default!;
-        [Dependency] private readonly MetaDataSystem _metaData = default!;
-        [Dependency] private readonly ISerializationManager _serialization = default!;
-        [Dependency] private readonly ActionTargetMarkSystem _mark = default!;
+        [Dependency] SharedChargesSystem _sharedCharges = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IPrototypeManager _proto = default!;
+        [Dependency] IResourceManager _resources = default!;
+        [Dependency] MetaDataSystem _metaData = default!;
+        [Dependency] ISerializationManager _serialization = default!;
+        [Dependency] ActionTargetMarkSystem _mark = default!;
 
         public event Action<EntityUid>? OnActionAdded;
         public event Action<EntityUid>? OnActionRemoved;
@@ -438,6 +438,6 @@ namespace Content.Client.Actions
             args.FoundTarget = true;
         }
 
-        public record struct SlotAssignment(byte Hotbar, byte Slot, EntityUid ActionId);
+        public partial record struct SlotAssignment(byte Hotbar, byte Slot, EntityUid ActionId);
     }
 }

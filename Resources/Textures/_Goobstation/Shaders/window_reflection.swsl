@@ -1,0 +1,101 @@
+light_mode unshaded;
+
+uniform sampler2D MASK_TEXTURE;
+uniform sampler2D LIGHT_TEXTURE;
+uniform highp float intensity;
+uniform highp vec2 worldCenter;
+uniform highp vec2 worldSize;
+uniform highp float eyeCos;
+uniform highp float eyeSin;
+uniform highp vec2 texelSize;
+
+// Windows have an opaque frame and translucent glass. Only translucent pixels belong to the pane,
+// so the reflection never paints over the frame. Works for every window material/colour.
+highp float paneAlpha(highp vec2 uv)
+{
+    highp float a = zTextureSpec(MASK_TEXTURE, uv).a;
+    if (a <= 0.003)
+    {
+        return 0.0;
+    }
+
+    return smoothstep(0.003, 0.03, a) * (1.0 - smoothstep(0.86, 0.995, a));
+}
+
+// Smallest pane coverage of the four neighbours at distance d: drops to 0 near the pane silhouette.
+highp float edgeAlpha(highp vec2 uv, highp float d)
+{
+    return min(
+        min(paneAlpha(uv + vec2(d, 0.0)), paneAlpha(uv - vec2(d, 0.0))),
+        min(paneAlpha(uv + vec2(0.0, d)), paneAlpha(uv - vec2(0.0, d))));
+}
+
+// One-pixel erosion keeps antialiased edges clean without eating narrow directional glass strips.
+highp float glassAt(highp vec2 uv, highp float d)
+{
+    return min(paneAlpha(uv), edgeAlpha(uv, d));
+}
+
+void fragment()
+{
+    highp vec4 mask = zTextureSpec(MASK_TEXTURE, UV);
+    // One sprite pixel in UV units (the screen spans worldSize.x meters, 32 sprite pixels per meter).
+    highp float px = 1.0 / max(worldSize.x * 32.0, 1.0);
+    highp float glass = glassAt(UV, px * 1.0);
+    if (glass <= 0.01)
+    {
+        discard;
+    }
+
+    highp vec2 localOffset = (UV - vec2(0.5)) * worldSize;
+    highp vec2 worldPos = worldCenter + vec2(
+        localOffset.x * eyeCos - localOffset.y * eyeSin,
+        localOffset.x * eyeSin + localOffset.y * eyeCos
+    );
+
+    // Primary sharp reflection + subtle secondary internal-pane ghost for double-glazed glass depth.
+    highp vec4 primaryRefl = zTexture(UV);
+    highp vec2 ghostUv = clamp(UV + texelSize * vec2(1.4, -1.6), texelSize, vec2(1.0) - texelSize);
+    highp vec4 ghostRefl = zTexture(ghostUv);
+
+    // Both taps are premultiplied and the target is cleared to transparent black, so mixing stays clean.
+    highp vec4 refl = mix(primaryRefl, ghostRefl, 0.20);
+    highp vec3 reflRgb = refl.a > 0.002 ? (refl.rgb / refl.a) : vec3(0.0);
+    reflRgb = clamp(reflRgb, vec3(0.0), vec3(1.0));
+
+    // Subtle glass tint matching window material (ice-blue, plasma violet, uranium green, clockwork gold).
+    highp vec3 maskSrgb = pow(max(mask.rgb, vec3(0.0)), vec3(0.4545));
+    highp float maxC = max(maskSrgb.r, max(maskSrgb.g, maskSrgb.b));
+    highp float minC = min(maskSrgb.r, min(maskSrgb.g, maskSrgb.b));
+    highp float sat = maxC > 0.001 ? (maxC - minC) / maxC : 0.0;
+
+    highp vec3 tintColor = mix(vec3(0.86, 0.94, 1.0), clamp(mask.rgb * 1.35 + vec3(0.22), 0.0, 1.0), clamp(sat * 0.9, 0.0, 0.65));
+    highp vec3 tintedRefl = reflRgb * tintColor;
+
+    // Scene light for perspective-coupled crystalline glass sheen & pane bevel glint.
+    highp vec3 sceneLight = zTextureSpec(LIGHT_TEXTURE, Pos).rgb;
+    highp float lightStrength = clamp(dot(sceneLight, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.25);
+
+    // Parallax-shifted diagonal glass highlight bands anchored in world space.
+    highp vec2 parallaxPos = worldPos + worldCenter * 0.22;
+    highp float diag = parallaxPos.x * 1.15 + parallaxPos.y * 0.85;
+    highp float bandA = pow(clamp(1.0 - abs(fract(diag * 0.42) - 0.5) * 3.8, 0.0, 1.0), 2.5);
+    highp float bandB = pow(clamp(1.0 - abs(fract(diag * 0.42 + 0.23) - 0.5) * 7.0, 0.0, 1.0), 3.0) * 0.55;
+    highp float sheen = (bandA + bandB) * 0.095 * lightStrength;
+
+    // Micro-bevel highlight right inside the window frame.
+    highp float innerGlass = smoothstep(0.003, 0.03, edgeAlpha(UV, px * 5.5));
+    highp float bevel = clamp((glass - innerGlass) * 1.8, 0.0, 1.0) * 0.10 * lightStrength;
+
+    highp float reflAlpha = clamp(refl.a, 0.0, 1.0) * glass * intensity;
+    highp vec3 glassSpecular = sceneLight * tintColor * (sheen + bevel) * glass * intensity;
+
+    highp float outAlpha = clamp(reflAlpha + max(glassSpecular.r, max(glassSpecular.g, glassSpecular.b)), 0.0, 0.88);
+    if (outAlpha <= 0.002)
+    {
+        discard;
+    }
+
+    highp vec3 outRgb = (tintedRefl * reflAlpha + glassSpecular) / max(outAlpha, 0.001);
+    COLOR = vec4(outRgb, outAlpha);
+}

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Decals;
@@ -27,22 +27,22 @@ public sealed partial class LavalandSystem : EntitySystem
 {
     public bool LavalandEnabled = true;
 
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
-    [Dependency] private readonly ITileDefinitionManager _tiledef = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly INetConfigurationManager _config = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly BiomeSystem _biome = default!;
-    [Dependency] private readonly DecalSystem _decals = default!;
-    [Dependency] private readonly DungeonSystem _dungeon = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly ShuttleSystem _shuttle = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] TileSystem _tile = default!;
+    [Dependency] ITileDefinitionManager _tiledef = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] INetConfigurationManager _config = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] BiomeSystem _biome = default!;
+    [Dependency] DecalSystem _decals = default!;
+    [Dependency] DungeonSystem _dungeon = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] MapLoaderSystem _mapLoader = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] ShuttleSystem _shuttle = default!;
 
     private EntityQuery<MapGridComponent> _gridQuery;
     private EntityQuery<TransformComponent> _xformQuery;

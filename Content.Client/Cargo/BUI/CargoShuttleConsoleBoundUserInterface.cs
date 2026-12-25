@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Cargo.UI;
 using Content.Shared.Cargo.BUI;
@@ -10,9 +10,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.Cargo.BUI;
 
 [UsedImplicitly]
-public sealed class CargoShuttleConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class CargoShuttleConsoleBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
 
     [ViewVariables]
     private CargoShuttleMenu? _menu;

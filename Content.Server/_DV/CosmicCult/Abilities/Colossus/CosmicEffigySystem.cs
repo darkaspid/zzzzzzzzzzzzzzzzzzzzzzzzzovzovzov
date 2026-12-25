@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Server.Actions;
 using Content.Server.Objectives.Components;
 using Content.Server.Objectives.Systems;
@@ -13,17 +13,17 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicEffigySystem : EntitySystem
+public sealed partial class CosmicEffigySystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly CodeConditionSystem _codeCondition = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] CodeConditionSystem _codeCondition = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] ITileDefinitionManager _tileDef = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] TurfSystem _turf = default!;
 
     public override void Initialize()
     {

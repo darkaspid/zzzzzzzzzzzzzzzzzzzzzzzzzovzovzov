@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.CCVar;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
@@ -21,10 +21,10 @@ namespace Content.Shared.Body.Systems;
 [UsedImplicitly]
 public abstract partial class SharedBloodstreamSystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly WoundSystem _wound = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] WoundSystem _wound = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
+    [Dependency] SharedBodySystem _body = default!;
 
     private void InitializeWounds()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
 using Content.Shared.Examine;
@@ -16,17 +16,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Goobstation.Wizard.LesserSummonGuns;
 
-public sealed class EnchantedBoltActionRifleSystem : EntitySystem
+public sealed partial class EnchantedBoltActionRifleSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly ThrowingSystem _throwingSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly SharedWieldableSystem _wieldable = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtual = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] ThrowingSystem _throwingSystem = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
+    [Dependency] SharedWieldableSystem _wieldable = default!;
+    [Dependency] SharedVirtualItemSystem _virtual = default!;
 
     public override void Initialize()
     {

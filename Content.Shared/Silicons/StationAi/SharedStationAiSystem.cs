@@ -43,34 +43,34 @@ namespace Content.Shared.Silicons.StationAi;
 
 public abstract partial class SharedStationAiSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminManager _admin = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly ItemToggleSystem _toggles = default!;
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly SharedAirlockSystem _airlocks = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly SharedDoorSystem _doors = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedElectrocutionSystem _electrify = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] protected readonly SharedMapSystem Maps = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem PowerReceiver = default!;
-    [Dependency] private readonly SharedTransformSystem _xforms = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly StationAiVisionSystem _vision = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] ISharedAdminManager _admin = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ItemSlotsSystem _slots = default!;
+    [Dependency] ItemToggleSystem _toggles = default!;
+    [Dependency] AccessReaderSystem _access = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] SharedAirlockSystem _airlocks = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedContainerSystem _containers = default!;
+    [Dependency] SharedDoorSystem _doors = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedElectrocutionSystem _electrify = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] protected SharedMapSystem Maps = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedPowerReceiverSystem PowerReceiver = default!;
+    [Dependency] SharedTransformSystem _xforms = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] StationAiVisionSystem _vision = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] MobStateSystem _mobState = default!;
 
-    [Dependency] private readonly SharedAiRemoteControlSystem _remoteSystem = default!; // Corvax-Next-AiRemoteControl
+    [Dependency] SharedAiRemoteControlSystem _remoteSystem = default!; // Corvax-Next-AiRemoteControl
 
     // StationAiHeld is added to anything inside of an AI core.
     // StationAiHolder indicates it can hold an AI positronic brain (e.g. holocard / core).

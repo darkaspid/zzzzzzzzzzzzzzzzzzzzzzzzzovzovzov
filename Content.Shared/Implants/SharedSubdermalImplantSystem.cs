@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Actions;
@@ -13,10 +13,10 @@ namespace Content.Shared.Implants;
 
 public abstract partial class SharedSubdermalImplantSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

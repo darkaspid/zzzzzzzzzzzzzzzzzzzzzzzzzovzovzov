@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Text;
 using System.Threading.Tasks;
@@ -17,14 +17,14 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Administration.Notes;
 
-public sealed class AdminNotesManager : IAdminNotesManager, IPostInjectInit
+public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectInit
 {
-    [Dependency] private readonly IAdminManager _admins = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly EuiManager _euis = default!;
-    [Dependency] private readonly IEntitySystemManager _systems = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
+    [Dependency] IAdminManager _admins = default!;
+    [Dependency] IServerDbManager _db = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] EuiManager _euis = default!;
+    [Dependency] IEntitySystemManager _systems = default!;
+    [Dependency] IConfigurationManager _config = default!;
 
     public const string SawmillId = "admin.notes";
 

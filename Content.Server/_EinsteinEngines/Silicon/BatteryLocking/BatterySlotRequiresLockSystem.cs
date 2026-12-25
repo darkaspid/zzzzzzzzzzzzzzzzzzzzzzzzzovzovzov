@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Lock;
@@ -8,11 +8,11 @@ using Content.Shared.IdentityManagement;
 
 namespace Content.Server._EinsteinEngines.Silicons.BatteryLocking;
 
-public sealed class BatterySlotRequiresLockSystem : EntitySystem
+public sealed partial class BatterySlotRequiresLockSystem : EntitySystem
 
 {
-    [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

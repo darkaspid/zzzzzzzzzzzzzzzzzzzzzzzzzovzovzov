@@ -1,4 +1,4 @@
-using Content.Shared.Damage;
+﻿using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -15,12 +15,12 @@ namespace Content.Server._DV.Weather;
 /// </summary>
 public sealed partial class WeatherEffectsSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedWeatherSystem _weather = default!;
 
     private EntityQuery<MapGridComponent> _gridQuery;
 

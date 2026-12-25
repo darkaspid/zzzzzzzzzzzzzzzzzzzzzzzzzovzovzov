@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Shitmed.Objectives.Components;
 using Content.Shared.Mind;
@@ -6,9 +6,9 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server._Shitmed.Objectives.Systems;
 
-public sealed class RoleplayObjectiveSystem : EntitySystem
+public sealed partial class RoleplayObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {

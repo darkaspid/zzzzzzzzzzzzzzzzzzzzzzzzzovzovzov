@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Drugs;
 using Content.Shared.StatusEffectNew;
@@ -12,11 +12,11 @@ namespace Content.Client.Drugs;
 /// <summary>
 ///     System to handle drug related overlays.
 /// </summary>
-public sealed class DrugOverlaySystem : EntitySystem
+public sealed partial class DrugOverlaySystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     private RainbowOverlay _overlay = default!;
 

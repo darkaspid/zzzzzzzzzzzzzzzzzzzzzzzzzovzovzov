@@ -1,4 +1,4 @@
-﻿using Content.Shared.Trigger.Components.Effects;
+using Content.Shared.Trigger.Components.Effects;
 using Content.Shared.Trigger.Systems;
 
 namespace Content.Shared.Trigger;
@@ -6,15 +6,15 @@ namespace Content.Shared.Trigger;
 /// <summary>
 /// This is a base Trigger system which handles all the boilerplate for triggers automagically!
 /// </summary>
-public abstract class TriggerOnXSystem : EntitySystem
+public abstract partial class TriggerOnXSystem : EntitySystem
 {
-    [Dependency] protected readonly TriggerSystem Trigger = default!;
+    [Dependency] protected readonly TriggerSystem _trigger = default!;
 }
 
 /// <summary>
 /// This is a base Trigger system which handles all the boilerplate for triggers automagically!
 /// </summary>
-public abstract class XOnTriggerSystem<T> : EntitySystem where T : BaseXOnTriggerComponent
+public abstract partial class XOnTriggerSystem<T> : EntitySystem where T : BaseXOnTriggerComponent
 {
     /// <inheritdoc/>
     public override void Initialize()

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Rotting;
 using Content.Server.Chat.Systems;
@@ -40,25 +40,25 @@ namespace Content.Server.Medical;
 /// <summary>
 /// This handles interactions and logic relating to <see cref="DefibrillatorComponent"/>
 /// </summary>
-public sealed class DefibrillatorSystem : EntitySystem
+public sealed partial class DefibrillatorSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chatManager = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly ElectrocutionSystem _electrocution = default!;
-    [Dependency] private readonly EuiManager _euiManager = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly RottingSystem _rotting = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!; // Shitmed Change
+    [Dependency] ChatSystem _chatManager = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] ElectrocutionSystem _electrocution = default!;
+    [Dependency] EuiManager _euiManager = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] MobThresholdSystem _mobThreshold = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] RottingSystem _rotting = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
+    [Dependency] SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!; // Shitmed Change
 
     /// <inheritdoc/>
     public override void Initialize()

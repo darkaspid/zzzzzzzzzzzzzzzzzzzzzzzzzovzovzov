@@ -19,14 +19,20 @@
     sound: /Audio/Effects/snap.ogg
   - type: LandAtCursor
   - type: Ensnaring
-    freeTime: 2.0
-    breakoutTime: 3.5 #all bola should generally be fast to remove
-    walkSpeed: 0.7 #makeshift bola shouldn't slow too much
-    sprintSpeed: 0.7
-    staminaDamage: 0
+    freeTime: 3.0
+    breakoutTime: 7.0 #all bola should generally be fast to remove
+    walkSpeed: 0.45 #makeshift bola shouldn't slow too much
+    sprintSpeed: 0.45
+    staminaDamage: 15
     canThrowTrigger: true
     canMoveBreakout: true
     maxEnsnares: 1
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 2
+    damageBonus: 10
+    damageType: Piercing
+    slowTo: 0.4
+    slowDuration: 6
   - type: ThrowableBlocked
   - type: CombatDoAfter
     trigger: !type:CombatDoAfterThrownEvent
@@ -81,11 +87,11 @@
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Throwable/energy_bola.rsi
   - type: Ensnaring
-    freeTime: 2.0
-    breakoutTime: 3.5 #all bola should generally be fast to remove
-    walkSpeed: 0.5 #makeshift bola shouldn't slow too much
-    sprintSpeed: 0.5
-    staminaDamage: 0 # anything but this is gamebreaking
+    freeTime: 3.0
+    breakoutTime: 6.0 #all bola should generally be fast to remove
+    walkSpeed: 0.35 #makeshift bola shouldn't slow too much
+    sprintSpeed: 0.35
+    staminaDamage: 10 # anything but this is gamebreaking
     canThrowTrigger: true
     canMoveBreakout: true
     destroyOnRemove: true

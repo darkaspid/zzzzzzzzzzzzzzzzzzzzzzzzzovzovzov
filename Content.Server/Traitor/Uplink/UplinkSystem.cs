@@ -1,4 +1,4 @@
-// <Goob>
+﻿// <Goob>
 using System.Linq;
 using Content.Server.StoreDiscount.Systems;
 // </Goob>
@@ -16,15 +16,15 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Traitor.Uplink;
 
-public sealed class UplinkSystem : EntitySystem
+public sealed partial class UplinkSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly StoreSystem _store = default!;
-    [Dependency] private readonly SharedSubdermalImplantSystem _subdermalImplant = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly GoobCommonUplinkSystem _goobUplink = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] StoreSystem _store = default!;
+    [Dependency] SharedSubdermalImplantSystem _subdermalImplant = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] GoobCommonUplinkSystem _goobUplink = default!;
 
     public static readonly ProtoId<CurrencyPrototype> TelecrystalCurrencyPrototype = "Telecrystal";
     private static readonly EntProtoId FallbackUplinkImplant = "UplinkImplant";

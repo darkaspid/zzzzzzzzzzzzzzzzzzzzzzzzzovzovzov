@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Religion;
+﻿using Content.Goobstation.Common.Religion;
 using Content.Server._DV.CosmicCult.Components;
 using Content.Server.EUI;
 using Content.Server.Polymorph.Components;
@@ -25,23 +25,23 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.CosmicCult;
 
-public sealed class DeconversionSystem : EntitySystem
+public sealed partial class DeconversionSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedJitteringSystem _jittering = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedToolSystem _tools = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IPlayerManager _playerMan = default!;
-    [Dependency] private readonly EuiManager _euiMan = default!;
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedJitteringSystem _jittering = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedToolSystem _tools = default!;
+    [Dependency] UseDelaySystem _delay = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] IPlayerManager _playerMan = default!;
+    [Dependency] EuiManager _euiMan = default!;
+    [Dependency] PolymorphSystem _polymorph = default!;
 
     public override void Initialize()
     {

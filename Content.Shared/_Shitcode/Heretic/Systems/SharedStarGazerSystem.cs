@@ -18,18 +18,18 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedStarGazerSystem : EntitySystem
+public abstract partial class SharedStarGazerSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly SharedTransformSystem Xform = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected SharedTransformSystem Xform = default!;
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedHereticAbilitySystem _hereticAbility = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedHereticAbilitySystem _hereticAbility = default!;
+    [Dependency] SharedHereticSystem _heretic = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] MovementSpeedModifierSystem _movement = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedStarMarkSystem _starMark = default!;
 
     protected const string JointId = "stargaze";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Interaction;
 using Content.Shared.Light;
@@ -9,13 +9,13 @@ using Robust.Shared.Random;
 
 namespace Content.Shared.Weapons.Melee.EnergySword;
 
-public sealed class EnergySwordSystem : EntitySystem
+public sealed partial class EnergySwordSystem : EntitySystem
 {
-    [Dependency] private readonly SharedRgbLightControllerSystem _rgbSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedToolSystem _toolSystem = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] SharedRgbLightControllerSystem _rgbSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedToolSystem _toolSystem = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.Weapons.NoWieldNeeded;
@@ -31,18 +31,18 @@ using Content.Shared.Item.ItemToggle;
 
 namespace Content.Shared.Wieldable;
 
-public abstract class SharedWieldableSystem : EntitySystem
+public abstract partial class SharedWieldableSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedGunSystem _gun = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedItemSystem _item = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedVirtualItemSystem _virtualItem = default!;
+    [Dependency] UseDelaySystem _delay = default!;
 
     public override void Initialize()
     {

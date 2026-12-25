@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Cargo.Systems;
 using Content.Shared.Armor;
@@ -9,9 +9,9 @@ using Content.Shared.Damage.Prototypes;
 namespace Content.Server.Armor;
 
 /// <inheritdoc/>
-public sealed class ArmorSystem : SharedArmorSystem
+public sealed partial class ArmorSystem : SharedArmorSystem
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
 
     public override void Initialize()
     {

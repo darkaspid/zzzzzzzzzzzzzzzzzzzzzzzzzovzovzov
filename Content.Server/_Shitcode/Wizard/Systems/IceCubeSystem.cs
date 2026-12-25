@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server._Goobstation.Wizard.Components;
@@ -23,14 +23,14 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class IceCubeSystem : SharedIceCubeSystem
+public sealed partial class IceCubeSystem : SharedIceCubeSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] FixtureSystem _fixtures = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] TemperatureSystem _temperature = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     private const string IceCubeFixture = "ice-cube-fixture";
 

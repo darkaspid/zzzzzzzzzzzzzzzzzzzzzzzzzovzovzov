@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Explosion.Components;
@@ -12,13 +12,13 @@ using Robust.Shared.Random;
 namespace Content.Client.Explosion;
 
 [UsedImplicitly]
-public sealed class ExplosionOverlay : Overlay
+public sealed partial class ExplosionOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
 
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] IEntityManager _entMan = default!;
+    [Dependency] IPrototypeManager _proto = default!;
     private readonly SharedTransformSystem _transformSystem;
     private SharedAppearanceSystem _appearance;
 

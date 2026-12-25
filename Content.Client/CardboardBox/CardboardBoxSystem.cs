@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using Content.Shared.CardboardBox;
@@ -10,12 +10,12 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.CardboardBox;
 
-public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
+public sealed partial class CardboardBoxSystem : SharedCardboardBoxSystem
 {
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     private EntityQuery<MobStateComponent> _mobStateQuery;
 

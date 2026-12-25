@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.Components;
 using Content.Shared._EinsteinEngines.Silicon.Systems;
@@ -23,18 +23,18 @@ using Content.Shared.Stunnable;
 
 namespace Content.Server._EinsteinEngines.Silicon.Death;
 
-public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
+public sealed partial class SiliconDeathSystem : SharedSiliconDeathSystem
 {
-    [Dependency] private readonly SleepingSystem _sleep = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SiliconChargeSystem _silicon = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearanceSystem = default!;
+    [Dependency] SleepingSystem _sleep = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] SiliconChargeSystem _silicon = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoidAppearanceSystem = default!;
     // Goobstation Start - Energycrit
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedCombatModeSystem _combat = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
     // Goobstation End - Energycrit
 
     public override void Initialize()
@@ -196,7 +196,7 @@ public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
 ///     This probably shouldn't be modified unless you intend to fill the Silicon's battery,
 ///     as otherwise it'll just be triggered again next frame.
 /// </remarks>
-public sealed class SiliconChargeDyingEvent : CancellableEntityEventArgs
+public sealed partial class SiliconChargeDyingEvent : CancellableEntityEventArgs
 {
     public EntityUid SiliconUid { get; }
     public BatteryComponent? BatteryComp { get; }
@@ -213,7 +213,7 @@ public sealed class SiliconChargeDyingEvent : CancellableEntityEventArgs
 /// <summary>
 ///     An event raised after a Silicon has gone down due to charge.
 /// </summary>
-public sealed class SiliconChargeDeathEvent : EntityEventArgs
+public sealed partial class SiliconChargeDeathEvent : EntityEventArgs
 {
     public EntityUid SiliconUid { get; }
     public BatteryComponent? BatteryComp { get; }
@@ -230,7 +230,7 @@ public sealed class SiliconChargeDeathEvent : EntityEventArgs
 /// <summary>
 ///     An event raised after a Silicon has reawoken due to an increase in charge.
 /// </summary>
-public sealed class SiliconChargeAliveEvent : EntityEventArgs
+public sealed partial class SiliconChargeAliveEvent : EntityEventArgs
 {
     public EntityUid SiliconUid { get; }
     public BatteryComponent? BatteryComp { get; }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Stylesheets;
@@ -50,8 +50,8 @@ namespace Content.Client.Options.UI;
 [GenerateTypedNameReferences]
 public sealed partial class OptionsTabControlRow : Control
 {
-    [Dependency] private readonly ILocalizationManager _loc = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] ILocalizationManager _loc = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     private ValueList<BaseOption> _options;
 
@@ -279,7 +279,7 @@ public sealed partial class OptionsTabControlRow : Control
 /// </remarks>
 /// <param name="controller">The control row that owns this option.</param>
 /// <seealso cref="OptionsTabControlRow"/>
-public abstract class BaseOption(OptionsTabControlRow controller)
+public abstract partial class BaseOption(OptionsTabControlRow controller)
 {
     /// <summary>
     /// Should be called by derived implementations to indicate that their value changed, due to user interaction.
@@ -322,7 +322,7 @@ public abstract class BaseOption(OptionsTabControlRow controller)
 /// </summary>
 /// <typeparam name="TValue">The type of the CVar.</typeparam>
 /// <seealso cref="OptionsTabControlRow"/>
-public abstract class BaseOptionCVar<TValue> : BaseOption
+public abstract partial class BaseOptionCVar<TValue> : BaseOption
     where TValue : notnull
 {
     /// <summary>
@@ -413,7 +413,7 @@ public abstract class BaseOptionCVar<TValue> : BaseOption
 /// </para>
 /// </remarks>
 /// <seealso cref="OptionsTabControlRow"/>
-public sealed class OptionCheckboxCVar : BaseOptionCVar<bool>
+public sealed partial class OptionCheckboxCVar : BaseOptionCVar<bool>
 {
     private readonly CheckBox _checkBox;
     private readonly bool _invert;
@@ -461,7 +461,7 @@ public sealed class OptionCheckboxCVar : BaseOptionCVar<bool>
 /// Implementation of a CVar option that simply corresponds with a floating-point <see cref="OptionSlider"/>.
 /// </summary>
 /// <seealso cref="OptionsTabControlRow"/>
-public sealed class OptionSliderFloatCVar : BaseOptionCVar<float>
+public sealed partial class OptionSliderFloatCVar : BaseOptionCVar<float>
 {
     /// <summary>
     /// Scale with which to multiply slider values when mapped to the backing CVar.
@@ -537,7 +537,7 @@ public sealed class OptionSliderFloatCVar : BaseOptionCVar<float>
 /// Implementation of a CVar option that simply corresponds with a string <see cref="OptionColorSlider"/>.
 /// </summary>
 /// <seealso cref="OptionsTabControlRow"/>
-public sealed class OptionColorSliderCVar : BaseOptionCVar<string>
+public sealed partial class OptionColorSliderCVar : BaseOptionCVar<string>
 {
     private readonly OptionColorSlider _slider;
 
@@ -595,7 +595,7 @@ public sealed class OptionColorSliderCVar : BaseOptionCVar<string>
 /// Implementation of a CVar option that simply corresponds with an integer <see cref="OptionSlider"/>.
 /// </summary>
 /// <seealso cref="OptionsTabControlRow"/>
-public sealed class OptionSliderIntCVar : BaseOptionCVar<int>
+public sealed partial class OptionSliderIntCVar : BaseOptionCVar<int>
 {
     private readonly OptionSlider _slider;
     private readonly Func<OptionSliderIntCVar, int, string> _format;
@@ -659,7 +659,7 @@ public sealed class OptionSliderIntCVar : BaseOptionCVar<int>
 /// Implementation of a CVar option via a drop-down.
 /// </summary>
 /// <seealso cref="OptionsTabControlRow"/>
-public sealed class OptionDropDownCVar<T> : BaseOptionCVar<T> where T : notnull
+public sealed partial class OptionDropDownCVar<T> : BaseOptionCVar<T> where T : notnull
 {
     private readonly OptionDropDown _dropDown;
     private readonly ItemEntry[] _entries;
@@ -737,7 +737,7 @@ public sealed class OptionDropDownCVar<T> : BaseOptionCVar<T> where T : notnull
     /// <param name="label">The visual text shown to the user for the option.</param>
     /// <seealso cref="OptionDropDownCVar{T}"/>
     /// <seealso cref="OptionsTabControlRow.AddOptionDropDown{T}"/>
-    public sealed class ValueOption(T key, string label)
+    public sealed partial class ValueOption(T key, string label)
     {
         /// <summary>
         /// The value that this option has. This is what will be written to the CVar if selected.
@@ -750,7 +750,7 @@ public sealed class OptionDropDownCVar<T> : BaseOptionCVar<T> where T : notnull
         public readonly string Label = label;
     }
 
-    private struct ItemEntry
+    private partial struct ItemEntry
     {
         public T Key;
     }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Monitor.Components;
 using Content.Server.DeviceNetwork.Systems;
@@ -18,16 +18,16 @@ using System.Linq;
 
 namespace Content.Server.Atmos.Monitor.Systems;
 
-public sealed class AtmosAlertsComputerSystem : SharedAtmosAlertsComputerSystem
+public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsComputerSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly AirAlarmSystem _airAlarmSystem = default!;
-    [Dependency] private readonly AtmosDeviceNetworkSystem _atmosDevNet = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly NavMapSystem _navMapSystem = default!;
-    [Dependency] private readonly DeviceListSystem _deviceListSystem = default!;
+    [Dependency] UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] AirAlarmSystem _airAlarmSystem = default!;
+    [Dependency] AtmosDeviceNetworkSystem _atmosDevNet = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] MapSystem _mapSystem = default!;
+    [Dependency] TransformSystem _transformSystem = default!;
+    [Dependency] NavMapSystem _navMapSystem = default!;
+    [Dependency] DeviceListSystem _deviceListSystem = default!;
 
     private const float UpdateTime = 1.0f;
 

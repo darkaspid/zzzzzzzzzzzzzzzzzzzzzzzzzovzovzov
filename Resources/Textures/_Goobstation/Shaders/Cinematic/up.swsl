@@ -1,0 +1,20 @@
+light_mode unshaded;
+blend_mode add;
+
+uniform sampler2D source;
+uniform highp vec2 invSize;
+uniform highp vec2 texel;
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * invSize;
+    highp vec2 h = texel * 0.5;
+    highp vec3 sum = texture2D(source, uv + vec2(-h.x * 2.0, 0.0)).rgb;
+    sum += texture2D(source, uv + vec2(h.x * 2.0, 0.0)).rgb;
+    sum += texture2D(source, uv + vec2(0.0, h.y * 2.0)).rgb;
+    sum += texture2D(source, uv + vec2(0.0, -h.y * 2.0)).rgb;
+    sum += texture2D(source, uv + vec2(-h.x, h.y)).rgb * 2.0;
+    sum += texture2D(source, uv + vec2(h.x, h.y)).rgb * 2.0;
+    sum += texture2D(source, uv + vec2(h.x, -h.y)).rgb * 2.0;
+    sum += texture2D(source, uv + vec2(-h.x, -h.y)).rgb * 2.0;
+    COLOR = vec4(sum / 12.0, 1.0);
+}

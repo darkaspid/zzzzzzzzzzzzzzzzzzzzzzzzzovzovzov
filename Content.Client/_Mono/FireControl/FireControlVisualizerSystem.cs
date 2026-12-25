@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Copyright Rane (elijahrane@gmail.com) 2025
 // All rights reserved. Relicensed under AGPL with permission
@@ -14,13 +14,13 @@ namespace Content.Client._Mono.FireControl;
 /// <summary>
 /// Client-side system that visualizes firing directions for debug purposes
 /// </summary>
-public sealed class FireControlVisualizerSystem : EntitySystem
+public sealed partial class FireControlVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
+    [Dependency] IOverlayManager _overlayManager = default!;
 
     private readonly Dictionary<EntityUid, VisualizationData> _activeVisualizations = new();
 
-    public sealed class VisualizationData
+    public sealed partial class VisualizationData
     {
         public Dictionary<float, bool> Directions { get; }
 
@@ -74,7 +74,7 @@ public sealed class FireControlVisualizerSystem : EntitySystem
     /// <summary>
     /// Overlay that renders the fire direction visualization
     /// </summary>
-    private sealed class FireControlOverlay : Overlay
+    private sealed partial class FireControlOverlay : Overlay
     {
         private readonly FireControlVisualizerSystem _system;
         private readonly IEntityManager _entityManager;

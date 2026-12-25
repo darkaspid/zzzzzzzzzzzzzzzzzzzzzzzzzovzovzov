@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -13,14 +13,14 @@ namespace Content.Shared.Mobs.Systems;
 [Virtual]
 public partial class MobStateSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!; // Shitmed Change
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!; // Shitmed Change
     private ISawmill _sawmill = default!;
 
     private EntityQuery<MobStateComponent> _mobStateQuery;

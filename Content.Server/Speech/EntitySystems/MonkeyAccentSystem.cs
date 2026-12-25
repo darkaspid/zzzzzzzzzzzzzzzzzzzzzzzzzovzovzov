@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Text;
 using Content.Server.Speech.Components;
@@ -7,9 +7,9 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed class MonkeyAccentSystem : EntitySystem
+public sealed partial class MonkeyAccentSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

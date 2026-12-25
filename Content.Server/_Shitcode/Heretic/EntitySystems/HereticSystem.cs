@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Store.Systems;
 using Content.Goobstation.Maths.FixedPoint;
@@ -48,25 +48,25 @@ namespace Content.Server.Heretic.EntitySystems;
 
 public sealed partial class HereticSystem : SharedHereticSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly StoreSystem _store = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly ObjectivesSystem _objectives = default!;
-    [Dependency] private readonly HereticRitualSystem _ritual = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] StoreSystem _store = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] SharedJobSystem _job = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] ObjectivesSystem _objectives = default!;
+    [Dependency] HereticRitualSystem _ritual = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] NpcFactionSystem _npcFaction = default!;
+    [Dependency] HandsSystem _hands = default!;
 
-    [Dependency] private readonly IRobustRandom _rand = default!;
-    [Dependency] private readonly IPlayerManager _playerMan = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IChatManager _chatMan = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IRobustRandom _rand = default!;
+    [Dependency] IPlayerManager _playerMan = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IChatManager _chatMan = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     private float _timer;
     private const float PassivePointCooldown = 20f * 60f;

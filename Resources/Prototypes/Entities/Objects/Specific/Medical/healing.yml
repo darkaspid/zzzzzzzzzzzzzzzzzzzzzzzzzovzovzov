@@ -221,50 +221,20 @@
     count: 1
 
 - type: entity
-  name: blood pack
-  description: Contains a groundbreaking universal blood replacement created by Nanotrasen's advanced medical science.
-  parent: BaseHealingItem
+  parent: BloodBag
   id: Bloodpack
-  suffix: Full
+  name: blood bag
+  suffix: Empty
+  description: An empty reusable bag for drawing and transfusing typed blood.
   components:
-  - type: Item
-    heldPrefix: bloodpack
   - type: Tag
     tags:
     - Bloodpack
-  - type: Sprite
-    state: bloodpack
-  - type: Healing
-    damageContainers:
-      - Biological
-    damage:
-      types:
-        Bloodloss: -2.5 #lowers bloodloss damage, was .5 buffed due to Limb Damage Changes (Goobstation)
-    modifyBloodLevel: -30 #used to restore 5% blood per use, now restores about 10% blood per use on standard Buffed due to Limb Damage Changes (Goobstation)
-    healingBeginSound:
-      path: "/Audio/Items/Medical/brutepack_begin.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-    healingEndSound:
-      path: "/Audio/Items/Medical/brutepack_end.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-  - type: Stack
-    stackType: Bloodpack
-    count: 15 #Was 10, Buffed due to limb damage changes (Goobstation)
-  - type: StackPrice
-    price: 10
 
 - type: entity
   parent: Bloodpack
   id: Bloodpack1
-  suffix: Single
-  components:
-  - type: Stack
-    stackType: Bloodpack
-    count: 1
+  suffix: Empty
 
 # Shitmed Change - yeah this thing is effectively an entirely different tool now.
 - type: entity

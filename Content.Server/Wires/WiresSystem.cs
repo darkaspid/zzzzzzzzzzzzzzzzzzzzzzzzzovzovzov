@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -24,17 +24,17 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Wires;
 
-public sealed class WiresSystem : SharedWiresSystem
+public sealed partial class WiresSystem : SharedWiresSystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ConstructionSystem _construction = default!;
-    [Dependency] private readonly TagSystem _tags = default!; // Shitmed Change
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ConstructionSystem _construction = default!;
+    [Dependency] TagSystem _tags = default!; // Shitmed Change
 
     private static readonly ProtoId<ToolQualityPrototype> CuttingQuality = "Cutting";
     private static readonly ProtoId<ToolQualityPrototype> PulsingQuality = "Pulsing";
@@ -351,7 +351,7 @@ public sealed class WiresSystem : SharedWiresSystem
         }
     }
 
-    private sealed class ActiveWireAction
+    private sealed partial class ActiveWireAction
     {
         /// <summary>
         ///     The wire action's ID. This is so that once the action is finished,
@@ -892,7 +892,7 @@ public sealed class WiresSystem : SharedWiresSystem
     #endregion
 }
 
-public sealed class Wire
+public sealed partial class Wire
 {
     /// <summary>
     /// The entity that registered the wire.
@@ -952,7 +952,7 @@ public delegate void WireActionDelegate(Wire wire);
 
 // callbacks over the event bus,
 // because async is banned
-public sealed class TimedWireEvent : EntityEventArgs
+public sealed partial class TimedWireEvent : EntityEventArgs
 {
     /// <summary>
     ///     The function to be called once
@@ -972,7 +972,7 @@ public sealed class TimedWireEvent : EntityEventArgs
     }
 }
 
-public sealed class WireLayout
+public sealed partial class WireLayout
 {
     // why is this an <int, WireData>?
     // List<T>.Insert panics,
@@ -985,7 +985,7 @@ public sealed class WireLayout
         Specifications = specifications;
     }
 
-    public sealed class WireData
+    public sealed partial class WireData
     {
         public WireLetter Letter { get; }
         public WireColor Color { get; }

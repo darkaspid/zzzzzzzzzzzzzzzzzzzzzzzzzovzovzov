@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.CCVar;
 using Content.Shared.Mind.Components;
@@ -11,8 +11,8 @@ namespace Content.Shared.Movement.Systems;
 
 public abstract partial class SharedMoverController
 {
-    [Dependency] private readonly INetConfigurationManager _netConfig = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] INetConfigurationManager _netConfig = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
 
     private void InitializeCVars()
     {

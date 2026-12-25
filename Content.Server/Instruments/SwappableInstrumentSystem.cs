@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Instruments;
 using Content.Shared.Popups;
@@ -6,10 +6,10 @@ using Content.Shared.Verbs;
 
 namespace Content.Server.Instruments;
 
-public sealed class SwappableInstrumentSystem : EntitySystem
+public sealed partial class SwappableInstrumentSystem : EntitySystem
 {
-    [Dependency] private readonly SharedInstrumentSystem _sharedInstrument = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedInstrumentSystem _sharedInstrument = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

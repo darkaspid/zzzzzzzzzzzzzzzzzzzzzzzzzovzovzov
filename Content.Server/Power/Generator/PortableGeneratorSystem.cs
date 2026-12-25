@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.DoAfter;
 using Content.Server.Popups;
@@ -19,16 +19,16 @@ namespace Content.Server.Power.Generator;
 /// Implements logic for portable generators (the PACMAN). Primarily UI & power switching behavior.
 /// </summary>
 /// <seealso cref="PortableGeneratorComponent"/>
-public sealed class PortableGeneratorSystem : SharedPortableGeneratorSystem
+public sealed partial class PortableGeneratorSystem : SharedPortableGeneratorSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly GeneratorSystem _generator = default!;
-    [Dependency] private readonly PowerSwitchableSystem _switchable = default!;
-    [Dependency] private readonly ActiveGeneratorRevvingSystem _revving = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] GeneratorSystem _generator = default!;
+    [Dependency] PowerSwitchableSystem _switchable = default!;
+    [Dependency] ActiveGeneratorRevvingSystem _revving = default!;
 
     public override void Initialize()
     {

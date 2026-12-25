@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Atmos.Components;
 using Content.Shared.Actions.Events;
@@ -14,12 +14,12 @@ namespace Content.Server.Atmos.EntitySystems;
 /// Adds an action ability that will cause all flammable targets in a radius to ignite, also heals the owner
 /// of the component when used.
 /// </summary>
-public sealed class FirestarterSystem : SharedFirestarterSystem
+public sealed partial class FirestarterSystem : SharedFirestarterSystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] FlammableSystem _flammable = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     private readonly HashSet<Entity<FlammableComponent>> _flammables = new();
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
@@ -21,18 +21,18 @@ namespace Content.Server.StationEvents.Events;
 /// <remarks>
 /// This entire file is rewritten, ignore upstream changes.
 /// </remarks>
-public sealed class VentCrittersRule : StationEventSystem<VentCrittersRuleComponent>
+public sealed partial class VentCrittersRule : StationEventSystem<VentCrittersRuleComponent>
 {
     /*
      * DO NOT COPY PASTE THIS TO MAKE YOUR MOB EVENT.
      * USE THE PROTOTYPE.
      */
 
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] EntityTableSystem _entityTable = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] NavMapSystem _navMap = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     private List<EntityCoordinates> _locations = new();
 

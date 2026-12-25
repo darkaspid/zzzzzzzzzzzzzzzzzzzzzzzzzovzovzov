@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.UserInterface;
 using Content.Server.Advertise.EntitySystems;
@@ -9,10 +9,10 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Arcade.BlockGame;
 
-public sealed class BlockGameArcadeSystem : EntitySystem
+public sealed partial class BlockGameArcadeSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SpeakOnUIClosedSystem _speakOnUIClosed = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] SpeakOnUIClosedSystem _speakOnUIClosed = default!;
 
     public override void Initialize()
     {

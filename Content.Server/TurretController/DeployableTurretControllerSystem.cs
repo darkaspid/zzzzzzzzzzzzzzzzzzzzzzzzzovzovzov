@@ -1,4 +1,4 @@
-using Content.Server.DeviceNetwork.Systems;
+﻿using Content.Server.DeviceNetwork.Systems;
 using Content.Shared.Access;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Components;
@@ -17,9 +17,9 @@ namespace Content.Server.TurretController;
 /// <inheritdoc/>
 public sealed partial class DeployableTurretControllerSystem : SharedDeployableTurretControllerSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
 
     /// Keys for the device network. See <see cref="DeviceNetworkConstants"/> for further examples.
     public const string CmdSetArmamemtState = "set_armament_state";

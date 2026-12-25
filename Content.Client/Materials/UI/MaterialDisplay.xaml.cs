@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.Stylesheets;
 using Content.Shared.Materials;
@@ -17,8 +17,8 @@ namespace Content.Client.Materials.UI;
 [GenerateTypedNameReferences]
 public sealed partial class MaterialDisplay : PanelContainer
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
 
     private readonly MaterialStorageSystem _materialStorage;
 

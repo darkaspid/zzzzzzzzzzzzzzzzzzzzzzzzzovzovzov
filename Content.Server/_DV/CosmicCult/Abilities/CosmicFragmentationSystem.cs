@@ -1,4 +1,4 @@
-using Content.Server._DV.Objectives.Events;
+﻿using Content.Server._DV.Objectives.Events;
 using Content.Server.Actions;
 using Content.Server.Antag;
 using Content.Server.Popups;
@@ -17,17 +17,17 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicFragmentationSystem : EntitySystem
+public sealed partial class CosmicFragmentationSystem : EntitySystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly CosmicCultSystem _cult = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] CosmicCultSystem _cult = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] ActionsSystem _actions = default!;
 
     private ProtoId<RadioChannelPrototype> _cultRadio = "CosmicRadio";
 
@@ -140,4 +140,4 @@ public sealed class CosmicFragmentationSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct MalignFragmentationEvent(Entity<CosmicCultComponent> User, EntityUid Target);
+public partial record struct MalignFragmentationEvent(Entity<CosmicCultComponent> User, EntityUid Target);

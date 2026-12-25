@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Procedurally generated for the Goob Station bubble wand contribution.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "wand"
+    },
+    {
+      "name": "wand-wet",
+      "delays": [
+        [
+          0.15,
+          0.15,
+          0.15,
+          0.15,
+          0.15,
+          0.15,
+          0.15,
+          0.15
+        ]
+      ]
+    },
+    {
+      "name": "bottle"
+    },
+    {
+      "name": "machine-off"
+    },
+    {
+      "name": "machine-on",
+      "delays": [
+        [
+          0.14,
+          0.14,
+          0.14,
+          0.14
+        ]
+      ]
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

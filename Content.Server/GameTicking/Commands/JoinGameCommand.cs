@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Managers;
 using Content.Server.Station.Systems;
@@ -13,13 +13,13 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.GameTicking.Commands
 {
     [AnyCommand]
-    sealed class JoinGameCommand : IConsoleCommand
+    sealed partial class JoinGameCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] ILogManager _logManager = default!;
 
         private readonly ISawmill _sawmill;
 

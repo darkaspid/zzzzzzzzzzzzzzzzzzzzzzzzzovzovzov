@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Atmos.Piping.Binary.Components;
 using Content.Server.DeviceLinking.Systems;
@@ -7,10 +7,10 @@ using Content.Shared.DeviceLinking.Events;
 
 namespace Content.Server.Atmos.Piping.Binary.EntitySystems;
 
-public sealed class SignalControlledValveSystem : EntitySystem
+public sealed partial class SignalControlledValveSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _signal = default!;
-    [Dependency] private readonly GasValveSystem _valve = default!;
+    [Dependency] DeviceLinkSystem _signal = default!;
+    [Dependency] GasValveSystem _valve = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Organ;
@@ -11,11 +11,11 @@ using Robust.Shared.Containers;
 
 namespace Content.Server._Shitmed.Body.Systems
 {
-    public sealed class EyesSystem : EntitySystem
+    public sealed partial class EyesSystem : EntitySystem
     {
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly BlindableSystem _blindableSystem = default!;
-        [Dependency] private readonly BodySystem _bodySystem = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] BlindableSystem _blindableSystem = default!;
+        [Dependency] BodySystem _bodySystem = default!;
 
         public override void Initialize()
         {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Heretic.Components;
 using Content.Server.Weapons.Ranged.Systems;
@@ -35,24 +35,24 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class ProtectiveBladeUsedEvent : EntityEventArgs
+public sealed partial class ProtectiveBladeUsedEvent : EntityEventArgs
 {
     public Entity<ProtectiveBladeComponent>? Used;
 }
 
-public sealed class ProtectiveBladeSystem : EntitySystem
+public sealed partial class ProtectiveBladeSystem : EntitySystem
 {
-    [Dependency] private readonly FollowerSystem _follow = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ReflectSystem _reflect = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
+    [Dependency] FollowerSystem _follow = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ReflectSystem _reflect = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] HereticSystem _heretic = default!;
 
     public static readonly EntProtoId BladePrototype = "HereticProtectiveBlade";
     public static readonly EntProtoId BladeProjecilePrototype = "HereticProtectiveBladeProjectile";

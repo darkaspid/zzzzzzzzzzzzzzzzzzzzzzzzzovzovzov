@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Robust.Client.GameObjects;
@@ -9,11 +9,11 @@ using Robust.Shared.Map;
 
 namespace Content.Client.Decals.Overlays;
 
-public sealed class DecalPlacementOverlay : Overlay
+public sealed partial class DecalPlacementOverlay : Overlay
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
     private SharedMapSystem _mapSystem => _entManager.System<SharedMapSystem>();
     private readonly DecalPlacementSystem _placement;
     private readonly SharedTransformSystem _transform;

@@ -1,4 +1,4 @@
-using Content.Server.Chat.Managers;
+﻿using Content.Server.Chat.Managers;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Mind;
@@ -14,12 +14,12 @@ namespace Content.Server.Chat.Systems;
 /// </summary>
 public sealed partial class ChatNotificationSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IChatManager _chats = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IChatManager _chats = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ILogManager _logManager = default!;
 
     private ISawmill _sawmill = default!;
 

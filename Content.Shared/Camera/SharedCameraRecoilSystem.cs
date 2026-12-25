@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Movement.Components;
@@ -10,7 +10,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Camera;
 
 [UsedImplicitly]
-public abstract class SharedCameraRecoilSystem : EntitySystem
+public abstract partial class SharedCameraRecoilSystem : EntitySystem
 {
     /// <summary>
     ///     Maximum rate of magnitude restore towards 0 kick.
@@ -32,8 +32,8 @@ public abstract class SharedCameraRecoilSystem : EntitySystem
     /// </summary>
     protected const float KickMagnitudeMax = 1f;
 
-    [Dependency] private readonly SharedContentEyeSystem _eye = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedContentEyeSystem _eye = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -103,7 +103,7 @@ public abstract class SharedCameraRecoilSystem : EntitySystem
 
 [Serializable]
 [NetSerializable]
-public sealed class CameraKickEvent : EntityEventArgs
+public sealed partial class CameraKickEvent : EntityEventArgs
 {
     public readonly NetEntity NetEntity;
     public readonly Vector2 Recoil;

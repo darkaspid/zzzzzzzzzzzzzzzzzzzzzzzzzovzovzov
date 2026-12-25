@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Botany.Components;
@@ -11,12 +11,12 @@ using Robust.Server.Audio;
 
 namespace Content.Server.Materials;
 
-public sealed class ProduceMaterialExtractorSystem : EntitySystem
+public sealed partial class ProduceMaterialExtractorSystem : EntitySystem
 {
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly MaterialStorageSystem _materialStorage = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] MaterialStorageSystem _materialStorage = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

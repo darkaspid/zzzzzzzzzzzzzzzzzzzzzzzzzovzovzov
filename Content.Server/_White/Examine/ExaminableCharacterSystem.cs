@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Managers;
 using Content.Shared.IdentityManagement;
@@ -14,13 +14,13 @@ using Robust.Shared.Utility;
 using System.Globalization;
 
 namespace Content.Server._White.Examine;
-public sealed class ExaminableCharacterSystem : EntitySystem
+public sealed partial class ExaminableCharacterSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly IdentitySystem _identitySystem = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly INetConfigurationManager _netConfigManager = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] IdentitySystem _identitySystem = default!;
+    [Dependency] EntityManager _entityManager = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] INetConfigurationManager _netConfigManager = default!;
 
     private List<string> _logLines = new();
 

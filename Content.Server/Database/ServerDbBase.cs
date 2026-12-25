@@ -263,6 +263,16 @@ namespace Content.Server.Database
             }
 
             var barkVoice = profile.BarkVoice ?? SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
+            var ttsVoice = profile.TTSVoice ?? "Taskmaster";
+            var erp = Enum.TryParse<Erp>(profile.Erp, true, out var parsedErp) && Enum.IsDefined(parsedErp)
+                ? parsedErp
+                : Erp.Ask;
+            var virginity = Enum.TryParse<Virginity>(profile.Virginity, true, out var parsedVirginity) && Enum.IsDefined(parsedVirginity)
+                ? parsedVirginity
+                : Virginity.No;
+            var analVirginity = Enum.TryParse<Virginity>(profile.AnalVirginity, true, out var parsedAnalVirginity) && Enum.IsDefined(parsedAnalVirginity)
+                ? parsedAnalVirginity
+                : Virginity.Yes;
 
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
@@ -289,7 +299,8 @@ namespace Content.Server.Database
                 antags.ToHashSet(),
                 traits.ToHashSet(),
                 loadouts,
-                barkVoice // Goob Station - Barks
+                barkVoice, // Goob Station - Barks
+                ttsVoice
             );
         }
 
@@ -343,6 +354,7 @@ namespace Content.Server.Database
             );
 
             profile.BarkVoice = humanoid.BarkVoice; // Goob Station - Barks
+            profile.TTSVoice = humanoid.TTSVoice;
 
             profile.Loadouts.Clear();
 

@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Religion;
+﻿using Content.Goobstation.Common.Religion;
 using Content.Goobstation.Shared.Bible;
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
@@ -11,11 +11,11 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicPurifiableSystem : EntitySystem
+public sealed partial class CosmicPurifiableSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] PopupSystem _popup = default!;
 
     public override void Initialize()
     {

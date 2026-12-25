@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Systems;
@@ -26,18 +26,18 @@ using Content.Shared.Projectiles;
 namespace Content.Shared.Slippery;
 
 [UsedImplicitly]
-public sealed class SlipperySystem : EntitySystem
+public sealed partial class SlipperySystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!; // Goobstation
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SpeedModifierContactsSystem _speedModifier = default!;
+    [Dependency] INetManager _net = default!; // Goobstation
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] MovementModStatusSystem _movementMod = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] StatusEffectNew.StatusEffectsSystem _status = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SpeedModifierContactsSystem _speedModifier = default!;
 
     private EntityQuery<KnockedDownComponent> _knockedDownQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -182,7 +182,7 @@ public sealed class SlipperySystem : EntitySystem
 /// <summary>
 ///     Raised on an entity to determine if it can slip or not.
 /// </summary>
-public sealed class SlipAttemptEvent : EntityEventArgs, IInventoryRelayEvent
+public sealed partial class SlipAttemptEvent : EntityEventArgs, IInventoryRelayEvent
 {
     public bool NoSlip;
 
@@ -203,7 +203,7 @@ public sealed class SlipAttemptEvent : EntityEventArgs, IInventoryRelayEvent
 /// </summary>
 /// <param name="Cancelled">If the slip should be cancelled</param>
 [ByRefEvent]
-public record struct SlipCausingAttemptEvent (bool Cancelled);
+public partial record struct SlipCausingAttemptEvent (bool Cancelled);
 
 /// Raised on an entity that CAUSED some other entity to slip (e.g., the banana peel).
 /// <param name="Slipped">The entity being slipped</param>

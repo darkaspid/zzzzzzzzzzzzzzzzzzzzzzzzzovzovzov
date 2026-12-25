@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -9,10 +9,10 @@ using Robust.Shared.Map.Components;
 namespace Content.Server.Construction.Commands;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class TileReplaceCommand : IConsoleCommand
+public sealed partial class TileReplaceCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] ITileDefinitionManager _tileDef = default!;
 
     // ReSharper disable once StringLiteralTypo
     public string Command => "tilereplace";

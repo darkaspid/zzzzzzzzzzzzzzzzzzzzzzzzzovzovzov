@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Robust.Shared.GameObjects;
@@ -7,13 +7,13 @@ using Robust.Shared.Random;
 
 namespace Content.Shared.BarSign;
 
-public sealed class BarSignSystem : EntitySystem
+public sealed partial class BarSignSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
 
     public override void Initialize()

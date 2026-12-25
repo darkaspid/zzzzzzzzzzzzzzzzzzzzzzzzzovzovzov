@@ -1,14 +1,14 @@
-using Content.Shared.DeviceLinking.Components;
+﻿using Content.Shared.DeviceLinking.Components;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.DeviceLinking.Systems;
 using Robust.Shared.Random;
 
 namespace Content.Server.DeviceLinking.Systems;
 
-public sealed class RandomGateSystem : SharedRandomGateSystem
+public sealed partial class RandomGateSystem : SharedRandomGateSystem
 {
-    [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] DeviceLinkSystem _deviceLink = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

@@ -52,7 +52,7 @@ public sealed class VoiceList : BoxContainer
         row.OnPressed += _ =>
         {
             OnItemSelected?.Invoke(new SegmentSelectedEventArgs(id));
-            SelectId(SelectedId);
+            SelectId(id);
         };
 
         _items.Add((id, row));

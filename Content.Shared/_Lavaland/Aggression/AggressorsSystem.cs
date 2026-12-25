@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared._Lavaland.Audio;
@@ -12,12 +12,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Lavaland.Aggression;
 
-public sealed class AggressorsSystem : EntitySystem
+public sealed partial class AggressorsSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedBossMusicSystem _bossMusic = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedBossMusicSystem _bossMusic = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
 

@@ -1,4 +1,4 @@
-using Content.Shared.Chemistry.Components;
+﻿using Content.Shared.Chemistry.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -13,11 +13,11 @@ namespace Content.Shared.Chemistry.Reaction;
 
 public sealed partial class ReactionMixerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

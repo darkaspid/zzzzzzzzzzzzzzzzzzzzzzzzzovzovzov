@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Disposal.Tube;
@@ -15,18 +15,18 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Server.Disposal.Unit
 {
-    public sealed class DisposableSystem : EntitySystem
+    public sealed partial class DisposableSystem : EntitySystem
     {
-        [Dependency] private readonly ThrowingSystem _throwing = default!;
-        [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageable = default!;
-        [Dependency] private readonly DisposalUnitSystem _disposalUnitSystem = default!;
-        [Dependency] private readonly DisposalTubeSystem _disposalTubeSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-        [Dependency] private readonly SharedMapSystem _maps = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
-        [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
+        [Dependency] ThrowingSystem _throwing = default!;
+        [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+        [Dependency] DamageableSystem _damageable = default!;
+        [Dependency] DisposalUnitSystem _disposalUnitSystem = default!;
+        [Dependency] DisposalTubeSystem _disposalTubeSystem = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] SharedContainerSystem _containerSystem = default!;
+        [Dependency] SharedMapSystem _maps = default!;
+        [Dependency] SharedPhysicsSystem _physicsSystem = default!;
+        [Dependency] SharedTransformSystem _xformSystem = default!;
 
         private EntityQuery<DisposalTubeComponent> _disposalTubeQuery;
         private EntityQuery<DisposalUnitComponent> _disposalUnitQuery;

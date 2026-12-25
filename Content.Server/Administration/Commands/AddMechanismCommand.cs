@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Body.Systems;
 using Content.Shared.Administration;
@@ -7,9 +7,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class AddMechanismCommand : IConsoleCommand
+    public sealed partial class AddMechanismCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
 
         public string Command => "addmechanism";
         public string Description => "Adds a given entity to a containing body.";

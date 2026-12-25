@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Stunnable;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -15,7 +15,7 @@ namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
 
 public abstract partial class SharedHereticAbilitySystem
 {
-    [Dependency] private readonly SharedStaminaSystem _stam = default!;
+    [Dependency] SharedStaminaSystem _stam = default!;
 
     protected virtual void SubscribeBlade()
     {

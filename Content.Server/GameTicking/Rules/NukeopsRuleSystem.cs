@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.Communications;
@@ -36,19 +36,19 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleComponent>
+public sealed partial class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleComponent>
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly EmergencyShuttleSystem _emergency = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly RoundEndSystem _roundEndSystem = default!;
-    [Dependency] private readonly StoreSystem _store = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] EmergencyShuttleSystem _emergency = default!;
+    [Dependency] NpcFactionSystem _npcFaction = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] RoundEndSystem _roundEndSystem = default!;
+    [Dependency] StoreSystem _store = default!;
+    [Dependency] TagSystem _tag = default!;
     // goob edit
-    [Dependency] private readonly StationSystem _stationSystem = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] StationSystem _stationSystem = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
     // goob edit end
 
     private static readonly ProtoId<CurrencyPrototype> TelecrystalCurrencyPrototype = "Telecrystal";

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
@@ -11,10 +11,10 @@ using Content.Shared.Temperature.Components;
 
 namespace Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 
-public sealed class VoidCurseSystem : SharedVoidCurseSystem
+public sealed partial class VoidCurseSystem : SharedVoidCurseSystem
 {
-    [Dependency] private readonly TemperatureSystem _temp = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
+    [Dependency] TemperatureSystem _temp = default!;
+    [Dependency] StatusEffectsSystem _statusEffect = default!;
 
     public override void Update(float frameTime)
     {

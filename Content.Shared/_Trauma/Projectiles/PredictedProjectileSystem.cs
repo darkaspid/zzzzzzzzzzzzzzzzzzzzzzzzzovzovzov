@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Projectiles;
+﻿using Content.Goobstation.Common.Projectiles;
 using Content.Shared._ES.Camera;
 using Content.Goobstation.Common.Weapons.Penetration;
 using Content.Goobstation.Maths.FixedPoint;
@@ -27,18 +27,18 @@ namespace Content.Shared._Trauma.Projectiles;
 /// Handles predicting projectile hits.
 /// This was previously only done serverside.
 /// </summary>
-public sealed class PredictedProjectileSystem : EntitySystem
+public sealed partial class PredictedProjectileSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedProjectileSystem _projectile = default!;
-    [Dependency] private readonly ESScreenshakeSystem _shake = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] SharedDestructibleSystem _destructible = default!;
+    [Dependency] SharedGunSystem _gun = default!;
+    [Dependency] SharedProjectileSystem _projectile = default!;
+    [Dependency] ESScreenshakeSystem _shake = default!;
 
     private static readonly ESScreenshakeParameters HitShake = new(0.45f, 1.1f, 0.04f);
 

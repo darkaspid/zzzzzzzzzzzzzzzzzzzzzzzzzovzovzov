@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Speech;
 using Robust.Shared.Audio;
@@ -19,13 +19,13 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server.Speech
 {
-    public sealed class SpeechSoundSystem : EntitySystem
+    public sealed partial class SpeechSoundSystem : EntitySystem
     {
-        [Dependency] private readonly IConfigurationManager _cfg = default!; // Goob
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
+        [Dependency] IConfigurationManager _cfg = default!; // Goob
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IPrototypeManager _protoManager = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
 
         private bool _barksEnabled; // Goob
 

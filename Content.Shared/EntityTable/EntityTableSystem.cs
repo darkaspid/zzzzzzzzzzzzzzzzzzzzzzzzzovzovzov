@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.EntityTable.EntitySelectors;
@@ -8,10 +8,10 @@ using Robust.Shared.Random;
 
 namespace Content.Shared.EntityTable;
 
-public sealed class EntityTableSystem : EntitySystem
+public sealed partial class EntityTableSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public IEnumerable<EntProtoId> GetSpawns(EntityTablePrototype entTableProto, System.Random? rand = null, EntityTableContext? ctx = null)
     {
@@ -33,7 +33,7 @@ public sealed class EntityTableSystem : EntitySystem
 /// <summary>
 /// Context used by selectors and conditions to evaluate in generic gamestate information.
 /// </summary>
-public sealed class EntityTableContext
+public sealed partial class EntityTableContext
 {
     private readonly Dictionary<string, object> _data = new();
 

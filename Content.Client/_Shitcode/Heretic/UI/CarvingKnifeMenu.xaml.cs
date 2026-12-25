@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
@@ -11,10 +11,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic.UI;
 
-public sealed class CarvingKnifeMenu : RadialMenu
+public sealed partial class CarvingKnifeMenu : RadialMenu
 {
-    [Dependency] private readonly EntityManager _ent = default!;
-    [Dependency] private readonly IPrototypeManager _prot = default!;
+    [Dependency] EntityManager _ent = default!;
+    [Dependency] IPrototypeManager _prot = default!;
 
     private SpriteSystem _sprites;
 
@@ -86,7 +86,7 @@ public sealed class CarvingKnifeMenu : RadialMenu
     }
 }
 
-public sealed class CarvingKnifeMenuButton : RadialMenuButtonWithSector
+public sealed partial class CarvingKnifeMenuButton : RadialMenuButtonWithSector
 {
     public ProtoId<RuneCarvingPrototype> ProtoId { get; set; }
 }

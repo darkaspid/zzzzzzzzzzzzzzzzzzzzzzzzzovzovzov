@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -10,11 +10,11 @@ using Robust.Shared.Console;
 namespace Content.Server.Objectives.Commands
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class RemoveObjectiveCommand : LocalizedEntityCommands
+    public sealed partial class RemoveObjectiveCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IPlayerManager _players = default!;
-        [Dependency] private readonly SharedMindSystem _mind = default!;
-        [Dependency] private readonly SharedObjectivesSystem _objectives = default!;
+        [Dependency] IPlayerManager _players = default!;
+        [Dependency] SharedMindSystem _mind = default!;
+        [Dependency] SharedObjectivesSystem _objectives = default!;
 
         public override string Command => "rmobjective";
         public override void Execute(IConsoleShell shell, string argStr, string[] args)

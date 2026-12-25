@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server._DV.CosmicCult.Components;
@@ -31,24 +31,24 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.CosmicCult;
 
-public sealed class MonumentSystem : SharedMonumentSystem
+public sealed partial class MonumentSystem : SharedMonumentSystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly CosmicCorruptingSystem _corrupting = default!;
-    [Dependency] private readonly CosmicCultRuleSystem _cosmicRule = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly ServerGlobalSoundSystem _sound = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] CosmicCorruptingSystem _corrupting = default!;
+    [Dependency] CosmicCultRuleSystem _cosmicRule = default!;
+    [Dependency] DamageableSystem _damage = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] ServerGlobalSoundSystem _sound = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
 
     private static readonly EntProtoId CosmicGod = "MobCosmicGodSpawn";
     private static readonly EntProtoId MonumentCollider = "MonumentCollider";

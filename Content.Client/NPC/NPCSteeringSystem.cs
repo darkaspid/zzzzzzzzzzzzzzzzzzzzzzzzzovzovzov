@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Physics.Controllers;
@@ -11,9 +11,9 @@ using Robust.Shared.Enums;
 
 namespace Content.Client.NPC;
 
-public sealed class NPCSteeringSystem : SharedNPCSteeringSystem
+public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
 {
-    [Dependency] private readonly IOverlayManager _overlay = default!;
+    [Dependency] IOverlayManager _overlay = default!;
 
     public bool DebugEnabled
     {
@@ -79,7 +79,7 @@ public sealed class NPCSteeringSystem : SharedNPCSteeringSystem
     }
 }
 
-public sealed class NPCSteeringOverlay : Overlay
+public sealed partial class NPCSteeringOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 

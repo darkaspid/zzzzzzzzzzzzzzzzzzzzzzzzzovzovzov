@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
@@ -11,11 +11,11 @@ using Robust.Shared.Utility;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Server)]
-public sealed class PersistenceSave : LocalizedEntityCommands
+public sealed partial class PersistenceSave : LocalizedEntityCommands
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] MapLoaderSystem _mapLoader = default!;
 
     public override string Command => "persistencesave";
     public override string Description => "Saves server data to a persistence file to be loaded later.";

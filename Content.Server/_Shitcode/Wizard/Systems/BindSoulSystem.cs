@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Clothing.Systems;
 using Content.Server.Destructible;
@@ -18,12 +18,12 @@ using Robust.Shared.GameObjects.Components.Localization;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class BindSoulSystem : SharedBindSoulSystem
+public sealed partial class BindSoulSystem : SharedBindSoulSystem
 {
-    [Dependency] private readonly SpecialRespawnSystem _respawn = default!;
-    [Dependency] private readonly WizardRuleSystem _wizard = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
-    [Dependency] private readonly OutfitSystem _outfit = default!;
+    [Dependency] SpecialRespawnSystem _respawn = default!;
+    [Dependency] WizardRuleSystem _wizard = default!;
+    [Dependency] IdentitySystem _identity = default!;
+    [Dependency] OutfitSystem _outfit = default!;
 
     public override void Resurrect(EntityUid mind,
         EntityUid phylactery,

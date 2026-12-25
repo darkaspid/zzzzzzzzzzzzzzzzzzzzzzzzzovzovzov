@@ -1,4 +1,4 @@
-using Content.Shared.Administration.Managers;
+﻿using Content.Shared.Administration.Managers;
 using Content.Shared.Animals.Components;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
@@ -7,11 +7,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Animals.Systems;
 
-public abstract class SharedParrotMemorySystem : EntitySystem
+public abstract partial class SharedParrotMemorySystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ISharedAdminManager _admin = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ISharedAdminManager _admin = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

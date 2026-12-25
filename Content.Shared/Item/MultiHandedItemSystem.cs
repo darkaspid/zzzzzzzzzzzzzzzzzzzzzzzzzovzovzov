@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Hands;
@@ -11,13 +11,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Item;
 
-public sealed class MultiHandedItemSystem : EntitySystem
+public sealed partial class MultiHandedItemSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!; // Goobstation
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedVirtualItemSystem _virtualItem = default!;
+    [Dependency] SharedContainerSystem _container = default!; // Goobstation
 
     /// <inheritdoc/>
     public override void Initialize()

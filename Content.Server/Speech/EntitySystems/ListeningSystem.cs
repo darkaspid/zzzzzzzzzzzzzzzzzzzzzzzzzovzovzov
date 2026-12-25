@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
@@ -10,10 +10,10 @@ namespace Content.Server.Speech.EntitySystems;
 /// <summary>
 ///     This system redirects local chat messages to listening entities (e.g., radio microphones).
 /// </summary>
-public sealed class ListeningSystem : EntitySystem
+public sealed partial class ListeningSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedTransformSystem _xforms = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] SharedTransformSystem _xforms = default!;
 
     public override void Initialize()
     {

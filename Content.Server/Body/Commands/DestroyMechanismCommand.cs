@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Server.Body.Systems;
@@ -9,10 +9,10 @@ using Robust.Shared.Console;
 namespace Content.Server.Body.Commands
 {
     [AdminCommand(AdminFlags.Fun)]
-    internal sealed class DestroyMechanismCommand : LocalizedEntityCommands
+    internal sealed partial class DestroyMechanismCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IComponentFactory _compFactory = default!;
-        [Dependency] private readonly BodySystem _bodySystem = default!;
+        [Dependency] IComponentFactory _compFactory = default!;
+        [Dependency] BodySystem _bodySystem = default!;
 
         public override string Command => "destroymechanism";
 

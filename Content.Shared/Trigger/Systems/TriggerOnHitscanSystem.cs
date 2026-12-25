@@ -18,11 +18,11 @@ public sealed class TriggerOnHitscanSystem : TriggerOnXSystem
         if (args.Data.HitEntity == null)
             return;
 
-        Trigger.Trigger(ent.Owner, args.Data.HitEntity, ent.Comp.KeyOut);
+        _trigger.Trigger(ent.Owner, args.Data.HitEntity, ent.Comp.KeyOut);
     }
 
     private void OnFired(Entity<TriggerOnHitscanFiredComponent> ent, ref HitscanRaycastFiredEvent args)
     {
-        Trigger.Trigger(ent.Owner, args.Data.Shooter, ent.Comp.KeyOut);
+        _trigger.Trigger(ent.Owner, args.Data.Shooter, ent.Comp.KeyOut);
     }
 }

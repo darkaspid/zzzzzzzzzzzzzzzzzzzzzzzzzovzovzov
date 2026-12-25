@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.DoAfter;
 using Content.Client.UserInterface.Controls;
@@ -11,8 +11,8 @@ namespace Content.Client.Power.Generator;
 [GenerateTypedNameReferences]
 public sealed partial class GeneratorWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] ILocalizationManager _loc = default!;
 
     private EntityUid _entity;
 

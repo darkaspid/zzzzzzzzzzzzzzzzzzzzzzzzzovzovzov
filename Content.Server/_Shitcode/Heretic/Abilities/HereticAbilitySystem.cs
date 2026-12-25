@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Bed.Sleep;
 using System.Linq;
@@ -68,46 +68,46 @@ namespace Content.Server.Heretic.Abilities;
 public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 {
     // keeping track of all systems in a single file
-    [Dependency] private readonly StoreSystem _store = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly PolymorphSystem _poly = default!;
-    [Dependency] private readonly MobStateSystem _mobstate = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly DamageableSystem _dmg = default!;
-    [Dependency] private readonly SharedStaminaSystem _stam = default!;
-    [Dependency] private readonly SharedAudioSystem _aud = default!;
-    [Dependency] private readonly FlashSystem _flash = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly PhysicsSystem _phys = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly ThrowingSystem _throw = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly ProtectiveBladeSystem _pblade = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
-    [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly RespiratorSystem _respirator = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly MansusGraspSystem _mansusGrasp = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvs = default!;
-    [Dependency] private readonly CloningSystem _cloning = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _modifier = default!;
+    [Dependency] StoreSystem _store = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] PolymorphSystem _poly = default!;
+    [Dependency] MobStateSystem _mobstate = default!;
+    [Dependency] FlammableSystem _flammable = default!;
+    [Dependency] DamageableSystem _dmg = default!;
+    [Dependency] SharedStaminaSystem _stam = default!;
+    [Dependency] SharedAudioSystem _aud = default!;
+    [Dependency] FlashSystem _flash = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] PhysicsSystem _phys = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] ThrowingSystem _throw = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] IComponentFactory _compFactory = default!;
+    [Dependency] ProtectiveBladeSystem _pblade = default!;
+    [Dependency] StatusEffectsSystem _statusEffect = default!;
+    [Dependency] Content.Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
+    [Dependency] BloodstreamSystem _blood = default!;
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] TemperatureSystem _temperature = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] RespiratorSystem _respirator = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] MansusGraspSystem _mansusGrasp = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] NpcFactionSystem _npcFaction = default!;
+    [Dependency] PvsOverrideSystem _pvs = default!;
+    [Dependency] CloningSystem _cloning = default!;
+    [Dependency] MovementSpeedModifierSystem _modifier = default!;
 
     private static readonly ProtoId<HereticRitualPrototype> BladeBladeRitual = "BladeBlade";
 

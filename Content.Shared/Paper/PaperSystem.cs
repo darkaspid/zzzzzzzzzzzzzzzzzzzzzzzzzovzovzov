@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Administration.Logs;
@@ -24,15 +24,15 @@ namespace Content.Shared.Paper;
 
 public sealed partial class PaperSystem : EntitySystem // Goob
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IdentitySystem _identitySystem = default!; // Starlight-edit
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] TagSystem _tagSystem = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] MetaDataSystem _metaSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IdentitySystem _identitySystem = default!; // Starlight-edit
 
     private static readonly ProtoId<TagPrototype> WriteIgnoreStampsTag = "WriteIgnoreStamps";
     private static readonly ProtoId<TagPrototype> WriteTag = "Write";
@@ -419,11 +419,11 @@ public sealed partial class PaperSystem : EntitySystem // Goob
 /// Event fired when using a pen on paper, opening the UI.
 /// </summary>
 [ByRefEvent]
-public record struct PaperWriteEvent(EntityUid User, EntityUid Paper);
+public partial record struct PaperWriteEvent(EntityUid User, EntityUid Paper);
 
 /// <summary>
 /// Cancellable event for attempting to write on a piece of paper.
 /// </summary>
 /// <param name="paper">The paper that the writing will take place on.</param>
 [ByRefEvent]
-public record struct PaperWriteAttemptEvent(EntityUid Paper, string? FailReason = null, bool Cancelled = false);
+public partial record struct PaperWriteAttemptEvent(EntityUid Paper, string? FailReason = null, bool Cancelled = false);

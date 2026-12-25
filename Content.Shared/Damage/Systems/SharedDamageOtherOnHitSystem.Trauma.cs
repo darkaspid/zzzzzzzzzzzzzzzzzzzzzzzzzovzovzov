@@ -1,4 +1,4 @@
-using Content.Shared._ES.Camera;
+﻿using Content.Shared._ES.Camera;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.Coordinates;
@@ -20,12 +20,12 @@ namespace Content.Shared.Damage.Systems;
 /// </summary>
 public abstract partial class SharedDamageOtherOnHitSystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly ESScreenshakeSystem _shake = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedGunSystem _gun = default!;
+    [Dependency] SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] ESScreenshakeSystem _shake = default!;
 
     private static readonly ESScreenshakeParameters HitShake = new(0.35f, 1.4f, 0.014f);
 

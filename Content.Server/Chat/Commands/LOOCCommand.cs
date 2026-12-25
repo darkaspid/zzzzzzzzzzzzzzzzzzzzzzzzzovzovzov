@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Shared.Administration;
@@ -10,9 +10,9 @@ using Robust.Shared.Enums;
 namespace Content.Server.Chat.Commands
 {
     [AnyCommand]
-    internal sealed class LOOCCommand : IConsoleCommand
+    internal sealed partial class LOOCCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _e = default!;
+        [Dependency] IEntityManager _e = default!;
 
         public string Command => "looc";
         public string Description => "Send Local Out Of Character chat messages.";

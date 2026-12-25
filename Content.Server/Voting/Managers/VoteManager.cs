@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections;
 using System.Collections.Immutable;
@@ -31,18 +31,18 @@ namespace Content.Server.Voting.Managers
 {
     public sealed partial class VoteManager : IVoteManager
     {
-        [Dependency] private readonly IServerNetManager _netManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly IAdminManager _adminMgr = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IGameMapManager _gameMapManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly ISharedPlaytimeManager _playtimeManager = default!;
+        [Dependency] IServerNetManager _netManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IChatManager _chatManager = default!;
+        [Dependency] IAdminManager _adminMgr = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IGameMapManager _gameMapManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] ISharedPlaytimeManager _playtimeManager = default!;
 
         private int _nextVoteId = 1;
 
@@ -502,7 +502,7 @@ namespace Content.Server.Voting.Managers
 
         #region Vote Data
 
-        private sealed class VoteReg
+        private sealed partial class VoteReg
         {
             public readonly int Id;
             public readonly Dictionary<ICommonSession, int> CastVotes = new();
@@ -540,7 +540,7 @@ namespace Content.Server.Voting.Managers
             }
         }
 
-        private struct VoteEntry
+        private partial struct VoteEntry
         {
             public object Data;
             public string Text;
@@ -567,7 +567,7 @@ namespace Content.Server.Voting.Managers
 
         #region IVoteHandle API surface
 
-        private sealed class VoteHandle : IVoteHandle
+        private sealed partial class VoteHandle : IVoteHandle
         {
             private readonly VoteManager _mgr;
             private readonly VoteReg _reg;
@@ -616,7 +616,7 @@ namespace Content.Server.Voting.Managers
                 _mgr.CancelVote(_reg);
             }
 
-            private sealed class VoteDict : IReadOnlyDictionary<object, int>
+            private sealed partial class VoteDict : IReadOnlyDictionary<object, int>
             {
                 private readonly VoteReg _reg;
 

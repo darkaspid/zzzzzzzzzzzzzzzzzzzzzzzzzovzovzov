@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Access.Systems;
@@ -10,11 +10,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Medical.SuitSensors;
 
-public sealed class SuitSensorSystem : SharedSuitSensorSystem
+public sealed partial class SuitSensorSystem : SharedSuitSensorSystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-    [Dependency] private readonly SingletonDeviceNetServerSystem _singletonServerSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] SingletonDeviceNetServerSystem _singletonServerSystem = default!;
 
     public override void Update(float frameTime)
     {

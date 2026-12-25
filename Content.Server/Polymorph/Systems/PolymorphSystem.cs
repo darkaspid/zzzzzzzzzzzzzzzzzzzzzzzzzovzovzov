@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Actions;
 using Content.Server.Humanoid;
@@ -52,32 +52,32 @@ namespace Content.Server.Polymorph.Systems;
 
 public sealed partial class PolymorphSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!; // Goobstation
-    [Dependency] private readonly ISerializationManager _serialization = default!; // Goobstation
-    [Dependency] private readonly IComponentFactory _compFact = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly ServerInventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly TagSystem _tag = default!; // goob edit
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!; // Goobstation
+    [Dependency] IRobustRandom _random = default!; // Goobstation
+    [Dependency] ISerializationManager _serialization = default!; // Goobstation
+    [Dependency] IComponentFactory _compFact = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] SharedBuckleSystem _buckle = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] MobThresholdSystem _mobThreshold = default!;
+    [Dependency] ServerInventorySystem _inventory = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] SharedMindSystem _mindSystem = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] TagSystem _tag = default!; // goob edit
+    [Dependency] SharedPhysicsSystem _physics = default!; // Goobstation
 
     // Shitmed Deps
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly WoundSystem _wound = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] WoundSystem _wound = default!;
 
     private const string RevertPolymorphId = "ActionRevertPolymorph";
 

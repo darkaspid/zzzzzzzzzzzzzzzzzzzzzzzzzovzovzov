@@ -19,20 +19,20 @@ using System.Linq;
 
 namespace Content.Shared.Clothing.EntitySystems;
 
-public abstract class SharedChameleonClothingSystem : EntitySystem
+public abstract partial class SharedChameleonClothingSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ClothingSystem _clothingSystem = default!;
-    [Dependency] private readonly ContrabandSystem _contraband = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedItemSystem _itemSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] protected readonly SharedUserInterfaceSystem UI = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ClothingSystem _clothingSystem = default!;
+    [Dependency] ContrabandSystem _contraband = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedItemSystem _itemSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] LockSystem _lock = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] protected SharedUserInterfaceSystem UI = default!;
+    [Dependency] INetManager _net = default!;
 
     private static readonly SlotFlags[] IgnoredSlots =
     {

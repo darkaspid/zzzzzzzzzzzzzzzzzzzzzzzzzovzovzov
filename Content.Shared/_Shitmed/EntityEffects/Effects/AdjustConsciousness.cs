@@ -1,4 +1,4 @@
-
+﻿
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
@@ -31,9 +31,9 @@ public sealed partial class AdjustConsciousness : EntityEffectBase<AdjustConscio
         => Loc.GetString("reagent-effect-guidebook-adjust-consciousness");
 }
 
-public sealed class AdjustConsciousnessEffectSystem : EntityEffectSystem<BodyComponent, AdjustConsciousness>
+public sealed partial class AdjustConsciousnessEffectSystem : EntityEffectSystem<BodyComponent, AdjustConsciousness>
 {
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
 
     protected override void Effect(Entity<BodyComponent> ent, ref EntityEffectEvent<AdjustConsciousness> args)
     {

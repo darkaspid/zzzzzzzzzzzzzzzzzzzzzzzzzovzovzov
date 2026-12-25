@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Server.Movement.Systems;
@@ -15,11 +15,11 @@ using Content.Shared.Chat; // Einstein Engines - Languages
 
 namespace Content.Server.Weapons.Melee;
 
-public sealed class MeleeWeaponSystem : SharedMeleeWeaponSystem
+public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly LagCompensationSystem _lag = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] LagCompensationSystem _lag = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
 
     public override void Initialize()
     {

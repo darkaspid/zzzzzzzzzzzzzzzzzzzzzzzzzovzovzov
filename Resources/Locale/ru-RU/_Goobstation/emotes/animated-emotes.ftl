@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+chat-emote-name-backflip = Заднее сальто
+chat-emote-msg-backflip = делает заднее сальто!
+chat-emote-name-breakdance = Брейк-данс
+chat-emote-msg-breakdance = танцует брейк-данс!
+chat-emote-name-headspin = Вертушка на голове
+chat-emote-msg-headspin = крутится на голове!
+chat-emote-name-pirouette = Пируэт
+chat-emote-msg-pirouette = делает изящный пируэт!
+chat-emote-name-moonwalk = Мунвок
+chat-emote-msg-moonwalk = танцует мунвок!
+chat-emote-name-dab = Дэб
+chat-emote-msg-dab = делает дэб!
+chat-emote-name-floss = Флосс
+chat-emote-msg-floss = танцует флосс!
+chat-emote-name-robot-dance = Танец робота
+chat-emote-msg-robot-dance = танцует робота!
+chat-emote-name-wiggle = Извиваться
+chat-emote-msg-wiggle = извивается!
+chat-emote-name-boogie = Танцевать
+chat-emote-msg-boogie = отплясывает!
+chat-emote-name-bow = Поклониться
+chat-emote-msg-bow = кланяется.
+chat-emote-name-cheer = Радоваться
+chat-emote-msg-cheer = подпрыгивает от радости!
+chat-emote-name-shiver = Дрожать
+chat-emote-msg-shiver = сильно дрожит!
+chat-emote-name-cartwheel = Колесо
+chat-emote-msg-cartwheel = крутит колесо!
+chat-emote-name-tantrum = Топать ногами
+chat-emote-msg-tantrum = яростно топает ногами!
+chat-emote-name-sway = Покачиваться
+chat-emote-msg-sway = покачивается из стороны в сторону.

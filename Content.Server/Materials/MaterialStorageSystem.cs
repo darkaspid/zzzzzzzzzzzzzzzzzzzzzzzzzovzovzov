@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -22,15 +22,15 @@ namespace Content.Server.Materials;
 /// <summary>
 /// This handles <see cref="SharedMaterialStorageSystem"/>
 /// </summary>
-public sealed class MaterialStorageSystem : SharedMaterialStorageSystem
+public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly StackSystem _stackSystem = default!;
-    [Dependency] private readonly TagSystem _tag = default!; // Goobstation Change
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] StackSystem _stackSystem = default!;
+    [Dependency] TagSystem _tag = default!; // Goobstation Change
 
     private static readonly ProtoId<TagPrototype> OreTag = "Ore"; // Goobstation Change
     public override void Initialize()

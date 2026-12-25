@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.SubFloor;
@@ -6,10 +6,10 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.SubFloor;
 
-public sealed class TrayScanRevealSystem : EntitySystem
+public sealed partial class TrayScanRevealSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedMapSystem _map = default!;
 
     public bool IsUnderRevealingEntity(EntityUid uid)
     {

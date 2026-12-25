@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using System.Text;
@@ -12,15 +12,15 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.Parallax;
 
-public sealed class BiomeDebugOverlay : Overlay
+public sealed partial class BiomeDebugOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IResourceCache _cache = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] IResourceCache _cache = default!;
+    [Dependency] ITileDefinitionManager _tileDefManager = default!;
 
     private BiomeSystem _biomes;
     private SharedMapSystem _maps;

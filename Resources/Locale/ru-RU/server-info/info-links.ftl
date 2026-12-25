@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2022 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
+# SPDX-FileCopyrightText: 2024 c4llv07e <igor@c4llv07e.xyz>
+# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+### Тексты кнопок-ссылок в описании сервера в лаунчере.
+
+info-link-discord = Discord
+info-link-forum = Форум
+info-link-github = GitHub
+info-link-website = Сайт
+info-link-wiki = Вики
+info-link-telegram = Telegram

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage.Components;
 using Robust.Shared.Containers;
@@ -6,11 +6,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class DamageOnHoldingSystem : EntitySystem
+public sealed partial class DamageOnHoldingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

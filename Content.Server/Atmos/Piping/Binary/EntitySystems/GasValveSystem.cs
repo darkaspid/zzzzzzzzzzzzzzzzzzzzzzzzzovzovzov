@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.Nodes;
@@ -13,10 +13,10 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Atmos.Piping.Binary.EntitySystems;
 
-public sealed class GasValveSystem : SharedGasValveSystem
+public sealed partial class GasValveSystem : SharedGasValveSystem
 {
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSoundSystem = default!;
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
+    [Dependency] SharedAmbientSoundSystem _ambientSoundSystem = default!;
+    [Dependency] NodeContainerSystem _nodeContainer = default!;
 
     public override void Set(EntityUid uid, GasValveComponent component, bool value)
     {

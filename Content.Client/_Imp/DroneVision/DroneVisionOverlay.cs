@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Client.Stealth;
 using Content.Shared.Body.Components;
@@ -12,14 +12,15 @@ using Robust.Shared.Map;
 
 namespace Content.Client._Imp.DroneVision;
 
-public sealed class DroneVisionOverlay : Overlay
+public sealed partial class DroneVisionOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entity = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IEntityManager _entity = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     private readonly TransformSystem _transform;
     private readonly StealthSystem _stealth;
     private readonly ContainerSystem _container;
+    private readonly SpriteSystem _sprite;
 
     public override bool RequestScreenTexture => true;
 
@@ -36,6 +37,7 @@ public sealed class DroneVisionOverlay : Overlay
         _container = _entity.System<ContainerSystem>();
         _transform = _entity.System<TransformSystem>();
         _stealth = _entity.System<StealthSystem>();
+        _sprite = _entity.System<SpriteSystem>();
 
         ZIndex = -1;
     }
@@ -110,9 +112,9 @@ public sealed class DroneVisionOverlay : Overlay
         var (position, rotation) = _transform.GetWorldPositionRotation(xform);
 
         var originalColor = sprite.Color;
-        sprite.Color = color.WithAlpha(alpha);
-        sprite.Render(handle, eyeRot, rotation, position: position);
-        sprite.Color = originalColor;
+        _sprite.SetColor(uid, color.WithAlpha(alpha));
+        _sprite.RenderSprite(ent, handle, eyeRot, rotation, position);
+        _sprite.SetColor(uid, originalColor);
     }
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)
@@ -122,7 +124,7 @@ public sealed class DroneVisionOverlay : Overlay
     }
 }
 
-public record struct DroneVisionRenderEntry(
+public partial record struct DroneVisionRenderEntry(
     Entity<SpriteComponent, TransformComponent> Ent,
     MapId? Map,
     Angle EyeRot);

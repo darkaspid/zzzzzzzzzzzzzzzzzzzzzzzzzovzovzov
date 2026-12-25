@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Body.Systems;
@@ -24,18 +24,18 @@ namespace Content.Server.Anomaly.Effects;
 
 public sealed partial class InnerBodyAnomalySystem : SharedInnerBodyAnomalySystem // Goob
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly AnomalySystem _anomaly = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly JitteringSystem _jitter = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
+    [Dependency] IAdminLogManager _adminLog = default!;
+    [Dependency] AnomalySystem _anomaly = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] BodySystem _body = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] JitteringSystem _jitter = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] StunSystem _stun = default!;
 
     private readonly Color _messageColor = Color.FromSrgb(new Color(201, 22, 94));
 

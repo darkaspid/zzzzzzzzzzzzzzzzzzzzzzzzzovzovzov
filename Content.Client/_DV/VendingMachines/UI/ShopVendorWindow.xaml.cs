@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared._DV.VendingMachines;
@@ -17,10 +17,10 @@ namespace Content.Client._DV.VendingMachines.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ShopVendorWindow : FancyWindow
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IComponentFactory _factory = default!;
+    [Dependency] IEntityManager _entMan = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IPrototypeManager _proto = default!;
     private readonly ShopVendorSystem _vendor;
 
     /// <summary>
@@ -150,4 +150,4 @@ public sealed partial class ShopVendorWindow : FancyWindow
     }
 }
 
-public record ShopVendorListingData(int Index, EntProtoId ItemId, string Text, uint Cost) : ListData;
+public partial record ShopVendorListingData(int Index, EntProtoId ItemId, string Text, uint Cost) : ListData;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Body.Components;
 using Content.Server.Temperature.Systems;
@@ -10,11 +10,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Body.Systems;
 
-public sealed class ThermalRegulatorSystem : EntitySystem
+public sealed partial class ThermalRegulatorSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly TemperatureSystem _tempSys = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlockerSys = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] TemperatureSystem _tempSys = default!;
+    [Dependency] ActionBlockerSystem _actionBlockerSys = default!;
 
     public override void Initialize()
     {

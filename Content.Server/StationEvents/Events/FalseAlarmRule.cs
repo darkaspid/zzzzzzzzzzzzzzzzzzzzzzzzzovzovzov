@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.StationEvents.Components;
@@ -9,9 +9,9 @@ using Robust.Shared.Random;
 namespace Content.Server.StationEvents.Events;
 
 [UsedImplicitly]
-public sealed class FalseAlarmRule : StationEventSystem<FalseAlarmRuleComponent>
+public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleComponent>
 {
-    [Dependency] private readonly EventManagerSystem _event = default!;
+    [Dependency] EventManagerSystem _event = default!;
 
     protected override void Started(EntityUid uid, FalseAlarmRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

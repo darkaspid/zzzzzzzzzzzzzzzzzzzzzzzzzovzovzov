@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
@@ -30,21 +30,21 @@ using Content.Shared.Clothing.Components;
 
 namespace Content.Shared.Flash;
 
-public abstract class SharedFlashSystem : EntitySystem
+public abstract partial class SharedFlashSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedChargesSystem _sharedCharges = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffectsSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedChargesSystem _sharedCharges = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] MovementModStatusSystem _movementMod = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] StatusEffectsSystem _statusEffectsSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     private EntityQuery<StatusEffectsComponent> _statusEffectsQuery;
     private EntityQuery<DamagedByFlashingComponent> _damagedByFlashingQuery;

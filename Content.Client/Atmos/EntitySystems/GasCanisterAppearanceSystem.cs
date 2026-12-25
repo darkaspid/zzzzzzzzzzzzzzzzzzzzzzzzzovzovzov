@@ -1,4 +1,4 @@
-using Content.Shared.Atmos.Piping.Unary.Components;
+﻿using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.SprayPainter.Prototypes;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;
@@ -8,9 +8,9 @@ namespace Content.Client.Atmos.EntitySystems;
 /// <summary>
 /// Used to change the appearance of gas canisters.
 /// </summary>
-public sealed class GasCanisterAppearanceSystem : VisualizerSystem<GasCanisterComponent>
+public sealed partial class GasCanisterAppearanceSystem : VisualizerSystem<GasCanisterComponent>
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
 
     protected override void OnAppearanceChange(EntityUid uid, GasCanisterComponent component, ref AppearanceChangeEvent args)
     {

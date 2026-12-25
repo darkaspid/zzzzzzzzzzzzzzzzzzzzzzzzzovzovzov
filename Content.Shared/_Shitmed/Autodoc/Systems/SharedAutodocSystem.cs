@@ -24,18 +24,18 @@ using System.Linq;
 
 namespace Content.Shared._Shitmed.Autodoc.Systems;
 
-public abstract class SharedAutodocSystem : EntitySystem
+public abstract partial class SharedAutodocSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly LabelSystem _label = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly SharedSurgerySystem _surgery = default!;
-    [Dependency] private readonly SleepingSystem _sleeping = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] LabelSystem _label = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
+    [Dependency] SharedSurgerySystem _surgery = default!;
+    [Dependency] SleepingSystem _sleeping = default!;
 
     public override void Initialize()
     {
@@ -552,7 +552,7 @@ public abstract class SharedAutodocSystem : EntitySystem
 /// <summary>
 /// Error autodoc steps can use to abort the program execution and shout an error message.
 /// </summary>
-public sealed class AutodocError : Exception
+public sealed partial class AutodocError : Exception
 {
     /// <summary>
     /// Message has "autodoc-error-" prepended to it, then it gets localized.

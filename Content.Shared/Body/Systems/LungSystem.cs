@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
@@ -15,12 +15,12 @@ using InternalsComponent = Content.Shared.Body.Components.InternalsComponent;
 
 namespace Content.Shared.Body.Systems;
 
-public sealed class LungSystem : EntitySystem
+public sealed partial class LungSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAtmosphereSystem _atmos = default!;
-    [Dependency] private readonly SharedInternalsSystem _internals = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!; // Goobstaiton
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] SharedAtmosphereSystem _atmos = default!;
+    [Dependency] SharedInternalsSystem _internals = default!;
+    [Dependency] InventorySystem _inventory = default!; // Goobstaiton
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
     public override void Initialize()
     {

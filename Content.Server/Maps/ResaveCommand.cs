@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -16,11 +16,11 @@ namespace Content.Server.Maps;
 /// Loads every map and resaves it into the data folder.
 /// </summary>
 [AdminCommand(AdminFlags.Host)]
-public sealed class ResaveCommand : LocalizedCommands
+public sealed partial class ResaveCommand : LocalizedCommands
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IResourceManager _res = default!;
-    [Dependency] private readonly ILogManager _log = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IResourceManager _res = default!;
+    [Dependency] ILogManager _log = default!;
 
     public override string Command => "resave";
 

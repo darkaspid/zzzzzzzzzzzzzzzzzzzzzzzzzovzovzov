@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Mech.Systems;
 using Content.Server.Power.Components;
@@ -73,4 +73,4 @@ public sealed partial class MechGunSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct CheckMechWeaponBatteryEvent(BatteryComponent Battery, bool Cancelled = false);
+public partial record struct CheckMechWeaponBatteryEvent(BatteryComponent Battery, bool Cancelled = false);

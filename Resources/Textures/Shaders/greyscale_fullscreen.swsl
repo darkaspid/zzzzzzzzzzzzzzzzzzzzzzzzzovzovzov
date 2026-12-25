@@ -1,7 +1,21 @@
+// Monochrome vision as rods see it: flat colour, soft detail, faint grain.
 uniform sampler2D SCREEN_TEXTURE;
 
 void fragment() {
+    highp vec2 px = SCREEN_PIXEL_SIZE;
     highp vec4 color = zTextureSpec(SCREEN_TEXTURE, UV);
+    highp vec3 around = zTextureSpec(SCREEN_TEXTURE, UV + vec2(px.x, 0.0)).rgb
+                      + zTextureSpec(SCREEN_TEXTURE, UV - vec2(px.x, 0.0)).rgb
+                      + zTextureSpec(SCREEN_TEXTURE, UV + vec2(0.0, px.y)).rgb
+                      + zTextureSpec(SCREEN_TEXTURE, UV - vec2(0.0, px.y)).rgb;
 
-    COLOR = vec4(vec3(zGrayscale(color.rgb)), color.a);
+    highp vec2 c = UV - 0.5;
+    highp vec3 soft = mix(color.rgb, around * 0.25, clamp(dot(c, c) * 2.5, 0.0, 0.7));
+    // Purkinje shift: rods are more sensitive to blue-green than to red.
+    highp float g = dot(soft, vec3(0.16, 0.67, 0.17));
+
+    highp float grain = fract(zRandom(FRAGCOORD.xy * 0.011 + mod(floor(TIME * 24.0), 97.0)).x * 9.1) - 0.5;
+    g += grain * 0.022 * sqrt(max(g, 0.0));
+    g *= 1.0 - dot(c, c) * 0.3;
+    COLOR = vec4(vec3(g), color.a);
 }

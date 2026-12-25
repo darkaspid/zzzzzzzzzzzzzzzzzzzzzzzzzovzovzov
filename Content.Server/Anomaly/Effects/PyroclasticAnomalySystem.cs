@@ -1,4 +1,4 @@
-using Content.Server.Atmos.EntitySystems;
+﻿using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Anomaly.Components;
 using Content.Shared.Anomaly.Effects.Components;
 using Content.Shared.Atmos.Components;
@@ -9,10 +9,10 @@ namespace Content.Server.Anomaly.Effects;
 /// <summary>
 /// This handles <see cref="PyroclasticAnomalyComponent"/> and the events from <seealso cref="AnomalySystem"/>
 /// </summary>
-public sealed class PyroclasticAnomalySystem : EntitySystem
+public sealed partial class PyroclasticAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] FlammableSystem _flammable = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

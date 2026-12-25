@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Humanoid;
 using Content.Shared.Administration.Logs;
@@ -40,19 +40,19 @@ namespace Content.Server.Cloning;
 /// </summary>
 public sealed partial class CloningSystem : SharedCloningSystem
 {
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidSystem = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly SharedSubdermalImplantSystem _subdermalImplant = default!;
-    [Dependency] private readonly NameModifierSystem _nameMod = default!;
-    [Dependency] private readonly Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; //TODO: This system has to support both the old and new status effect systems, until the old is able to be fully removed.
-    [Dependency] private readonly ToggleableClothingSystem _toggleable = default!; // Goobstation
-    [Dependency] private readonly SharedSealableClothingSystem _sealable = default!; // Goobstation
+    [Dependency] HumanoidAppearanceSystem _humanoidSystem = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
+    [Dependency] SharedSubdermalImplantSystem _subdermalImplant = default!;
+    [Dependency] NameModifierSystem _nameMod = default!;
+    [Dependency] Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; //TODO: This system has to support both the old and new status effect systems, until the old is able to be fully removed.
+    [Dependency] ToggleableClothingSystem _toggleable = default!; // Goobstation
+    [Dependency] SharedSealableClothingSystem _sealable = default!; // Goobstation
 
     /// <summary>
     ///     Spawns a clone of the given humanoid mob at the specified location or in nullspace.

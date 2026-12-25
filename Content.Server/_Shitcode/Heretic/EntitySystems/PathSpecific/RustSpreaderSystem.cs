@@ -1,4 +1,4 @@
-using Content.Server.Heretic.Abilities;
+﻿using Content.Server.Heretic.Abilities;
 using Content.Server.Heretic.Components.PathSpecific;
 using Content.Server.Shuttles.Components;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -10,14 +10,14 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server._Shitcode.Heretic.EntitySystems.PathSpecific;
 
-public sealed class RustSpreaderSystem : EntitySystem
+public sealed partial class RustSpreaderSystem : EntitySystem
 {
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] ITileDefinitionManager _tileDefinitionManager = default!;
 
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly HereticAbilitySystem _ability = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] HereticAbilitySystem _ability = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     private const float RustSpreadInterval = 2f;
     private float _accumulator;

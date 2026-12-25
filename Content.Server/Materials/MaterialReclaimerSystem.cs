@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Fluids.EntitySystems;
@@ -34,18 +34,18 @@ namespace Content.Server.Materials;
 /// <inheritdoc/>
 public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSystem // Goob
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly GhostSystem _ghostSystem = default!;
-    [Dependency] private readonly MaterialStorageSystem _materialStorage = default!;
-    [Dependency] private readonly OpenableSystem _openable = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!; //bobby
-    [Dependency] private readonly PuddleSystem _puddle = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] GhostSystem _ghostSystem = default!;
+    [Dependency] MaterialStorageSystem _materialStorage = default!;
+    [Dependency] OpenableSystem _openable = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] SharedBodySystem _body = default!; //bobby
+    [Dependency] PuddleSystem _puddle = default!;
+    [Dependency] StackSystem _stack = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

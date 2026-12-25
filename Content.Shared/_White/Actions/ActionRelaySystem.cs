@@ -1,12 +1,12 @@
-using Content.Shared._White.Xenomorphs;
+﻿using Content.Shared._White.Xenomorphs;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 
 namespace Content.Shared._White.Actions;
 
-public sealed class ActionRelaySystem : EntitySystem
+public sealed partial class ActionRelaySystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
 
     public override void Initialize()
     {
@@ -24,7 +24,7 @@ public sealed class ActionRelaySystem : EntitySystem
     }
 }
 
-public sealed class ActionRelayedEvent<TEvent>(TEvent args) : EntityEventArgs
+public sealed partial class ActionRelayedEvent<TEvent>(TEvent args) : EntityEventArgs
 {
     public TEvent Args = args;
 }

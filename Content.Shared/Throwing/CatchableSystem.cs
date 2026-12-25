@@ -1,4 +1,4 @@
-using Content.Shared.CombatMode;
+﻿using Content.Shared.CombatMode;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
@@ -15,13 +15,13 @@ namespace Content.Shared.Throwing;
 
 public sealed partial class CatchableSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ThrownItemSystem _thrown = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ThrownItemSystem _thrown = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     private EntityQuery<HandsComponent> _handsQuery;
     private EntityQuery<CombatModeComponent> _combatModeQuery;

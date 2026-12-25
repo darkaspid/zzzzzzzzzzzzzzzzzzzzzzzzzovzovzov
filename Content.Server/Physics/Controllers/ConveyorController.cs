@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Materials;
@@ -15,13 +15,13 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Server.Physics.Controllers;
 
-public sealed class ConveyorController : SharedConveyorController
+public sealed partial class ConveyorController : SharedConveyorController
 {
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
-    [Dependency] private readonly DeviceLinkSystem _signalSystem = default!;
-    [Dependency] private readonly MaterialReclaimerSystem _materialReclaimer = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] FixtureSystem _fixtures = default!;
+    [Dependency] DeviceLinkSystem _signalSystem = default!;
+    [Dependency] MaterialReclaimerSystem _materialReclaimer = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] TurfSystem _turf = default!;
 
     public override void Initialize()
     {

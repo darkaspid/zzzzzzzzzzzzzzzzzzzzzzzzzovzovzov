@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration.UI;
 using Content.Server.EUI;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.Permissions)]
-    public sealed class OpenPermissionsCommand : LocalizedEntityCommands
+    public sealed partial class OpenPermissionsCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly EuiManager _euiManager = default!;
+        [Dependency] EuiManager _euiManager = default!;
 
         public override string Command => "permissions";
 

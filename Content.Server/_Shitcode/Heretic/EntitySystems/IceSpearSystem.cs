@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Religion;
+﻿using Content.Goobstation.Common.Religion;
 using Content.Server.Damage.Systems;
 using Content.Server.Temperature.Components;
 using Content.Shared._Goobstation.Wizard.Traps;
@@ -15,11 +15,11 @@ using Robust.Shared.Network;
 
 namespace Content.Server._Shitcode.Heretic.EntitySystems;
 
-public sealed class IceSpearSystem : EntitySystem
+public sealed partial class IceSpearSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _action = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedProjectileSystem _projectile = default!;
+    [Dependency] SharedActionsSystem _action = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedProjectileSystem _projectile = default!;
 
     public override void Initialize()
     {

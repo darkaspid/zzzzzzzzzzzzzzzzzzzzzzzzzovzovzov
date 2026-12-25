@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.HotPotato;
 using Robust.Shared.Random;
@@ -7,11 +7,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.HotPotato;
 
-public sealed class HotPotatoSystem : SharedHotPotatoSystem
+public sealed partial class HotPotatoSystem : SharedHotPotatoSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     private readonly EntProtoId _hotPotatoEffectId = "HotPotatoEffect";
 

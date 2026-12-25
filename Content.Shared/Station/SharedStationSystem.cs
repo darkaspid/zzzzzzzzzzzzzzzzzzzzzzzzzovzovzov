@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Shared.Station.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Map;
@@ -8,8 +8,8 @@ namespace Content.Shared.Station;
 
 public abstract partial class SharedStationSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] MetaDataSystem _meta = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<StationMemberComponent> _stationMemberQuery;

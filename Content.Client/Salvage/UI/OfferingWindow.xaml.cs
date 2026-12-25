@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.Computer;
 using Content.Client.UserInterface.Controls;
@@ -17,7 +17,7 @@ namespace Content.Client.Salvage.UI;
 public sealed partial class OfferingWindow : FancyWindow,
     IComputerWindow<EmergencyConsoleBoundUserInterfaceState>
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public bool Claimed;
     public TimeSpan NextOffer;

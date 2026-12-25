@@ -1,4 +1,4 @@
-using Content.Shared.Containers.ItemSlots;
+﻿using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Nutrition.Components;
@@ -12,8 +12,8 @@ namespace Content.Shared.Nutrition.EntitySystems;
 
 public sealed partial class IngestionSystem
 {
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private EntityQuery<UtensilComponent> _utensilsQuery;
 

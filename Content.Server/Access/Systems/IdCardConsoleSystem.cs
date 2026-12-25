@@ -28,19 +28,19 @@ using Robust.Shared.Random;
 namespace Content.Server.Access.Systems;
 
 [UsedImplicitly]
-public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
+public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly StationRecordsSystem _record = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly AccessSystem _access = default!;
-    [Dependency] private readonly IdCardSystem _idCard = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] StationRecordsSystem _record = default!;
+    [Dependency] UserInterfaceSystem _userInterface = default!;
+    [Dependency] AccessReaderSystem _accessReader = default!;
+    [Dependency] AccessSystem _access = default!;
+    [Dependency] IdCardSystem _idCard = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ChatSystem _chat = default!;
 
     public override void Initialize()
     {

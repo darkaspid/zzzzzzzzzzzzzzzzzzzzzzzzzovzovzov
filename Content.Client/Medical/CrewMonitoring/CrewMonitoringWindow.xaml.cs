@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -25,8 +25,8 @@ namespace Content.Client.Medical.CrewMonitoring;
 [GenerateTypedNameReferences]
 public sealed partial class CrewMonitoringWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
     private readonly SharedTransformSystem _transformSystem;
     private readonly SpriteSystem _spriteSystem;
 
@@ -451,7 +451,7 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
     }
 }
 
-public sealed class CrewMonitoringButton : Button
+public sealed partial class CrewMonitoringButton : Button
 {
     public int IndexInTable;
     public NetEntity SuitSensorUid;

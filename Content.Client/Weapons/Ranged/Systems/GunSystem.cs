@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -43,21 +43,21 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem : SharedGunSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animPlayer = default!;
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly InputSystem _inputSystem = default!;
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IStateManager _state = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly SpriteTreeSystem _spriteTree = default!;
-    [Dependency] private readonly ClickableSystem _clickable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] AnimationPlayerSystem _animPlayer = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] InputSystem _inputSystem = default!;
+    [Dependency] IOverlayManager _overlayManager = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IStateManager _state = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] SharedMapSystem _maps = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] SpriteTreeSystem _spriteTree = default!;
+    [Dependency] ClickableSystem _clickable = default!;
+    [Dependency] MobStateSystem _mobState = default!;
 
     public static readonly EntProtoId HitscanProto = "HitscanEffect";
     private GunTargetEntityComparer _comparer = default!;
@@ -429,7 +429,7 @@ public sealed partial class GunSystem : SharedGunSystem
     /// distance indicates the distance from the entity's coordinates to our mouse.
     /// If all of those tie, then we organize by whichever entity has the highest EntityUid.
     /// </summary>
-    private sealed class GunTargetEntityComparer : IComparer<(EntityUid clicked, bool alive, bool occluded, int depth, uint renderOrder, float bottom, float distance)>
+    private sealed partial class GunTargetEntityComparer : IComparer<(EntityUid clicked, bool alive, bool occluded, int depth, uint renderOrder, float bottom, float distance)>
     {
         public int Compare((EntityUid clicked, bool alive, bool occluded, int depth, uint renderOrder, float bottom, float distance) x,
             (EntityUid clicked, bool alive, bool occluded, int depth, uint renderOrder, float bottom, float distance) y)

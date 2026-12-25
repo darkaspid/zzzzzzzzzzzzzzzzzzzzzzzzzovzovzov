@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.ParticleAccelerator.Components;
 using Content.Server.Power.Components;
@@ -20,8 +20,8 @@ namespace Content.Server.ParticleAccelerator.EntitySystems;
 
 public sealed partial class ParticleAcceleratorSystem
 {
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     private void InitializeControlBoxSystem()
     {

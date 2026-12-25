@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
@@ -8,9 +8,9 @@ using Content.Shared._EinsteinEngines.Flight;
 
 namespace Content.Server._Goobstation.HeightAdjust;
 
-public sealed class MovementAdjustSystem : EntitySystem
+public sealed partial class MovementAdjustSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
+    [Dependency] IConfigurationManager _config = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._EinsteinEngines.Forensics.Systems;
 using Content.Shared._EinsteinEngines.Forensics;
@@ -9,12 +9,12 @@ using Robust.Client.Player;
 
 namespace Content.Client._EinsteinEngines.Forensics;
 
-public sealed class ScentTrackerSystem : SharedScentTrackerSystem
+public sealed partial class ScentTrackerSystem : SharedScentTrackerSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     public override void Update(float frameTime)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Administration.Notifications; // Goobstation - Admin Notifications
 using Content.Goobstation.Shared.Fax; // Goobstation
@@ -38,27 +38,27 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Fax;
 
-public sealed class FaxSystem : EntitySystem
+public sealed partial class FaxSystem : EntitySystem
 {
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-    [Dependency] private readonly PaperSystem _paperSystem = default!;
-    [Dependency] private readonly LabelSystem _labelSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly ToolSystem _toolSystem = default!;
-    [Dependency] private readonly QuickDialogSystem _quickDialog = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly FaxecuteSystem _faxecute = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!; // Goobstation
-    [Dependency] private readonly TransformSystem _transform = default!; // Goobstation
-    [Dependency] private readonly ExplosionSystem _explosion = default!; // Goobstation
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] PaperSystem _paperSystem = default!;
+    [Dependency] LabelSystem _labelSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] ToolSystem _toolSystem = default!;
+    [Dependency] QuickDialogSystem _quickDialog = default!;
+    [Dependency] UserInterfaceSystem _userInterface = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] FaxecuteSystem _faxecute = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] SharedContainerSystem _container = default!; // Goobstation
+    [Dependency] TransformSystem _transform = default!; // Goobstation
+    [Dependency] ExplosionSystem _explosion = default!; // Goobstation
 
     private static readonly ProtoId<ToolQualityPrototype> ScrewingQuality = "Screwing";
 

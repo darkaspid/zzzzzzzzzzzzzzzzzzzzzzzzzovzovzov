@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Destructible;
 
 namespace Content.Server.RequiresGrid;
 
-public sealed class RequiresGridSystem : EntitySystem
+public sealed partial class RequiresGridSystem : EntitySystem
 {
-    [Dependency] private readonly DestructibleSystem _destructible = default!;
+    [Dependency] DestructibleSystem _destructible = default!;
 
     public override void Initialize()
     {

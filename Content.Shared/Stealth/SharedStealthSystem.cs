@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Examine;
 using Content.Shared.Mobs;
@@ -8,9 +8,9 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Stealth;
 
-public abstract class SharedStealthSystem : EntitySystem
+public abstract partial class SharedStealthSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -195,7 +195,7 @@ public abstract class SharedStealthSystem : EntitySystem
     /// <summary>
     ///     Used to run through any stealth effecting components on the entity.
     /// </summary>
-    private sealed class GetVisibilityModifiersEvent : EntityEventArgs
+    private sealed partial class GetVisibilityModifiersEvent : EntityEventArgs
     {
         public readonly StealthComponent Stealth;
         public readonly float SecondsSinceUpdate;

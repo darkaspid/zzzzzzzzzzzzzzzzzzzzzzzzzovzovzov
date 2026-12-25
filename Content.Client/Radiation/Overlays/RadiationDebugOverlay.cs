@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -10,10 +10,10 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.Radiation.Overlays;
 
-public sealed class RadiationDebugOverlay : Overlay
+public sealed partial class RadiationDebugOverlay : Overlay
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IResourceCache _cache = default!;
 
     private readonly SharedMapSystem _mapSystem;
     private readonly RadiationSystem _radiation;

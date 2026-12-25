@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using Content.Shared.Medical.Cryogenics;
@@ -6,10 +6,10 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.Medical.Cryogenics;
 
-public sealed class CryoPodSystem : SharedCryoPodSystem
+public sealed partial class CryoPodSystem : SharedCryoPodSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

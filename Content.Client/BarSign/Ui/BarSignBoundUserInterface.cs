@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.BarSign;
@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.BarSign.Ui;
 
 [UsedImplicitly]
-public sealed class BarSignBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class BarSignBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
 
     private BarSignMenu? _menu;
 

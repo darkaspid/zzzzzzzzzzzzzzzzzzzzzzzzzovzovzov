@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Ensnaring;
 using Content.Shared.Ensnaring.Components;
@@ -7,10 +7,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Ensnaring;
 
-public sealed class EnsnareableSystem : SharedEnsnareableSystem
+public sealed partial class EnsnareableSystem : SharedEnsnareableSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

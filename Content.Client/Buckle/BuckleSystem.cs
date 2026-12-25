@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Rotation;
 using Content.Goobstation.Shared.Vehicles;
@@ -11,12 +11,12 @@ using Robust.Client.Graphics;
 
 namespace Content.Client.Buckle;
 
-internal sealed class BuckleSystem : SharedBuckleSystem
+internal sealed partial class BuckleSystem : SharedBuckleSystem
 {
-    [Dependency] private readonly RotationVisualizerSystem _rotationVisualizerSystem = default!;
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly TransformSystem _xformSystem = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] RotationVisualizerSystem _rotationVisualizerSystem = default!;
+    [Dependency] IEyeManager _eye = default!;
+    [Dependency] TransformSystem _xformSystem = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

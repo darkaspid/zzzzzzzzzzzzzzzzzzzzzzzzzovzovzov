@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
@@ -14,7 +14,7 @@ namespace Content.Client.Pinpointer.UI;
 [GenerateTypedNameReferences]
 public sealed partial class NavMapBeaconWindow : FancyWindow
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
     private string? _defaultLabel;
     private bool _defaultEnabled;
     private Color _defaultColor;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos.Components;  //Goobstation - Ventcrawler
 using Content.Shared.DrawDepth;
@@ -10,11 +10,11 @@ using Robust.Shared.Player;
 
 namespace Content.Client.SubFloor;
 
-public sealed class SubFloorHideSystem : SharedSubFloorHideSystem
+public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly IUserInterfaceManager _ui = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] IUserInterfaceManager _ui = default!;
 
     private bool _showAll;
     private bool _showVentPipe; //Goobstation - Ventcrawler

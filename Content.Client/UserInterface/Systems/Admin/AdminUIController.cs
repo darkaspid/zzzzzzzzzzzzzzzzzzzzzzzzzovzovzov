@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Client.Administration.Systems;
@@ -25,16 +25,16 @@ using static Robust.Client.UserInterface.Controls.BaseButton;
 namespace Content.Client.UserInterface.Systems.Admin;
 
 [UsedImplicitly]
-public sealed class AdminUIController : UIController,
+public sealed partial class AdminUIController : UIController,
     IOnStateEntered<GameplayState>,
     IOnStateEntered<LobbyState>,
     IOnSystemChanged<AdminSystem>
 {
-    [Dependency] private readonly IClientAdminManager _admin = default!;
-    [Dependency] private readonly IClientConGroupController _conGroups = default!;
-    [Dependency] private readonly IClientConsoleHost _conHost = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly VerbMenuUIController _verb = default!;
+    [Dependency] IClientAdminManager _admin = default!;
+    [Dependency] IClientConGroupController _conGroups = default!;
+    [Dependency] IClientConsoleHost _conHost = default!;
+    [Dependency] IInputManager _input = default!;
+    [Dependency] VerbMenuUIController _verb = default!;
 
     private AdminMenuWindow? _window;
     private MenuButton? AdminButton => UIManager.GetActiveUIWidgetOrNull<MenuBar.Widgets.GameTopMenuBar>()?.AdminButton;

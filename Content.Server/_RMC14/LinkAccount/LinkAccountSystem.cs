@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.CCVar;
 using Content.Server.Chat.Managers;
@@ -18,13 +18,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._RMC14.LinkAccount;
 
-public sealed class LinkAccountSystem : EntitySystem
+public sealed partial class LinkAccountSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly LinkAccountManager _linkAccount = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] IServerDbManager _db = default!;
+    [Dependency] LinkAccountManager _linkAccount = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private TimeSpan _timeBetweenLobbyMessages;
     private TimeSpan _nextLobbyMessageTime;

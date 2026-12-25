@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._Shitmed.Choice.UI;
 using Content.Client.Administration.UI.CustomControls;
@@ -14,10 +14,10 @@ using Robust.Shared.Utility;
 namespace Content.Client._Shitmed.Medical.Surgery;
 
 [UsedImplicitly]
-public sealed class SurgeryBui : BoundUserInterface
+public sealed partial class SurgeryBui : BoundUserInterface
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IEntityManager _entities = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     private readonly SurgerySystem _system;
     [ViewVariables]

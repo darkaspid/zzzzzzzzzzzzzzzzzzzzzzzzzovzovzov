@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Shared.Storage.Components;
@@ -8,10 +8,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Storage.Systems;
 
-public sealed class ItemMapperSystem : SharedItemMapperSystem
+public sealed partial class ItemMapperSystem : SharedItemMapperSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

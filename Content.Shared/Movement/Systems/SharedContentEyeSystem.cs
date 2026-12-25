@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared._Goobstation.Wizard.ScryingOrb;
@@ -17,10 +17,10 @@ namespace Content.Shared.Movement.Systems;
 /// <summary>
 /// Lets specific sessions scroll and set their zoom directly.
 /// </summary>
-public abstract class SharedContentEyeSystem : EntitySystem
+public abstract partial class SharedContentEyeSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminManager _admin = default!;
-    [Dependency] private readonly SharedScryingOrbSystem _scrying = default!;
+    [Dependency] ISharedAdminManager _admin = default!;
+    [Dependency] SharedScryingOrbSystem _scrying = default!;
 
     // Admin flags required to ignore normal eye restrictions.
     public const AdminFlags EyeFlag = AdminFlags.Debug;
@@ -29,7 +29,7 @@ public abstract class SharedContentEyeSystem : EntitySystem
     public static readonly Vector2 DefaultZoom = Vector2.One;
     public static readonly Vector2 MinZoom = DefaultZoom * (float)Math.Pow(ZoomMod, -3);
 
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
 
     public override void Initialize()
     {
@@ -191,7 +191,7 @@ public abstract class SharedContentEyeSystem : EntitySystem
     /// Sendable from client to server to request a target zoom.
     /// </summary>
     [Serializable, NetSerializable]
-    public sealed class RequestTargetZoomEvent : EntityEventArgs
+    public sealed partial class RequestTargetZoomEvent : EntityEventArgs
     {
         public Vector2 TargetZoom;
         public bool IgnoreLimit;
@@ -201,7 +201,7 @@ public abstract class SharedContentEyeSystem : EntitySystem
     /// Client->Server request for new PVS scale.
     /// </summary>
     [Serializable, NetSerializable]
-    public sealed class RequestPvsScaleEvent(float scale) : EntityEventArgs
+    public sealed partial class RequestPvsScaleEvent(float scale) : EntityEventArgs
     {
         public float Scale = scale;
     }
@@ -210,7 +210,7 @@ public abstract class SharedContentEyeSystem : EntitySystem
     /// Sendable from client to server to request changing fov.
     /// </summary>
     [Serializable, NetSerializable]
-    public sealed class RequestEyeEvent : EntityEventArgs
+    public sealed partial class RequestEyeEvent : EntityEventArgs
     {
         public readonly bool DrawFov;
         public readonly bool DrawLight;

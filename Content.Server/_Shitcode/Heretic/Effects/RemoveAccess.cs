@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
@@ -10,8 +10,8 @@ namespace Content.Server._Goobstation.Heretic.Effects;
 
 public sealed partial class RemoveAccessSystem : EntityEffectSystem<AccessReaderComponent, RemoveAccess>
 {
-    [Dependency] private readonly SharedIdCardSystem _id = default!;
-    [Dependency] private readonly SharedAccessSystem _access = default!;
+    [Dependency] SharedIdCardSystem _id = default!;
+    [Dependency] SharedAccessSystem _access = default!;
 
     protected override void Effect(Entity<AccessReaderComponent> entity, ref EntityEffectEvent<RemoveAccess> args)
     {

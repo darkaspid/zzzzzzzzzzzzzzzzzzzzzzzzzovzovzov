@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Net;
 using Content.Server.Database;
@@ -9,11 +9,11 @@ using Robust.Shared.Network;
 
 namespace Content.Server.Info;
 
-public sealed class RulesManager
+public sealed partial class RulesManager
 {
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IServerDbManager _dbManager = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     private static DateTime LastValidReadTime => DateTime.UtcNow - TimeSpan.FromDays(60);
 

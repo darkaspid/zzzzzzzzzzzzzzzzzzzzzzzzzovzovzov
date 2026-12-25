@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Armor; // Goobstation - Armor resisting syringe gun
 using Content.Shared._DV.Chemistry.Components; // Goob
@@ -25,15 +25,15 @@ namespace Content.Server.Chemistry.EntitySystems;
 /// System for handling the different inheritors of <see cref="BaseSolutionInjectOnEventComponent"/>.
 /// Subscribes to relevent events and performs solution injections when they are raised.
 /// </summary>
-public sealed class SolutionInjectOnCollideSystem : EntitySystem
+public sealed partial class SolutionInjectOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] BloodstreamSystem _bloodstream = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] TagSystem _tag = default!;
 
-    [Dependency] private readonly IGameTiming _timing = default!; // Goobstation
+    [Dependency] IGameTiming _timing = default!; // Goobstation
 
     private static readonly ProtoId<TagPrototype> SyringeArmorTag = "SyringeArmor"; // Goobstation
     private static readonly ProtoId<TagPrototype> HardsuitTag = "Hardsuit";

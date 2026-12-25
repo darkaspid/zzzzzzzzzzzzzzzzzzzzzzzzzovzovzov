@@ -1,4 +1,4 @@
-using Content.Client.Stylesheets;
+﻿using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
@@ -18,9 +18,9 @@ namespace Content.Client.TurretController;
 [GenerateTypedNameReferences]
 public sealed partial class TurretControllerWindow : BaseWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IResourceCache _cache = default!;
 
     private readonly AccessReaderSystem _accessReaderSystem;
 

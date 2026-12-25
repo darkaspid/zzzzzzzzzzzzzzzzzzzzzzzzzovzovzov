@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Client.Timing; // Goobstation
 
 namespace Content.Client.SurveillanceCamera;
 
-public sealed class SurveillanceCameraMonitorSystem : EntitySystem
+public sealed partial class SurveillanceCameraMonitorSystem : EntitySystem
 {
-    [Dependency] private readonly IClientGameTiming _gameTiming = default!; // Goobstation
+    [Dependency] IClientGameTiming _gameTiming = default!; // Goobstation
 
     public override void Update(float frameTime)
     {

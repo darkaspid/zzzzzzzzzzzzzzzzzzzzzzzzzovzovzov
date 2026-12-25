@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.CCVar; // Goob Edit
@@ -41,21 +41,21 @@ namespace Content.Shared.Mech.EntitySystems;
 /// </summary>
 public abstract partial class SharedMechSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly EmagSystem _emag = default!; // Goobstation change
-    [Dependency] private readonly SharedHandsSystem _hands = default!; // Goobstation Change
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!; // Goobstation Change
-    [Dependency] private readonly IConfigurationManager _config = default!; // Goobstation Change
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] EmagSystem _emag = default!; // Goobstation change
+    [Dependency] SharedHandsSystem _hands = default!; // Goobstation Change
+    [Dependency] SharedVirtualItemSystem _virtualItem = default!; // Goobstation Change
+    [Dependency] IConfigurationManager _config = default!; // Goobstation Change
 
     // Goobstation: Local variable for checking if mech guns can be used out of them.
     private bool _canUseMechGunOutside;

@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Projectiles;
 using Content.Shared.Whitelist;
 
 namespace Content.Shared._Goobstation.Wizard.Projectiles;
 
-public sealed class SwapOnProjectileHitSystem : EntitySystem
+public sealed partial class SwapOnProjectileHitSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedSpellsSystem _spells = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedSpellsSystem _spells = default!;
 
     public override void Initialize()
     {

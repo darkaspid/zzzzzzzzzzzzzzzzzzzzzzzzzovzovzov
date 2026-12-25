@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Camera;
@@ -13,10 +13,10 @@ namespace Content.Client.Gravity;
 
 public sealed partial class GravitySystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _sharedCameraRecoil = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedCameraRecoilSystem _sharedCameraRecoil = default!;
 
     private void InitializeShake()
     {

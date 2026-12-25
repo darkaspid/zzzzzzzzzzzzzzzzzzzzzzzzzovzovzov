@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Lightning;
@@ -8,9 +8,9 @@ using Content.Shared.Physics;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class TeslaBlastSystem : SharedTeslaBlastSystem
+public sealed partial class TeslaBlastSystem : SharedTeslaBlastSystem
 {
-    [Dependency] private readonly LightningSystem _lightning = default!;
+    [Dependency] LightningSystem _lightning = default!;
 
     public override void ShootRandomLightnings(EntityUid performer,
         float power,

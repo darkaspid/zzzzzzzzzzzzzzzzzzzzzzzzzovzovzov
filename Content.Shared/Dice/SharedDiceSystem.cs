@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
@@ -9,11 +9,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Dice;
 
-public abstract class SharedDiceSystem : EntitySystem
+public abstract partial class SharedDiceSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

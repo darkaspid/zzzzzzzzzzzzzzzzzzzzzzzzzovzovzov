@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
@@ -13,16 +13,16 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.Sticky.Systems;
 
-public sealed class StickySystem : EntitySystem
+public sealed partial class StickySystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] INetManager _net = default!;
 
     private const string StickerSlotId = "stickers_container";
 

@@ -1,0 +1,14 @@
+advertisement-goodcleanfun-1 = Погрузись в мир фантазий!
+advertisement-goodcleanfun-2 = Подпитай свою игровую зависимость!
+advertisement-goodcleanfun-3 = Разрушь дружбу!
+advertisement-goodcleanfun-4 = Бросай инициативу!
+advertisement-goodcleanfun-5 = Эльфы и гномы!
+advertisement-goodcleanfun-6 = Параноидальные компьютеры!
+advertisement-goodcleanfun-7 = Совсем не сатанинская игра!
+advertisement-goodcleanfun-8 = Веселье навсегда!
+advertisement-goodcleanfun-9 = Склепы и карпы!
+advertisement-goodcleanfun-10 = Играй с друзьями!
+thankyou-goodcleanfun-1 = Хорошей игры!
+thankyou-goodcleanfun-2 = Теперь ты играешь по-крупному!
+thankyou-goodcleanfun-3 = Время играть!
+thankyou-goodcleanfun-4 = Пора заполнять листы персонажей!

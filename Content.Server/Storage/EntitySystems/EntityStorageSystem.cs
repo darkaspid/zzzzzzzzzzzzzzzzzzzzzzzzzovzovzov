@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Atmos.EntitySystems;
@@ -13,11 +13,11 @@ using Robust.Shared.Map;
 
 namespace Content.Server.Storage.EntitySystems;
 
-public sealed class EntityStorageSystem : SharedEntityStorageSystem
+public sealed partial class EntityStorageSystem : SharedEntityStorageSystem
 {
-    [Dependency] private readonly ConstructionSystem _construction = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
+    [Dependency] ConstructionSystem _construction = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] MapSystem _mapSystem = default!;
 
     public override void Initialize()
     {

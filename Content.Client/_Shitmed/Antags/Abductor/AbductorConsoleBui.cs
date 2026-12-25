@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Antags.Abductor;
 using JetBrains.Annotations;
@@ -11,9 +11,9 @@ using static Robust.Client.UserInterface.Control;
 namespace Content.Client._Shitmed.Antags.Abductor;
 
 [UsedImplicitly]
-public sealed class AbductorConsoleBui : BoundUserInterface
+public sealed partial class AbductorConsoleBui : BoundUserInterface
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] IEntityManager _entities = default!;
 
     [ViewVariables]
     private AbductorConsoleWindow? _window;

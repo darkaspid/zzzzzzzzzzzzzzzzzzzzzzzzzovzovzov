@@ -1,4 +1,4 @@
-using Content.Shared.Delivery;
+﻿using Content.Shared.Delivery;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.EntityTable;
 using Content.Shared.StationRecords;
@@ -13,10 +13,10 @@ namespace Content.Server.Delivery;
 /// </summary>
 public sealed partial class DeliverySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] EntityTableSystem _entityTable = default!;
+    [Dependency] SharedPowerReceiverSystem _power = default!;
 
     private void InitializeSpawning()
     {

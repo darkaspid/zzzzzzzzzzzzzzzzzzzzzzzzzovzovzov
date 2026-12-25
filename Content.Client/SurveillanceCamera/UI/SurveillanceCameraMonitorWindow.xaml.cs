@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Pinpointer.UI; // Goobstation
 using Content.Client.Resources;
@@ -21,8 +21,8 @@ public sealed partial class SurveillanceCameraMonitorWindow : FancyWindow // Goo
 {
     private static readonly ProtoId<ShaderPrototype> CameraStaticShader = "CameraStatic";
 
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IResourceCache _resourceCache = default!;
     [Dependency] private IEntityManager _entManager = default!; // Goobstation
 
     public event Action<string>? CameraSelected;

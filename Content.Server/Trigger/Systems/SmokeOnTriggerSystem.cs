@@ -1,4 +1,4 @@
-using Content.Server.Fluids.EntitySystems;
+﻿using Content.Server.Fluids.EntitySystems;
 using Content.Server.Spreader;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Coordinates.Helpers;
@@ -13,13 +13,13 @@ namespace Content.Server.Trigger.Systems;
 /// <summary>
 /// Handles creating smoke when <see cref="SmokeOnTriggerComponent"/> is triggered.
 /// </summary>
-public sealed class SmokeOnTriggerSystem : EntitySystem
+public sealed partial class SmokeOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SpreaderSystem _spreader = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] MapSystem _map = default!;
+    [Dependency] SmokeSystem _smoke = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] SpreaderSystem _spreader = default!;
+    [Dependency] TurfSystem _turf = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -11,10 +11,10 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server.Administration.Notes;
 
-public sealed class UserNotesEui : BaseEui
+public sealed partial class UserNotesEui : BaseEui
 {
-    [Dependency] private readonly IAdminNotesManager _notesMan = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IAdminNotesManager _notesMan = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
     private readonly bool _seeOwnNotes;
 
     public UserNotesEui()

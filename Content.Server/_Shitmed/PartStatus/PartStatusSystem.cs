@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Text;
@@ -30,15 +30,15 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Server._Shitmed.PartStatus;
 
-public sealed class PartStatusSystem : EntitySystem
+public sealed partial class PartStatusSystem : EntitySystem
 {
-    [Dependency] private readonly WoundSystem _woundSystem = default!;
-    [Dependency] private readonly BodySystem _bodySystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
+    [Dependency] WoundSystem _woundSystem = default!;
+    [Dependency] BodySystem _bodySystem = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] TraumaSystem _trauma = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ExamineSystemShared _examineSystem = default!;
 
     private static readonly IReadOnlyList<BodyPartType> BodyPartOrder = new List<BodyPartType>
     {

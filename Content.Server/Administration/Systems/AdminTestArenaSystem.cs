@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Network;
@@ -10,11 +10,11 @@ namespace Content.Server.Administration.Systems;
 /// <summary>
 /// This handles the administrative test arena maps, and loading them.
 /// </summary>
-public sealed class AdminTestArenaSystem : EntitySystem
+public sealed partial class AdminTestArenaSystem : EntitySystem
 {
-    [Dependency] private readonly MapLoaderSystem _loader = default!;
-    [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
+    [Dependency] MapLoaderSystem _loader = default!;
+    [Dependency] MetaDataSystem _metaDataSystem = default!;
+    [Dependency] SharedMapSystem _maps = default!;
 
     public const string ArenaMapPath = "/Maps/Test/admin_test_arena.yml";
 

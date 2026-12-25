@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Threading.Tasks;
 using Content.Shared.CCVar;
@@ -13,11 +13,11 @@ namespace Content.Server.Database;
 /// This allows the value to be cached,
 /// so it can be easily retrieved by later code that needs to log the server ID to the database.
 /// </remarks>
-public sealed class ServerDbEntryManager
+public sealed partial class ServerDbEntryManager
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IServerDbManager _db = default!;
+    [Dependency] ILogManager _logManager = default!;
 
     private Task<Server>? _serverEntityTask;
 

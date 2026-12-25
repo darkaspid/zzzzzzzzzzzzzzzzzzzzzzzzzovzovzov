@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
@@ -22,15 +22,15 @@ using Robust.Shared.Player;
 namespace Content.Server.Nutrition.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class CreamPieSystem : SharedCreamPieSystem
+    public sealed partial class CreamPieSystem : SharedCreamPieSystem
     {
-        [Dependency] private readonly IngestionSystem _ingestion = default!;
-        [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-        [Dependency] private readonly PopupSystem _popup = default!;
-        [Dependency] private readonly PuddleSystem _puddle = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-        [Dependency] private readonly TriggerSystem _trigger = default!;
+        [Dependency] IngestionSystem _ingestion = default!;
+        [Dependency] ItemSlotsSystem _itemSlots = default!;
+        [Dependency] PopupSystem _popup = default!;
+        [Dependency] PuddleSystem _puddle = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] SharedSolutionContainerSystem _solutions = default!;
+        [Dependency] TriggerSystem _trigger = default!;
 
         public override void Initialize()
         {

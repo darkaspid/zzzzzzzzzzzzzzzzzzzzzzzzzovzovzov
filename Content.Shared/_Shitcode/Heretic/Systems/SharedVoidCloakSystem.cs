@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared.Clothing.Components;
@@ -11,11 +11,11 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._Goobstation.Heretic.Systems;
 
-public abstract class SharedVoidCloakSystem : EntitySystem
+public abstract partial class SharedVoidCloakSystem : EntitySystem
 {
-    [Dependency] private readonly ClothingSystem _clothing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] ClothingSystem _clothing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

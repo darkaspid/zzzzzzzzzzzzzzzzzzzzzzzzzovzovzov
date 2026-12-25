@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Access.Systems;
 using Content.Server.AlertLevel;
@@ -27,18 +27,18 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.PDA
 {
-    public sealed class PdaSystem : SharedPdaSystem
+    public sealed partial class PdaSystem : SharedPdaSystem
     {
-        [Dependency] private readonly CartridgeLoaderSystem _cartridgeLoader = default!;
-        [Dependency] private readonly InstrumentSystem _instrument = default!;
-        [Dependency] private readonly RingerSystem _ringer = default!;
-        [Dependency] private readonly StationSystem _station = default!;
-        [Dependency] private readonly StoreSystem _store = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly UserInterfaceSystem _ui = default!;
-        [Dependency] private readonly UnpoweredFlashlightSystem _unpoweredFlashlight = default!;
-        [Dependency] private readonly ContainerSystem _containerSystem = default!;
-        [Dependency] private readonly IdCardSystem _idCard = default!;
+        [Dependency] CartridgeLoaderSystem _cartridgeLoader = default!;
+        [Dependency] InstrumentSystem _instrument = default!;
+        [Dependency] RingerSystem _ringer = default!;
+        [Dependency] StationSystem _station = default!;
+        [Dependency] StoreSystem _store = default!;
+        [Dependency] IChatManager _chatManager = default!;
+        [Dependency] UserInterfaceSystem _ui = default!;
+        [Dependency] UnpoweredFlashlightSystem _unpoweredFlashlight = default!;
+        [Dependency] ContainerSystem _containerSystem = default!;
+        [Dependency] IdCardSystem _idCard = default!;
 
         public override void Initialize()
         {

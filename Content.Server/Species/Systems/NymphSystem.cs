@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Mind;
 using Content.Shared.Species.Components;
@@ -11,9 +11,9 @@ namespace Content.Server.Species.Systems;
 
 public sealed partial class NymphSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly MindSystem _mindSystem = default!;
-    [Dependency] private readonly ZombieSystem _zombie = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] MindSystem _mindSystem = default!;
+    [Dependency] ZombieSystem _zombie = default!;
 
     public override void Initialize()
     {

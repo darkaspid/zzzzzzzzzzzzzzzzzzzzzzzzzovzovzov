@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Server.Administration.Managers;
@@ -13,14 +13,14 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed class BanCommand : LocalizedCommands
+public sealed partial class BanCommand : LocalizedCommands
 {
 
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly IBanManager _bans = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] IPlayerLocator _locator = default!;
+    [Dependency] IBanManager _bans = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] ILogManager _logManager = default!;
 
     public override string Command => "ban";
 

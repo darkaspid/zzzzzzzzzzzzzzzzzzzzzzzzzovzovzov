@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Radio.Components;
 using Content.Server.Silicons.Laws;
@@ -15,14 +15,14 @@ using Robust.Shared.Player;
 
 namespace Content.Server._CorvaxNext.Silicons.Borgs;
 
-public sealed class AiRemoteControlSystem : SharedAiRemoteControlSystem
+public sealed partial class AiRemoteControlSystem : SharedAiRemoteControlSystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SiliconLawSystem _lawSystem = default!;
-    [Dependency] private readonly SharedStationAiSystem _stationAiSystem = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SiliconLawSystem _lawSystem = default!;
+    [Dependency] SharedStationAiSystem _stationAiSystem = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] UserInterfaceSystem _userInterface = default!;
+    [Dependency] SharedTransformSystem _xformSystem = default!;
 
     public override void Initialize()
     {

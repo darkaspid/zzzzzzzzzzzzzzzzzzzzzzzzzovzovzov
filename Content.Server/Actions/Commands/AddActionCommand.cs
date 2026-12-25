@@ -10,10 +10,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Actions.Commands;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class AddActionCommand : LocalizedEntityCommands
+public sealed partial class AddActionCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
 
     public override string Command => "addaction";
 

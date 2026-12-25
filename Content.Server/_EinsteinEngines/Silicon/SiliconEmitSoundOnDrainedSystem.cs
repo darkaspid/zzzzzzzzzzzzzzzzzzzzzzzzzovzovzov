@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._EinsteinEngines.Silicon.Death;
 using Content.Shared.Sound.Components;
@@ -7,9 +7,9 @@ using Content.Shared.Mobs;
 
 namespace Content.Server._EinsteinEngines.Silicon;
 
-public sealed class EmitSoundOnCritSystem : EntitySystem
+public sealed partial class EmitSoundOnCritSystem : EntitySystem
 {
-    [Dependency] private readonly EmitSoundSystem _emitSound = default!;
+    [Dependency] EmitSoundSystem _emitSound = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<SiliconEmitSoundOnDrainedComponent, SiliconChargeDeathEvent>(OnDeath);

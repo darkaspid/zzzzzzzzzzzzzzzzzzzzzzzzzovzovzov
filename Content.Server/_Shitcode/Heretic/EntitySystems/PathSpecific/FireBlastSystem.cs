@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Goobstation.Common.Physics;
 using Content.Goobstation.Common.Religion;
 using Content.Shared.Atmos.Components;
@@ -23,14 +23,14 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Server._Shitcode.Heretic.EntitySystems.PathSpecific;
 
-public sealed class FireBlastSystem : SharedFireBlastSystem
+public sealed partial class FireBlastSystem : SharedFireBlastSystem
 {
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] PhysicsSystem _physics = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] FlammableSystem _flammable = default!;
+    [Dependency] StunSystem _stun = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] SharedHereticSystem _heretic = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Systems.Actions;
 using Content.Client.UserInterface.Systems.Admin;
@@ -16,18 +16,18 @@ using Robust.Client.UserInterface.Controllers;
 
 namespace Content.Client.UserInterface.Systems.MenuBar;
 
-public sealed class GameTopMenuBarUIController : UIController
+public sealed partial class GameTopMenuBarUIController : UIController
 {
-    [Dependency] private readonly EscapeUIController _escape = default!;
-    [Dependency] private readonly AdminUIController _admin = default!;
-    [Dependency] private readonly CharacterUIController _character = default!;
-    [Dependency] private readonly CraftingUIController _crafting = default!;
-    [Dependency] private readonly AHelpUIController _ahelp = default!;
-    [Dependency] private readonly ActionUIController _action = default!;
-    [Dependency] private readonly SandboxUIController _sandbox = default!;
-    [Dependency] private readonly GuidebookUIController _guidebook = default!;
-    [Dependency] private readonly EmotesUIController _emotes = default!;
-    [Dependency] private readonly LanguageMenuUIController _language = default!; // Goob
+    [Dependency] EscapeUIController _escape = default!;
+    [Dependency] AdminUIController _admin = default!;
+    [Dependency] CharacterUIController _character = default!;
+    [Dependency] CraftingUIController _crafting = default!;
+    [Dependency] AHelpUIController _ahelp = default!;
+    [Dependency] ActionUIController _action = default!;
+    [Dependency] SandboxUIController _sandbox = default!;
+    [Dependency] GuidebookUIController _guidebook = default!;
+    [Dependency] EmotesUIController _emotes = default!;
+    [Dependency] LanguageMenuUIController _language = default!; // Goob
 
     private GameTopMenuBar? GameTopMenuBar => UIManager.GetActiveUIWidgetOrNull<GameTopMenuBar>();
 

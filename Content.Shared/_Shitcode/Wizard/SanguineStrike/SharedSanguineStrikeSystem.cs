@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared._Shitmed.Targeting;
@@ -20,11 +20,11 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Goobstation.Wizard.SanguineStrike;
 
-public abstract class SharedSanguineStrikeSystem : EntitySystem
+public abstract partial class SharedSanguineStrikeSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly PainSystem _pain = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] PainSystem _pain = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Explosion;
@@ -20,10 +20,10 @@ namespace Content.Client.Administration.UI.SpawnExplosion;
 [UsedImplicitly]
 public sealed partial class SpawnExplosionWindow : DefaultWindow
 {
-    [Dependency] private readonly IClientConsoleHost _conHost = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntityManager _entMan = default!;
+    [Dependency] IClientConsoleHost _conHost = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntityManager _entMan = default!;
     private readonly SharedMapSystem _mapSystem;
     private readonly SharedTransformSystem _transform = default!;
 

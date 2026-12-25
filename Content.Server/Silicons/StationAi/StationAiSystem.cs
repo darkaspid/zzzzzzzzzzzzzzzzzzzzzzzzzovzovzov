@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Chat.Managers;
@@ -44,26 +44,26 @@ using static Content.Server.Chat.Systems.ChatSystem;
 
 namespace Content.Server.Silicons.StationAi;
 
-public sealed class StationAiSystem : SharedStationAiSystem
+public sealed partial class StationAiSystem : SharedStationAiSystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _xforms = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly RoleSystem _roles = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly ToggleableGhostRoleSystem _ghostrole = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly DestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedPopupSystem _popups = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly StationJobsSystem _stationJobs = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedTransformSystem _xforms = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] RoleSystem _roles = default!;
+    [Dependency] ItemSlotsSystem _slots = default!;
+    [Dependency] GhostSystem _ghost = default!;
+    [Dependency] ToggleableGhostRoleSystem _ghostrole = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] DestructibleSystem _destructible = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedPopupSystem _popups = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] StationJobsSystem _stationJobs = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     private readonly HashSet<Entity<StationAiCoreComponent>> _stationAiCores = new();
 

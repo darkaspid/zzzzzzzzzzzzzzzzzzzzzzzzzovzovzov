@@ -12,13 +12,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Emp;
 
-public abstract class SharedEmpSystem : EntitySystem
+public abstract partial class SharedEmpSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     private HashSet<EntityUid> _entSet = new();
     private EntityQuery<EmpResistanceComponent> _resistanceQuery;
@@ -181,7 +181,7 @@ public abstract class SharedEmpSystem : EntitySystem
 /// Raised on an entity before <see cref="EmpPulseEvent"/>. Cancel this to prevent the emp event being raised.
 /// </summary>
 [ByRefEvent]
-public record struct EmpAttemptEvent(bool Cancelled);
+public partial record struct EmpAttemptEvent(bool Cancelled);
 
 /// <summary>
 /// Raised on an entity when it gets hit by an EMP Pulse.
@@ -193,10 +193,10 @@ public record struct EmpAttemptEvent(bool Cancelled);
 /// <param name="User">The player that caused the EMP. For prediction purposes.</param>
 
 [ByRefEvent]
-public record struct EmpPulseEvent(float EnergyConsumption, bool Affected, bool Disabled, TimeSpan Duration, EntityUid? User);
+public partial record struct EmpPulseEvent(float EnergyConsumption, bool Affected, bool Disabled, TimeSpan Duration, EntityUid? User);
 
 /// <summary>
 /// Raised on an entity after <see cref="EmpDisabledComponent"/> is removed.
 /// </summary>
 [ByRefEvent]
-public record struct EmpDisabledRemovedEvent();
+public partial record struct EmpDisabledRemovedEvent();

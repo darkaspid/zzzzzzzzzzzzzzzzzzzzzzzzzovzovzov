@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Charges.Systems;
@@ -34,26 +34,26 @@ using Content.Shared.Doors.Components; // Goob - Check for Door Bolt
 
 namespace Content.Shared.RCD.Systems;
 
-public sealed class RCDSystem : EntitySystem
+public sealed partial class RCDSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefMan = default!;
-    [Dependency] private readonly FloorTileSystem _floors = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedChargesSystem _sharedCharges = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!; // Goobstation - RCD respects door access
+    [Dependency] INetManager _net = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] ITileDefinitionManager _tileDefMan = default!;
+    [Dependency] FloorTileSystem _floors = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedChargesSystem _sharedCharges = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] TileSystem _tile = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] TagSystem _tags = default!;
+    [Dependency] AccessReaderSystem _accessReader = default!; // Goobstation - RCD respects door access
 
     private readonly int _instantConstructionDelay = 0;
     private readonly EntProtoId _instantConstructionFx = "EffectRCDConstruct0";

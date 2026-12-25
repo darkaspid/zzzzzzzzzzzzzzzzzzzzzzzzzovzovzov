@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Anomaly.Components;
 using Content.Server.Beam;
@@ -11,13 +11,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Anomaly.Effects;
 
-public sealed class TechAnomalySystem : EntitySystem
+public sealed partial class TechAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _signal = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly BeamSystem _beam = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] DeviceLinkSystem _signal = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] BeamSystem _beam = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

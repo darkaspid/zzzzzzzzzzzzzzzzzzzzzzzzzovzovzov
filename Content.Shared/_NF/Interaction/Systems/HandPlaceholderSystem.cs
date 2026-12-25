@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._NF.Interaction.Components;
 using Content.Shared.Hands.Components;
@@ -19,13 +19,13 @@ namespace Content.Shared._NF.Interaction.Systems;
 /// </summary>
 public sealed partial class HandPlaceholderSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public readonly EntProtoId<HandPlaceholderComponent> Placeholder = "HandPlaceholder";
 

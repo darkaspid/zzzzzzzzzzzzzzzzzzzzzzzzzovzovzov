@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Server.Power.EntitySystems;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Power.Commands;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class PowerStatCommand : LocalizedEntityCommands
+public sealed partial class PowerStatCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly PowerNetSystem _powerNet = default!;
+    [Dependency] PowerNetSystem _powerNet = default!;
 
     public override string Command => "powerstat";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Explosion.EntitySystems;
@@ -23,17 +23,17 @@ using Robust.Shared.Physics;
 
 namespace Content.Server.Storage.EntitySystems;
 
-public sealed class BluespaceLockerSystem : EntitySystem
+public sealed partial class BluespaceLockerSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly EntityStorageSystem _entityStorage = default!;
-    [Dependency] private readonly WeldableSystem _weldableSystem = default!;
-    [Dependency] private readonly LockSystem _lockSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] EntityStorageSystem _entityStorage = default!;
+    [Dependency] WeldableSystem _weldableSystem = default!;
+    [Dependency] LockSystem _lockSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] ExplosionSystem _explosionSystem = default!;
 
     public override void Initialize()
     {

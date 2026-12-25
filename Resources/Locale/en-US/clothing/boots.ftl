@@ -6,3 +6,4 @@
 # SPDX-License-Identifier: MIT
 
 clothing-boots-sidearm = Sidearm
+magnet-god-nova-popup = MAGNETIC NOVA!

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Gravity;
 using Content.Shared.Inventory; // Goobstation
@@ -11,12 +11,12 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Shared.StepTrigger.Systems;
 
-public sealed class StepTriggerSystem : EntitySystem
+public sealed partial class StepTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] SharedGravitySystem _gravity = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {
@@ -285,7 +285,7 @@ public sealed class StepTriggerSystem : EntitySystem
 }
 
 [ByRefEvent]
-public struct StepTriggerAttemptEvent : IInventoryRelayEvent // Goobstation
+public partial struct StepTriggerAttemptEvent : IInventoryRelayEvent // Goobstation
 {
     SlotFlags IInventoryRelayEvent.TargetSlots => SlotFlags.FEET | SlotFlags.OUTERCLOTHING; // Goobstation
     public EntityUid Source;

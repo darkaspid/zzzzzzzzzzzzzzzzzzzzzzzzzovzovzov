@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared._Goobstation.Heretic.Components; // Goobstation
 using Content.Shared.Species.Components;
@@ -14,10 +14,10 @@ namespace Content.Shared.Species;
 
 public sealed partial class GibActionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] SharedBodySystem _bodySystem = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {

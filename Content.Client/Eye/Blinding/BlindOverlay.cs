@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -8,15 +8,15 @@ using Content.Shared.Eye.Blinding.Components;
 
 namespace Content.Client.Eye.Blinding
 {
-    public sealed class BlindOverlay : Overlay
+    public sealed partial class BlindOverlay : Overlay
     {
         private static readonly ProtoId<ShaderPrototype> GreyscaleShader = "GreyscaleFullscreen";
         private static readonly ProtoId<ShaderPrototype> CircleShader = "CircleMask";
 
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly ILightManager _lightManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] ILightManager _lightManager = default!;
 
         public override bool RequestScreenTexture => true;
         public override OverlaySpace Space => OverlaySpace.WorldSpace;

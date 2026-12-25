@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._EinsteinEngines.Language;
 using Content.Shared.GameTicking;
@@ -11,11 +11,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Traits;
 
-public sealed class TraitSystem : EntitySystem
+public sealed partial class TraitSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedHandsSystem _sharedHandsSystem = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedHandsSystem _sharedHandsSystem = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {

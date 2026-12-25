@@ -1,0 +1,60 @@
+# Флаг: в руке вдохновляет, на полу вдохновляет сильнее. Знамя вешается на стену.
+- type: entity
+  parent: BaseItem
+  id: FlagUSSP
+  name: flag of the USSP
+  description: A furled red banner. Use it in hand to plant it. Comrades in uniform nearby move faster.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Flag/item.rsi
+    state: icon
+  - type: Item
+    sprite: _Goobstation/Ussp/Flag/item.rsi
+    size: Large
+  - type: UsspBanner
+    radius: 4
+  - type: UsspDeployableFlag
+
+- type: entity
+  id: FlagUSSPPlanted
+  name: planted flag of the USSP
+  description: The red banner of the Union of Soviet Socialist Planets. Click it to take it down.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        hard: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Flag/planted.rsi
+    state: flag
+    offset: 0, 0.25
+    drawdepth: Objects
+    noRot: true
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: "#ff4030"
+  - type: UsspBanner
+    radius: 7
+  - type: UsspPlantedFlag
+
+- type: entity
+  parent: BaseSign
+  id: BannerUSSP
+  name: USSP wall banner
+  description: A wall banner with golden fringe. Workers of all planets, unite!
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Flag/banner.rsi
+    state: banner

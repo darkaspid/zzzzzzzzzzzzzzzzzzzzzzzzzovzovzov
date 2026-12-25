@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Voting;
@@ -27,14 +27,14 @@ namespace Content.Client.Voting
         event Action CanCallStandardVotesChanged;
     }
 
-    public sealed class VoteManager : IVoteManager
+    public sealed partial class VoteManager : IVoteManager
     {
-        [Dependency] private readonly IAudioManager _audio = default!;
-        [Dependency] private readonly IBaseClient _client = default!;
-        [Dependency] private readonly IClientConsoleHost _console = default!;
-        [Dependency] private readonly IClientNetManager _netManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IResourceCache _res = default!;
+        [Dependency] IAudioManager _audio = default!;
+        [Dependency] IBaseClient _client = default!;
+        [Dependency] IClientConsoleHost _console = default!;
+        [Dependency] IClientNetManager _netManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IResourceCache _res = default!;
 
         private readonly Dictionary<StandardVoteType, TimeSpan> _standardVoteTimeouts = new();
         private readonly Dictionary<int, ActiveVote> _votes = new();
@@ -231,7 +231,7 @@ namespace Content.Client.Voting
             _console.LocalShell.RemoteExecuteCommand($"vote {voteId} {option}");
         }
 
-        public sealed class ActiveVote
+        public sealed partial class ActiveVote
         {
             public VoteEntry[] Entries = default!;
 
@@ -250,7 +250,7 @@ namespace Content.Client.Voting
             }
         }
 
-        public sealed class VoteEntry
+        public sealed partial class VoteEntry
         {
             public string Text { get; }
             public int Votes { get; set; }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Body.Events;
@@ -7,7 +7,7 @@ namespace Content.Server._EinsteinEngines.SpawnGasOnGib;
 
 public sealed partial class SpawnGasOnGibSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
 
     public override void Initialize()
     {

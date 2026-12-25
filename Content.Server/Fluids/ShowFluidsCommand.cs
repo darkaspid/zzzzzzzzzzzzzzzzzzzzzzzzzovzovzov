@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Server.Fluids.EntitySystems;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Fluids;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class ShowFluidsCommand : IConsoleCommand
+public sealed partial class ShowFluidsCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
+    [Dependency] IEntitySystemManager _entitySystem = default!;
     public string Command => "showfluids";
     public string Description => "Toggles seeing puddle debug overlay.";
     public string Help => $"Usage: {Command}";

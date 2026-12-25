@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.DeviceLinking.Components;
 using Content.Server.DeviceNetwork;
@@ -13,10 +13,10 @@ using JetBrains.Annotations;
 namespace Content.Server.DeviceLinking.Systems
 {
     [UsedImplicitly]
-    public sealed class DoorSignalControlSystem : EntitySystem
+    public sealed partial class DoorSignalControlSystem : EntitySystem
     {
-        [Dependency] private readonly DoorSystem _doorSystem = default!;
-        [Dependency] private readonly DeviceLinkSystem _signalSystem = default!;
+        [Dependency] DoorSystem _doorSystem = default!;
+        [Dependency] DeviceLinkSystem _signalSystem = default!;
 
         public override void Initialize()
         {

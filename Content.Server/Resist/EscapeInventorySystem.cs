@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Shared._DV.Carrying;
@@ -19,14 +19,14 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server.Resist;
 
-public sealed class EscapeInventorySystem : EntitySystem
+public sealed partial class EscapeInventorySystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!; // DeltaV
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] ActionBlockerSystem _actionBlockerSystem = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] SharedActionsSystem _actions = default!; // DeltaV
 
     /// <summary>
     /// You can't escape the hands of an entity this many times more massive than you.

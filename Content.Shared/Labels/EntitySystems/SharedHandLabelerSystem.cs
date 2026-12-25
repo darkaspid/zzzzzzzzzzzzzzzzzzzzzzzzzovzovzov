@@ -14,15 +14,15 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.Labels.EntitySystems;
 
-public abstract class SharedHandLabelerSystem : EntitySystem
+public abstract partial class SharedHandLabelerSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedUserInterfaceSystem UserInterfaceSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!; // Goobstation
-    [Dependency] private readonly LabelSystem _labelSystem = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] protected SharedUserInterfaceSystem UserInterfaceSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!; // Goobstation
+    [Dependency] LabelSystem _labelSystem = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {

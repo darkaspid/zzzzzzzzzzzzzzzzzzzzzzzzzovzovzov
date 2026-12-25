@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Standing;
@@ -7,11 +7,11 @@ using Robust.Shared.Map;
 
 namespace Content.Shared._White.Standing;
 
-public sealed class TelefragSystem : EntitySystem
+public sealed partial class TelefragSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] SharedStunSystem _stun = default!;
 
     public void DoTelefrag(EntityUid uid,
         EntityCoordinates coords,

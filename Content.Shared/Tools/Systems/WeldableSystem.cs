@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
@@ -11,12 +11,12 @@ using LayerChangeOnWeldComponent = Content.Shared.Tools.Components.LayerChangeOn
 
 namespace Content.Shared.Tools.Systems;
 
-public sealed class WeldableSystem : EntitySystem
+public sealed partial class WeldableSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedToolSystem _toolSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedToolSystem _toolSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
     private EntityQuery<WeldableComponent> _query;
 
     public override void Initialize()

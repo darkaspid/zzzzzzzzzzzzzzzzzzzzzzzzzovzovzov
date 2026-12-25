@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Effects;
 using Content.Server._Goobstation.Wizard.Components;
@@ -43,28 +43,28 @@ using PullerComponent = Content.Shared.Movement.Pulling.Components.PullerCompone
 
 namespace Content.Server.Electrocution;
 
-public sealed class ElectrocutionSystem : SharedElectrocutionSystem
+public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly MeleeWeaponSystem _meleeWeapon = default!;
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
-    [Dependency] private readonly NodeGroupSystem _nodeGroup = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly SharedJitteringSystem _jittering = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedStutteringSystem _stuttering = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!; // Goobstation - Add Cooldown to shock to prevent entity overload
-    [Dependency] private readonly SparksSystem _sparks = default!; // goob edit - finally visual fucking effects
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] MeleeWeaponSystem _meleeWeapon = default!;
+    [Dependency] NodeContainerSystem _nodeContainer = default!;
+    [Dependency] NodeGroupSystem _nodeGroup = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] StatusEffectsSystem _statusEffects = default!;
+    [Dependency] SharedJitteringSystem _jittering = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedStutteringSystem _stuttering = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] IGameTiming _gameTiming = default!; // Goobstation - Add Cooldown to shock to prevent entity overload
+    [Dependency] SparksSystem _sparks = default!; // goob edit - finally visual fucking effects
 
     private static readonly ProtoId<StatusEffectPrototype> StatusKeyIn = "Electrocution";
     private static readonly ProtoId<DamageTypePrototype> DamageType = "Shock";

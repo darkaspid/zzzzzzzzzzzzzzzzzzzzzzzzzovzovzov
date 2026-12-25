@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Immutable;
 using System.Linq;
@@ -14,11 +14,11 @@ using Robust.Shared.Network;
 
 namespace Content.Server.Administration.BanList;
 
-public sealed class BanListEui : BaseEui
+public sealed partial class BanListEui : BaseEui
 {
-    [Dependency] private readonly IAdminManager _admins = default!;
-    [Dependency] private readonly IPlayerLocator _playerLocator = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
+    [Dependency] IAdminManager _admins = default!;
+    [Dependency] IPlayerLocator _playerLocator = default!;
+    [Dependency] IServerDbManager _db = default!;
 
     public BanListEui()
     {

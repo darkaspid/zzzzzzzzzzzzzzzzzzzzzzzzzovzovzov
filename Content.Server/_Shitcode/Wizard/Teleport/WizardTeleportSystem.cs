@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.BlockTeleport;
@@ -25,18 +25,18 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Wizard.Teleport;
 
-public sealed class WizardTeleportSystem : SharedWizardTeleportSystem
+public sealed partial class WizardTeleportSystem : SharedWizardTeleportSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly PullingSystem _pullingSystem = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly WizardRuleSystem _wizard = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SpellsSystem _spells = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] PullingSystem _pullingSystem = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] WizardRuleSystem _wizard = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SpellsSystem _spells = default!;
 
     private static readonly EntProtoId SmokeProto = "AdminInstantEffectSmoke10";
 

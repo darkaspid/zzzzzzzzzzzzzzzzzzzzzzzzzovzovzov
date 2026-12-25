@@ -1,0 +1,435 @@
+- type: seed
+  id: coffee
+  name: seeds-coffee-name
+  noun: seeds-noun-seeds
+  displayName: seeds-coffee-display-name
+  plantRsi: _HydroHardcore/coffee.rsi
+  packetPrototype: HydroCoffeeSeeds
+  productPrototypes:
+  - HydroProduceCoffee
+  harvestRepeat: Repeat
+  lifespan: 60
+  maturation: 10
+  production: 6
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.8
+  nutrientConsumption: 0.7
+  idealHeat: 295
+  heatTolerance: 6
+  chemicals:
+    HydroGreenCoffee:
+      Min: 4
+      Max: 20
+      PotencyDivisor: 5
+    Nutriment:
+      Min: 1
+      Max: 3
+      PotencyDivisor: 40
+
+- type: seed
+  id: mint
+  name: seeds-mint-name
+  noun: seeds-noun-seeds
+  displayName: seeds-mint-display-name
+  plantRsi: _HydroHardcore/mint.rsi
+  packetPrototype: HydroMintSeeds
+  productPrototypes:
+  - HydroProduceMint
+  harvestRepeat: Repeat
+  lifespan: 40
+  maturation: 5
+  production: 3
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 1.0
+  nutrientConsumption: 0.6
+  idealHeat: 292
+  heatTolerance: 9
+  chemicals:
+    HydroMintOil:
+      Min: 3
+      Max: 15
+      PotencyDivisor: 7
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: hops
+  name: seeds-hops-name
+  noun: seeds-noun-seeds
+  displayName: seeds-hops-display-name
+  plantRsi: _HydroHardcore/hops.rsi
+  packetPrototype: HydroHopsSeeds
+  productPrototypes:
+  - HydroProduceHops
+  harvestRepeat: Repeat
+  lifespan: 55
+  maturation: 9
+  production: 6
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 1.1
+  nutrientConsumption: 0.9
+  idealHeat: 291
+  heatTolerance: 8
+  chemicals:
+    HydroHop:
+      Min: 4
+      Max: 20
+      PotencyDivisor: 5
+
+- type: seed
+  id: barley
+  name: seeds-barley-name
+  noun: seeds-noun-seeds
+  displayName: seeds-barley-display-name
+  plantRsi: _HydroHardcore/barley.rsi
+  packetPrototype: HydroBarleySeeds
+  productPrototypes:
+  - HydroProduceBarley
+  harvestRepeat: NoRepeat
+  lifespan: 30
+  maturation: 8
+  production: 3
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.5
+  nutrientConsumption: 0.5
+  idealHeat: 290
+  heatTolerance: 10
+  chemicals:
+    HydroBarley:
+      Min: 5
+      Max: 20
+      PotencyDivisor: 5
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: olive
+  name: seeds-olive-name
+  noun: seeds-noun-seeds
+  displayName: seeds-olive-display-name
+  plantRsi: _HydroHardcore/olive.rsi
+  packetPrototype: HydroOliveSeeds
+  productPrototypes:
+  - HydroProduceOlive
+  harvestRepeat: Repeat
+  lifespan: 80
+  maturation: 14
+  production: 7
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.35
+  nutrientConsumption: 0.4
+  idealHeat: 297
+  heatTolerance: 9
+  ligneous: true
+  chemicals:
+    Cornoil:
+      Min: 4
+      Max: 20
+      PotencyDivisor: 5
+    Nutriment:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: hazelnut
+  name: seeds-hazelnut-name
+  noun: seeds-noun-seeds
+  displayName: seeds-hazelnut-display-name
+  plantRsi: _HydroHardcore/hazelnut.rsi
+  packetPrototype: HydroHazelnutSeeds
+  productPrototypes:
+  - HydroProduceHazelnut
+  harvestRepeat: Repeat
+  lifespan: 80
+  maturation: 14
+  production: 8
+  yield: 3
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.6
+  nutrientConsumption: 0.6
+  idealHeat: 293
+  heatTolerance: 8
+  ligneous: true
+  chemicals:
+    Nutriment:
+      Min: 4
+      Max: 12
+      PotencyDivisor: 9
+    Cornoil:
+      Min: 1
+      Max: 6
+      PotencyDivisor: 16
+
+- type: seed
+  id: beans
+  name: seeds-beans-name
+  noun: seeds-noun-seeds
+  displayName: seeds-beans-display-name
+  plantRsi: _HydroHardcore/beans.rsi
+  packetPrototype: HydroBeansSeeds
+  productPrototypes:
+  - HydroProduceBeans
+  harvestRepeat: Repeat
+  lifespan: 40
+  maturation: 7
+  production: 4
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.7
+  nutrientConsumption: 0.3
+  idealHeat: 295
+  heatTolerance: 7
+  chemicals:
+    Nutriment:
+      Min: 3
+      Max: 12
+      PotencyDivisor: 9
+    Vitamin:
+      Min: 1
+      Max: 3
+      PotencyDivisor: 35
+
+- type: seed
+  id: vanilla
+  name: seeds-vanilla-name
+  noun: seeds-noun-seeds
+  displayName: seeds-vanilla-display-name
+  plantRsi: _HydroHardcore/vanilla.rsi
+  packetPrototype: HydroVanillaSeeds
+  productPrototypes:
+  - HydroProduceVanilla
+  harvestRepeat: Repeat
+  lifespan: 80
+  maturation: 16
+  production: 10
+  yield: 2
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.9
+  nutrientConsumption: 0.5
+  idealHeat: 300
+  heatTolerance: 4
+  chemicals:
+    HydroRawVanilla:
+      Min: 3
+      Max: 10
+      PotencyDivisor: 10
+
+- type: seed
+  id: cinnamon
+  name: seeds-cinnamon-name
+  noun: seeds-noun-seeds
+  displayName: seeds-cinnamon-display-name
+  plantRsi: _HydroHardcore/cinnamon.rsi
+  packetPrototype: HydroCinnamonSeeds
+  productPrototypes:
+  - HydroProduceCinnamon
+  harvestRepeat: Repeat
+  lifespan: 80
+  maturation: 15
+  production: 8
+  yield: 3
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.9
+  nutrientConsumption: 0.6
+  idealHeat: 299
+  heatTolerance: 5
+  ligneous: true
+  chemicals:
+    HydroCinnamon:
+      Min: 5
+      Max: 20
+      PotencyDivisor: 5
+
+- type: seed
+  id: ginger
+  name: seeds-ginger-name
+  noun: seeds-noun-seeds
+  displayName: seeds-ginger-display-name
+  plantRsi: _HydroHardcore/ginger.rsi
+  packetPrototype: HydroGingerSeeds
+  productPrototypes:
+  - HydroProduceGinger
+  harvestRepeat: NoRepeat
+  lifespan: 45
+  maturation: 10
+  production: 4
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.9
+  nutrientConsumption: 0.7
+  idealHeat: 299
+  heatTolerance: 4
+  chemicals:
+    HydroGinger:
+      Min: 4
+      Max: 20
+      PotencyDivisor: 5
+    Nutriment:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: cucumber
+  name: seeds-cucumber-name
+  noun: seeds-noun-seeds
+  displayName: seeds-cucumber-display-name
+  plantRsi: _HydroHardcore/cucumber.rsi
+  packetPrototype: HydroCucumberSeeds
+  productPrototypes:
+  - HydroProduceCucumber
+  harvestRepeat: Repeat
+  lifespan: 40
+  maturation: 6
+  production: 4
+  yield: 3
+  potency: 10
+  idealLight: 7
+  waterConsumption: 1.3
+  nutrientConsumption: 0.9
+  idealHeat: 297
+  heatTolerance: 5
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 6
+      PotencyDivisor: 16
+    Water:
+      Min: 5
+      Max: 20
+      PotencyDivisor: 5
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: beet
+  name: seeds-beet-name
+  noun: seeds-noun-seeds
+  displayName: seeds-beet-display-name
+  plantRsi: _HydroHardcore/beet.rsi
+  packetPrototype: HydroBeetSeeds
+  productPrototypes:
+  - HydroProduceBeet
+  harvestRepeat: NoRepeat
+  lifespan: 35
+  maturation: 9
+  production: 3
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.7
+  nutrientConsumption: 0.8
+  idealHeat: 290
+  heatTolerance: 9
+  chemicals:
+    HydroBeetJuice:
+      Min: 5
+      Max: 25
+      PotencyDivisor: 4
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+
+- type: seed
+  id: flax
+  name: seeds-flax-name
+  noun: seeds-noun-seeds
+  displayName: seeds-flax-display-name
+  plantRsi: _HydroHardcore/flax.rsi
+  packetPrototype: HydroFlaxSeeds
+  productPrototypes:
+  - HydroProduceFlax
+  harvestRepeat: NoRepeat
+  lifespan: 35
+  maturation: 9
+  production: 3
+  yield: 4
+  potency: 10
+  idealLight: 7
+  waterConsumption: 0.6
+  nutrientConsumption: 0.4
+  idealHeat: 291
+  heatTolerance: 9
+  chemicals:
+    Cornoil:
+      Min: 2
+      Max: 8
+      PotencyDivisor: 14
+
+- type: seed
+  id: bamboo
+  name: seeds-bamboo-name
+  noun: seeds-noun-seeds
+  displayName: seeds-bamboo-display-name
+  plantRsi: _HydroHardcore/bamboo.rsi
+  packetPrototype: HydroBambooSeeds
+  productPrototypes:
+  - HydroProduceBamboo
+  harvestRepeat: Repeat
+  lifespan: 90
+  maturation: 10
+  production: 5
+  yield: 3
+  potency: 10
+  idealLight: 7
+  waterConsumption: 1.6
+  nutrientConsumption: 1.1
+  idealHeat: 298
+  heatTolerance: 9
+  ligneous: true
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: seed
+  id: hevea
+  name: seeds-hevea-name
+  noun: seeds-noun-seeds
+  displayName: seeds-hevea-display-name
+  plantRsi: _HydroHardcore/hevea.rsi
+  packetPrototype: HydroHeveaSeeds
+  productPrototypes:
+  - HydroProduceHevea
+  harvestRepeat: Repeat
+  lifespan: 90
+  maturation: 16
+  production: 8
+  yield: 3
+  potency: 10
+  idealLight: 7
+  waterConsumption: 1.2
+  nutrientConsumption: 0.8
+  idealHeat: 300
+  heatTolerance: 5
+  ligneous: true
+  chemicals:
+    HydroLatex:
+      Min: 5
+      Max: 25
+      PotencyDivisor: 4
+

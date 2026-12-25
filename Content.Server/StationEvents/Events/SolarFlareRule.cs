@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Radio;
 using Robust.Shared.Random;
@@ -13,10 +13,10 @@ using Content.Shared.Light.Components;
 
 namespace Content.Server.StationEvents.Events;
 
-public sealed class SolarFlareRule : StationEventSystem<SolarFlareRuleComponent>
+public sealed partial class SolarFlareRule : StationEventSystem<SolarFlareRuleComponent>
 {
-    [Dependency] private readonly PoweredLightSystem _poweredLight = default!;
-    [Dependency] private readonly SharedDoorSystem _door = default!;
+    [Dependency] PoweredLightSystem _poweredLight = default!;
+    [Dependency] SharedDoorSystem _door = default!;
 
     private float _effectTimer = 0;
 

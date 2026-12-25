@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Objectives.Components;
 using Content.Shared.Objectives.Components;
@@ -9,9 +9,9 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles role requirement for objectives that require a certain (probably antagonist) role(s).
 /// </summary>
-public sealed class RoleRequirementSystem : EntitySystem
+public sealed partial class RoleRequirementSystem : EntitySystem
 {
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
     public override void Initialize()
     {
         base.Initialize();

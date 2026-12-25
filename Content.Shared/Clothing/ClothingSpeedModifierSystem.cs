@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Movement;
 using Content.Shared.Examine;
@@ -14,13 +14,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Clothing;
 
-public sealed class ClothingSpeedModifierSystem : EntitySystem
+public sealed partial class ClothingSpeedModifierSystem : EntitySystem
 {
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] StandingStateSystem _standing = default!;
 
     public override void Initialize()
     {

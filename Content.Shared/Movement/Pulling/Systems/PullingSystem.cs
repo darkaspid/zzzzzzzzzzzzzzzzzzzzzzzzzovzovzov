@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Grab;
 using Content.Shared._Shitcode.Heretic.Components;
@@ -47,21 +47,21 @@ namespace Content.Shared.Movement.Pulling.Systems;
 /// <summary>
 /// Allows one entity to pull another behind them via a physics distance joint.
 /// </summary>
-public sealed class PullingSystem : EntitySystem
+public sealed partial class PullingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _modifierSystem = default!;
-    [Dependency] private readonly SharedJointSystem _joints = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualSystem = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] AlertsSystem _alertsSystem = default!;
+    [Dependency] MovementSpeedModifierSystem _modifierSystem = default!;
+    [Dependency] SharedJointSystem _joints = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedVirtualItemSystem _virtualSystem = default!;
+    [Dependency] SharedCombatModeSystem _combatMode = default!;
 
     public override void Initialize()
     {

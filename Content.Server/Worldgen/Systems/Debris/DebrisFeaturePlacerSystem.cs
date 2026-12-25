@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using System.Numerics;
@@ -17,14 +17,14 @@ namespace Content.Server.Worldgen.Systems.Debris;
 /// <summary>
 ///     This handles placing debris within the world evenly with rng, primarily for structures like asteroid fields.
 /// </summary>
-public sealed class DebrisFeaturePlacerSystem : BaseWorldSystem
+public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
 {
-    [Dependency] private readonly NoiseIndexSystem _noiseIndex = default!;
-    [Dependency] private readonly PoissonDiskSampler _sampler = default!;
-    [Dependency] private readonly TransformSystem _xformSys = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] NoiseIndexSystem _noiseIndex = default!;
+    [Dependency] PoissonDiskSampler _sampler = default!;
+    [Dependency] TransformSystem _xformSys = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -268,12 +268,12 @@ public sealed class DebrisFeaturePlacerSystem : BaseWorldSystem
 /// </summary>
 [ByRefEvent]
 [PublicAPI]
-public record struct PrePlaceDebrisFeatureEvent(EntityCoordinates Coords, EntityUid Chunk, bool Handled = false);
+public partial record struct PrePlaceDebrisFeatureEvent(EntityCoordinates Coords, EntityUid Chunk, bool Handled = false);
 
 /// <summary>
 ///     Fired directed on the debris feature placer controller and the chunk, to select which debris piece to place.
 /// </summary>
 [ByRefEvent]
 [PublicAPI]
-public record struct TryGetPlaceableDebrisFeatureEvent(EntityCoordinates Coords, EntityUid Chunk,
+public partial record struct TryGetPlaceableDebrisFeatureEvent(EntityCoordinates Coords, EntityUid Chunk,
     string? DebrisProto = null);

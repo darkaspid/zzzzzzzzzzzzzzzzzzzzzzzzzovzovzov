@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.Events;
 
 namespace Content.Shared.Storage.EntitySystems;
 
-public sealed class StoreAfterFailedInteractSystem : EntitySystem
+public sealed partial class StoreAfterFailedInteractSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
 
     public override void Initialize()
     {

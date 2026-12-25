@@ -1,4 +1,4 @@
-//using Content.Server._Impstation.Drone.Components;
+﻿//using Content.Server._Impstation.Drone.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Popups;
@@ -28,21 +28,21 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Imp.Drone
 {
-    public sealed class DroneSystem : SharedDroneSystem
+    public sealed partial class DroneSystem : SharedDroneSystem
     {
-        [Dependency] private readonly AlertsSystem _alerts = default!;
-        [Dependency] private readonly BodySystem _bodySystem = default!;
-        [Dependency] private readonly EntityLookupSystem _lookup = default!;
-        [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly InnateToolSystem _innateToolSystem = default!;
-        [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly PowerCellSystem _powerCell = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly BatterySystem _battery = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly UserInterfaceSystem _ui = default!;
+        [Dependency] AlertsSystem _alerts = default!;
+        [Dependency] BodySystem _bodySystem = default!;
+        [Dependency] EntityLookupSystem _lookup = default!;
+        [Dependency] EntityWhitelistSystem _whitelist = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] InnateToolSystem _innateToolSystem = default!;
+        [Dependency] MobStateSystem _mobStateSystem = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] PowerCellSystem _powerCell = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] BatterySystem _battery = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] UserInterfaceSystem _ui = default!;
 
         public override void Initialize()
         {

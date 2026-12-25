@@ -180,6 +180,7 @@ namespace Content.Client.HealthAnalyzer.UI
             BloodLabel.Text = !float.IsNaN(msg.BloodLevel)
                 ? $"{msg.BloodLevel * 100:F1} %"
                 : Loc.GetString("health-analyzer-window-entity-unknown-value-text");
+            BloodGroupLabel.Text = msg.BloodGroup ?? Loc.GetString("health-analyzer-window-entity-unknown-value-text");
 
             StatusLabel.Text =
                 _entityManager.TryGetComponent<MobStateComponent>(_target.Value, out var mobStateComponent)

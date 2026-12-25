@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.NPC;
 using Content.Shared.NPC;
@@ -9,9 +9,9 @@ using System.Linq;
 namespace Content.Client.Commands;
 
 [UsedImplicitly]
-public sealed class DebugPathfindingCommand : LocalizedCommands
+public sealed partial class DebugPathfindingCommand : LocalizedCommands
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] IEntitySystemManager _entitySystemManager = default!;
 
     public override string Command => "pathfinder";
 

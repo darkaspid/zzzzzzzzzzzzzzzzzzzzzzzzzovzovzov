@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry.EntitySystems;
@@ -16,15 +16,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Glue;
 
-public sealed class GlueSystem : EntitySystem
+public sealed partial class GlueSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly NameModifierSystem _nameMod = default!;
-    [Dependency] private readonly OpenableSystem _openable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] NameModifierSystem _nameMod = default!;
+    [Dependency] OpenableSystem _openable = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {

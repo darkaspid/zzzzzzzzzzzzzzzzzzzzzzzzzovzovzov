@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Defusable.Components;
 using Content.Server.Explosion.EntitySystems;
@@ -21,16 +21,16 @@ using Robust.Shared.Audio.Systems;
 namespace Content.Server.Defusable.Systems;
 
 /// <inheritdoc/>
-public sealed class DefusableSystem : SharedDefusableSystem
+public sealed partial class DefusableSystem : SharedDefusableSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly TriggerSystem _trigger = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly WiresSystem _wiresSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] ExplosionSystem _explosion = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] TriggerSystem _trigger = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] WiresSystem _wiresSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -367,7 +367,7 @@ public sealed class DefusableSystem : SharedDefusableSystem
     #endregion
 }
 
-public sealed class BombDefusedEvent : EntityEventArgs
+public sealed partial class BombDefusedEvent : EntityEventArgs
 {
     public EntityUid Entity;
 
@@ -376,7 +376,7 @@ public sealed class BombDefusedEvent : EntityEventArgs
         Entity = entity;
     }
 }
-public sealed class BombArmedEvent : EntityEventArgs
+public sealed partial class BombArmedEvent : EntityEventArgs
 {
     public EntityUid Entity;
 
@@ -385,7 +385,7 @@ public sealed class BombArmedEvent : EntityEventArgs
         Entity = entity;
     }
 }
-public sealed class BombDetonatedEvent : EntityEventArgs
+public sealed partial class BombDetonatedEvent : EntityEventArgs
 {
     public EntityUid Entity;
 

@@ -1,0 +1,12 @@
+traitor-corporations-flavor-dataset-1 = Террористическая организация «АРК»
+traitor-corporations-flavor-dataset-2 = Фронт освобождения пчёл
+traitor-corporations-flavor-dataset-3 = «Киберсан Индастриз»
+traitor-corporations-flavor-dataset-4 = Мародёры Горлекса
+traitor-corporations-flavor-dataset-5 = Корпоративный карьерист
+traitor-corporations-flavor-dataset-6 = Корпорация «Донк»
+traitor-corporations-flavor-dataset-7 = Неприятности с законом
+traitor-corporations-flavor-dataset-8 = МИ13
+traitor-corporations-flavor-dataset-9 = Кооператив «Тигр»
+traitor-corporations-flavor-dataset-10 = Корпорация «Вафля»
+traitor-corporations-flavor-dataset-11 = Террорист «Вафли»
+traitor-corporations-flavor-dataset-12 = Провидец Федерации Нейлитив

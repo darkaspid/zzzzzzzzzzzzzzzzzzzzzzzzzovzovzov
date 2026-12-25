@@ -1,0 +1,3691 @@
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Diode
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Diode
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Diode
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Diode
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Diode
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Diode
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Diode
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Diode
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Diode
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Diode
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Diode
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Diode
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Diode
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Diode
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Diode
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Diode
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Diode
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Diode
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Diode
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartDiode20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/diode.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Diode
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Transistor
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Transistor
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Transistor
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Transistor
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Transistor
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Transistor
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Transistor
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Transistor
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Transistor
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Transistor
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Transistor
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Transistor
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Transistor
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Transistor
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Transistor
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Transistor
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Transistor
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Transistor
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Transistor
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransistor20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transistor.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Transistor
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartThyristor20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Thyristor
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Chip
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Chip
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Chip
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Chip
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Chip
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Chip
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Chip
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Chip
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Chip
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Chip
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Chip
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Chip
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Chip
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Chip
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Chip
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Chip
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Chip
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Chip
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Chip
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartChip20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/chip.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Chip
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Mcu
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Mcu
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Mcu
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Mcu
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Mcu
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Mcu
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Mcu
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Mcu
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Mcu
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Mcu
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Mcu
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Mcu
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Mcu
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Mcu
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Mcu
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Mcu
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Mcu
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Mcu
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Mcu
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMcu20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/mcu.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Mcu
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Resistor
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Resistor
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Resistor
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Resistor
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Resistor
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Resistor
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Resistor
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Resistor
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Resistor
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Resistor
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Resistor
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Resistor
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Resistor
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Resistor
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Resistor
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#d23a2e"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Resistor
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#d23a2e"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Resistor
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#d23a2e"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Resistor
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#d23a2e"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Resistor
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#d23a2e"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResistor20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resistor.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Resistor
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#d23a2e"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartCapacitor20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/capacitor.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Capacitor
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#58d8e0"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Inductor
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Inductor
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Inductor
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Inductor
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Inductor
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Inductor
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Inductor
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Inductor
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Inductor
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Inductor
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Inductor
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Inductor
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Inductor
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Inductor
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Inductor
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Inductor
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Inductor
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Inductor
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Inductor
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartInductor20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Inductor
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#e0a238"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Transformer
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Transformer
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Transformer
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Transformer
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Transformer
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Transformer
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Transformer
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Transformer
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Transformer
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Transformer
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Transformer
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Transformer
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Transformer
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Transformer
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Transformer
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#c8a8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Transformer
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#c8a8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Transformer
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#c8a8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Transformer
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#c8a8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Transformer
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#c8a8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartTransformer20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/transformer.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Transformer
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#c8a8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Fuse
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Fuse
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Fuse
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Fuse
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Fuse
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Fuse
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Fuse
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Fuse
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Fuse
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Fuse
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Fuse
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Fuse
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Fuse
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Fuse
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Fuse
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Fuse
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Fuse
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Fuse
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Fuse
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartFuse20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/fuse.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Fuse
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#e8ecf2"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Resonator
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Resonator
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Resonator
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Resonator
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Resonator
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Resonator
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Resonator
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Resonator
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Resonator
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Resonator
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Resonator
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Resonator
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Resonator
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Resonator
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Resonator
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Resonator
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Resonator
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Resonator
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Resonator
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartResonator20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/resonator.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Resonator
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#4fd88a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Connector
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Connector
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Connector
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Connector
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Connector
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Connector
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Connector
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Connector
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Connector
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Connector
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Connector
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Connector
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Connector
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Connector
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Connector
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Connector
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Connector
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Connector
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Connector
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartConnector20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/connector.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Connector
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#8aa8ff"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter01
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_01
+  - type: UpgradePart
+    kind: Matter
+    tier: 1
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter02
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_02
+  - type: UpgradePart
+    kind: Matter
+    tier: 2
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter03
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_03
+  - type: UpgradePart
+    kind: Matter
+    tier: 3
+  - type: StaticPrice
+    price: 330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter04
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_04
+  - type: UpgradePart
+    kind: Matter
+    tier: 4
+  - type: StaticPrice
+    price: 560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter05
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_05
+  - type: UpgradePart
+    kind: Matter
+    tier: 5
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter06
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_06
+  - type: UpgradePart
+    kind: Matter
+    tier: 6
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter07
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_07
+  - type: UpgradePart
+    kind: Matter
+    tier: 7
+  - type: StaticPrice
+    price: 1610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter08
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_08
+  - type: UpgradePart
+    kind: Matter
+    tier: 8
+  - type: StaticPrice
+    price: 2080
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter09
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_09
+  - type: UpgradePart
+    kind: Matter
+    tier: 9
+  - type: StaticPrice
+    price: 2610
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter10
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_10
+  - type: UpgradePart
+    kind: Matter
+    tier: 10
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter11
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_11
+  - type: UpgradePart
+    kind: Matter
+    tier: 11
+  - type: StaticPrice
+    price: 3850
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter12
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_12
+  - type: UpgradePart
+    kind: Matter
+    tier: 12
+  - type: StaticPrice
+    price: 4560
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter13
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_13
+  - type: UpgradePart
+    kind: Matter
+    tier: 13
+  - type: StaticPrice
+    price: 5330
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter14
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_14
+  - type: UpgradePart
+    kind: Matter
+    tier: 14
+  - type: StaticPrice
+    price: 6160
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter15
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_15
+  - type: UpgradePart
+    kind: Matter
+    tier: 15
+  - type: StaticPrice
+    price: 7050
+  - type: PointLight
+    radius: 1.0
+    energy: 0.5
+    color: "#ff6a8a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter16
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_16
+  - type: UpgradePart
+    kind: Matter
+    tier: 16
+  - type: StaticPrice
+    price: 8000
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#ff6a8a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter17
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_17
+  - type: UpgradePart
+    kind: Matter
+    tier: 17
+  - type: StaticPrice
+    price: 9010
+  - type: PointLight
+    radius: 1.4
+    energy: 0.7
+    color: "#ff6a8a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter18
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_18
+  - type: UpgradePart
+    kind: Matter
+    tier: 18
+  - type: StaticPrice
+    price: 10080
+  - type: PointLight
+    radius: 1.6
+    energy: 0.8
+    color: "#ff6a8a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter19
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_19
+  - type: UpgradePart
+    kind: Matter
+    tier: 19
+  - type: StaticPrice
+    price: 11210
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#ff6a8a"
+
+- type: entity
+  parent: BaseItem
+  id: UpgPartMatter20
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/matter.rsi
+    state: tier_20
+  - type: UpgradePart
+    kind: Matter
+    tier: 20
+  - type: StaticPrice
+    price: 12400
+  - type: PointLight
+    radius: 2.0
+    energy: 1.0
+    color: "#ff6a8a"

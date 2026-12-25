@@ -1,4 +1,4 @@
-using Content.Shared._White.Xenomorphs.Xenomorph;
+﻿using Content.Shared._White.Xenomorphs.Xenomorph;
 using Content.Shared.CombatMode;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stunnable;
@@ -6,10 +6,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._White.Xenomorphs.XenomorphShoveTracker;
 
-public sealed class XenomorphShoveTrackerSystem : EntitySystem
+public sealed partial class XenomorphShoveTrackerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedStunSystem _stun = default!;
 
 
     public override void Initialize()

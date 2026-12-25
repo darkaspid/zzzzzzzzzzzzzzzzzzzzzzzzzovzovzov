@@ -1,4 +1,4 @@
-using Content.Server.Atmos.EntitySystems;
+﻿using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
 using Content.Shared._Shitcode.Heretic.Systems;
 using Content.Shared.Teleportation;
@@ -10,13 +10,13 @@ using Content.Goobstation.Shared.Teleportation.Components;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class HereticBladeSystem : SharedHereticBladeSystem
+public sealed partial class HereticBladeSystem : SharedHereticBladeSystem
 {
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
-    [Dependency] private readonly SharedRandomTeleportSystem _teleport = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _sol = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
+    [Dependency] FlammableSystem _flammable = default!;
+    [Dependency] BloodstreamSystem _blood = default!;
+    [Dependency] SharedRandomTeleportSystem _teleport = default!;
+    [Dependency] SharedSolutionContainerSystem _sol = default!;
+    [Dependency] PuddleSystem _puddle = default!;
 
     protected override void ApplyAshBladeEffect(EntityUid target)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Fluids.Components;
@@ -7,10 +7,10 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Fluids;
 
-public sealed class SpraySafetySystem : EntitySystem
+public sealed partial class SpraySafetySystem : EntitySystem
 {
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

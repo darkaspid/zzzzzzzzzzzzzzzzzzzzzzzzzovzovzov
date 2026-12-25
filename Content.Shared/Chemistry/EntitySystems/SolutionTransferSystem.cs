@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Administration.Logs;
@@ -17,13 +17,13 @@ namespace Content.Shared.Chemistry.EntitySystems;
 /// Allows an entity to transfer solutions with a customizable amount -per click-.
 /// Also provides <see cref="Transfer"/>, <see cref="RefillTransfer"/> and <see cref="DrainTransfer"/> API for other systems.
 /// </summary>
-public sealed class SolutionTransferSystem : EntitySystem
+public sealed partial class SolutionTransferSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
 
     private EntityQuery<RefillableSolutionComponent> _refillableQuery;
     private EntityQuery<DrainableSolutionComponent> _drainableQuery;
@@ -382,7 +382,7 @@ public sealed class SolutionTransferSystem : EntitySystem
 /// <param name="targetEntity">The entity holding the solution container which reagents are being moved to.</param>
 /// <param name="target">The entity holding the solution which reagents are being moved to</param>
 /// <param name="amount">The amount being moved.</param>
-public struct SolutionTransferData(EntityUid user, EntityUid sourceEntity, Entity<SolutionComponent> source, EntityUid targetEntity, Entity<SolutionComponent> target, FixedPoint2 amount)
+public partial struct SolutionTransferData(EntityUid user, EntityUid sourceEntity, Entity<SolutionComponent> source, EntityUid targetEntity, Entity<SolutionComponent> target, FixedPoint2 amount)
 {
     public EntityUid User = user;
     public EntityUid SourceEntity = sourceEntity;
@@ -398,7 +398,7 @@ public struct SolutionTransferData(EntityUid user, EntityUid sourceEntity, Entit
 /// To not mispredict this should always be cancelled in shared code and not server or client.
 /// </summary>
 [ByRefEvent]
-public record struct SolutionTransferAttemptEvent(EntityUid From, EntityUid To, string? CancelReason = null)
+public partial record struct SolutionTransferAttemptEvent(EntityUid From, EntityUid To, string? CancelReason = null)
 {
     /// <summary>
     /// Cancels the transfer.
@@ -413,7 +413,7 @@ public record struct SolutionTransferAttemptEvent(EntityUid From, EntityUid To, 
 /// Raised on the target entity when a non-zero amount of solution gets transferred.
 /// </summary>
 [ByRefEvent]
-public record struct SolutionTransferredEvent(EntityUid From, EntityUid To, EntityUid User, FixedPoint2 Amount);
+public partial record struct SolutionTransferredEvent(EntityUid From, EntityUid To, EntityUid User, FixedPoint2 Amount);
 
 /// <summary>
 /// Doafter event for solution transfers where the held item is drained into the target. Checks for validity both when initiating and when finishing the event.

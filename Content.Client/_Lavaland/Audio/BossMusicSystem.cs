@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Audio;
 using Content.Shared._Lavaland.Audio;
@@ -18,14 +18,14 @@ using Robust.Shared.Timing;
 namespace Content.Client._Lavaland.Audio;
 
 // TODO: Port this system to Shared and optimize it.
-public sealed class BossMusicSystem : SharedBossMusicSystem
+public sealed partial class BossMusicSystem : SharedBossMusicSystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly ContentAudioSystem _audioContent = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
+    [Dependency] ContentAudioSystem _audioContent = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private static float _volumeSlider;
     private Entity<AudioComponent?>? _bossMusicStream;

@@ -1,0 +1,19 @@
+- type: shader
+  id: CinematicBright
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/Cinematic/bright.swsl"
+
+- type: shader
+  id: CinematicDown
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/Cinematic/down.swsl"
+
+- type: shader
+  id: CinematicUp
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/Cinematic/up.swsl"
+
+- type: shader
+  id: CinematicGrade
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/Cinematic/grade.swsl"

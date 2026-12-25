@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Text;
@@ -21,18 +21,18 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Disposal.Tube
 {
-    public sealed class DisposalTubeSystem : SharedDisposalTubeSystem
+    public sealed partial class DisposalTubeSystem : SharedDisposalTubeSystem
     {
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-        [Dependency] private readonly PopupSystem _popups = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-        [Dependency] private readonly DisposableSystem _disposableSystem = default!;
-        [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-        [Dependency] private readonly AtmosphereSystem _atmosSystem = default!;
-        [Dependency] private readonly TransformSystem _transform = default!;
-        [Dependency] private readonly SharedMapSystem _map = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+        [Dependency] PopupSystem _popups = default!;
+        [Dependency] UserInterfaceSystem _uiSystem = default!;
+        [Dependency] SharedAudioSystem _audioSystem = default!;
+        [Dependency] DisposableSystem _disposableSystem = default!;
+        [Dependency] SharedContainerSystem _containerSystem = default!;
+        [Dependency] AtmosphereSystem _atmosSystem = default!;
+        [Dependency] TransformSystem _transform = default!;
+        [Dependency] SharedMapSystem _map = default!;
 
         public override void Initialize()
         {

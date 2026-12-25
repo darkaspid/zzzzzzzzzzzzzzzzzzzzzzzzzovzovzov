@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Anomaly.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -14,7 +14,7 @@ namespace Content.Server.Anomaly.Effects;
 
 /// <see cref="ReagentProducerAnomalyComponent"/>
 
-public sealed class ReagentProducerAnomalySystem : EntitySystem
+public sealed partial class ReagentProducerAnomalySystem : EntitySystem
 {
     //The idea is to divide substances into several categories.
     //The anomaly will choose one of the categories with a given chance based on severity.
@@ -30,11 +30,11 @@ public sealed class ReagentProducerAnomalySystem : EntitySystem
     //Useful:
     //Those reagents that the players are hunting for. Very low percentage of loss.
 
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly PointLightSystem _light = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] PointLightSystem _light = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public const string FallbackReagent = "Water";
 

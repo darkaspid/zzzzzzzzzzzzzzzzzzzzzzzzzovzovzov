@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.DoAfter;
 using Content.Server.Nutrition.Components;
@@ -20,16 +20,16 @@ using Content.Shared.Destructible;
 
 namespace Content.Server.Nutrition.EntitySystems;
 
-public sealed class SliceableFoodSystem : EntitySystem
+public sealed partial class SliceableFoodSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDestructibleSystem _destroy = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDestructibleSystem _destroy = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
     public override void Initialize()
     {
         base.Initialize();

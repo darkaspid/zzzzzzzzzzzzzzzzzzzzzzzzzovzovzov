@@ -18,8 +18,8 @@ namespace Content.Shared.Gravity;
 
 public abstract partial class SharedGravitySystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] AlertsSystem _alerts = default!;
 
     public static readonly ProtoId<AlertPrototype> WeightlessAlert = "Weightless";
 
@@ -228,7 +228,7 @@ public abstract partial class SharedGravitySystem : EntitySystem
     }
 
     [Serializable, NetSerializable]
-    private sealed class GravityComponentState : ComponentState
+    private sealed partial class GravityComponentState : ComponentState
     {
         public bool Enabled { get; }
 
@@ -255,7 +255,7 @@ public abstract partial class SharedGravitySystem : EntitySystem
 /// <param name="IsWeightless">Whether we should be weightless</param>
 /// <param name="Handled">Whether something is trying to override our weightlessness</param>
 [ByRefEvent]
-public record struct IsWeightlessEvent(bool IsWeightless = false, bool Handled = false) : IInventoryRelayEvent
+public partial record struct IsWeightlessEvent(bool IsWeightless = false, bool Handled = false) : IInventoryRelayEvent
 {
     SlotFlags IInventoryRelayEvent.TargetSlots => ~SlotFlags.POCKET;
 }

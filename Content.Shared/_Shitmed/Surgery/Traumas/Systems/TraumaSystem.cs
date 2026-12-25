@@ -29,26 +29,26 @@ public sealed partial class TraumaSystem : EntitySystem
     public static readonly ProtoId<TraumaTypePrototype> VeinsDamage = "VeinsDamage";
     public static readonly ProtoId<TraumaTypePrototype> Braindeath = "Braindeath";
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly WoundSystem _wound = default!;
-    [Dependency] private readonly PainSystem _pain = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtual = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly AlertsSystem _alert = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] MovementModStatusSystem _movementMod = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] WoundSystem _wound = default!;
+    [Dependency] PainSystem _pain = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] SharedVirtualItemSystem _virtual = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] AlertsSystem _alert = default!;
 
     private string _brokenBonesAlertId = "BrokenBones";
     public override void Initialize()

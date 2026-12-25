@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.DoAfter;
 using Content.Shared.Mobs.Components;
@@ -17,10 +17,10 @@ namespace Content.Shared._EinsteinEngines.Silicon.DeadStartupButton;
 /// </summary>
 public abstract partial class SharedDeadStartupButtonSystem : EntitySystem
 {
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] INetManager _net = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

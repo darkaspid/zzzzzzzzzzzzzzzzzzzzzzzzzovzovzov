@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
@@ -13,12 +13,12 @@ namespace Content.Server._Lavaland.TileChaser;
 ///     Chaser works as a self replicator.
 ///     It searches for the player, picks a neat position and spawns itself with something else
 /// </summary>
-public sealed class TileChaserSystem : EntitySystem
+public sealed partial class TileChaserSystem : EntitySystem
 {
-    [Dependency] private readonly AngerSystem _anger = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] AngerSystem _anger = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     private static readonly Vector2i[] Directions =
     {

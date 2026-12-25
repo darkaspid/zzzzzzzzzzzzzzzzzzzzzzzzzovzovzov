@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.GameTicking.Managers;
 using Content.Shared;
@@ -10,11 +10,11 @@ using Robust.Shared.Timing;
 namespace Content.Client.Light;
 
 /// <inheritdoc/>
-public sealed class LightCycleSystem : SharedLightCycleSystem
+public sealed partial class LightCycleSystem : SharedLightCycleSystem
 {
-    [Dependency] private readonly ClientGameTicker _ticker = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
+    [Dependency] ClientGameTicker _ticker = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
 
     public override void Update(float frameTime)
     {

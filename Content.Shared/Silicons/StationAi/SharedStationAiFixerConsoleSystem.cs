@@ -1,4 +1,4 @@
-using Content.Shared.Administration.Logs;
+﻿using Content.Shared.Administration.Logs;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
 using Content.Shared.Examine;
@@ -19,13 +19,13 @@ namespace Content.Shared.Silicons.StationAi;
 /// </summary>
 public abstract partial class SharedStationAiFixerConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedUserInterfaceSystem _userInterface = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -22,16 +22,16 @@ using Robust.Server.Player;
 
 namespace Content.Server.Cloning
 {
-    public sealed class CloningConsoleSystem : EntitySystem
+    public sealed partial class CloningConsoleSystem : EntitySystem
     {
-        [Dependency] private readonly DeviceLinkSystem _signalSystem = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly CloningPodSystem _cloningPodSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-        [Dependency] private readonly PowerReceiverSystem _powerReceiverSystem = default!;
-        [Dependency] private readonly SharedMindSystem _mindSystem = default!;
+        [Dependency] DeviceLinkSystem _signalSystem = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] CloningPodSystem _cloningPodSystem = default!;
+        [Dependency] UserInterfaceSystem _uiSystem = default!;
+        [Dependency] MobStateSystem _mobStateSystem = default!;
+        [Dependency] PowerReceiverSystem _powerReceiverSystem = default!;
+        [Dependency] SharedMindSystem _mindSystem = default!;
 
         public override void Initialize()
         {

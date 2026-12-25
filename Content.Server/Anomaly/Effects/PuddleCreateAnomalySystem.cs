@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Anomaly.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -10,10 +10,10 @@ namespace Content.Server.Anomaly.Effects;
 /// <summary>
 /// This component allows the anomaly to create puddles from SolutionContainer.
 /// </summary>
-public sealed class PuddleCreateAnomalySystem : EntitySystem
+public sealed partial class PuddleCreateAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly PuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] PuddleSystem _puddle = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {

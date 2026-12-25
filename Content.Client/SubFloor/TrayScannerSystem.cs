@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
@@ -10,18 +10,18 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.SubFloor;
 
-public sealed class TrayScannerSystem : SharedTrayScannerSystem
+public sealed partial class TrayScannerSystem : SharedTrayScannerSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly TrayScanRevealSystem _trayScanReveal = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] AnimationPlayerSystem _animation = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] TrayScanRevealSystem _trayScanReveal = default!;
 
     private const string TRayAnimationKey = "trays";
     private const double AnimationLength = 0.3;

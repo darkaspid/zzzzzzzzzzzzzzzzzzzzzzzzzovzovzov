@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.GameTicking;
 using Content.Server.Shuttles.Systems;
@@ -33,18 +33,18 @@ namespace Content.Server.Objectives;
 
 // heavily edited by goobstation contributor gang
 // if you wanna upstream something think twice
-public sealed class ObjectivesSystem : SharedObjectivesSystem
+public sealed partial class ObjectivesSystem : SharedObjectivesSystem
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly ICommonCurrencyManager _currencyMan = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] EmergencyShuttleSystem _emergencyShuttle = default!;
+    [Dependency] SharedJobSystem _job = default!;
+    [Dependency] ICommonCurrencyManager _currencyMan = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ISharedAdminLogManager _adminLog = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
 
     private IEnumerable<string>? _objectives;
 
@@ -410,10 +410,10 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
 /// The objectives system already checks if the game rule is added so you don't need to check that in this event's handler.
 /// </remarks>
 [ByRefEvent]
-public record struct ObjectivesTextGetInfoEvent(List<(EntityUid, string)> Minds, string AgentName, string? Faction = null);
+public partial record struct ObjectivesTextGetInfoEvent(List<(EntityUid, string)> Minds, string AgentName, string? Faction = null);
 
 /// <summary>
 /// Raised on the game rule before text for each agent's objectives is added, letting you prepend something.
 /// </summary>
 [ByRefEvent]
-public record struct ObjectivesTextPrependEvent(string Text);
+public partial record struct ObjectivesTextPrependEvent(string Text);

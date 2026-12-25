@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Examine;
 using Content.Shared.Coordinates.Helpers;
@@ -13,15 +13,15 @@ using Robust.Shared.Physics.Components; // Goobstation
 
 namespace Content.Server.Holosign;
 
-public sealed class HolosignSystem : EntitySystem
+public sealed partial class HolosignSystem : EntitySystem
 {
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     // Goobstation start
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] TagSystem _tag = default!;
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
     // Goobstation end

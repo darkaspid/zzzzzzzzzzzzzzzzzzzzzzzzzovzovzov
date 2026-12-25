@@ -1,4 +1,4 @@
-using Content.Server.Antag;
+﻿using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Mind;
 using Content.Server.Objectives;
@@ -27,16 +27,16 @@ public sealed partial class TraitorRuleSystem : GameRuleSystem<TraitorRuleCompon
 {
     private static readonly Color TraitorCodewordColor = Color.FromHex("#cc3b3b");
 
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly MindSystem _mindSystem = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedRoleCodewordSystem _roleCodewordSystem = default!;
-    [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
-    [Dependency] private readonly UplinkSystem _uplink = default!;
-    [Dependency] private readonly CodewordSystem _codewordSystem = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] SharedJobSystem _jobs = default!;
+    [Dependency] MindSystem _mindSystem = default!;
+    [Dependency] NpcFactionSystem _npcFaction = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedRoleCodewordSystem _roleCodewordSystem = default!;
+    [Dependency] SharedRoleSystem _roleSystem = default!;
+    [Dependency] UplinkSystem _uplink = default!;
+    [Dependency] CodewordSystem _codewordSystem = default!;
 
     public override void Initialize()
     {

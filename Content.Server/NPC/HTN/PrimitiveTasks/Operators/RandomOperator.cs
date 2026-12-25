@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,8 +8,8 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators;
 
 public sealed partial class RandomOperator : HTNOperator
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     /// <summary>
     /// Target blackboard key to set the value to. Doesn't need to exist beforehand.

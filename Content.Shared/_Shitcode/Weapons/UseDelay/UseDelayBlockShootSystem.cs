@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Timing;
 using Content.Shared.Weapons.Ranged.Systems;
 
 namespace Content.Shared._Goobstation.Weapons.UseDelay;
 
-public sealed class UseDelayBlockShootSystem : EntitySystem
+public sealed partial class UseDelayBlockShootSystem : EntitySystem
 {
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     public override void Initialize()
     {

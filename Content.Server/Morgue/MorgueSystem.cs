@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Morgue;
 using Content.Shared.Morgue.Components;
@@ -8,11 +8,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Morgue;
 
-public sealed class MorgueSystem : SharedMorgueSystem
+public sealed partial class MorgueSystem : SharedMorgueSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

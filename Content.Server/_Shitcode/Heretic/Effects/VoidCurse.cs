@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 using Content.Shared.EntityEffects;
@@ -9,7 +9,7 @@ namespace Content.Server._Goobstation.Heretic.Effects;
 
 public sealed partial class VoidCurseSystemEffect : EntityEffectSystem<HumanoidAppearanceComponent, VoidCurse> // HumanoidAppearanceComponent here is ass but i cba
 {
-    [Dependency] private readonly VoidCurseSystem _voidCurse = default!;
+    [Dependency] VoidCurseSystem _voidCurse = default!;
 
     protected override void Effect(Entity<HumanoidAppearanceComponent> entity, ref EntityEffectEvent<VoidCurse> args)
     {

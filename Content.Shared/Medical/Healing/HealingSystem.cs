@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
@@ -38,28 +38,28 @@ using Content.Shared.Damage;
 
 namespace Content.Shared.Medical.Healing;
 
-public sealed class HealingSystem : EntitySystem
+public sealed partial class HealingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedBloodstreamSystem _bloodstreamSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedStackSystem _stacks = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedBloodstreamSystem _bloodstreamSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedStackSystem _stacks = default!;
+    [Dependency] SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] MobThresholdSystem _mobThresholdSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
     // Shitmed Change
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedTargetingSystem _targetingSystem = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
-    [Dependency] private readonly WoundSystem _wounds = default!;
+    [Dependency] SharedBodySystem _bodySystem = default!;
+    [Dependency] IPrototypeManager _prototypes = default!;
+    [Dependency] SharedTargetingSystem _targetingSystem = default!;
+    [Dependency] TraumaSystem _trauma = default!;
+    [Dependency] WoundSystem _wounds = default!;
 
     // Goobstation edit
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] INetManager _net = default!;
 
     // Goobstation start
     private TargetBodyPart[] _partHealingOrder =

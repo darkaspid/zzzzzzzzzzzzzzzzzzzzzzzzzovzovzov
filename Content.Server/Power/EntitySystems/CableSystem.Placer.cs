@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Power.Components;
@@ -13,10 +13,10 @@ namespace Content.Server.Power.EntitySystems;
 
 public sealed partial class CableSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     private void InitializeCablePlacer()
     {

@@ -1,4 +1,4 @@
-using Content.Shared.Atmos.Components;
+﻿using Content.Shared.Atmos.Components;
 using Content.Shared.Database;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
@@ -20,11 +20,11 @@ namespace Content.Shared.Atmos.EntitySystems;
 /// </summary>
 public abstract partial class SharedAtmosPipeLayersSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly SharedToolSystem _tool = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] SharedToolSystem _tool = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -11,8 +11,8 @@ namespace Content.Client.Nyanotrasen.Overlays;
 
 public sealed partial class DogVisionOverlay : Overlay
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
     [Dependency] IEntityManager _entityManager = default!;
 
 

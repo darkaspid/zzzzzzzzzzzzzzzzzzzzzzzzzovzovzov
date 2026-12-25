@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Ninja.Events;
 using Content.Shared.Hands.EntitySystems;
@@ -9,11 +9,11 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Server.Ninja.Systems;
 
-public sealed class ItemCreatorSystem : SharedItemCreatorSystem
+public sealed partial class ItemCreatorSystem : SharedItemCreatorSystem
 {
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

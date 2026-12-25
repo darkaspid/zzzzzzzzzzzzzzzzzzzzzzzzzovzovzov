@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Server.Administration.Managers;
@@ -13,12 +13,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Verbs
 {
-    public sealed class VerbSystem : SharedVerbSystem
+    public sealed partial class VerbSystem : SharedVerbSystem
     {
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly HandsSystem _hands = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly IAdminManager _adminMgr = default!;
+        [Dependency] ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] HandsSystem _hands = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] IAdminManager _adminMgr = default!;
 
         public override void Initialize()
         {

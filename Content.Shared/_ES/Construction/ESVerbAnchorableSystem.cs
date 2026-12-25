@@ -1,4 +1,4 @@
-using Content.Shared._ES.Construction.Components;
+﻿using Content.Shared._ES.Construction.Components;
 using Content.Shared.Construction.Components;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.DoAfter;
@@ -8,7 +8,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._ES.Construction;
 
-public sealed class ESVerbAnchorableSystem : EntitySystem
+public sealed partial class ESVerbAnchorableSystem : EntitySystem
 {
     [Dependency] private AnchorableSystem _anchorable = default!;
     [Dependency] private SharedAudioSystem _audio = default!;

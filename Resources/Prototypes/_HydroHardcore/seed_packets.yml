@@ -1,0 +1,150 @@
+- type: entity
+  parent: SeedBase
+  id: HydroCoffeeSeeds
+  name: packet of coffee seeds
+  components:
+  - type: Seed
+    seedId: coffee
+  - type: Sprite
+    sprite: _HydroHardcore/coffee.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroMintSeeds
+  name: packet of mint seeds
+  components:
+  - type: Seed
+    seedId: mint
+  - type: Sprite
+    sprite: _HydroHardcore/mint.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroHopsSeeds
+  name: packet of hops seeds
+  components:
+  - type: Seed
+    seedId: hops
+  - type: Sprite
+    sprite: _HydroHardcore/hops.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroBarleySeeds
+  name: packet of barley seeds
+  components:
+  - type: Seed
+    seedId: barley
+  - type: Sprite
+    sprite: _HydroHardcore/barley.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroOliveSeeds
+  name: packet of olives seeds
+  components:
+  - type: Seed
+    seedId: olive
+  - type: Sprite
+    sprite: _HydroHardcore/olive.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroHazelnutSeeds
+  name: packet of hazelnuts seeds
+  components:
+  - type: Seed
+    seedId: hazelnut
+  - type: Sprite
+    sprite: _HydroHardcore/hazelnut.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroBeansSeeds
+  name: packet of beans seeds
+  components:
+  - type: Seed
+    seedId: beans
+  - type: Sprite
+    sprite: _HydroHardcore/beans.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroVanillaSeeds
+  name: packet of vanilla seeds
+  components:
+  - type: Seed
+    seedId: vanilla
+  - type: Sprite
+    sprite: _HydroHardcore/vanilla.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroCinnamonSeeds
+  name: packet of cinnamon seeds
+  components:
+  - type: Seed
+    seedId: cinnamon
+  - type: Sprite
+    sprite: _HydroHardcore/cinnamon.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroGingerSeeds
+  name: packet of ginger seeds
+  components:
+  - type: Seed
+    seedId: ginger
+  - type: Sprite
+    sprite: _HydroHardcore/ginger.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroCucumberSeeds
+  name: packet of cucumber seeds
+  components:
+  - type: Seed
+    seedId: cucumber
+  - type: Sprite
+    sprite: _HydroHardcore/cucumber.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroBeetSeeds
+  name: packet of sugar beet seeds
+  components:
+  - type: Seed
+    seedId: beet
+  - type: Sprite
+    sprite: _HydroHardcore/beet.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroFlaxSeeds
+  name: packet of flax seeds
+  components:
+  - type: Seed
+    seedId: flax
+  - type: Sprite
+    sprite: _HydroHardcore/flax.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroBambooSeeds
+  name: packet of bamboo seeds
+  components:
+  - type: Seed
+    seedId: bamboo
+  - type: Sprite
+    sprite: _HydroHardcore/bamboo.rsi
+
+- type: entity
+  parent: SeedBase
+  id: HydroHeveaSeeds
+  name: packet of hevea seeds
+  components:
+  - type: Seed
+    seedId: hevea
+  - type: Sprite
+    sprite: _HydroHardcore/hevea.rsi
+

@@ -1,10 +1,10 @@
-using Content.Shared.ActionBlocker;
+﻿using Content.Shared.ActionBlocker;
 
 namespace Content.Shared.Containers;
 
 public sealed partial class ExitContainerOnMoveSystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
 
     private bool CanExit(EntityUid uid)
     {

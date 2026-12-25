@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -18,14 +18,14 @@ namespace Content.Client._Shitmed.Medical.Surgery.Wounds;
 /// <summary>
 /// Handles visual representation of wounds and damage on body parts
 /// </summary>
-public sealed class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsComponent>
+public sealed partial class WoundableVisualsSystem : VisualizerSystem<WoundableVisualsComponent>
 {
     #region Dependencies
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly WoundSystem _wound = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] WoundSystem _wound = default!;
+    [Dependency] SpriteSystem _sprite = default!;
     #endregion
     #region Constants
     private const float AltBleedingSpriteChance = 0.15f;

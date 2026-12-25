@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Light.Components;
 using Content.Server.Storage.EntitySystems;
@@ -8,9 +8,9 @@ using Content.Shared.Smoking.Components; // Shitmed Change
 
 namespace Content.Server.Light.EntitySystems
 {
-    public sealed class MatchboxSystem : EntitySystem
+    public sealed partial class MatchboxSystem : EntitySystem
     {
-        [Dependency] private readonly MatchstickSystem _stickSystem = default!;
+        [Dependency] MatchstickSystem _stickSystem = default!;
 
         public override void Initialize()
         {

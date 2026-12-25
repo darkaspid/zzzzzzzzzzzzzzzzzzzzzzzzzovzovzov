@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Atmos.Components;
 using Content.Shared.Atmos;
@@ -11,10 +11,10 @@ namespace Content.Client.Atmos.EntitySystems;
 /// <summary>
 /// This handles the display of fire effects on flammable entities.
 /// </summary>
-public sealed class FireVisualizerSystem : VisualizerSystem<FireVisualsComponent>
+public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsComponent>
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly PointLightSystem _lights = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] PointLightSystem _lights = default!;
 
     public override void Initialize()
     {

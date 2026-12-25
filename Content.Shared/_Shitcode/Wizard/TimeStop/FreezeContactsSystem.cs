@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -25,13 +25,13 @@ using Robust.Shared.Spawners;
 
 namespace Content.Shared._Goobstation.Wizard.TimeStop;
 
-public sealed class FreezeContactsSystem : EntitySystem
+public sealed partial class FreezeContactsSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] TagSystem _tag = default!;
 
     private static readonly ProtoId<TagPrototype> FrozenIgnoreMindActionTag = "FrozenIgnoreMindAction";
 

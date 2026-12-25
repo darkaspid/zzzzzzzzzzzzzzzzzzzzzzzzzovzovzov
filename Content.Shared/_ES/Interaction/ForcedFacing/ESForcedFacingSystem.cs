@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._ES.Interaction.ForcedFacing;
 
-public sealed class ESForcedFacingSystem : EntitySystem
+public sealed partial class ESForcedFacingSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IComponentFactory _factory = default!;

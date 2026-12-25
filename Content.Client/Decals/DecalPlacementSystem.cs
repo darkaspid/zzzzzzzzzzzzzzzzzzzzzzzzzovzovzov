@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using Content.Client.Actions;
@@ -17,16 +17,16 @@ namespace Content.Client.Decals;
 
 // This is shit and basically a half-rewrite of PlacementManager
 // TODO refactor placementmanager so this isnt shit anymore
-public sealed class DecalPlacementSystem : EntitySystem
+public sealed partial class DecalPlacementSystem : EntitySystem
 {
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly InputSystem _inputSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] IOverlayManager _overlay = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] InputSystem _inputSystem = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public static readonly EntProtoId DecalAction = "BaseMappingDecalAction";
 

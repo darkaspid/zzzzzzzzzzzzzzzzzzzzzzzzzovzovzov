@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
 using Robust.Client.Animations;
@@ -6,10 +6,10 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._Shitcode.Wizard.Systems;
 
-public sealed class FadingTimedDespawnSystem : SharedFadingTimedDespawnSystem
+public sealed partial class FadingTimedDespawnSystem : SharedFadingTimedDespawnSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animationSystem = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] AnimationPlayerSystem _animationSystem = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

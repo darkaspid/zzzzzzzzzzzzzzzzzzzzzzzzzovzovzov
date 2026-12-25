@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Robust.Shared.GameStates;
@@ -6,10 +6,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Timing;
 
-public sealed class UseDelaySystem : EntitySystem
+public sealed partial class UseDelaySystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
 
     public const string DefaultId = "default";
 

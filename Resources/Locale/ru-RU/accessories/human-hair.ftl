@@ -1,0 +1,224 @@
+# SPDX-FileCopyrightText: 2021 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
+# SPDX-FileCopyrightText: 2022 Flipp Syder <76629141+vulppine@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2023 Bloody2372 <146976013+Bloody2372@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2023 KingFroozy <140668342+KingFroozy@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2023 MACMAN2003 <macman2003c@gmail.com>
+# SPDX-FileCopyrightText: 2023 liltenhead <104418166+liltenhead@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2023 Илья Стокалюк <darkelement237@mail.ru>
+# SPDX-FileCopyrightText: 2024 BeeRobynn <robynthewarcrime@proton.me>
+# SPDX-FileCopyrightText: 2024 Emisse <99158783+Emisse@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 Futuristic-OK <141568243+Futuristic-OK@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 RenQ <164364533+ImRenQ@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 Ubaser <134914314+UbaserB@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 UnicornOnLSD <149102472+UnicornOnLSD@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 nao fujiwara <awkwarddryad@gmail.com>
+# SPDX-FileCopyrightText: 2024 ~DreamlyJack~ <148849095+DreamlyJack@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 Арт <123451459+JustArt1m@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+marking-HumanHairAfro = Афро
+marking-HumanHairAfro2 = Афро 2
+marking-HumanHairBigafro = Афро (большое)
+marking-HumanHairAntenna = Ахоге
+marking-HumanHairBaby = Детская
+marking-HumanHairBalding = Редеющие волосы
+marking-HumanHairBedhead = После сна
+marking-HumanHairBedheadv2 = После сна 2
+marking-HumanHairBedheadv3 = После сна 3
+marking-HumanHairLongBedhead = Длинные после сна
+marking-HumanHairLongBedhead2 = Длинные после сна 2
+marking-HumanHairFloorlengthBedhead = До пола после сна
+marking-HumanHairBeehive = Улей
+marking-HumanHairBeehivev2 = Улей 2
+marking-HumanHairBob = Каре
+marking-HumanHairBob2 = Каре 2
+marking-HumanHairBobcut = Каре 3
+marking-HumanHairBob4 = Каре 4
+marking-HumanHairBob5 = Каре 5
+marking-HumanHairBobcurl = Кудрявое каре
+marking-HumanHairBoddicker = Боддикер
+marking-HumanHairBowlcut = Под горшок
+marking-HumanHairBowlcut2 = Под горшок 2
+marking-HumanHairBraid = Коса (до пола)
+marking-HumanHairBraided = Заплетённые
+marking-HumanHairBraidfront = Передняя коса
+marking-HumanHairBraid2 = Коса (высокая)
+marking-HumanHairHbraid = Коса (низкая)
+marking-HumanHairShortbraid = Коса (короткая)
+marking-HumanHairBraidtail = Косичка-хвост
+marking-HumanHairBun = Пучок
+marking-HumanHairBunhead2 = Пучок 2
+marking-HumanHairBun3 = Пучок 3
+marking-HumanHairLargebun = Пучок (большой)
+marking-HumanHairManbun = Мужской пучок
+marking-HumanHairTightbun = Пучок (тугой)
+marking-HumanHairBusiness = Деловая
+marking-HumanHairBusiness2 = Деловая 2
+marking-HumanHairBusiness3 = Деловая 3
+marking-HumanHairBusiness4 = Деловая 4
+marking-HumanHairBuzzcut = Ёжик
+marking-HumanHairCia = ЦРУ
+marking-HumanHairClassicAfro = Классическое афро
+marking-HumanHairClassicBigAfro = Классическое большое афро
+marking-HumanHairClassicBusiness = Классическая деловая
+marking-HumanHairClassicCia = Классическая ЦРУ
+marking-HumanHairClassicCornrows2 = Классические афрокосы 2
+marking-HumanHairClassicFloorlengthBedhead = Классические до пола после сна
+marking-HumanHairClassicLong2 = Классические длинные 2
+marking-HumanHairClassicLong3 = Классические длинные 3
+marking-HumanHairClassicModern = Классическая современная
+marking-HumanHairClassicMulder = Классическая Малдер
+marking-HumanHairClassicWisp = Классические пряди
+marking-HumanHairCoffeehouse = Кофейня
+marking-HumanHairCombover = Зачёс набок
+marking-HumanHairCornrows = Афрокосы
+marking-HumanHairCornrows2 = Афрокосы 2
+marking-HumanHairCornrowbun = Пучок из афрокос
+marking-HumanHairCornrowbraid = Коса из афрокос
+marking-HumanHairCornrowtail = Хвост из афрокос
+marking-HumanHairCrewcut = Ёршик
+marking-HumanHairCrewcut2 = Ёршик 2
+marking-HumanHairCube = Куб
+marking-HumanHairCurls = Кудри
+marking-HumanHairC = Стрижка
+marking-HumanHairDandypompadour = Щегольская помпадур
+marking-HumanHairDevilock = Дьявольский замок
+marking-HumanHairDoublebun = Два пучка
+marking-HumanHairDoublebunLong = Два длинных пучка
+marking-HumanHairDreads = Дреды
+marking-HumanHairDrillruru = Дриллруру
+marking-HumanHairDrillhairextended = Дриллы (длинные)
+marking-HumanHairEmo = Эмо
+marking-HumanHairEmofringe = Эмо-чёлка
+marking-HumanHairNofade = Фейд (без перехода)
+marking-HumanHairHighfade = Фейд (высокий)
+marking-HumanHairMedfade = Фейд (средний)
+marking-HumanHairLowfade = Фейд (низкий)
+marking-HumanHairBaldfade = Фейд (под ноль)
+marking-HumanHairFeather = Перья
+marking-HumanHairFather = Отцовская
+marking-HumanHairNiko = Нико
+marking-HumanHairSargeant = Плоский верх
+marking-HumanHairFlair = Флэр
+marking-HumanHairBigflattop = Плоский верх (большой)
+marking-HumanHairFlow = Свободные волосы
+marking-HumanHairGelled = Зачёс назад с гелем
+marking-HumanHairGentle = Нежная
+marking-HumanHairHalfbang = Полурастрёпанная
+marking-HumanHairHalfbang2 = Полурастрёпанная 2
+marking-HumanHairHalfshaved = Полубритая
+marking-HumanHairHedgehog = Ёжик
+marking-HumanHairHimecut = Химэ
+marking-HumanHairHimecut2 = Химэ 2
+marking-HumanHairShorthime = Химэ (короткая)
+marking-HumanHairHimeup = Химэ (собранная)
+marking-HumanHairHitop = Высокая
+marking-HumanHairJade = Джейд
+marking-HumanHairJensen = Дженсен
+marking-HumanHairJoestar = Джостар
+marking-HumanHairKeanu = Киану
+marking-HumanHairKusanagi = Кусанаги
+marking-HumanHairLongBow = Длинный бант
+marking-HumanHairLong = Длинные 1
+marking-HumanHairLong2 = Длинные 2
+marking-HumanHairLong3 = Длинные 3
+marking-HumanHairLongWithBundles = Длинные с пучками
+marking-HumanHairLongovereye = Длинные на глаз
+marking-HumanHairLbangs = Длинная чёлка
+marking-HumanHairLongemo = Длинные эмо
+marking-HumanHairLongfringe = Длинная чёлка
+marking-HumanHairLongsidepart = Длинный боковой пробор
+marking-HumanHairMegaeyebrows = Мега-брови
+marking-HumanHairMessy = Небрежная
+marking-HumanHairModern = Современная
+marking-HumanHairMohawk = Ирокез
+marking-HumanHairNitori = Нитори
+marking-HumanHairReversemohawk = Ирокез (обратный)
+marking-HumanHairUnshavenMohawk = Ирокез (небритый)
+marking-HumanHairMulder = Малдер
+marking-HumanHairOdango = Оданго
+marking-HumanHairOmbre = Омбре
+marking-HumanHairOneshoulder = На одно плечо
+marking-HumanHairShortovereye = На глаз
+marking-HumanHairOxton = Окстон
+marking-HumanHairParted = С пробором
+marking-HumanHairPart = Боковой пробор
+marking-HumanHairKagami = Хвостики
+marking-HumanHairPigtails = Хвостики 2
+marking-HumanHairPigtails2 = Хвостики 3
+marking-HumanHairPixie = Пикси
+marking-HumanHairPompadour = Помпадур
+marking-HumanHairBigpompadour = Помпадур (большая)
+marking-HumanHairPonytail = Хвост
+marking-HumanHairPonytail2 = Хвост 2
+marking-HumanHairPonytail3 = Хвост 3
+marking-HumanHairPonytail4 = Хвост 4
+marking-HumanHairPonytail5 = Хвост 5
+marking-HumanHairPonytail6 = Хвост 6
+marking-HumanHairPonytail7 = Хвост 7
+marking-HumanHairHighponytail = Высокий хвост
+marking-HumanHairStail = Короткий хвост
+marking-HumanHairLongstraightponytail = Длинный прямой хвост
+marking-HumanHairCountry = Деревенский хвост
+marking-HumanHairFringetail = Хвост с чёлкой
+marking-HumanHairSidetail = Боковой хвост
+marking-HumanHairSidetail2 = Боковой хвост 2
+marking-HumanHairSidetail3 = Боковой хвост 3
+marking-HumanHairSidetail4 = Боковой хвост 4
+marking-HumanHairSpikyponytail = Колючий хвост
+marking-HumanHairPoofy = Пышная
+marking-HumanHairPulato = Пулато
+marking-HumanHairQuiff = Квифф
+marking-HumanHairRonin = Ронин
+marking-HumanHairShaped = Уложенная
+marking-HumanHairShaved = Бритая
+marking-HumanHairShavedpart = Выбритый пробор
+marking-HumanHairShortbangs = Короткая чёлка
+marking-HumanHairA = Короткие
+marking-HumanHairShorthair2 = Короткие 2
+marking-HumanHairShorthair3 = Короткие 3
+marking-HumanHairD = Короткие 4
+marking-HumanHairE = Короткие 5
+marking-HumanHairF = Короткие 6
+marking-HumanHairShorthairg = Короткие 7
+marking-HumanHair80s = Короткие 80-х
+marking-HumanHairRosa = Короткие Розы
+marking-HumanHairB = До плеч
+marking-HumanHairBAlt = До плеч (на глаз)
+marking-HumanHairSidecut = Сайдкат
+marking-HumanHairSkinhead = Скинхед
+marking-HumanHairProtagonist = Слегка длинные
+marking-HumanHairSpikey = Колючие
+marking-HumanHairSpiky = Колючие 2
+marking-HumanHairSpiky2 = Колючие 3
+marking-HumanHairSpookyLong = Жутко длинные
+marking-HumanHairSwept = Зачёс назад
+marking-HumanHairSwept2 = Зачёс назад 2
+marking-HumanHairTailed = С хвостом
+marking-HumanHairThinning = Редеющие
+marking-HumanHairThinningfront = Редеющие (спереди)
+marking-HumanHairThinningrear = Редеющие (сзади)
+marking-HumanHairTopknot = Топкнот
+marking-HumanHairTressshoulder = Пряди до плеч
+marking-HumanHairTrimmed = Подстриженные
+marking-HumanHairTrimflat = Ровный срез
+marking-HumanHairTwintail = Два хвоста
+marking-HumanHairTwoStrands = Две пряди
+marking-HumanHairUndercut = Андеркат
+marking-HumanHairUndercutleft = Андеркат слева
+marking-HumanHairUndercutright = Андеркат справа
+marking-HumanHairUneven = Неровные
+marking-HumanHairUnkept = Неухоженные
+marking-HumanHairUpdo = Собранные
+marking-HumanHairVlong = Очень длинные
+marking-HumanHairLongest = Очень длинные 2
+marking-HumanHairLongest2 = Очень длинные на глаз
+marking-HumanHairVeryshortovereyealternate = Очень короткие (на глаз)
+marking-HumanHairVlongfringe = Очень длинные с чёлкой
+marking-HumanHairVolaju = Воладжу
+marking-HumanHairWisp = Пряди
+marking-HumanHairLongWithBangs = Длинные с чёлкой
+marking-HumanHairOverEyePigtail = Косичка (на глаз)

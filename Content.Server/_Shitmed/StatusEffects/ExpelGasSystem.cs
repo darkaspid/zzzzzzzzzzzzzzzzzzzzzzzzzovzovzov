@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.StatusEffects;
 using Content.Server.Atmos.EntitySystems;
@@ -8,11 +8,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Shitmed.StatusEffects;
 
-public sealed class ExpelGasEffectSystem : EntitySystem
+public sealed partial class ExpelGasEffectSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;  // goob - intermap transmitters
 using Content.Goobstation.Shared.Communications; // goob - intermap transmitters
@@ -33,15 +33,15 @@ namespace Content.Server.Radio.EntitySystems;
 /// </summary>
 public sealed partial class RadioSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly IReplayRecordingManager _replay = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly RadioJobIconSystem _radioIconSystem = default!; // Goobstation - radio icons
-    [Dependency] private readonly LanguageSystem _language = default!; // Einstein Engines - Language
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!; // Goobstation - Whitelisted radio channels
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] IReplayRecordingManager _replay = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] RadioJobIconSystem _radioIconSystem = default!; // Goobstation - radio icons
+    [Dependency] LanguageSystem _language = default!; // Einstein Engines - Language
+    [Dependency] EntityWhitelistSystem _whitelist = default!; // Goobstation - Whitelisted radio channels
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -196,6 +196,7 @@ public sealed partial class RadioSystem : EntitySystem
         var sourceMapId = Transform(radioSource).MapID;
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
+        var ttsReceivers = new List<EntityUid>();
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
         while (canSend && radioQuery.MoveNext(out var receiver, out var radio, out var transform))
@@ -225,7 +226,15 @@ public sealed partial class RadioSystem : EntitySystem
 
             // send the message
             RaiseLocalEvent(receiver, ref ev);
+            ttsReceivers.Add(receiver);
         }
+
+        if (ttsReceivers.Count > 0)
+            RaiseLocalEvent(new Content.Goobstation.Common.TTS.TTSRadioSentEvent(
+                messageSource,
+                content,
+                language.ID,
+                ttsReceivers));
 
         if (name != Name(messageSource))
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Radio message from {ToPrettyString(messageSource):user} as {name} on {channel.LocalizedName}: {message}");

@@ -38,6 +38,7 @@
     activatedDamage:
       types:
         Blunt: 0
+        Shock: 6
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
@@ -47,13 +48,22 @@
     angle: 0
     animation: WeaponArcThrust
   - type: StaminaDamageOnHit # goob edited
-    damage: 15
-    overtime: 40
+    damage: 25
+    overtime: 30
     lightAttackDamageMultiplier: 4
     lightAttackOvertimeDamageMultiplier: 0
     sound: /Audio/Weapons/egloves.ogg
   - type: DelayedKnockdownOnHit # Goobstation
+    delay: 1.5
+    knockdownTime: 7
     useDelay: stunbaton
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 2
+    knockdownBonus: 2
+    damageBonus: 12
+    damageType: Shock
+    slowTo: 0.5
+    slowDuration: 4
   - type: UseDelayBlockMelee # Goobstation
     delays:
     - stunbaton
@@ -175,6 +185,19 @@
         visible: false
         shader: unshaded
     - type: Flash
+      flashingTime: 6.0
+      meleeDuration: 8.0
+      meleeStunDuration: 3.0
+      aoeFlashDuration: 4.0
+      range: 10
+      slowTo: 0.4
+    - type: EmagSuppression # _Upgrade
+      stunBonus: 2
+      paralyzeBonus: 1
+      damageBonus: 10
+      damageType: Blunt
+      slowTo: 0.3
+      slowDuration: 8
     - type: LimitedCharges
       maxCharges: 5
     - type: MeleeWeapon
@@ -187,7 +210,7 @@
       size: Small
       sprite: Objects/Weapons/Melee/flash.rsi
     - type: UseDelay
-      delay: 4 # has to be the same as the FlashingTime datafield in FlashComponent
+      delay: 6 # has to be the same as the FlashingTime datafield in FlashComponent
     - type: UseDelayOnMeleeHit
     - type: StaticPrice
       price: 40

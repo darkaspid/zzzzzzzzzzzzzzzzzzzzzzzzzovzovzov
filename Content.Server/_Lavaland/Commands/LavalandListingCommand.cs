@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Lavaland.Procedural.Systems;
 using Content.Server.Administration;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server._Lavaland.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class LavalandListingCommand : IConsoleCommand
+public sealed partial class LavalandListingCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
 
     public string Command => "listlavaland";
 

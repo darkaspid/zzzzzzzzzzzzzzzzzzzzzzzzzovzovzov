@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Ghost;
 using Content.Server.Hands.Systems;
@@ -23,16 +23,16 @@ using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components; // Shitm
 
 namespace Content.Server.Chat;
 
-public sealed class SuicideSystem : EntitySystem
+public sealed partial class SuicideSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _entityLookupSystem = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly GhostSystem _ghostSystem = default!;
-    [Dependency] private readonly SharedSuicideSystem _suicide = default!;
+    [Dependency] EntityLookupSystem _entityLookupSystem = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] TagSystem _tagSystem = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] GhostSystem _ghostSystem = default!;
+    [Dependency] SharedSuicideSystem _suicide = default!;
 
     private static readonly ProtoId<TagPrototype> CannotSuicideTag = "CannotSuicide";
 

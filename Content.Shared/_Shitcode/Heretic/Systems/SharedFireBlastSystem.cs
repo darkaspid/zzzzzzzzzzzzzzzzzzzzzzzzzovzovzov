@@ -13,15 +13,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedFireBlastSystem : EntitySystem
+public abstract partial class SharedFireBlastSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedTransformSystem Xform = default!;
-    [Dependency] protected readonly StatusEffectsSystem Status = default!;
-    [Dependency] protected readonly DamageableSystem Dmg = default!;
-    [Dependency] protected readonly SharedBodySystem Body = default!;
+    [Dependency] protected SharedTransformSystem Xform = default!;
+    [Dependency] protected StatusEffectsSystem Status = default!;
+    [Dependency] protected DamageableSystem Dmg = default!;
+    [Dependency] protected SharedBodySystem Body = default!;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedStaminaSystem _stam = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedStaminaSystem _stam = default!;
 
     public static readonly EntProtoId FireBlastStatusEffect = "StatusEffectFireBlasted";
 

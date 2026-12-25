@@ -1,11 +1,11 @@
-using System.Text;
+﻿using System.Text;
 using Robust.Shared.Random;
 
 namespace Content.Shared._EinsteinEngines.Humanoid;
 
 public sealed partial class RomanNamingSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     private static readonly Dictionary<string, int> RomanMap = new()
     {

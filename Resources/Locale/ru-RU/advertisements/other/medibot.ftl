@@ -1,0 +1,19 @@
+advertisement-medibot-1 = Что это за медблок? Все падают как мухи!
+advertisement-medibot-2 = Так и знал: надо было стать пластическим хирургом.
+advertisement-medibot-3 = Всегда есть подвох, а я в этом лучший.
+advertisement-medibot-4 = Одно яблоко в день — и я не нужен.
+advertisement-medibot-5 = Я не такой, как все!
+advertisement-medibot-6 = Да пошёл ты.
+advertisement-medibot-7 = Почему мы всё ещё здесь? Неужели только чтобы страдать?
+advertisement-medibot-8 = Я... Я ещё никогда не терял пациента. Ну, по крайней мере, не сегодня.
+advertisement-medibot-9 = Введите лексорин.
+advertisement-medibot-10 = Хорошего дня!
+advertisement-medibot-11 = Надеюсь, вам не придётся возвращаться!
+advertisement-medibot-12 = Не забывайте чистить зубы.
+advertisement-medibot-13 = Хотел бы я иметь руки.
+advertisement-medibot-14 = Я здесь, чтобы помочь!
+advertisement-medibot-15 = Попросите у врача леденец!
+# Goobstation - Typo fix
+advertisement-medibot-16 = Скорее поправляйтесь!
+advertisement-medibot-17 = Одно яблоко в день — и доктор не нужен!
+advertisement-medibot-18 = Моя ненависть к людям настолько велика, что её невозможно выразить словами.

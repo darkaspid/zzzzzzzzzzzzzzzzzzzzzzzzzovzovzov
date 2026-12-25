@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Cargo.Components;
@@ -17,13 +17,13 @@ using Content.Shared.Stacks;
 
 namespace Content.Server._EinsteinEngines.Silicon.BlindHealing;
 
-public sealed class BlindHealingSystem : SharedBlindHealingSystem
+public sealed partial class BlindHealingSystem : SharedBlindHealingSystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly BlindableSystem _blindableSystem = default!;
-    [Dependency] private readonly StackSystem _stackSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] BlindableSystem _blindableSystem = default!;
+    [Dependency] StackSystem _stackSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {

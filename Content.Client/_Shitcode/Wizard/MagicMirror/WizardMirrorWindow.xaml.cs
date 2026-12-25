@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Humanoid;
@@ -21,9 +21,9 @@ namespace Content.Client._Shitcode.Wizard.MagicMirror;
 [GenerateTypedNameReferences]
 public sealed partial class WizardMirrorWindow : DefaultWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly MarkingManager _markingManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] MarkingManager _markingManager = default!;
     private readonly LobbyUIController _controller;
 
     public HashSet<ProtoId<SpeciesPrototype>>? AllowedSpecies;

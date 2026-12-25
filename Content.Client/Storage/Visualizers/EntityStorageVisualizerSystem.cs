@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.SprayPainter.Prototypes;
 using Content.Shared.Storage;
@@ -7,10 +7,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Storage.Visualizers;
 
-public sealed class EntityStorageVisualizerSystem : VisualizerSystem<EntityStorageVisualsComponent>
+public sealed partial class EntityStorageVisualizerSystem : VisualizerSystem<EntityStorageVisualsComponent>
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IComponentFactory _componentFactory = default!;
 
     public override void Initialize()
     {

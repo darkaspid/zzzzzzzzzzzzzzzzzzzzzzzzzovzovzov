@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text;
 using Content.Server.Administration.Managers;
@@ -10,10 +10,10 @@ using Robust.Shared.Utility;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.AdminWho)]
-public sealed class AdminWhoCommand : LocalizedCommands
+public sealed partial class AdminWhoCommand : LocalizedCommands
 {
-    [Dependency] private readonly IAfkManager _afkManager = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
+    [Dependency] IAfkManager _afkManager = default!;
+    [Dependency] IAdminManager _adminManager = default!;
 
     public override string Command => "adminwho";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Implants.Components;
 using Content.Shared._EinsteinEngines.Language;
@@ -8,9 +8,9 @@ using Robust.Shared.Containers;
 
 namespace Content.Server._EinsteinEngines.Language;
 
-public sealed class TranslatorImplantSystem : EntitySystem
+public sealed partial class TranslatorImplantSystem : EntitySystem
 {
-    [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] LanguageSystem _language = default!;
 
     public override void Initialize()
     {

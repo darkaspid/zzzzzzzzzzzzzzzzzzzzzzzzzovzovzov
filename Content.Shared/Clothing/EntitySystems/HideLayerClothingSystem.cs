@@ -1,4 +1,4 @@
-using Content.Shared.Clothing.Components;
+﻿using Content.Shared.Clothing.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Robust.Shared.Timing;
@@ -8,8 +8,8 @@ namespace Content.Shared.Clothing.EntitySystems;
 
 public sealed partial class HideLayerClothingSystem : EntitySystem // Goob
 {
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

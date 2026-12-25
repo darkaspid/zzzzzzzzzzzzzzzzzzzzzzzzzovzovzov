@@ -1,0 +1,189 @@
+- type: entity
+  parent: BaseItem
+  id: WeaponPhaseBlade
+  name: phase blade
+  description: A blade that exists half a step out of phase with reality. Mark enemies by throwing it, then phase-strike them for a rend.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/PhaseBlade/blade.rsi
+    layers:
+    - state: handle
+    - state: blade
+      visible: false
+      shader: unshaded
+      map: [ "blade" ]
+  - type: Item
+    size: Small
+    sprite: _Goobstation/PhaseBlade/inhands.rsi
+  - type: PhaseBlade
+  # --- как у эсворда: включаемый клинок
+  - type: ItemToggle
+    soundFailToActivate:
+      path: /Audio/Machines/button.ogg
+    soundActivate:
+      path: /Audio/_Goobstation/PhaseBlade/pswordactiv.ogg
+    soundDeactivate:
+      path: /Audio/_Goobstation/PhaseBlade/pswordunactiv.ogg
+  - type: ItemToggleActiveSound
+    activeSound:
+      path: /Audio/_Goobstation/PhaseBlade/pswordidle.ogg
+      params:
+        volume: -4
+  - type: ComponentToggler
+    components:
+    - type: Sharp
+    - type: DisarmMalus
+      malus: 0.6
+    - type: Execution
+      doAfterDuration: 4.0
+  - type: ItemToggleHot
+  - type: ItemTogglePointLight
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnHit:
+      collection: PhaseBladeHit
+      params:
+        variation: 0.25
+    activatedSoundOnHitNoDamage:
+      collection: PhaseBladeHit
+      params:
+        variation: 0.25
+        volume: -10
+    activatedSoundOnSwing:
+      collection: PhaseBladeMiss
+      params:
+        variation: 0.125
+    activatedDamage:
+      armorPenetration: 0.8 # игнор 80% брони (штатный механизм Goob)
+      types:
+        Slash: 25
+        Piercing: 20
+        Heat: 15
+        Structural: 60
+  - type: MeleeWeapon
+    attackRate: 5 # КД 0.2 с
+    animationRotation: -45
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 2
+  - type: UseDelay
+    delay: 0.8
+  - type: PointLight
+    enabled: false
+    radius: 2.6
+    energy: 2.1
+    color: "#9b5cff"
+    netsync: false
+  - type: Appearance
+  - type: ToggleableVisuals
+    spriteLayer: blade
+    inhandVisuals:
+      left:
+      - state: inhand-left-blade
+        shader: unshaded
+      right:
+      - state: inhand-right-blade
+        shader: unshaded
+  - type: Reflect
+    reflectProb: 0.9
+    reflects:
+    - Energy
+    - NonEnergy
+    slotFlags: NONE
+    spread: 60
+
+- type: entity
+  id: PhaseBladeFlying
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/PhaseBlade/blade.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: handle
+      shader: unshaded
+    - state: blade
+      shader: unshaded
+  - type: PhaseBladeFlying
+  - type: PointLight
+    radius: 3
+    energy: 2.8
+    color: "#9b5cff"
+
+- type: entity
+  id: EffectPhaseBladeBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.4
+  - type: PointLight
+    radius: 2.5
+    energy: 3
+    color: "#8a4cff"
+
+- type: entity
+  parent: EffectPhaseBladeBase
+  id: EffectPhaseBladeBlink
+  components:
+  - type: Sprite
+    sprite: _Goobstation/PhaseBlade/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: blink
+      shader: unshaded
+
+- type: entity
+  parent: EffectPhaseBladeBase
+  id: EffectPhaseBladeSlash
+  components:
+  - type: Sprite
+    sprite: _Goobstation/PhaseBlade/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: slash
+      shader: unshaded
+
+- type: entity
+  parent: EffectPhaseBladeBase
+  id: EffectPhaseBladeSpark
+  components:
+  - type: Sprite
+    sprite: _Goobstation/PhaseBlade/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: spark
+      shader: unshaded
+
+- type: entity
+  parent: EffectPhaseBladeBase
+  id: EffectPhaseBladeEcho
+  components:
+  - type: Sprite
+    sprite: _Goobstation/PhaseBlade/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: echo
+      shader: unshaded
+  - type: Transform
+    noRot: true
+
+- type: entity
+  id: EffectPhaseBladeMark
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/PhaseBlade/effects.rsi
+    drawdepth: Effects
+    noRot: true
+    scale: 1.25, 1.25
+    layers:
+    - state: mark
+      shader: unshaded
+  - type: PointLight
+    radius: 1.8
+    energy: 1.4
+    color: "#9b5cff"
+  - type: Transform
+    noRot: true

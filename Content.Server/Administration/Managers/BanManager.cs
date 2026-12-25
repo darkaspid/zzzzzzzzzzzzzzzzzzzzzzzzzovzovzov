@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Immutable;
 using System.Linq;
@@ -28,19 +28,19 @@ namespace Content.Server.Administration.Managers;
 
 public sealed partial class BanManager : IBanManager, IPostInjectInit
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly ServerDbEntryManager _entryManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly ILocalizationManager _localizationManager = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntitySystemManager _systems = default!;
-    [Dependency] private readonly ITaskManager _taskManager = default!;
-    [Dependency] private readonly UserDbDataManager _userDbData = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IServerDbManager _db = default!;
+    [Dependency] ServerDbEntryManager _entryManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] ILocalizationManager _localizationManager = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntitySystemManager _systems = default!;
+    [Dependency] ITaskManager _taskManager = default!;
+    [Dependency] UserDbDataManager _userDbData = default!;
 
     private ISawmill _sawmill = default!;
 

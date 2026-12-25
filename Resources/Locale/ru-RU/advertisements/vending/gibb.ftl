@@ -1,0 +1,12 @@
+advertisement-gibb-1 = Вкусно!
+advertisement-gibb-2 = Рекомендовано как минимум одним врачом!
+advertisement-gibb-3 = Продано более миллиона напитков!
+advertisement-gibb-4 = Доктор Гибб: что худшего может случиться?
+advertisement-gibb-5 = Доктор Гибб — взрыв вкуса!
+advertisement-gibb-6 = Поверьте, я доктор!
+advertisement-gibb-7 = Лучший сахарный заряд в галактике!
+advertisement-gibb-8 = «Космическую колу» можно загиббить!
+thankyou-gibb-1 = Доктор уже у вас... в животе!
+thankyou-gibb-2 = Диагноз: вкусно!
+thankyou-gibb-3 = Наслаждайтесь 42 вкусами!
+thankyou-gibb-4 = Наслаждайтесь сиропной сладостью!

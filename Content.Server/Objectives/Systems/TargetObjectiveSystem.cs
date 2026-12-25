@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Objectives.Components;
 using Content.Shared.Mind;
@@ -15,11 +15,11 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Provides API for other components and handles setting the title.
 /// </summary>
-public sealed class TargetObjectiveSystem : EntitySystem
+public sealed partial class TargetObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly MindSystem _mind = default!; // Goobstation
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedJobSystem _job = default!;
+    [Dependency] MindSystem _mind = default!; // Goobstation
 
     public override void Initialize()
     {

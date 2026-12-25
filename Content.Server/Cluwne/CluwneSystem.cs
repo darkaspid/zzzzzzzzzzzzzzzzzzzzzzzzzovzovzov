@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Shared.Popups;
@@ -25,19 +25,19 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Cluwne;
 
-public sealed class CluwneSystem : EntitySystem
+public sealed partial class CluwneSystem : EntitySystem
 {
 
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly SharedStunSystem _stunSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly AutoEmoteSystem _autoEmote = default!;
-    [Dependency] private readonly NameModifierSystem _nameMod = default!;
-    [Dependency] private readonly OutfitSystem _outfitSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] SharedStunSystem _stunSystem = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] AutoEmoteSystem _autoEmote = default!;
+    [Dependency] NameModifierSystem _nameMod = default!;
+    [Dependency] OutfitSystem _outfitSystem = default!;
 
     public override void Initialize()
     {

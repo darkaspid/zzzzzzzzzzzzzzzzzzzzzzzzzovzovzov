@@ -1,4 +1,4 @@
-using Content.Server.Hands.Systems;
+﻿using Content.Server.Hands.Systems;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
@@ -13,14 +13,14 @@ namespace Content.Server.VoiceTrigger;
 /// <summary>
 /// Allows storages to be manipulated using voice commands.
 /// </summary>
-public sealed class StorageVoiceControlSystem : EntitySystem
+public sealed partial class StorageVoiceControlSystem : EntitySystem
 {
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly StorageSystem _storage = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] StorageSystem _storage = default!;
 
     public override void Initialize()
     {

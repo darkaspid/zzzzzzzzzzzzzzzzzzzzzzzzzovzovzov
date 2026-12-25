@@ -20,15 +20,15 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Clothing.Systems;
 
-public sealed class OutfitSystem : EntitySystem
+public sealed partial class OutfitSystem : EntitySystem
 {
-    [Dependency] private readonly IServerPreferencesManager _preferenceManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly HandsSystem _handSystem = default!;
-    [Dependency] private readonly InventorySystem _invSystem = default!;
-    [Dependency] private readonly SharedStationSpawningSystem _spawningSystem = default!;
-    [Dependency] private readonly SharedStorageSystem _storageSystem = default!; // Goobstation
-    [Dependency] private readonly InternalEncryptionKeySpawner _encryptionSystem = default!; // Goobstation
+    [Dependency] IServerPreferencesManager _preferenceManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] HandsSystem _handSystem = default!;
+    [Dependency] InventorySystem _invSystem = default!;
+    [Dependency] SharedStationSpawningSystem _spawningSystem = default!;
+    [Dependency] SharedStorageSystem _storageSystem = default!; // Goobstation
+    [Dependency] InternalEncryptionKeySpawner _encryptionSystem = default!; // Goobstation
 
     public bool SetOutfit(EntityUid target, string gear, Action<EntityUid, EntityUid>? onEquipped = null, bool unremovable = false,
         bool doSpecial = false // Goobstation?

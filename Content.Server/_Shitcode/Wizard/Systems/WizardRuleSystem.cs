@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server._Goobstation.Wizard.Components;
@@ -38,19 +38,19 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class WizardRuleSystem : GameRuleSystem<WizardRuleComponent>
+public sealed partial class WizardRuleSystem : GameRuleSystem<WizardRuleComponent>
 {
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly RoleSystem _role = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] private readonly IAdminLogManager _log = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] RoleSystem _role = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] NpcFactionSystem _faction = default!;
+    [Dependency] IAdminLogManager _log = default!;
+    [Dependency] IChatManager _chatManager = default!;
 
     public static readonly ProtoId<NpcFactionPrototype> Faction = "Wizard";
 

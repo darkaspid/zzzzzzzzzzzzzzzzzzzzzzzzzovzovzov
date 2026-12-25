@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Objectives.Components;
 using Content.Shared.Objectives.Components;
@@ -9,9 +9,9 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles progress for the survive objective condition.
 /// </summary>
-public sealed class SurviveConditionSystem : EntitySystem
+public sealed partial class SurviveConditionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {

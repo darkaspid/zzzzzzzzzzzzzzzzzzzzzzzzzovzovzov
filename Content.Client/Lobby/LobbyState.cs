@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._RMC14.LinkAccount;
 using Content.Client.Audio;
@@ -23,20 +23,20 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Lobby
 {
-    public sealed class LobbyState : Robust.Client.State.State
+    public sealed partial class LobbyState : Robust.Client.State.State
     {
-        [Dependency] private readonly IBaseClient _baseClient = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IResourceCache _resourceCache = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IVoteManager _voteManager = default!;
-        [Dependency] private readonly ICommonCurrencyManager _serverCur = default!; // Goobstation - server currency
-        [Dependency] private readonly IPrototypeManager _protoMan = default!; // Goobstation - credits
-        [Dependency] private readonly LinkAccountManager _linkAccount = default!; // RMC - Patreon
-        [Dependency] private readonly ClientsidePlaytimeTrackingManager _playtimeTracking = default!;
+        [Dependency] IBaseClient _baseClient = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IClientConsoleHost _consoleHost = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] IResourceCache _resourceCache = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IVoteManager _voteManager = default!;
+        [Dependency] ICommonCurrencyManager _serverCur = default!; // Goobstation - server currency
+        [Dependency] IPrototypeManager _protoMan = default!; // Goobstation - credits
+        [Dependency] LinkAccountManager _linkAccount = default!; // RMC - Patreon
+        [Dependency] ClientsidePlaytimeTrackingManager _playtimeTracking = default!;
 
         private ISawmill _sawmill = default!; // Goobstation
         private ClientGameTicker _gameTicker = default!;

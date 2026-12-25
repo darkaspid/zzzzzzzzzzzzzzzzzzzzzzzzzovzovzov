@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
@@ -8,10 +8,10 @@ using Content.Shared.Popups;
 
 namespace Content.Server.Shuttles.Systems;
 
-public sealed class StationAnchorSystem : EntitySystem
+public sealed partial class StationAnchorSystem : EntitySystem
 {
-    [Dependency] private readonly ShuttleSystem _shuttleSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
+    [Dependency] ShuttleSystem _shuttleSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {

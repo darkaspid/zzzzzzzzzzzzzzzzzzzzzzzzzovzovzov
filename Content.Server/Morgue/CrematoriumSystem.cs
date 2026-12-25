@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Ghost;
 using Content.Shared.IdentityManagement;
@@ -9,9 +9,9 @@ using Content.Shared.Popups;
 using Robust.Shared.Player;
 
 namespace Content.Server.Morgue;
-public sealed class CrematoriumSystem : SharedCrematoriumSystem
+public sealed partial class CrematoriumSystem : SharedCrematoriumSystem
 {
-    [Dependency] private readonly GhostSystem _ghostSystem = default!;
+    [Dependency] GhostSystem _ghostSystem = default!;
 
     public override void Initialize()
     {

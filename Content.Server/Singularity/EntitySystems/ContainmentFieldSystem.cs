@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Singularity;
 using Content.Server.Popups;
@@ -12,11 +12,11 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Server.Singularity.EntitySystems;
 
-public sealed class ContainmentFieldSystem : EntitySystem
+public sealed partial class ContainmentFieldSystem : EntitySystem
 {
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
 
     public override void Initialize()
     {

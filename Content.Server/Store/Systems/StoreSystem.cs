@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Server.Store.Components;
 using Content.Shared.UserInterface;
 using Content.Goobstation.Maths.FixedPoint;
@@ -20,9 +20,9 @@ namespace Content.Server.Store.Systems;
 /// </summary>
 public sealed partial class StoreSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -194,7 +194,7 @@ public sealed partial class StoreSystem : EntitySystem
 
 }
 
-public sealed class CurrencyInsertAttemptEvent : CancellableEntityEventArgs
+public sealed partial class CurrencyInsertAttemptEvent : CancellableEntityEventArgs
 {
     public readonly EntityUid User;
     public readonly EntityUid Target;

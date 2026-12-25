@@ -1,3 +1,4 @@
+# INFERNO-PATCHED
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: npcFaction
@@ -18,7 +19,7 @@
   id: Blob
   damagePerIntensity:
     groups:
-      Brute: 10
+      Brute: 16
   tileBreakChance: [0]
   tileBreakIntensity: [0]
   lightColor: Red

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -14,7 +14,7 @@ namespace Content.Server.Polymorph.Toolshed;
 ///     Polymorphs the given entity(s) into the target morph.
 /// </summary>
 [ToolshedCommand, AdminCommand(AdminFlags.Fun)]
-public sealed class PolymorphCommand : ToolshedCommand
+public sealed partial class PolymorphCommand : ToolshedCommand
 {
     private PolymorphSystem? _system;
     [Dependency] private IPrototypeManager _proto = default!;

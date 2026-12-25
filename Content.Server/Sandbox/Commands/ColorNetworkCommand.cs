@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Managers;
 using Content.Server.Atmos.Piping.Components;
@@ -11,11 +11,11 @@ using Robust.Shared.Console;
 namespace Content.Server.Sandbox.Commands
 {
     [AnyCommand]
-    public sealed class ColorNetworkCommand : LocalizedEntityCommands
+    public sealed partial class ColorNetworkCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly AtmosPipeColorSystem _pipeColorSystem = default!;
-        [Dependency] private readonly SandboxSystem _sandboxSystem = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] AtmosPipeColorSystem _pipeColorSystem = default!;
+        [Dependency] SandboxSystem _sandboxSystem = default!;
 
         public override string Command => "colornetwork";
 

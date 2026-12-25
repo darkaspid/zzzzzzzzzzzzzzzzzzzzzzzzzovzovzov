@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text;
 using Content.Server.Database;
@@ -8,10 +8,10 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed class BanExemptionUpdateCommand : LocalizedCommands
+public sealed partial class BanExemptionUpdateCommand : LocalizedCommands
 {
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
-    [Dependency] private readonly IPlayerLocator _playerLocator = default!;
+    [Dependency] IServerDbManager _dbManager = default!;
+    [Dependency] IPlayerLocator _playerLocator = default!;
 
     public override string Command => "ban_exemption_update";
 
@@ -63,10 +63,10 @@ public sealed class BanExemptionUpdateCommand : LocalizedCommands
 }
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed class BanExemptionGetCommand : LocalizedCommands
+public sealed partial class BanExemptionGetCommand : LocalizedCommands
 {
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
-    [Dependency] private readonly IPlayerLocator _playerLocator = default!;
+    [Dependency] IServerDbManager _dbManager = default!;
+    [Dependency] IPlayerLocator _playerLocator = default!;
 
     public override string Command => "ban_exemption_get";
 

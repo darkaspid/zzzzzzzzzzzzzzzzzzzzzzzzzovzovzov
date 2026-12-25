@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Systems;
@@ -11,10 +11,10 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Slippery;
 
-public sealed class SlidingSystem : EntitySystem
+public sealed partial class SlidingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _speedModifierSystem = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] MovementSpeedModifierSystem _speedModifierSystem = default!;
 
     private EntityQuery<SlipperyComponent> _slipperyQuery;
 

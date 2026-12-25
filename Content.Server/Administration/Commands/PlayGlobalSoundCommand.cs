@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Server.Audio;
@@ -18,15 +18,15 @@ using Content.Server.Administration.Logs;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class PlayGlobalSoundCommand : IConsoleCommand
+public sealed partial class PlayGlobalSoundCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IResourceManager _res = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] IResourceManager _res = default!;
 
     // Goobstation - Admin Log
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
+    [Dependency] IAdminLogManager _adminLog = default!;
 
     public string Command => "playglobalsound";
     public string Description => Loc.GetString("play-global-sound-command-description");

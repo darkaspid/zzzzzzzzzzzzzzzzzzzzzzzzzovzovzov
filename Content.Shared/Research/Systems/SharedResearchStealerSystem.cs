@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
@@ -9,11 +9,11 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Research.Systems;
 
-public abstract class SharedResearchStealerSystem : EntitySystem
+public abstract partial class SharedResearchStealerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedNinjaGlovesSystem _gloves = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedNinjaGlovesSystem _gloves = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

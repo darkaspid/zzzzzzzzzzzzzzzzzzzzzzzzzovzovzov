@@ -1,0 +1,231 @@
+# ---- bubbles ----
+- type: entity
+  id: BaseSoapBubble
+  abstract: true
+  name: soap bubble
+  description: A fragile, iridescent sphere of soap film, drifting on the slightest breath of air.
+  components:
+  - type: Clickable
+  - type: Sprite
+    sprite: _Goobstation/Effects/soap_bubbles.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: medium
+  - type: SoapBubble
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0.9
+    angularDamping: 5
+    sleepingAllowed: false
+  - type: CollisionWake
+    enabled: false
+  - type: MovedByPressure
+  - type: Damageable
+    damageContainer: Inorganic
+
+- type: entity
+  parent: BaseSoapBubble
+  id: SoapBubbleSmall
+  name: small soap bubble
+  components:
+  - type: Sprite
+    layers:
+    - state: small
+  - type: Fixtures
+    fixtures:
+      bubble:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.15
+        density: 2
+        hard: false
+        mask:
+        - MobMask
+  - type: SoapBubble
+    popEffect: SoapBubblePopEffectSmall
+    popSound: !type:SoundCollectionSpecifier
+      collection: SoapBubblePopSmall
+    minLifetime: 5
+    maxLifetime: 10
+    driftSpeed: 0.45
+    chainChance: 0.2
+    bobAmount: 0.06
+    wobbleAmount: 0.07
+
+- type: entity
+  parent: BaseSoapBubble
+  id: SoapBubbleMedium
+  name: soap bubble
+  components:
+  - type: Sprite
+    layers:
+    - state: medium
+  - type: Fixtures
+    fixtures:
+      bubble:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.24
+        density: 2
+        hard: false
+        mask:
+        - MobMask
+  - type: SoapBubble
+    popEffect: SoapBubblePopEffectMedium
+    popSound: !type:SoundCollectionSpecifier
+      collection: SoapBubblePopMedium
+    minLifetime: 7
+    maxLifetime: 14
+    driftSpeed: 0.35
+    chainChance: 0.3
+
+- type: entity
+  parent: BaseSoapBubble
+  id: SoapBubbleLarge
+  name: large soap bubble
+  description: A big, wobbling soap bubble with swirling colours. Almost a shame to pop it.
+  components:
+  - type: Sprite
+    layers:
+    - state: large
+  - type: Fixtures
+    fixtures:
+      bubble:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.36
+        density: 2
+        hard: false
+        mask:
+        - MobMask
+  - type: SoapBubble
+    popEffect: SoapBubblePopEffectLarge
+    popSound: !type:SoundCollectionSpecifier
+      collection: SoapBubblePopLarge
+    minLifetime: 10
+    maxLifetime: 18
+    driftSpeed: 0.25
+    driftImpulse: 0.08
+    bobAmount: 0.04
+    wobbleAmount: 0.035
+    chainChance: 0.45
+    releaseProto: SoapBubbleSmall
+    minReleased: 2
+    maxReleased: 3
+    glintEffect: SoapBubbleGlint
+    splashChance: 0.35
+  - type: PointLight
+    radius: 1.5
+    energy: 0.3
+    color: "#cfeeff"
+
+- type: entity
+  parent: BaseSoapBubble
+  id: SoapBubbleGiant
+  name: giant soap bubble
+  description: An enormous, quivering soap bubble. Whatever is inside it is purely light. It will not survive being touched.
+  components:
+  - type: Sprite
+    layers:
+    - state: giant
+  - type: Fixtures
+    fixtures:
+      bubble:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.46
+        density: 2
+        hard: false
+        mask:
+        - MobMask
+  - type: SoapBubble
+    popEffect: SoapBubblePopEffectGiant
+    popSound: !type:SoundCollectionSpecifier
+      collection: SoapBubblePopLarge
+    minLifetime: 16
+    maxLifetime: 26
+    driftSpeed: 0.2
+    driftImpulse: 0.06
+    bobAmount: 0.035
+    wobbleAmount: 0.03
+    chainChance: 0.6
+    chainRadius: 1.2
+    releaseProto: SoapBubbleMedium
+    minReleased: 4
+    maxReleased: 6
+    releaseSpeed: 1.3
+    glintEffect: SoapBubbleGlint
+    minGlintInterval: 0.6
+    maxGlintInterval: 1.6
+    splashChance: 1
+  - type: PointLight
+    radius: 2.3
+    energy: 0.45
+    color: "#cfeeff"
+
+# ---- effects ----
+- type: entity
+  id: SoapBubbleGlint
+  name: sparkle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Effects/soap_bubbles.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: glint
+  - type: TimedDespawn
+    lifetime: 0.32
+
+- type: entity
+  id: BaseSoapBubblePopEffect
+  abstract: true
+  name: popped bubble
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Effects/soap_bubbles.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: pop
+  - type: TimedDespawn
+    lifetime: 0.3
+
+- type: entity
+  parent: BaseSoapBubblePopEffect
+  id: SoapBubblePopEffectSmall
+  components:
+  - type: Sprite
+    scale: 0.6, 0.6
+
+- type: entity
+  parent: BaseSoapBubblePopEffect
+  id: SoapBubblePopEffectMedium
+  components:
+  - type: Sprite
+    scale: 0.95, 0.95
+
+- type: entity
+  parent: BaseSoapBubblePopEffect
+  id: SoapBubblePopEffectLarge
+  components:
+  - type: Sprite
+    scale: 1.4, 1.4
+  - type: PointLight
+    radius: 1.8
+    energy: 0.8
+    color: "#e8f6ff"
+
+- type: entity
+  parent: BaseSoapBubblePopEffect
+  id: SoapBubblePopEffectGiant
+  components:
+  - type: Sprite
+    scale: 1.9, 1.9
+  - type: PointLight
+    radius: 2.8
+    energy: 1.1
+    color: "#e8f6ff"

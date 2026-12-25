@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chat;
 using Robust.Shared.Containers;
@@ -9,8 +9,8 @@ namespace Content.Shared.ChangeNameInContainer;
 
 public sealed partial class ChangeNameInContainerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {

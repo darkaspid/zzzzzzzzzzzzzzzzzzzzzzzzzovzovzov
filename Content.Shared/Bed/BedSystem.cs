@@ -1,4 +1,4 @@
-using Content.Shared.Actions;
+﻿using Content.Shared.Actions;
 using Content.Shared.Bed.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Events;
@@ -15,17 +15,17 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Bed;
 
-public sealed class BedSystem : EntitySystem
+public sealed partial class BedSystem : EntitySystem
 {
-    [Dependency] private readonly ActionContainerSystem _actConts = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedMetabolizerSystem _metabolizer = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
-    [Dependency] private readonly SleepingSystem _sleepingSystem = default!;
+    [Dependency] ActionContainerSystem _actConts = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] SharedMetabolizerSystem _metabolizer = default!;
+    [Dependency] SharedPowerReceiverSystem _powerReceiver = default!;
+    [Dependency] SleepingSystem _sleepingSystem = default!;
 
     private EntityQuery<SleepingComponent> _sleepingQuery;
 

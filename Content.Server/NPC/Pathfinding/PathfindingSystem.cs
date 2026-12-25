@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Buffers;
 using System.Linq;
@@ -43,19 +43,19 @@ namespace Content.Server.NPC.Pathfinding
          * See PathfindingSystem.Grid for a description of the grid implementation.
          */
 
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IParallelManager _parallel = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly DestructibleSystem _destructible = default!;
-        [Dependency] private readonly EntityLookupSystem _lookup = default!;
-        [Dependency] private readonly FixtureSystem _fixtures = default!;
-        [Dependency] private readonly NPCSystem _npc = default!;
-        [Dependency] private readonly SharedMapSystem _maps = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!; // Omu
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IParallelManager _parallel = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] DestructibleSystem _destructible = default!;
+        [Dependency] EntityLookupSystem _lookup = default!;
+        [Dependency] FixtureSystem _fixtures = default!;
+        [Dependency] NPCSystem _npc = default!;
+        [Dependency] SharedMapSystem _maps = default!;
+        [Dependency] SharedPhysicsSystem _physics = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] IConfigurationManager _cfg = default!; // Omu
 
         private readonly Dictionary<ICommonSession, PathfindingDebugMode> _subscribedSessions = new();
 

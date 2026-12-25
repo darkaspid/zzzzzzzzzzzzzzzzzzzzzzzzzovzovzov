@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Instruments;
 using Content.Server.Speech.Components;
@@ -26,14 +26,14 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.Harpy
 {
-    public sealed class HarpySingerSystem : EntitySystem
+    public sealed partial class HarpySingerSystem : EntitySystem
     {
-        [Dependency] private readonly InstrumentSystem _instrument = default!;
-        [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-        [Dependency] private readonly InventorySystem _inventorySystem = default!;
-        [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-        [Dependency] private readonly IPrototypeManager _prototype = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+        [Dependency] InstrumentSystem _instrument = default!;
+        [Dependency] SharedPopupSystem _popupSystem = default!;
+        [Dependency] InventorySystem _inventorySystem = default!;
+        [Dependency] ActionBlockerSystem _blocker = default!;
+        [Dependency] IPrototypeManager _prototype = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
 
         public override void Initialize()
         {

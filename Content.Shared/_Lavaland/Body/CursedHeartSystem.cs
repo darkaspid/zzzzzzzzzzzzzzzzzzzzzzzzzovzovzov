@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
 using Content.Shared.Damage;
@@ -18,16 +18,16 @@ using Content.Shared.Damage.Systems;
 namespace Content.Shared._Lavaland.Body;
 
 // TODO: Use Shitmed instead of Shitcode
-public sealed class CursedHeartSystem : EntitySystem
+public sealed partial class CursedHeartSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    //[Dependency] private readonly BloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] DamageableSystem _damage = default!;
+    //[Dependency] BloodstreamSystem _bloodstream = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public override void Initialize()
     {

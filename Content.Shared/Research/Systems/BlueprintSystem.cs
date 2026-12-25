@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -13,11 +13,11 @@ using System.Linq;
 
 namespace Content.Shared.Research.Systems;
 
-public sealed class BlueprintSystem : EntitySystem
+public sealed partial class BlueprintSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

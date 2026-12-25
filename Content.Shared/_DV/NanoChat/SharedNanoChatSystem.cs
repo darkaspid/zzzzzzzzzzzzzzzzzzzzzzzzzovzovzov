@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.CartridgeLoader.Cartridges;
 using Content.Shared.Examine;
@@ -9,9 +9,9 @@ namespace Content.Shared._DV.NanoChat;
 /// <summary>
 ///     Base system for NanoChat functionality shared between client and server.
 /// </summary>
-public abstract class SharedNanoChatSystem : EntitySystem
+public abstract partial class SharedNanoChatSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

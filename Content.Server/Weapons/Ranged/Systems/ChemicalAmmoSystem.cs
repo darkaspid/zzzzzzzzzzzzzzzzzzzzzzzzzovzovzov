@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Weapons.Ranged.Components;
 using Content.Shared.Chemistry.Components;
@@ -8,9 +8,9 @@ using System.Linq;
 
 namespace Content.Server.Weapons.Ranged.Systems;
 
-public sealed class ChemicalAmmoSystem : EntitySystem
+public sealed partial class ChemicalAmmoSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
     public override void Initialize()
     {

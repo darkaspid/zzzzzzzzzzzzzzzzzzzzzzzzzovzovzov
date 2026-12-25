@@ -14,17 +14,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.VendingMachines;
 
-public abstract class SharedShopVendorSystem : EntitySystem
+public abstract partial class SharedShopVendorSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly MiningPointsSystem _points = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
+    [Dependency] AccessReaderSystem _access = default!;
+    [Dependency] MiningPointsSystem _points = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPointLightSystem _light = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedPowerReceiverSystem _power = default!;
 
     public override void Initialize()
     {
@@ -173,11 +173,11 @@ public abstract class SharedShopVendorSystem : EntitySystem
 /// A currency component sets Balance to whatever it is.
 /// </summary>
 [ByRefEvent]
-public record struct ShopVendorBalanceEvent(EntityUid User, uint Balance = 0);
+public partial record struct ShopVendorBalanceEvent(EntityUid User, uint Balance = 0);
 
 /// <summary>
 /// Raised on a shop vendor when trying to purchase an item.
 /// A currency component sets Paid to true if the user successfully paid for it.
 /// </summary>
 [ByRefEvent]
-public record struct ShopVendorPurchaseEvent(EntityUid User, uint Cost, bool Paid = false);
+public partial record struct ShopVendorPurchaseEvent(EntityUid User, uint Cost, bool Paid = false);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.DoAfter;
@@ -8,13 +8,13 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Shared._Lavaland.DeployableGrid;
 
-public abstract class SharedDeployableGridSystem : EntitySystem
+public abstract partial class SharedDeployableGridSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

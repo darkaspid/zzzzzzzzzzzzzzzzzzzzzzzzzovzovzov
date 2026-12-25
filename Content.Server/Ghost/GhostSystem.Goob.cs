@@ -1,4 +1,4 @@
-using Content.Server._Goobstation.Wizard.Systems;
+﻿using Content.Server._Goobstation.Wizard.Systems;
 using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Targeting;
@@ -14,8 +14,8 @@ namespace Content.Server.Ghost;
 
 public sealed partial class GhostSystem
 {
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] GhostVisibilitySystem _ghostVisibility = default!;
 
 
     private static readonly ProtoId<DamageTypePrototype> IonDamageType = "Ion";

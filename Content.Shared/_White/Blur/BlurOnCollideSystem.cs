@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Projectiles;
@@ -7,9 +7,9 @@ using Content.Shared.Throwing;
 
 namespace Content.Shared._White.Collision.Blur;
 
-public sealed class BlurOnCollideSystem : EntitySystem
+public sealed partial class BlurOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] StatusEffectsSystem _statusEffects = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.CCVar;
 using Robust.Shared;
@@ -13,9 +13,9 @@ namespace Content.Server.GameTicking;
 
 public sealed partial class GameTicker
 {
-    [Dependency] private readonly IReplayRecordingManager _replays = default!;
-    [Dependency] private readonly IResourceManager _resourceManager = default!;
-    [Dependency] private readonly ISerializationManager _serialman = default!;
+    [Dependency] IReplayRecordingManager _replays = default!;
+    [Dependency] IResourceManager _resourceManager = default!;
+    [Dependency] ISerializationManager _serialman = default!;
 
 
     private ISawmill _sawmillReplays = default!;
@@ -150,5 +150,5 @@ public sealed partial class GameTicker
         return new ResPath(interpolated);
     }
 
-    private sealed record ReplayRecordState(ResPath? MoveToPath);
+    private sealed partial record ReplayRecordState(ResPath? MoveToPath);
 }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Singularity.Components;
 using Content.Shared.Singularity.EntitySystems;
@@ -6,10 +6,10 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.Singularity.Systems;
 
-public sealed class EmitterSystem : SharedEmitterSystem
+public sealed partial class EmitterSystem : SharedEmitterSystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

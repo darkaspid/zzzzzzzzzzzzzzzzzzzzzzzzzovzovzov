@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: shader
+  id: SpaceZoneOverlay
+  kind: source
+  path: "/Textures/Shaders/space_zone.swsl"
+
+# Невидимый герметичный блок: "пробка" из тела в пробоине.
+- type: entity
+  id: SpaceZoneBreachPlug
+  name: заткнутая пробоина
+  save: false
+  components:
+  - type: Transform
+    anchored: true
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    fixVacuum: false
+    blockExplosions: false
+
+# Вакуумная смазка (заменить спрайт на нужный).
+- type: entity
+  parent: BaseItem
+  id: VacuumLubricant
+  name: вакуумная смазка
+  description: Специальная смазка, не дающая металлу схватиться на молекулярном уровне. Нанести на механизм оружия.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver
+  - type: VacuumLubricant
+    uses: 3

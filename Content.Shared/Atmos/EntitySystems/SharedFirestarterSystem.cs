@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Actions;
 using Content.Shared.Atmos.Components;
 
 namespace Content.Shared.Atmos.EntitySystems;
 
-public abstract class SharedFirestarterSystem : EntitySystem
+public abstract partial class SharedFirestarterSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
 
     public override void Initialize()
     {

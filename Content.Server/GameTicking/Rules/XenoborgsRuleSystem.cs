@@ -1,4 +1,4 @@
-using Content.Server.Antag;
+﻿using Content.Server.Antag;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.RoundEnd;
@@ -12,15 +12,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class XenoborgsRuleSystem : GameRuleSystem<XenoborgsRuleComponent>
+public sealed partial class XenoborgsRuleSystem : GameRuleSystem<XenoborgsRuleComponent>
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedMindSystem _mindSystem = default!;
+    [Dependency] RoundEndSystem _roundEnd = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private static readonly Color AnnouncmentColor = Color.Gold;
 

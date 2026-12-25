@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Generated for Install-RailPlatform",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "straight"
+    },
+    {
+      "name": "stop"
+    },
+    {
+      "name": "spawner"
+    }
+  ]
+}

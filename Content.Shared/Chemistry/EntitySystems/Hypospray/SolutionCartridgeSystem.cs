@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -8,12 +8,12 @@ using Robust.Shared.Network; //Goobstation
 
 namespace Content.Shared.Chemistry.EntitySystems.Hypospray;
 
-public sealed class SolutionCartridgeSystem : EntitySystem
+public sealed partial class SolutionCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!; // Goobstation
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!; // Goobstation
 
     public override void Initialize()
     {

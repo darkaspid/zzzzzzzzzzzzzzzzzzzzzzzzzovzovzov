@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Power.Components;
 
 namespace Content.Shared.Power.EntitySystems;
 
-public sealed class ItemSlotRequiresPowerSystem : EntitySystem
+public sealed partial class ItemSlotRequiresPowerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPowerReceiverSystem _receiver = default!;
+    [Dependency] SharedPowerReceiverSystem _receiver = default!;
 
     public override void Initialize()
     {

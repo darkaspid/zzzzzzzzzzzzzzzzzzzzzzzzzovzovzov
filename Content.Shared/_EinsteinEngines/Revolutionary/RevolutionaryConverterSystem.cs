@@ -1,4 +1,4 @@
-using Content.Shared._EinsteinEngines.Language.Components;
+﻿using Content.Shared._EinsteinEngines.Language.Components;
 using Content.Shared._EinsteinEngines.Language.Systems;
 using Content.Shared._EinsteinEngines.Revolutionary.Components;
 using Content.Shared.Charges.Components;
@@ -17,18 +17,18 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._EinsteinEngines.Revolutionary;
 
-public sealed class RevolutionaryConverterSystem : EntitySystem
+public sealed partial class RevolutionaryConverterSystem : EntitySystem
 {
     private static readonly ProtoId<LocalizedDatasetPrototype> RevConvertSpeechProto = "RevolutionaryConverterSpeech";
 
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedChatSystem _chat = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedLanguageSystem _language = default!;
-    [Dependency] private readonly SharedChargesSystem _chargesSystem = default!;
-    [Dependency] private readonly SharedFlashSystem _flash = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedChatSystem _chat = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedLanguageSystem _language = default!;
+    [Dependency] SharedChargesSystem _chargesSystem = default!;
+    [Dependency] SharedFlashSystem _flash = default!;
 
     private LocalizedDatasetPrototype? _speechLocalization;
 

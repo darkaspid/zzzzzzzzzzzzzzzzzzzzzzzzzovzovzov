@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Item;
 using Content.Shared.Xenoarchaeology.Artifact;
@@ -9,12 +9,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Xenoarchaeology.Artifact;
 
-public sealed class RandomArtifactSpriteSystem : EntitySystem
+public sealed partial class RandomArtifactSpriteSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _time = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IGameTiming _time = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] SharedItemSystem _item = default!;
 
     public override void Initialize()
     {

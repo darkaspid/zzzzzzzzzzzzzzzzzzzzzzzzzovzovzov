@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.CCVar;
+﻿using Content.Goobstation.Common.CCVar;
 using Robust.Shared.Configuration;
 
 namespace Content.Client._Funkystation.Outline;
@@ -6,7 +6,7 @@ namespace Content.Client._Funkystation.Outline;
 /// <summary>
 /// Provides the client's interaction outline colors, either their custom colors or the defaults.
 /// </summary>
-public sealed class InteractionOutlineColorSystem : EntitySystem
+public sealed partial class InteractionOutlineColorSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.CosmicCult.Components;
 using Robust.Shared.Timing;
@@ -15,9 +15,9 @@ namespace Content.Server._DV.CosmicCult.EntitySystems;
 /// </summary>
 public sealed partial class CosmicEntropyDegenSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] DamageableSystem _damageable = default!;
 
     public override void Initialize()
     {

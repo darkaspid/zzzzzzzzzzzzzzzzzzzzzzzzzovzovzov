@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Client.GameObjects;
 
@@ -6,9 +6,9 @@ using static Content.Shared.Paper.PaperComponent;
 
 namespace Content.Client.Paper.UI;
 
-public sealed class PaperVisualizerSystem : VisualizerSystem<PaperVisualsComponent>
+public sealed partial class PaperVisualizerSystem : VisualizerSystem<PaperVisualsComponent>
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     protected override void OnAppearanceChange(EntityUid uid, PaperVisualsComponent component, ref AppearanceChangeEvent args)
     {

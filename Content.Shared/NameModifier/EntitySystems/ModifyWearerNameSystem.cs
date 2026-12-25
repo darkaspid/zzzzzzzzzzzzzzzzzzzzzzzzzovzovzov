@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Clothing;
 using Content.Shared.Inventory;
@@ -8,7 +8,7 @@ namespace Content.Shared.NameModifier.EntitySystems;
 
 public sealed partial class ModifyWearerNameSystem : EntitySystem
 {
-    [Dependency] private readonly NameModifierSystem _nameMod = default!;
+    [Dependency] NameModifierSystem _nameMod = default!;
 
     public override void Initialize()
     {

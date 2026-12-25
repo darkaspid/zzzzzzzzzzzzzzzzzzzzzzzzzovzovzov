@@ -16,6 +16,7 @@ namespace Content.Goobstation.Shared.Emoting;
 [Serializable, NetSerializable, DataDefinition] public sealed partial class AnimationJumpEmoteEvent : EntityEventArgs { }
 [Serializable, NetSerializable, DataDefinition] public sealed partial class AnimationTweakEmoteEvent : EntityEventArgs { }
 [Serializable, NetSerializable, DataDefinition] public sealed partial class AnimationFlexEmoteEvent : EntityEventArgs { }
+// New procedural emotes use AnimationEmoteEvent (see AnimationEmoteEvent.cs).
 
 [RegisterComponent, NetworkedComponent] public sealed partial class AnimatedEmotesComponent : Component
 {
@@ -24,6 +25,12 @@ namespace Content.Goobstation.Shared.Emoting;
     [ViewVariables] public TimeSpan EmoteTime;
 
     [ViewVariables] public TimeSpan LastPlayedTime;
+
+    /// <summary>
+    ///     Server-side: until when a procedural emote animation is still running.
+    ///     Prevents spamming / overlapping animations. Not networked.
+    /// </summary>
+    [ViewVariables] public TimeSpan BusyUntil;
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]

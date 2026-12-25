@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.ParticleAccelerator.Components;
 using Content.Shared.Popups;
@@ -12,13 +12,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Singularity.EntitySystems;
 
-public sealed class SingularityGeneratorSystem : SharedSingularityGeneratorSystem
+public sealed partial class SingularityGeneratorSystem : SharedSingularityGeneratorSystem
 {
     #region Dependencies
-    [Dependency] private readonly IViewVariablesManager _vvm = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IViewVariablesManager _vvm = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] PhysicsSystem _physics = default!;
+    [Dependency] IGameTiming _timing = default!;
     #endregion Dependencies
 
     public override void Initialize()

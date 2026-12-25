@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.CCVar;
+﻿using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Shared.LightDetection.Components;
 using Content.Goobstation.Shared.LightDetection.Systems;
 using Content.Server.Disposal.Unit;
@@ -68,7 +68,7 @@ public sealed partial class LightDetectionSystem : SharedLightDetectionSystem
         _parallel.ProcessNow(_job, _job.UpdateEnts.Count);
     }
 
-    private record struct HandleLightJob() : IParallelRobustJob
+    private partial record struct HandleLightJob() : IParallelRobustJob
     {
         public readonly int BatchSize => 16;
         public readonly List<Entity<LightDetectionComponent, TransformComponent>> UpdateEnts = [];

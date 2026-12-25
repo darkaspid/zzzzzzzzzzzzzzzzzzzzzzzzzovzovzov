@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._DV.Silicons.Laws;
 using Content.Server.Silicons.Laws;
@@ -15,8 +15,8 @@ namespace Content.Server.Silicons.Borgs;
 /// </summary>
 public sealed partial class BorgSwitchableTypeSystem
 {
-    [Dependency] private readonly SlavedBorgSystem _slavedBorg = default!;
-    [Dependency] private readonly SiliconLawSystem _law = default!;
+    [Dependency] SlavedBorgSystem _slavedBorg = default!;
+    [Dependency] SiliconLawSystem _law = default!;
 
     private void ConfigureLawset(EntityUid uid, ProtoId<SiliconLawsetPrototype> id)
     {

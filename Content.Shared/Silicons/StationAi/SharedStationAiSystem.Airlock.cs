@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
@@ -11,7 +11,7 @@ namespace Content.Shared.Silicons.StationAi;
 // Handles airlock radial
 public abstract partial class SharedStationAiSystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
 
     private void InitializeAirlock()
     {
@@ -111,7 +111,7 @@ public abstract partial class SharedStationAiSystem
 
 /// <summary> Event for StationAI attempt at bolting/unbolting door. </summary>
 [Serializable, NetSerializable]
-public sealed class StationAiBoltEvent : BaseStationAiAction
+public sealed partial class StationAiBoltEvent : BaseStationAiAction
 {
     /// <summary> Marker, should be door bolted or unbolted. </summary>
     public bool Bolted;
@@ -119,7 +119,7 @@ public sealed class StationAiBoltEvent : BaseStationAiAction
 
 /// <summary> Event for StationAI attempt at setting emergency access for door on/off. </summary>
 [Serializable, NetSerializable]
-public sealed class StationAiEmergencyAccessEvent : BaseStationAiAction
+public sealed partial class StationAiEmergencyAccessEvent : BaseStationAiAction
 {
     /// <summary> Marker, should door have emergency access on or off. </summary>
     public bool EmergencyAccess;
@@ -127,7 +127,7 @@ public sealed class StationAiEmergencyAccessEvent : BaseStationAiAction
 
 /// <summary> Event for StationAI attempt at electrifying/de-electrifying door. </summary>
 [Serializable, NetSerializable]
-public sealed class StationAiElectrifiedEvent : BaseStationAiAction
+public sealed partial class StationAiElectrifiedEvent : BaseStationAiAction
 {
     /// <summary> Marker, should door be electrified or no. </summary>
     public bool Electrified;

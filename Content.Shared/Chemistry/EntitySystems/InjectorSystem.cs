@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
@@ -33,17 +33,17 @@ namespace Content.Shared.Chemistry.EntitySystems;
 /// <seealso cref="InjectorModePrototype"/>
 public sealed partial class InjectorSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedForensicsSystem _forensics = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly OpenableSystem _openable = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ReactiveSystem _reactiveSystem = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly StandingStateSystem _standingState = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedForensicsSystem _forensics = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] OpenableSystem _openable = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ReactiveSystem _reactiveSystem = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] StandingStateSystem _standingState = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     public override void Initialize()
     {

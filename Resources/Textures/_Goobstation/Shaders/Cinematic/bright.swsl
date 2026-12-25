@@ -1,0 +1,19 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp vec2 invSize;
+uniform highp float threshold;
+
+void fragment() {
+    highp vec3 c = zTextureSpec(SCREEN_TEXTURE, FRAGCOORD.xy * invSize).rgb;
+    highp float peak = max(c.r, max(c.g, c.b));
+    highp float low = min(c.r, min(c.g, c.b));
+    highp float saturation = (peak - low) / max(peak, 0.001);
+
+    // Luma keeps white floors quiet; saturated lasers and screens still count.
+    highp float value = mix(dot(c, vec3(0.2126, 0.7152, 0.0722)), peak, saturation * 0.7);
+    highp float knee = threshold * 0.35;
+    highp float soft = clamp(value - threshold + knee, 0.0, 2.0 * knee);
+    soft = soft * soft / (4.0 * knee + 0.0001);
+    COLOR = vec4(c * max(soft, value - threshold) / max(value, 0.0001), 1.0);
+}

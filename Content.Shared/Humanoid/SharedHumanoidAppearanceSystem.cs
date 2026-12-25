@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.IO;
 using System.Linq;
@@ -14,6 +14,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Content.Shared._EinsteinEngines.HeightAdjust;
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
+using Content.Goobstation.Common.TTS;
 using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects.Components.Localization;
@@ -39,14 +40,14 @@ namespace Content.Shared.Humanoid;
 /// </summary>
 public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //goob edit
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ISerializationManager _serManager = default!;
-    [Dependency] private readonly HeightAdjustSystem _heightAdjust = default!; // Goobstation: port EE height/width sliders
-    [Dependency] private readonly MarkingManager _markingManager = default!;
-    [Dependency] private readonly GrammarSystem _grammarSystem = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ISerializationManager _serManager = default!;
+    [Dependency] HeightAdjustSystem _heightAdjust = default!; // Goobstation: port EE height/width sliders
+    [Dependency] MarkingManager _markingManager = default!;
+    [Dependency] GrammarSystem _grammarSystem = default!;
+    [Dependency] IdentitySystem _identity = default!;
 
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
     public static readonly ProtoId<BarkPrototype> DefaultBarkVoice = "Alto"; // Goob Station - Barks
@@ -538,6 +539,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         EnsureDefaultMarkings(uid, humanoid);
         SetBarkVoice(uid, profile.BarkVoice, humanoid); // Goob Station - Barks
+        SetTTSVoice(uid, profile.TTSVoice, humanoid);
 
         humanoid.Gender = profile.Gender;
         if (TryComp<GrammarComponent>(uid, out var grammar))
@@ -627,6 +629,17 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         if (sync)
             Dirty(uid, humanoid);
+    }
+
+    public void SetTTSVoice(EntityUid uid, ProtoId<TTSVoicePrototype> voiceId, HumanoidAppearanceComponent humanoid)
+    {
+        if (!_proto.TryIndex<TTSVoicePrototype>(voiceId, out _))
+            voiceId = "Taskmaster";
+
+        EnsureComp<TTSComponent>(uid, out var comp);
+        comp.VoicePrototypeId = voiceId;
+        humanoid.TTSVoice = voiceId;
+        Dirty(uid, comp);
     }
 
     //  Goob Station - Barks Start

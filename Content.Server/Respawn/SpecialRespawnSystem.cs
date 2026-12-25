@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
@@ -16,16 +16,16 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Respawn;
 
-public sealed class SpecialRespawnSystem : SharedSpecialRespawnSystem
+public sealed partial class SpecialRespawnSystem : SharedSpecialRespawnSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IAdminLogManager _adminLog = default!;
+    [Dependency] AtmosphereSystem _atmosphere = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public override void Initialize()
     {

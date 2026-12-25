@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics; // Goob
@@ -25,19 +25,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Popups
 {
-    public sealed class PopupSystem : SharedPopupSystem
+    public sealed partial class PopupSystem : SharedPopupSystem
     {
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IOverlayManager _overlay = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototype = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IRobustRandom _random = default!; // Goob
-        [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
-        [Dependency] private readonly IReplayRecordingManager _replayRecording = default!;
-        [Dependency] private readonly ExamineSystemShared _examine = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
+        [Dependency] IConfigurationManager _configManager = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IOverlayManager _overlay = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IPrototypeManager _prototype = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IRobustRandom _random = default!; // Goob
+        [Dependency] IUserInterfaceManager _uiManager = default!;
+        [Dependency] IReplayRecordingManager _replayRecording = default!;
+        [Dependency] ExamineSystemShared _examine = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
 
         public IReadOnlyCollection<WorldPopupLabel> WorldLabels => _aliveWorldLabels.Values;
         public IReadOnlyCollection<CursorPopupLabel> CursorLabels => _aliveCursorLabels.Values;
@@ -380,7 +380,7 @@ namespace Content.Client.Popups
             }
         }
 
-        public abstract class PopupLabel
+        public abstract partial class PopupLabel
         {
             public PopupType Type = PopupType.Small;
             public string Text { get; set; } = string.Empty;
@@ -389,7 +389,7 @@ namespace Content.Client.Popups
             public int Repeats = 1;
         }
 
-        public sealed class WorldPopupLabel(EntityCoordinates coordinates) : PopupLabel
+        public sealed partial class WorldPopupLabel(EntityCoordinates coordinates) : PopupLabel
         {
             /// <summary>
             /// The original EntityCoordinates of the label.
@@ -397,20 +397,20 @@ namespace Content.Client.Popups
             public EntityCoordinates InitialPos = coordinates;
         }
 
-        public sealed class CursorPopupLabel(ScreenCoordinates screenCoords) : PopupLabel
+        public sealed partial class CursorPopupLabel(ScreenCoordinates screenCoords) : PopupLabel
         {
             public ScreenCoordinates InitialPos = screenCoords;
         }
 
         [UsedImplicitly]
-        private record struct WorldPopupData(
+        private partial record struct WorldPopupData(
             string Message,
             PopupType Type,
             EntityCoordinates Coordinates,
             EntityUid? Entity);
 
         [UsedImplicitly]
-        private record struct CursorPopupData(
+        private partial record struct CursorPopupData(
             string Message,
             PopupType Type);
     }

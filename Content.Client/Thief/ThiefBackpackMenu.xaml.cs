@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Thief;
@@ -11,7 +11,7 @@ namespace Content.Client.Thief;
 [GenerateTypedNameReferences]
 public sealed partial class ThiefBackpackMenu : FancyWindow
 {
-    [Dependency] private readonly IEntitySystemManager _sysMan = default!;
+    [Dependency] IEntitySystemManager _sysMan = default!;
     private readonly SpriteSystem _spriteSystem;
 
     public event Action? OnApprove;

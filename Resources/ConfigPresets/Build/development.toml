@@ -69,3 +69,14 @@ ssd_sleep_time = 3600
 
 [voice]
 enabled = true
+
+[tts]
+enabled = true
+api_url = "http://127.0.0.1:5000/tts"
+api_token = "test"
+api_timeout = 5
+max_cache = 250
+rate_limit_period = 2.0
+rate_limit_count = 3
+audio_effects = true
+effect_intensity = 1.75

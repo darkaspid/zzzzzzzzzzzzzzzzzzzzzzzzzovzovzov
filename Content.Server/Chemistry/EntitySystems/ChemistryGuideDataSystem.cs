@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Reagent;
@@ -10,9 +10,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Chemistry.EntitySystems;
 
 
-public sealed class ChemistryGuideDataSystem : SharedChemistryGuideDataSystem
+public sealed partial class ChemistryGuideDataSystem : SharedChemistryGuideDataSystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

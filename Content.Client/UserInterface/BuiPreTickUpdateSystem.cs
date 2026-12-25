@@ -28,11 +28,11 @@ public interface IBuiPreTickUpdate
 /// <summary>
 /// Implements <see cref="BuiPreTickUpdateSystem"/>.
 /// </summary>
-public sealed class BuiPreTickUpdateSystem : EntitySystem
+public sealed partial class BuiPreTickUpdateSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = null!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = null!;
-    [Dependency] private readonly IGameTiming _gameTiming = null!;
+    [Dependency] IPlayerManager _playerManager = null!;
+    [Dependency] UserInterfaceSystem _uiSystem = null!;
+    [Dependency] IGameTiming _gameTiming = null!;
 
     private EntityQuery<UserInterfaceUserComponent> _userQuery;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Pinpointer.UI;
 using Content.Shared.Atmos.Components;
@@ -13,7 +13,7 @@ namespace Content.Client.Atmos.Consoles;
 
 public sealed partial class AtmosMonitoringConsoleNavMapControl : NavMapControl
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
 
     public bool ShowPipeNetwork = true;
     public int? FocusNetId = null;
@@ -290,7 +290,7 @@ public sealed partial class AtmosMonitoringConsoleNavMapControl : NavMapControl
     }
 }
 
-public struct AtmosMonitoringConsoleLine
+public partial struct AtmosMonitoringConsoleLine
 {
     public readonly Vector2 Origin;
     public readonly Vector2 Terminus;

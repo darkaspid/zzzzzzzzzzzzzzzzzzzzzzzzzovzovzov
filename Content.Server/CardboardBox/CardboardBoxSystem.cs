@@ -1,4 +1,4 @@
-using Content.Server.Storage.EntitySystems;
+﻿using Content.Server.Storage.EntitySystems;
 using Content.Shared.Access.Components;
 using Content.Shared.CardboardBox;
 using Content.Shared.CardboardBox.Components;
@@ -15,14 +15,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.CardboardBox;
 
-public sealed class CardboardBoxSystem : SharedCardboardBoxSystem
+public sealed partial class CardboardBoxSystem : SharedCardboardBoxSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedStealthSystem _stealth = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityStorageSystem _storage = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedStealthSystem _stealth = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] EntityStorageSystem _storage = default!;
 
     public override void Initialize()
     {

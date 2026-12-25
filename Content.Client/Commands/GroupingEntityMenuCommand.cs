@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.ContextMenu.UI;
 using Content.Shared.CCVar;
@@ -7,9 +7,9 @@ using Robust.Shared.Console;
 
 namespace Content.Client.Commands;
 
-public sealed class GroupingEntityMenuCommand : LocalizedCommands
+public sealed partial class GroupingEntityMenuCommand : LocalizedCommands
 {
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
 
     public override string Command => "entitymenug";
 

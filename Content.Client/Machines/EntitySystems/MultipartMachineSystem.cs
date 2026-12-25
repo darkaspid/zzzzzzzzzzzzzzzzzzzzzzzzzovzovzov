@@ -1,4 +1,4 @@
-using Content.Client.Examine;
+﻿using Content.Client.Examine;
 using Content.Client.Machines.Components;
 using Content.Shared.Machines.Components;
 using Content.Shared.Machines.EntitySystems;
@@ -15,15 +15,15 @@ namespace Content.Client.Machines.EntitySystems;
 /// Handles client side examination events to show the expected layout of the machine
 /// based on the origin of the main entity.
 /// </summary>
-public sealed class MultipartMachineSystem : SharedMultipartMachineSystem
+public sealed partial class MultipartMachineSystem : SharedMultipartMachineSystem
 {
     private readonly EntProtoId _ghostPrototype = "MultipartMachineGhost";
     private readonly Color _partiallyTransparent = new Color(255, 255, 255, 180);
 
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly ISerializationManager _serialization= default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] ISerializationManager _serialization= default!;
 
     public override void Initialize()
     {

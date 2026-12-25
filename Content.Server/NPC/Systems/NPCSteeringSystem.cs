@@ -58,24 +58,24 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
      * (though in their case it was for an F1 game so used context steering across the width of the road).
      */
 
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ClimbSystem _climb = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly PathfindingSystem _pathfindingSystem = default!;
-    [Dependency] private readonly PryingSystem _pryingSystem = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!; // Tile Movement Change
-    [Dependency] protected readonly SharedPhysicsSystem PhysicsSystem = default!; // Tile Movement Change
-    [Dependency] private readonly SharedGravitySystem _gravity = default!; // Tile Movement Change
+    [Dependency] IAdminManager _admin = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ClimbSystem _climb = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] NpcFactionSystem _npcFaction = default!;
+    [Dependency] PathfindingSystem _pathfindingSystem = default!;
+    [Dependency] PryingSystem _pryingSystem = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedCombatModeSystem _combat = default!;
+    [Dependency] protected IGameTiming Timing = default!; // Tile Movement Change
+    [Dependency] protected SharedPhysicsSystem PhysicsSystem = default!; // Tile Movement Change
+    [Dependency] SharedGravitySystem _gravity = default!; // Tile Movement Change
     private TimeSpan CurrentTime => PhysicsSystem.EffectiveCurTime ?? Timing.CurTime; // Tile Movement Change
     private EntityQuery<FixturesComponent> _fixturesQuery;
     private EntityQuery<MovementSpeedModifierComponent> _modifierQuery;

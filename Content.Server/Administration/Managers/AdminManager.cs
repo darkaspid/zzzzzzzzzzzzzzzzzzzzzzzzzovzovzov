@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics;
 using System.Linq;
@@ -26,16 +26,16 @@ namespace Content.Server.Administration.Managers
 {
     public sealed partial class AdminManager : IAdminManager, IPostInjectInit, IConGroupControllerImplementation
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IServerDbManager _dbManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IServerNetManager _netMgr = default!;
-        [Dependency] private readonly IConGroupController _conGroup = default!;
-        [Dependency] private readonly IResourceManager _res = default!;
-        [Dependency] private readonly IServerConsoleHost _consoleHost = default!;
-        [Dependency] private readonly IChatManager _chat = default!;
-        [Dependency] private readonly ToolshedManager _toolshed = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IServerDbManager _dbManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IServerNetManager _netMgr = default!;
+        [Dependency] IConGroupController _conGroup = default!;
+        [Dependency] IResourceManager _res = default!;
+        [Dependency] IServerConsoleHost _consoleHost = default!;
+        [Dependency] IChatManager _chat = default!;
+        [Dependency] ToolshedManager _toolshed = default!;
+        [Dependency] ILogManager _logManager = default!;
 
         private readonly Dictionary<ICommonSession, AdminReg> _admins = new();
         private readonly HashSet<NetUserId> _promotedPlayers = new();
@@ -667,7 +667,7 @@ namespace Content.Server.Administration.Managers
             OnPermsChanged?.Invoke(new AdminPermsChangedEventArgs(session, flags));
         }
 
-        private sealed class AdminReg
+        private sealed partial class AdminReg
         {
             public readonly ICommonSession Session;
 
@@ -686,7 +686,7 @@ namespace Content.Server.Administration.Managers
     }
 }
 
-public record struct CommandPermissionsUnassignedError(CommandSpec Command) : IConError
+public partial record struct CommandPermissionsUnassignedError(CommandSpec Command) : IConError
 {
     public FormattedMessage DescribeInner()
     {
@@ -699,7 +699,7 @@ public record struct CommandPermissionsUnassignedError(CommandSpec Command) : IC
 }
 
 
-public record struct NoPermissionError(CommandSpec Command) : IConError
+public partial record struct NoPermissionError(CommandSpec Command) : IConError
 {
     public FormattedMessage DescribeInner()
     {

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.Physics;
 using Content.Server.Chat.Systems;
@@ -32,23 +32,23 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Shitcode.Heretic.EntitySystems.PathSpecific;
 
-public sealed class StarGazerSystem : SharedStarGazerSystem
+public sealed partial class StarGazerSystem : SharedStarGazerSystem
 {
-    [Dependency] private readonly PvsOverrideSystem _pvs = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly DamageableSystem _dmg = default!;
-    [Dependency] private readonly SharedStarMarkSystem _mark = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly ThrowingSystem _throw = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly GhostRoleSystem _ghostRole = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] PvsOverrideSystem _pvs = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] DamageableSystem _dmg = default!;
+    [Dependency] SharedStarMarkSystem _mark = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] ThrowingSystem _throw = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] GhostRoleSystem _ghostRole = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedBodySystem _body = default!;
 
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ISharedAdminLogManager _admin = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ISharedAdminLogManager _admin = default!;
 
     public override void Initialize()
     {

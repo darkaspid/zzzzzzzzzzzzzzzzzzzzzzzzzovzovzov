@@ -1,4 +1,4 @@
-using Content.Server.Access.Components;
+﻿using Content.Server.Access.Components;
 using Content.Server.Humanoid.Systems;
 using Content.Server.PDA;
 using Content.Shared.Inventory;
@@ -6,11 +6,11 @@ using Content.Shared.PDA;
 
 namespace Content.Server.Access.Systems;
 
-public sealed class IdBindSystem : EntitySystem
+public sealed partial class IdBindSystem : EntitySystem
 {
-    [Dependency] private readonly IdCardSystem _cardSystem = default!;
-    [Dependency] private readonly PdaSystem _pdaSystem = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] IdCardSystem _cardSystem = default!;
+    [Dependency] PdaSystem _pdaSystem = default!;
+    [Dependency] InventorySystem _inventory = default!;
 
     public override void Initialize()
     {

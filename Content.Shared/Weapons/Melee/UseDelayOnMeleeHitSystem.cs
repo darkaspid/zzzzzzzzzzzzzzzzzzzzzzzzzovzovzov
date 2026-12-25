@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Throwing;
 using Content.Shared.Timing;
@@ -8,9 +8,9 @@ using Content.Shared.Weapons.Melee.Events;
 namespace Content.Shared.Weapons.Melee;
 
 /// <inheritdoc cref="UseDelayOnMeleeHitComponent"/>
-public sealed class UseDelayOnMeleeHitSystem : EntitySystem
+public sealed partial class UseDelayOnMeleeHitSystem : EntitySystem
 {
-    [Dependency] private readonly UseDelaySystem _delay = default!;
+    [Dependency] UseDelaySystem _delay = default!;
 
     public override void Initialize()
     {

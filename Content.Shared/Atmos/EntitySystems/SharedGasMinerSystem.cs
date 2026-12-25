@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos.Components;
 using Content.Shared.Examine;
@@ -6,9 +6,9 @@ using Content.Shared.Temperature;
 
 namespace Content.Shared.Atmos.EntitySystems;
 
-public abstract class SharedGasMinerSystem : EntitySystem
+public abstract partial class SharedGasMinerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAtmosphereSystem _sharedAtmosphereSystem = default!;
+    [Dependency] SharedAtmosphereSystem _sharedAtmosphereSystem = default!;
 
     public override void Initialize()
     {

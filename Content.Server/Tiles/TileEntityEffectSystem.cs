@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.EntityEffects;
 
 namespace Content.Server.Tiles;
 
-public sealed class TileEntityEffectSystem : EntitySystem
+public sealed partial class TileEntityEffectSystem : EntitySystem
 {
-    [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
+    [Dependency] SharedEntityEffectsSystem _entityEffects = default!;
 
     public override void Initialize()
     {

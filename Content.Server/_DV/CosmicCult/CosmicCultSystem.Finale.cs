@@ -1,4 +1,4 @@
-using Content.Server._DV.CosmicCult.Components;
+﻿using Content.Server._DV.CosmicCult.Components;
 using Content.Server.RoundEnd;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._DV.CosmicCult;
@@ -14,8 +14,8 @@ namespace Content.Server._DV.CosmicCult;
 
 public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
 {
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly EmergencyShuttleSystem _evac = default!;
+    [Dependency] RoundEndSystem _roundEnd = default!;
+    [Dependency] EmergencyShuttleSystem _evac = default!;
 
     /// <summary>
     ///     Used to calculate when the finale song should start playing

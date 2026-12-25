@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.DeviceLinking.Components;
 using Content.Shared.UserInterface;
@@ -12,14 +12,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.DeviceLinking.Systems;
 
-public sealed class SignalTimerSystem : EntitySystem
+public sealed partial class SignalTimerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly DeviceLinkSystem _signalSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] DeviceLinkSystem _signalSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] AccessReaderSystem _accessReader = default!;
 
     /// <summary>
     /// Per-tick timer cache.

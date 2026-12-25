@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 using Content.Server.Atmos.EntitySystems;
@@ -47,30 +47,30 @@ using Content.Shared.Damage.Systems;
 namespace Content.Server.Heretic.EntitySystems.PathSpecific;
 
 // void path heretic exclusive
-public sealed class AristocratSystem : EntitySystem
+public sealed partial class AristocratSystem : EntitySystem
 {
-    [Dependency] private readonly TileSystem _tile = default!;
-    [Dependency] private readonly IRobustRandom _rand = default!;
-    [Dependency] private readonly IPrototypeManager _prot = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly VoidCurseSystem _voidcurse = default!;
-    [Dependency] private readonly ServerGlobalSoundSystem _globalSound = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly PoweredLightSystem _light = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
+    [Dependency] TileSystem _tile = default!;
+    [Dependency] IRobustRandom _rand = default!;
+    [Dependency] IPrototypeManager _prot = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] VoidCurseSystem _voidcurse = default!;
+    [Dependency] ServerGlobalSoundSystem _globalSound = default!;
+    [Dependency] DamageableSystem _damage = default!;
+    [Dependency] PoweredLightSystem _light = default!;
+    [Dependency] FlammableSystem _flammable = default!;
+    [Dependency] SharedWeatherSystem _weather = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] HereticSystem _heretic = default!;
 
     private static readonly EntProtoId IceTilePrototype = "IceCrust";
     private static readonly ProtoId<ContentTileDefinition> SnowTilePrototype = "FloorAstroSnow";

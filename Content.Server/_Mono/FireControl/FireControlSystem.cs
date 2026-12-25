@@ -1,4 +1,4 @@
-// Copyright Rane (elijahrane@gmail.com) 2025
+﻿// Copyright Rane (elijahrane@gmail.com) 2025
 // All rights reserved. Relicensed under AGPL with permission
 
 using Content.Server.Weapons.Ranged.Systems;
@@ -22,12 +22,12 @@ namespace Content.Server._Mono.FireControl;
 
 public sealed partial class FireControlSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PowerReceiverSystem _power = default!;
-    [Dependency] private readonly RotateToFaceSystem _rotateToFace = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] PowerReceiverSystem _power = default!;
+    [Dependency] RotateToFaceSystem _rotateToFace = default!;
 
     /// <summary>
     /// Dictionary of entities that have visualization enabled
@@ -301,6 +301,7 @@ public sealed partial class FireControlSystem : EntitySystem
             ShipGunClass.Light => 1,
             ShipGunClass.Medium => 2,
             ShipGunClass.Heavy => 4,
+            ShipGunClass.SuperHeavy => 8,
             _ => 0,
         };
     }
@@ -733,7 +734,7 @@ public sealed partial class FireControlSystem : EntitySystem
     }
 }
 
-public sealed class FireControllableStatusReportEvent : EntityEventArgs
+public sealed partial class FireControllableStatusReportEvent : EntityEventArgs
 {
     public List<(string type, string content)> StatusReports = new();
 }

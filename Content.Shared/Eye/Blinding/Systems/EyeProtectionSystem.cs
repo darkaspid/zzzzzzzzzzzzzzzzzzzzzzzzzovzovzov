@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.StatusEffect;
 using Content.Shared.Inventory;
@@ -9,10 +9,10 @@ using Content.Shared.Clothing.Components;
 
 namespace Content.Shared.Eye.Blinding.Systems
 {
-    public sealed class EyeProtectionSystem : EntitySystem
+    public sealed partial class EyeProtectionSystem : EntitySystem
     {
-        [Dependency] private readonly StatusEffectsSystem _statusEffectsSystem = default!;
-        [Dependency] private readonly BlindableSystem _blindingSystem = default!;
+        [Dependency] StatusEffectsSystem _statusEffectsSystem = default!;
+        [Dependency] BlindableSystem _blindingSystem = default!;
 
         public override void Initialize()
         {

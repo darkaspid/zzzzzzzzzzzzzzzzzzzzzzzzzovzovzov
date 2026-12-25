@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Stylesheets;
 using Content.Shared.StatusIcon;
@@ -17,8 +17,8 @@ namespace Content.Client.Access.UI
     [GenerateTypedNameReferences]
     public sealed partial class AgentIDCardWindow : DefaultWindow
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IEntitySystemManager _entitySystem = default!;
         private readonly SpriteSystem _spriteSystem;
 
         private const int JobIconColumnCount = 10;

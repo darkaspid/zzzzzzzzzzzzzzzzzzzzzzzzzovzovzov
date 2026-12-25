@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Trigger;
 using Content.Shared.Trigger.Components.Triggers;
@@ -8,11 +8,11 @@ using Robust.Shared.Animations;
 
 namespace Content.Client.Trigger.Systems;
 
-public sealed class ProximityTriggerAnimationSystem : EntitySystem
+public sealed partial class ProximityTriggerAnimationSystem : EntitySystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _player = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] AnimationPlayerSystem _player = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     /*
      * Currently all of the appearance stuff is hardcoded for portable flashers

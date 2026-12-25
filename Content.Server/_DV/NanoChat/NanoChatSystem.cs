@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Access.Systems;
@@ -20,11 +20,11 @@ namespace Content.Server._DV.NanoChat;
 /// <summary>
 ///     Handles NanoChat features that are specific to the server but not related to the cartridge itself.
 /// </summary>
-public sealed class NanoChatSystem : SharedNanoChatSystem
+public sealed partial class NanoChatSystem : SharedNanoChatSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly NameIdentifierSystem _name = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] NameIdentifierSystem _name = default!;
 
     private readonly ProtoId<NameIdentifierGroupPrototype> _nameIdentifierGroup = "NanoChat";
 

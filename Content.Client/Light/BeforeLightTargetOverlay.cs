@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Graphics;
@@ -10,11 +10,11 @@ namespace Content.Client.Light;
 /// <summary>
 /// Handles an enlarged lighting target so content can use large blur radii.
 /// </summary>
-public sealed class BeforeLightTargetOverlay : Overlay
+public sealed partial class BeforeLightTargetOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
-    [Dependency] private readonly IClyde _clyde = default!;
+    [Dependency] IClyde _clyde = default!;
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
 
@@ -69,7 +69,7 @@ public sealed class BeforeLightTargetOverlay : Overlay
         base.DisposeBehavior();
     }
 
-    internal sealed class CachedResources : IDisposable
+    internal sealed partial class CachedResources : IDisposable
     {
         public IRenderTexture EnlargedLightTarget = default!;
 

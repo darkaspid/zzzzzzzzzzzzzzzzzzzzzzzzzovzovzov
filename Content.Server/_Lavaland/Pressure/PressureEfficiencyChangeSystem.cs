@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._Lavaland.Weapons.Ranged.Events;
@@ -15,10 +15,10 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._Lavaland.Pressure;
 
-public sealed class PressureEfficiencyChangeSystem : EntitySystem
+public sealed partial class PressureEfficiencyChangeSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] SharedBodySystem _body = default!;
 
     public override void Initialize()
     {

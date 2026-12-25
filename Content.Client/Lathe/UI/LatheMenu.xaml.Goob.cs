@@ -1,4 +1,4 @@
-using Content.Shared._DV.Salvage.Components;
+﻿using Content.Shared._DV.Salvage.Components;
 using Content.Shared._DV.Salvage.Systems;
 using Content.Shared.Materials.OreSilo;
 using Robust.Client.Player;
@@ -10,7 +10,7 @@ namespace Content.Client.Lathe.UI;
 
 public sealed partial class LatheMenu
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IPlayerManager _player = default!;
     private readonly MiningPointsSystem _miningPoints;
 
     private uint? _lastMiningPoints; // DeltaV: used to avoid Loc.GetString every frame

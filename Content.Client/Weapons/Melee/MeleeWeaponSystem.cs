@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -32,17 +32,17 @@ namespace Content.Client.Weapons.Melee;
 
 public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IStateManager _stateManager = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly InputSystem _inputSystem = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly TransformSystem _transform = default!; // Goobstation
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IStateManager _stateManager = default!;
+    [Dependency] AnimationPlayerSystem _animation = default!;
+    [Dependency] InputSystem _inputSystem = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] MapSystem _map = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] TransformSystem _transform = default!; // Goobstation
+    [Dependency] IConfigurationManager _cfg = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
 

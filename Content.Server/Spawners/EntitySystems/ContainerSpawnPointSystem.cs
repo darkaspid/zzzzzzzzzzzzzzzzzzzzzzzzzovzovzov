@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.GameTicking;
 using Content.Server.Spawners.Components;
@@ -11,14 +11,14 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Spawners.EntitySystems;
 
-public sealed class ContainerSpawnPointSystem : EntitySystem
+public sealed partial class ContainerSpawnPointSystem : EntitySystem
 {
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] StationSpawningSystem _stationSpawning = default!;
 
     public override void Initialize()
     {
@@ -103,4 +103,4 @@ public sealed class ContainerSpawnPointSystem : EntitySystem
 /// Raised on a container when a player is spawned into it.
 /// </summary>
 [ByRefEvent]
-public record struct ContainerSpawnEvent(EntityUid Player);
+public partial record struct ContainerSpawnEvent(EntityUid Player);

@@ -1,0 +1,4 @@
+xenomorph-infection-stage-2 = У вас немного болит грудь.
+xenomorph-infection-stage-3 = У вас першит в горле.
+xenomorph-infection-stage-4 = У вас сильно болит грудь.
+xenomorph-infection-stage-6 = Вы чувствуете, как что-то ползает у вас внутри!

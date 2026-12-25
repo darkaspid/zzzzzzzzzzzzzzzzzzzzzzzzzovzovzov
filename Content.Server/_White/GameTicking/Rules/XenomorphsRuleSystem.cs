@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Server._White.GameTicking.Rules.Components;
 using Content.Server.Antag;
 using Content.Server.Chat.Systems;
@@ -28,23 +28,23 @@ using Content.Shared.Station.Components;
 
 namespace Content.Server._White.GameTicking.Rules;
 
-public sealed class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponent>
+public sealed partial class XenomorphsRuleSystem : GameRuleSystem<XenomorphsRuleComponent>
 {
     private static readonly EntProtoId XenomorphSpawnerProto = "SpawnPointGhostXenomorph";
 
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] IRobustRandom _random = default!;
 
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly NukeCodePaperSystem _nukeCodePaper = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly AudioSystem _audioSystem = default!; // Goobstation - Play music on announcement
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] EmergencyShuttleSystem _emergencyShuttle = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] NukeCodePaperSystem _nukeCodePaper = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] RoundEndSystem _roundEnd = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] AudioSystem _audioSystem = default!; // Goobstation - Play music on announcement
 
     public override void Initialize()
     {

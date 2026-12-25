@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
@@ -9,9 +9,9 @@ namespace Content.Server.Administration.Commands
 {
     [UsedImplicitly]
     [AdminCommand(AdminFlags.None)]
-    public sealed class DeAdminCommand : LocalizedCommands
+    public sealed partial class DeAdminCommand : LocalizedCommands
     {
-        [Dependency] private readonly IAdminManager _admin = default!;
+        [Dependency] IAdminManager _admin = default!;
 
         public override string Command => "deadmin";
 

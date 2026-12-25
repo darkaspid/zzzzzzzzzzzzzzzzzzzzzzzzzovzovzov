@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Administration.Notifications; // Goobstation - Admin Notifications
 using Content.Goobstation.Common.Religion;
@@ -22,14 +22,14 @@ namespace Content.Server.Prayer;
 /// <remarks>
 /// Rain is a professional developer and this did not take 2 PRs to fix subtle messages
 /// </remarks>
-public sealed class PrayerSystem : EntitySystem
+public sealed partial class PrayerSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly QuickDialogSystem _quickDialog = default!;
-    [Dependency] private readonly AudioSystem _audio = default!; // Goobstation - Admin Notifications
-    [Dependency] private readonly IAdminManager _admin = default!; // Goobstation - Admin Notifications
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] QuickDialogSystem _quickDialog = default!;
+    [Dependency] AudioSystem _audio = default!; // Goobstation - Admin Notifications
+    [Dependency] IAdminManager _admin = default!; // Goobstation - Admin Notifications
 
     public override void Initialize()
     {

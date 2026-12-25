@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.CombatMode;
 using Robust.Client.Graphics;
@@ -8,15 +8,15 @@ using Robust.Shared.Console;
 
 namespace Content.Client.Weapons.Melee;
 
-public sealed class MeleeSpreadCommand : LocalizedEntityCommands
+public sealed partial class MeleeSpreadCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly MeleeWeaponSystem _meleeSystem = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combatSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] IOverlayManager _overlay = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] MeleeWeaponSystem _meleeSystem = default!;
+    [Dependency] SharedCombatModeSystem _combatSystem = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
 
     public override string Command => "showmeleespread";
 

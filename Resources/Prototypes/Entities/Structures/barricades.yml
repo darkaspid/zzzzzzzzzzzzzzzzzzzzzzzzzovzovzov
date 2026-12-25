@@ -34,13 +34,13 @@
     thresholds:
     - trigger: # Excess damage, don't spawn entities
         !type:DamageTrigger
-        damage: 200
+        damage: 400
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
     - trigger:
         !type:DamageTrigger
-        damage: 60
+        damage: 120
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -50,6 +50,8 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: AtmosExposed
+  - type: EmagSuppression # _Upgrade
+    electrifyOnEmag: true
 
 #Regular Barricade
 - type: entity

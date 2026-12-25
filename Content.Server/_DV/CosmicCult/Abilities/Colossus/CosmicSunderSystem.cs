@@ -1,14 +1,14 @@
-using Content.Shared._DV.CosmicCult;
+﻿using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicSunderSystem : EntitySystem
+public sealed partial class CosmicSunderSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

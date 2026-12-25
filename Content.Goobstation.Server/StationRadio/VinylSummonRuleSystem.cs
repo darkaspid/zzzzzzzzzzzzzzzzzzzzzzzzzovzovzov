@@ -1,4 +1,4 @@
-using Content.Goobstation.Shared.StationRadio.Components;
+﻿using Content.Goobstation.Shared.StationRadio.Components;
 using Content.Goobstation.Shared.StationRadio.Events;
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
@@ -38,7 +38,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popups = default!;
     [Dependency] private ChatSystem _chat = default!;
 
-    private record struct TrackingData(EntityUid VinylPlayerUid, TimeSpan EndTime);
+    private partial record struct TrackingData(EntityUid VinylPlayerUid, TimeSpan EndTime);
     private readonly Dictionary<EntityUid, TrackingData> _trackingVinyls = new();
 
     public override void Initialize()

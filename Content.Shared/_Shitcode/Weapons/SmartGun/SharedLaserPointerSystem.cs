@@ -16,13 +16,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Weapons.SmartGun;
 
-public abstract class SharedLaserPointerSystem : EntitySystem
+public abstract partial class SharedLaserPointerSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
 
     public override void Initialize()
     {
@@ -172,7 +172,7 @@ public abstract class SharedLaserPointerSystem : EntitySystem
 }
 
 [Serializable, NetSerializable]
-public sealed class LaserPointerEntityHoveredEvent(NetEntity? hovered, Vector2? dir, NetEntity pointer)
+public sealed partial class LaserPointerEntityHoveredEvent(NetEntity? hovered, Vector2? dir, NetEntity pointer)
     : EntityEventArgs
 {
     public NetEntity? Hovered = hovered;

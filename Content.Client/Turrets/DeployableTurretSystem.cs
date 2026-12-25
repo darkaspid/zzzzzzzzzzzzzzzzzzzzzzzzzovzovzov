@@ -1,4 +1,4 @@
-using Content.Client.Power;
+﻿using Content.Client.Power;
 using Content.Shared.Turrets;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -7,9 +7,9 @@ namespace Content.Client.Turrets;
 
 public sealed partial class DeployableTurretSystem : SharedDeployableTurretSystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] AnimationPlayerSystem _animation = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

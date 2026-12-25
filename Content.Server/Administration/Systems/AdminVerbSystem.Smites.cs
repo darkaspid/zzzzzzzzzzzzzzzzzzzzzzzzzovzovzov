@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Threading;
 using Content.Goobstation.Common.Speech;
@@ -81,32 +81,32 @@ public sealed partial class AdminVerbSystem
     private readonly ProtoId<PolymorphPrototype> LizardSmite = "AdminLizardSmite";
     private readonly ProtoId<PolymorphPrototype> VulpkaninSmite = "AdminVulpSmite";
 
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
-    [Dependency] private readonly BodySystem _bodySystem = default!;
-    [Dependency] private readonly CreamPieSystem _creamPieSystem = default!;
-    [Dependency] private readonly ElectrocutionSystem _electrocutionSystem = default!;
-    [Dependency] private readonly EntityStorageSystem _entityStorageSystem = default!;
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
-    [Dependency] private readonly FlammableSystem _flammableSystem = default!;
-    [Dependency] private readonly GhostKickManager _ghostKickManager = default!;
-    [Dependency] private readonly SharedGodmodeSystem _sharedGodmodeSystem = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
-    [Dependency] private readonly PolymorphSystem _polymorphSystem = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly RoleSystem _role = default!;
-    [Dependency] private readonly TabletopSystem _tabletopSystem = default!;
-    [Dependency] private readonly VomitSystem _vomitSystem = default!;
-    [Dependency] private readonly WeldableSystem _weldableSystem = default!;
-    [Dependency] private readonly SharedContentEyeSystem _eyeSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SuperBonkSystem _superBonkSystem = default!;
-    [Dependency] private readonly SlipperySystem _slipperySystem = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] BloodstreamSystem _bloodstreamSystem = default!;
+    [Dependency] BodySystem _bodySystem = default!;
+    [Dependency] CreamPieSystem _creamPieSystem = default!;
+    [Dependency] ElectrocutionSystem _electrocutionSystem = default!;
+    [Dependency] EntityStorageSystem _entityStorageSystem = default!;
+    [Dependency] ExplosionSystem _explosionSystem = default!;
+    [Dependency] FixtureSystem _fixtures = default!;
+    [Dependency] FlammableSystem _flammableSystem = default!;
+    [Dependency] GhostKickManager _ghostKickManager = default!;
+    [Dependency] SharedGodmodeSystem _sharedGodmodeSystem = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+    [Dependency] PolymorphSystem _polymorphSystem = default!;
+    [Dependency] MobThresholdSystem _mobThresholdSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] RoleSystem _role = default!;
+    [Dependency] TabletopSystem _tabletopSystem = default!;
+    [Dependency] VomitSystem _vomitSystem = default!;
+    [Dependency] WeldableSystem _weldableSystem = default!;
+    [Dependency] SharedContentEyeSystem _eyeSystem = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] SuperBonkSystem _superBonkSystem = default!;
+    [Dependency] SlipperySystem _slipperySystem = default!;
 
     private readonly EntProtoId _actionViewLawsProtoId = "ActionViewLaws";
     private readonly ProtoId<SiliconLawsetPrototype> _crewsimovLawset = "Crewsimov";

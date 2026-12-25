@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage.Events;
 using Content.Shared.Mobs.Components;
@@ -8,9 +8,9 @@ using Content.Shared.StatusEffectNew;
 
 namespace Content.Shared.Traits.Assorted;
 
-public sealed class PainNumbnessSystem : EntitySystem
+public sealed partial class PainNumbnessSystem : EntitySystem
 {
-    [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
+    [Dependency] MobThresholdSystem _mobThresholdSystem = default!;
 
     public override void Initialize()
     {

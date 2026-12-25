@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Shitcode.Heretic.Components;
@@ -14,11 +14,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._Shitcode.Heretic.UI;
 
-public sealed class HereticShapeshiftRadialMenu : RadialMenu
+public sealed partial class HereticShapeshiftRadialMenu : RadialMenu
 {
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] EntityManager _entityManager = default!;
+    [Dependency] IEntitySystemManager _entitySystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
     private readonly SpriteSystem _spriteSystem;
 
     public event Action<ProtoId<PolymorphPrototype>>? SendHereticShapeshiftMessageAction;
@@ -101,7 +101,7 @@ public sealed class HereticShapeshiftRadialMenu : RadialMenu
         }
     }
 
-    public sealed class HereticPolymorphMenuButton : RadialMenuButtonWithSector
+    public sealed partial class HereticPolymorphMenuButton : RadialMenuButtonWithSector
     {
         public ProtoId<PolymorphPrototype> ProtoId { get; set; }
     }

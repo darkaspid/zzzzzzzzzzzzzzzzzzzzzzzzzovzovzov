@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Shared.Administration;
@@ -6,10 +6,10 @@ using Robust.Shared.Console;
 
 namespace Content.Client.NodeContainer
 {
-    public sealed class NodeVisCommand : LocalizedEntityCommands
+    public sealed partial class NodeVisCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IClientAdminManager _adminManager = default!;
-        [Dependency] private readonly NodeGroupSystem _nodeSystem = default!;
+        [Dependency] IClientAdminManager _adminManager = default!;
+        [Dependency] NodeGroupSystem _nodeSystem = default!;
 
         public override string Command => "nodevis";
 
@@ -25,9 +25,9 @@ namespace Content.Client.NodeContainer
         }
     }
 
-    public sealed class NodeVisFilterCommand : LocalizedEntityCommands
+    public sealed partial class NodeVisFilterCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly NodeGroupSystem _nodeSystem = default!;
+        [Dependency] NodeGroupSystem _nodeSystem = default!;
 
         public override string Command => "nodevisfilter";
 

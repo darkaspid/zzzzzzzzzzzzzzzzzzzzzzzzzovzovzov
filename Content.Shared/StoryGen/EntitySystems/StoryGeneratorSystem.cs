@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Robust.Shared.Collections;
@@ -12,8 +12,8 @@ namespace Content.Shared.StoryGen;
 /// </summary>
 public sealed partial class StoryGeneratorSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     /// <summary>
     /// Tries to generate a random story using the given template, picking a random word from the referenced

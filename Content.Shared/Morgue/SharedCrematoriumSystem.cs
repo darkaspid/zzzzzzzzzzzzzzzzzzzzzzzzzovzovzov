@@ -16,17 +16,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Morgue;
 
-public abstract class SharedCrematoriumSystem : EntitySystem
+public abstract partial class SharedCrematoriumSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedEntityStorageSystem EntityStorage = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
-    [Dependency] protected readonly StandingStateSystem Standing = default!;
-    [Dependency] protected readonly SharedMindSystem Mind = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] protected SharedEntityStorageSystem EntityStorage = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] protected StandingStateSystem Standing = default!;
+    [Dependency] protected SharedMindSystem Mind = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

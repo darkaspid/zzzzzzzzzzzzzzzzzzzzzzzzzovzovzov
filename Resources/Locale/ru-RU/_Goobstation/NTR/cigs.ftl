@@ -1,0 +1,12 @@
+advertisement-cigs-deluxe-1 = СИГАРЕТЫ «СМОУК КИНГ» С ФИЛЬТРОМ!!
+advertisement-cigs-deluxe-2 = ЗАЖГИТЕ «ЛАКИ СТРАЙК»!!
+advertisement-cigs-deluxe-3 = УДОВОЛЬСТВИЕ ОТ «НАНОТРЕЙЗЕН»!
+advertisement-cigs-deluxe-4 = НАСЛАЖДАЙТЕСЬ «ПАЛЛ МАЛЛ»!!
+advertisement-cigs-deluxe-5 = ПОПРОБУЙТЕ «НАНОЛБОРО БЛЮЗ»!!
+advertisement-cigs-deluxe-6 = ФИЛЬТРЫ «СПЕЙС КЭМЕЛ» УЖЕ ЗДЕСЬ!!
+advertisement-cigs-deluxe-7 = НАСЛАДИТЕСЬ ВКУСОМ «КРОМБАХ»!!
+advertisement-cigs-deluxe-8 = ПОПРОБУЙТЕ «ЭКЗЕКЬЮТИВ ФИНЕСС»!!
+advertisement-cigs-deluxe-9 = КАЧЕСТВО «ЧЕСТЕРФИЛЛЕД»!!
+advertisement-cigs-deluxe-10 = МЯГКОСТЬ «ОЛД ГОЛД»!!
+advertisement-cigs-deluxe-11 = СВЕЖЕСТЬ «ЭНД ЭНД ТИ»!!
+advertisement-cigs-deluxe-12 = ПОКАЖИТЕ ИМ, ЧТО ВЫ БОГАТЫ!!

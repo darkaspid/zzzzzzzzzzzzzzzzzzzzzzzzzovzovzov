@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Client.Stylesheets;
 using Content.Goobstation.Common.CCVar;
@@ -15,14 +15,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
 
-public sealed class VoiceRadioButton : Button
+public sealed partial class VoiceRadioButton : Button
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IEntityNetworkManager _net = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IEntityNetworkManager _net = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public readonly VoiceRadioPopup Popup;
 
@@ -122,10 +122,10 @@ public sealed class VoiceRadioButton : Button
     }
 }
 
-public sealed class VoiceRadioPopup : Popup
+public sealed partial class VoiceRadioPopup : Popup
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     private const float LabelWidth = 48f;
     private const int BulkThreshold = 3;

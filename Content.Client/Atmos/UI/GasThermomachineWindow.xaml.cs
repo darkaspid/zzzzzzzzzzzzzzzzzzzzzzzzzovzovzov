@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.Power.Components;
 using Content.Client.UserInterface.Controls;
@@ -12,7 +12,7 @@ namespace Content.Client.Atmos.UI;
 [GenerateTypedNameReferences]
 public sealed partial class GasThermomachineWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
 
     public bool Active = true;
 

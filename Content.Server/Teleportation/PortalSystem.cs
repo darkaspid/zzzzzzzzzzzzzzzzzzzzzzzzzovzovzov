@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
@@ -9,9 +9,9 @@ using Robust.Shared.Map;
 
 namespace Content.Server.Teleportation;
 
-public sealed class PortalSystem : SharedPortalSystem
+public sealed partial class PortalSystem : SharedPortalSystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
 
     // TODO Move to shared
     protected override void LogTeleport(EntityUid portal, EntityUid subject, EntityCoordinates source,

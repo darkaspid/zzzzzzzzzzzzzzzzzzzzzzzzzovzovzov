@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
@@ -10,10 +10,10 @@ namespace Content.Shared.ProximityDetection.Systems;
 /// <summary>
 /// Handles generic proximity detector logic.
 /// </summary>
-public sealed class ProximityDetectionSystem : EntitySystem
+public sealed partial class ProximityDetectionSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
 

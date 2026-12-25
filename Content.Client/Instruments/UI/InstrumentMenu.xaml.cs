@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.IO;
 using System.Numerics;
@@ -21,9 +21,9 @@ namespace Content.Client.Instruments.UI
     [GenerateTypedNameReferences]
     public sealed partial class InstrumentMenu : DefaultWindow
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly IFileDialogManager _dialogs = default!;
-        [Dependency] private readonly IPlayerManager _player = default!;
+        [Dependency] IEntityManager _entManager = default!;
+        [Dependency] IFileDialogManager _dialogs = default!;
+        [Dependency] IPlayerManager _player = default!;
 
         private bool _isMidiFileDialogueWindowOpen;
 

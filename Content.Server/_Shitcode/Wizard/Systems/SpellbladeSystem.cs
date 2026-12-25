@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Atmos.Components;
@@ -19,12 +19,12 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class SpellbladeSystem : SharedSpellbladeSystem
+public sealed partial class SpellbladeSystem : SharedSpellbladeSystem
 {
-    [Dependency] private readonly LightningSystem _lightning = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] LightningSystem _lightning = default!;
+    [Dependency] FlammableSystem _flammable = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] DamageableSystem _damageable = default!;
 
     public override void Initialize()
     {

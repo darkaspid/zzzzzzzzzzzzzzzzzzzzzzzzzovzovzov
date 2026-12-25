@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class AddPolymorphActionCommand : LocalizedEntityCommands
+public sealed partial class AddPolymorphActionCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly PolymorphSystem _polySystem = default!;
+    [Dependency] PolymorphSystem _polySystem = default!;
 
     public override string Command => "addpolymorphaction";
 

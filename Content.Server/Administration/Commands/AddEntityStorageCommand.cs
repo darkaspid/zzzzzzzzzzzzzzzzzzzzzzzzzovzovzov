@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Storage.Components;
 using Content.Server.Storage.EntitySystems;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class AddEntityStorageCommand : IConsoleCommand
+    public sealed partial class AddEntityStorageCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
 
         public string Command => "addstorage";
         public string Description => "Adds a given entity to a containing storage.";

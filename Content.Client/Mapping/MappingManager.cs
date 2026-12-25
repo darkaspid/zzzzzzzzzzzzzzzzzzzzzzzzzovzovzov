@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.IO;
 using System.Text;
@@ -9,10 +9,10 @@ using Robust.Shared.Network;
 
 namespace Content.Client.Mapping;
 
-public sealed class MappingManager : IPostInjectInit
+public sealed partial class MappingManager : IPostInjectInit
 {
-    [Dependency] private readonly IFileDialogManager _file = default!;
-    [Dependency] private readonly IClientNetManager _net = default!;
+    [Dependency] IFileDialogManager _file = default!;
+    [Dependency] IClientNetManager _net = default!;
 
     private Stream? _saveStream;
     private MappingMapDataMessage? _mapData;

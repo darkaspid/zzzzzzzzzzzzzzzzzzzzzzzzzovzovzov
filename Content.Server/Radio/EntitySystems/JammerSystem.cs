@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.EntitySystems;
 using Content.Shared.DeviceNetwork.Components;
@@ -11,12 +11,12 @@ using Content.Shared.DeviceNetwork.Systems;
 
 namespace Content.Server.Radio.EntitySystems;
 
-public sealed class JammerSystem : SharedJammerSystem
+public sealed partial class JammerSystem : SharedJammerSystem
 {
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedDeviceNetworkJammerSystem _jammer = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedDeviceNetworkJammerSystem _jammer = default!;
 
     public override void Initialize()
     {

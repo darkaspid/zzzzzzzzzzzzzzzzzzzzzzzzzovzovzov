@@ -1,4 +1,4 @@
-using Content.Shared.Examine;
+﻿using Content.Shared.Examine;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -7,12 +7,12 @@ using Robust.Shared.Player;
 
 namespace Content.Shared.Mind;
 
-public sealed class MindExamineSystem : EntitySystem
+public sealed partial class MindExamineSystem : EntitySystem
 {
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
 
     public override void Initialize()
     {

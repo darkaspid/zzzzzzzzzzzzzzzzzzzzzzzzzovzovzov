@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -20,15 +20,15 @@ namespace Content.Shared.Maps;
 /// <summary>
 ///     Handles server-side tile manipulation like prying/deconstructing tiles.
 /// </summary>
-public sealed class TileSystem : EntitySystem
+public sealed partial class TileSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-    [Dependency] private readonly SharedDecalSystem _decal = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] SharedDecalSystem _decal = default!;
+    [Dependency] SharedMapSystem _maps = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public const int ChunkSize = 16;
 

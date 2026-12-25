@@ -1,4 +1,4 @@
-using Content.Server.Cargo.Systems;
+﻿using Content.Server.Cargo.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.Station.Systems;
 using Content.Server.StationRecords.Systems;
@@ -21,16 +21,16 @@ namespace Content.Server.Delivery;
 /// </summary>
 public sealed partial class DeliverySystem : SharedDeliverySystem
 {
-    [Dependency] private readonly CargoSystem _cargo = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StationRecordsSystem _records = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly FingerprintReaderSystem _fingerprintReader = default!;
-    [Dependency] private readonly LabelSystem _label = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
+    [Dependency] CargoSystem _cargo = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] StationRecordsSystem _records = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] FingerprintReaderSystem _fingerprintReader = default!;
+    [Dependency] LabelSystem _label = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
 
     /// <summary>
     /// Default reason to use if the penalization is triggered

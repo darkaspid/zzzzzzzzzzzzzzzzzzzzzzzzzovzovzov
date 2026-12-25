@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Anomaly.Components;
@@ -10,10 +10,10 @@ namespace Content.Server.Anomaly.Effects;
 /// <summary>
 /// This handles <see cref="TempAffectingAnomalyComponent"/>
 /// </summary>
-public sealed class TempAffectingAnomalySystem : EntitySystem
+public sealed partial class TempAffectingAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly TransformSystem _xform = default!;
+    [Dependency] AtmosphereSystem _atmosphere = default!;
+    [Dependency] TransformSystem _xform = default!;
 
     public override void Update(float frameTime)
     {

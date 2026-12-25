@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Destructible;
@@ -12,12 +12,12 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Mining;
 
-public sealed class MeteorSystem : EntitySystem
+public sealed partial class MeteorSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly DestructibleSystem _destructible = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
+    [Dependency] IAdminLogManager _adminLog = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] DestructibleSystem _destructible = default!;
+    [Dependency] MobThresholdSystem _mobThreshold = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

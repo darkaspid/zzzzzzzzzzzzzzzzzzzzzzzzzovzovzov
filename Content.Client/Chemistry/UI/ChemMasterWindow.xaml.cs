@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
@@ -25,8 +25,8 @@ namespace Content.Client.Chemistry.UI
     [GenerateTypedNameReferences]
     public sealed partial class ChemMasterWindow : FancyWindow
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
 
         private readonly SpriteSystem _sprite;
 
@@ -451,7 +451,7 @@ namespace Content.Client.Chemistry.UI
         }
     }
 
-    public sealed class ReagentButton : Button
+    public sealed partial class ReagentButton : Button
     {
         public ChemMasterReagentAmount Amount { get; set; }
         public bool IsBuffer = true;

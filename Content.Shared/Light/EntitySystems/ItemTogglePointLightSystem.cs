@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Light.Components;
@@ -10,10 +10,10 @@ namespace Content.Shared.Light.EntitySystems;
 /// Implements the behavior of <see cref="ItemTogglePointLightComponent"/>, causing <see cref="ItemToggledEvent"/>s to
 /// enable and disable lights on the entity.
 /// </summary>
-public sealed class ItemTogglePointLightSystem : EntitySystem
+public sealed partial class ItemTogglePointLightSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedHandheldLightSystem _handheldLight = default!;
+    [Dependency] SharedPointLightSystem _light = default!;
+    [Dependency] SharedHandheldLightSystem _handheldLight = default!;
 
     public override void Initialize()
     {

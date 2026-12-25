@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._NF.Speech.Components;
 using Content.Server.Speech.EntitySystems;
@@ -7,9 +7,9 @@ using Content.Shared.Speech;
 
 namespace Content.Server._NF.Speech.EntitySystems;
 
-public sealed class StreetpunkAccentSystem : EntitySystem
+public sealed partial class StreetpunkAccentSystem : EntitySystem
 {
-    [Dependency] private readonly ReplacementAccentSystem _replacement = default!;
+    [Dependency] ReplacementAccentSystem _replacement = default!;
     private static readonly Regex RegexIng = new(@"ing\b");
     private static readonly Regex RegexAnd = new(@"\band\b");
     private static readonly Regex RegexDve = new("d've");

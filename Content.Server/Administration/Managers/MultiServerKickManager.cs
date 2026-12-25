@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -17,19 +17,19 @@ namespace Content.Server.Administration.Managers;
 /// Handles kicking people that connect to multiple servers on the same DB at once.
 /// </summary>
 /// <seealso cref="CCVars.AdminAllowMultiServerPlay"/>
-public sealed class MultiServerKickManager
+public sealed partial class MultiServerKickManager
 {
     public const string NotificationChannel = "multi_server_kick";
 
-    [Dependency] private readonly IPlayerManager _playerManager = null!;
-    [Dependency] private readonly IServerDbManager _dbManager = null!;
-    [Dependency] private readonly ILogManager _logManager = null!;
-    [Dependency] private readonly IConfigurationManager _cfg = null!;
-    [Dependency] private readonly IAdminManager _adminManager = null!;
-    [Dependency] private readonly ITaskManager _taskManager = null!;
-    [Dependency] private readonly IServerNetManager _netManager = null!;
-    [Dependency] private readonly ILocalizationManager _loc = null!;
-    [Dependency] private readonly ServerDbEntryManager _serverDbEntry = null!;
+    [Dependency] IPlayerManager _playerManager = null!;
+    [Dependency] IServerDbManager _dbManager = null!;
+    [Dependency] ILogManager _logManager = null!;
+    [Dependency] IConfigurationManager _cfg = null!;
+    [Dependency] IAdminManager _adminManager = null!;
+    [Dependency] ITaskManager _taskManager = null!;
+    [Dependency] IServerNetManager _netManager = null!;
+    [Dependency] ILocalizationManager _loc = null!;
+    [Dependency] ServerDbEntryManager _serverDbEntry = null!;
 
     private ISawmill _sawmill = null!;
     private bool _allowed;
@@ -105,7 +105,7 @@ public sealed class MultiServerKickManager
         _netManager.DisconnectChannel(player.Channel, _loc.GetString("multi-server-kick-reason"));
     }
 
-    private sealed class NotificationData
+    private sealed partial class NotificationData
     {
         [JsonPropertyName("player_id")]
         public Guid PlayerId { get; set; }

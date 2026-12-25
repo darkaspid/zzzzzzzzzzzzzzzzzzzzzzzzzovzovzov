@@ -1,13 +1,13 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared._EinsteinEngines.Language.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._EinsteinEngines.Language;
 
-public sealed class TowerOfBabelSystem : EntitySystem
+public sealed partial class TowerOfBabelSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
 
     public override void Initialize()
     {

@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Item.ItemToggle.Components;
 
 namespace Content.Shared.Stunnable;
 
-public abstract class SharedStunbatonSystem : EntitySystem
+public abstract partial class SharedStunbatonSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
 
     public override void Initialize()
     {

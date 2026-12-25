@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Hands;
 using Content.Shared.Containers.ItemSlots;
@@ -24,12 +24,12 @@ namespace Content.Client._White.ItemSlotRenderer;
 /// <summary>
 /// I can feel my grip on reality slowly slipping.
 /// </summary>
-public sealed class ItemSlotRendererSystem : EntitySystem
+public sealed partial class ItemSlotRendererSystem : EntitySystem
 {
-    [Dependency] private readonly IReflectionManager _reflection = default!;
-    [Dependency] private readonly ItemSlotsSystem _slot = default!;
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IReflectionManager _reflection = default!;
+    [Dependency] ItemSlotsSystem _slot = default!;
+    [Dependency] IClyde _clyde = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -100,9 +100,9 @@ public sealed class ItemSlotRendererSystem : EntitySystem
 /// Doesn't actually render anything by itself. I'd place this code in a system's FrameUpdate,
 /// but I need to somehow acquire a draw handle to draw an entity to a texture.
 /// </summary>
-public sealed class SpriteToLayerBullshitOverlay : Overlay
+public sealed partial class SpriteToLayerBullshitOverlay : Overlay
 {
-    [Dependency] private readonly EntityManager _entMan = default!;
+    [Dependency] EntityManager _entMan = default!;
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpaceBelowWorld;
 

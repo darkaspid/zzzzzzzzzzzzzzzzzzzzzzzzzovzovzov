@@ -52,44 +52,44 @@ namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
 
 public abstract partial class SharedHereticAbilitySystem : EntitySystem
 {
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] INetManager _net = default!;
 
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly SharedDoAfterSystem DoAfter = default!;
-    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] protected readonly StatusEffectsSystem Status = default!;
-    [Dependency] protected readonly SharedVoidCurseSystem Voidcurse = default!;
-    [Dependency] protected readonly SharedHereticSystem Heretic = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected SharedDoAfterSystem DoAfter = default!;
+    [Dependency] protected EntityLookupSystem Lookup = default!;
+    [Dependency] protected StatusEffectsSystem Status = default!;
+    [Dependency] protected SharedVoidCurseSystem Voidcurse = default!;
+    [Dependency] protected SharedHereticSystem Heretic = default!;
 
-    [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _statusNew = default!;
-    [Dependency] private readonly SharedProjectileSystem _projectile = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ThrowingSystem _throw = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly DamageableSystem _dmg = default!;
-    [Dependency] private readonly WoundSystem _wound = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
-    [Dependency] private readonly PainSystem _pain = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedBloodstreamSystem _blood = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] StatusEffectNew.StatusEffectsSystem _statusNew = default!;
+    [Dependency] SharedProjectileSystem _projectile = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] ThrowingSystem _throw = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedGunSystem _gun = default!;
+    [Dependency] SharedStarMarkSystem _starMark = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] DamageableSystem _dmg = default!;
+    [Dependency] WoundSystem _wound = default!;
+    [Dependency] TraumaSystem _trauma = default!;
+    [Dependency] PainSystem _pain = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] MobThresholdSystem _mobThreshold = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] SharedBloodstreamSystem _blood = default!;
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
+    [Dependency] SharedMindSystem _mind = default!;
 
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
 
     public static readonly DamageSpecifier AllDamage = new()
     {

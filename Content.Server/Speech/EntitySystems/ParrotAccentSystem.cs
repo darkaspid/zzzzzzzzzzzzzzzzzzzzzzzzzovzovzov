@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -12,7 +12,7 @@ public sealed partial class ParrotAccentSystem : EntitySystem
 {
     private static readonly Regex WordCleanupRegex = new Regex("[^A-Za-z0-9 -]");
 
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

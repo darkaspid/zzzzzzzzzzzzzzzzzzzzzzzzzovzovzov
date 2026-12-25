@@ -1,17 +1,17 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Containers.ItemSlots;
 using Robust.Shared.Containers;
 
 namespace Content.Shared.CartridgeLoader;
 
-public abstract class SharedCartridgeLoaderSystem : EntitySystem
+public abstract partial class SharedCartridgeLoaderSystem : EntitySystem
 {
     public const string InstalledContainerId = "program-container";
 
-    [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {
@@ -58,7 +58,7 @@ public abstract class SharedCartridgeLoaderSystem : EntitySystem
 /// <summary>
 /// Gets sent to program / cartridge entities when they get inserted or installed
 /// </summary>
-public sealed class CartridgeAddedEvent : EntityEventArgs
+public sealed partial class CartridgeAddedEvent : EntityEventArgs
 {
     public readonly EntityUid Loader;
 
@@ -71,7 +71,7 @@ public sealed class CartridgeAddedEvent : EntityEventArgs
 /// <summary>
 /// Gets sent to cartridge entities when they get ejected
 /// </summary>
-public sealed class CartridgeRemovedEvent : EntityEventArgs
+public sealed partial class CartridgeRemovedEvent : EntityEventArgs
 {
     public readonly EntityUid Loader;
 
@@ -87,7 +87,7 @@ public sealed class CartridgeRemovedEvent : EntityEventArgs
 /// <remarks>
 /// Don't update the programs ui state in this events listener
 /// </remarks>
-public sealed class CartridgeActivatedEvent : EntityEventArgs
+public sealed partial class CartridgeActivatedEvent : EntityEventArgs
 {
     public readonly EntityUid Loader;
 
@@ -100,7 +100,7 @@ public sealed class CartridgeActivatedEvent : EntityEventArgs
 /// <summary>
 /// Gets sent to program / cartridge entities when they get deactivated
 /// </summary>
-public sealed class CartridgeDeactivatedEvent : EntityEventArgs
+public sealed partial class CartridgeDeactivatedEvent : EntityEventArgs
 {
     public readonly EntityUid Loader;
 
@@ -116,7 +116,7 @@ public sealed class CartridgeDeactivatedEvent : EntityEventArgs
 /// <remarks>
 /// This is used for the initial ui state update because updating the ui in the activate event doesn't work
 /// </remarks>
-public sealed class CartridgeUiReadyEvent : EntityEventArgs
+public sealed partial class CartridgeUiReadyEvent : EntityEventArgs
 {
     public readonly EntityUid Loader;
 
@@ -132,4 +132,4 @@ public sealed class CartridgeUiReadyEvent : EntityEventArgs
 /// </summary>
 /// <param name="Message">The message to be displayed</param>
 [ByRefEvent]
-public record struct CartridgeLoaderNotificationSentEvent(string Header, string Message);
+public partial record struct CartridgeLoaderNotificationSentEvent(string Header, string Message);

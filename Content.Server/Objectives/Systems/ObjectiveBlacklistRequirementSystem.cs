@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Objectives.Components;
 using Content.Shared.Objectives.Components;
@@ -9,9 +9,9 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles applying the objective component blacklist to the objective entity.
 /// </summary>
-public sealed class ObjectiveBlacklistRequirementSystem : EntitySystem
+public sealed partial class ObjectiveBlacklistRequirementSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {

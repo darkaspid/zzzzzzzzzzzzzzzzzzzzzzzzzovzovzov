@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
@@ -13,10 +13,10 @@ namespace Content.Server.Motd;
 /// <summary>
 /// The system that handles broadcasting the Message Of The Day to players when they join the lobby/the MOTD changes/they ask for it to be printed.
 /// </summary>
-public sealed class MOTDSystem : EntitySystem
+public sealed partial class MOTDSystem : EntitySystem
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
 
     /// <summary>
     /// The cached value of the Message of the Day. Used for fast access.

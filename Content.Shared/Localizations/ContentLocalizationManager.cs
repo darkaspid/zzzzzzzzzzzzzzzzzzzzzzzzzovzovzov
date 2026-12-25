@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Globalization;
 using System.Linq;
@@ -7,11 +7,15 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Localizations
 {
-    public sealed class ContentLocalizationManager
+    public sealed partial class ContentLocalizationManager
     {
-        [Dependency] private readonly ILocalizationManager _loc = default!;
+        [Dependency] ILocalizationManager _loc = default!;
 
-        // If you want to change your codebase's language, do it here.
+        // Primary language: strings are taken from here first (Resources/Locale/ru-RU).
+        private const string PrimaryCulture = "ru-RU";
+
+        // Fallback language: used ONLY when a string is missing in the primary culture.
+        // Also used for number formatting helpers below (keeps '.' as decimal separator).
         private const string Culture = "en-US";
 
         /// <summary>
@@ -27,20 +31,39 @@ namespace Content.Shared.Localizations
 
         public void Initialize()
         {
-            var culture = new CultureInfo(Culture);
+            var cultureEn = new CultureInfo(Culture);
+            var cultureRu = new CultureInfo(PrimaryCulture);
 
-            _loc.LoadCulture(culture);
-            _loc.AddFunction(culture, "PRESSURE", FormatPressure);
-            _loc.AddFunction(culture, "POWERWATTS", FormatPowerWatts);
-            _loc.AddFunction(culture, "POWERJOULES", FormatPowerJoules);
-            // NOTE: ENERGYWATTHOURS() still takes a value in joules, but formats as watt-hours.
-            _loc.AddFunction(culture, "ENERGYWATTHOURS", FormatEnergyWattHours);
-            _loc.AddFunction(culture, "UNITS", FormatUnits);
-            _loc.AddFunction(culture, "TOSTRING", args => FormatToString(culture, args));
-            _loc.AddFunction(culture, "LOC", FormatLoc);
-            _loc.AddFunction(culture, "NATURALFIXED", FormatNaturalFixed);
-            _loc.AddFunction(culture, "NATURALPERCENT", FormatNaturalPercent);
-            _loc.AddFunction(culture, "PLAYTIME", FormatPlaytime);
+            // Load the fallback (en-US) first, then the primary (ru-RU).
+            // LoadCulture makes the FIRST loaded culture the default, so we set the default explicitly below.
+            _loc.LoadCulture(cultureEn);
+            _loc.LoadCulture(cultureRu);
+
+            // Every culture needs the full set of functions, otherwise ftl files using them break.
+            foreach (var culture in new[] { cultureRu, cultureEn })
+            {
+                var c = culture;
+                _loc.AddFunction(c, "PRESSURE", FormatPressure);
+                _loc.AddFunction(c, "POWERWATTS", FormatPowerWatts);
+                _loc.AddFunction(c, "POWERJOULES", FormatPowerJoules);
+                // NOTE: ENERGYWATTHOURS() still takes a value in joules, but formats as watt-hours.
+                _loc.AddFunction(c, "ENERGYWATTHOURS", FormatEnergyWattHours);
+                _loc.AddFunction(c, "UNITS", FormatUnits);
+                _loc.AddFunction(c, "TOSTRING", args => FormatToString(c, args));
+                _loc.AddFunction(c, "LOC", FormatLoc);
+                _loc.AddFunction(c, "NATURALFIXED", FormatNaturalFixed);
+                _loc.AddFunction(c, "NATURALPERCENT", FormatNaturalPercent);
+                _loc.AddFunction(c, "PLAYTIME", FormatPlaytime);
+            }
+
+            // ru-RU is looked up first, en-US only if the message id is missing in ru-RU.
+            _loc.SetCulture(cultureRu);
+            _loc.SetFallbackCulture(cultureEn);
+
+            // SetCulture also changes CultureInfo.CurrentCulture. Keep it on en-US so that code that
+            // formats/parses numbers without an explicit culture doesn't suddenly start using ',' as a decimal separator.
+            CultureInfo.CurrentCulture = cultureEn;
+            CultureInfo.CurrentUICulture = cultureEn;
 
 
             /*
@@ -48,8 +71,6 @@ namespace Content.Shared.Localizations
              * localization you should NOT modify these, instead add new functions specific to your language/culture.
              * This ensures the english translations continue to work as expected when fallbacks are needed.
              */
-            var cultureEn = new CultureInfo("en-US");
-
             _loc.AddFunction(cultureEn, "MAKEPLURAL", FormatMakePlural);
             _loc.AddFunction(cultureEn, "MANY", FormatMany);
         }

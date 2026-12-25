@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Immutable;
 using System.IO;
@@ -399,7 +399,7 @@ namespace Content.Server.Database
     /// They are currently implemented  by the PostgreSQL <c>NOTIFY</c> and <c>LISTEN</c> commands.
     /// </para>
     /// </remarks>
-    public struct DatabaseNotification
+    public partial struct DatabaseNotification
     {
         /// <summary>
         /// The channel for the notification. This can be used to differentiate notifications for different purposes.
@@ -426,9 +426,9 @@ namespace Content.Server.Database
             "db_executing_ops",
             "Amount of active database operations. Note that some operations may be waiting for a database connection.");
 
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IResourceManager _res = default!;
-        [Dependency] private readonly ILogManager _logMgr = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IResourceManager _res = default!;
+        [Dependency] ILogManager _logMgr = default!;
 
         private ServerDbBase _db = default!;
         private LoggingProvider _msLogProvider = default!;
@@ -1387,7 +1387,7 @@ namespace Content.Server.Database
             builder.UseLoggerFactory(_msLoggerFactory);
         }
 
-        private sealed class LoggingProvider : ILoggerProvider
+        private sealed partial class LoggingProvider : ILoggerProvider
         {
             private readonly ILogManager _logManager;
 
@@ -1406,7 +1406,7 @@ namespace Content.Server.Database
             }
         }
 
-        private sealed class MSLogger : ILogger
+        private sealed partial class MSLogger : ILogger
         {
             private readonly ISawmill _sawmill;
 
@@ -1447,9 +1447,9 @@ namespace Content.Server.Database
         }
     }
 
-    public sealed record PlayTimeUpdate(NetUserId User, string Tracker, TimeSpan Time);
+    public sealed partial record PlayTimeUpdate(NetUserId User, string Tracker, TimeSpan Time);
 
-    internal sealed class SyncAsyncEnumerable<T> : IAsyncEnumerable<T>
+    internal sealed partial class SyncAsyncEnumerable<T> : IAsyncEnumerable<T>
     {
         private readonly IAsyncEnumerable<T> _enumerable;
 
@@ -1463,7 +1463,7 @@ namespace Content.Server.Database
             return new Enumerator(_enumerable.GetAsyncEnumerator(cancellationToken));
         }
 
-        private sealed class Enumerator : IAsyncEnumerator<T>
+        private sealed partial class Enumerator : IAsyncEnumerator<T>
         {
             private readonly IAsyncEnumerator<T> _enumerator;
 

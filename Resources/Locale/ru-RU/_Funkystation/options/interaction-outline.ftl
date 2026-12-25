@@ -1,0 +1,11 @@
+ui-options-interaction-outline-header = Настройки контура взаимодействия
+ui-options-use-custom-interaction-outline-color = Использовать свои цвета контура взаимодействия
+ui-options-interaction-outline-color-expand = Развернуть настройки цвета контура взаимодействия
+ui-options-interaction-outline-color-valid = Цвет контура объектов в пределах досягаемости взаимодействия
+ui-options-interaction-outline-color-invalid = Цвет контура объектов вне досягаемости взаимодействия
+ui-options-interaction-outline-color-example = Так выглядит контур.
+ui-options-color-slider-default-button = Сбросить
+ui-options-radio-channel-colors-header = Цвета радиоканалов
+ui-options-use-custom-radio-channel-colors = Использовать свои цвета радиоканалов
+ui-options-radio-channel-colors-expand = Развернуть настройки цветов радиоканалов
+ui-options-radio-channel-colors-example = [{$channel}] Так выглядит цвет канала.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
@@ -10,10 +10,10 @@ namespace Content.Server.Worldgen.Tools;
 /// <summary>
 ///     An implementation of Poisson Disk Sampling, for evenly spreading points across a given area.
 /// </summary>
-public sealed class PoissonDiskSampler
+public sealed partial class PoissonDiskSampler
 {
     public const int DefaultPointsPerIteration = 30;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     /// <summary>
     ///     Samples for points within the given circle.
@@ -158,7 +158,7 @@ public sealed class PoissonDiskSampler
         return new Vector2((int) ((point.X - origin.X) / cellSize), (int) ((point.Y - origin.Y) / cellSize));
     }
 
-    public struct SampleEnumerator
+    public partial struct SampleEnumerator
     {
         private PoissonDiskSampler _pds;
         private State _state;
@@ -225,13 +225,13 @@ public sealed class PoissonDiskSampler
         }
     }
 
-    internal struct State
+    internal partial struct State
     {
         public Vector2?[,] Grid;
         public List<Vector2> ActivePoints;
     }
 
-    internal struct SampleSettings
+    internal partial struct SampleSettings
     {
         public Vector2 TopLeft, LowerRight, Center;
         public Vector2 Dimensions;

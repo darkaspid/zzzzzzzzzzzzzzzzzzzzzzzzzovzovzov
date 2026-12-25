@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using Robust.Client.Graphics;
@@ -8,12 +8,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Cooldown
 {
-    public sealed class CooldownGraphic : Control
+    public sealed partial class CooldownGraphic : Control
     {
         private static readonly ProtoId<ShaderPrototype> Shader = "CooldownAnimation";
 
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IPrototypeManager _protoMan = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IPrototypeManager _protoMan = default!;
 
         private readonly ShaderInstance _shader;
 

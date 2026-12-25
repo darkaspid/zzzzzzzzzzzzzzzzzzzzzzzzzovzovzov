@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -12,10 +12,10 @@ using Robust.Shared.Timing;
 namespace Content.Shared._Shitmed.Restrict;
 public sealed partial class SharedRestrictSystem : EntitySystem
 {
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] TagSystem _tagSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<RestrictInteractionByUserTagComponent, BeforeRangedInteractEvent>(OnAttemptInteract);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -17,7 +17,7 @@ namespace Content.Server.Salvage;
 
 public sealed partial class SalvageSystem
 {
-    [Dependency] private readonly IRuntimeLog _runtimeLog = default!;
+    [Dependency] IRuntimeLog _runtimeLog = default!;
 
     private static readonly ProtoId<RadioChannelPrototype> MagnetChannel = "Supply";
 
@@ -468,7 +468,7 @@ public sealed partial class SalvageSystem
 }
 
 [ByRefEvent]
-public record struct SalvageMagnetActivatedEvent
+public partial record struct SalvageMagnetActivatedEvent
 {
     public EntityUid Magnet;
 }

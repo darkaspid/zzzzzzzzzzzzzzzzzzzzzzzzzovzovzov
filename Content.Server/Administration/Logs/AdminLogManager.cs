@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Collections.Concurrent;
 using System.Text.Json;
@@ -29,17 +29,17 @@ namespace Content.Server.Administration.Logs;
 
 public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogManager
 {
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IDynamicTypeFactory _typeFactory = default!;
-    [Dependency] private readonly IReflectionManager _reflection = default!;
-    [Dependency] private readonly IDependencyCollection _dependencies = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly ISharedPlaytimeManager _playtime = default!;
-    [Dependency] private readonly ISharedChatManager _chat = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IConfigurationManager _configuration = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] IServerDbManager _db = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IDynamicTypeFactory _typeFactory = default!;
+    [Dependency] IReflectionManager _reflection = default!;
+    [Dependency] IDependencyCollection _dependencies = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] ISharedPlaytimeManager _playtime = default!;
+    [Dependency] ISharedChatManager _chat = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public const string SawmillId = "admin.logs";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._EinsteinEngines.Abilities.Psionics;
 using Content.Client.Chat.Managers;
@@ -6,10 +6,10 @@ using Robust.Client.Player;
 
 namespace Content.Client.Chat
 {
-    public sealed class PsionicChatUpdateSystem : EntitySystem
+    public sealed partial class PsionicChatUpdateSystem : EntitySystem
     {
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] IChatManager _chatManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
 
         public override void Initialize()
         {

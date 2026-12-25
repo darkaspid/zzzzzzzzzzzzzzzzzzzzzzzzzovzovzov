@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Systems;
 using Content.Shared.Doors.Components;
@@ -26,25 +26,25 @@ using Content.Shared.Stunnable;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
+public sealed partial class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedDoorSystem _door = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly BloodstreamSystem _blood = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly ProtectiveBladeSystem _pbs = default!;
-    [Dependency] private readonly VoidCurseSystem _voidcurse = default!;
-    [Dependency] private readonly VomitSystem _vomit = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StarMarkSystem _starMark = default!;
-    [Dependency] private readonly HereticAbilitySystem _ability = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedDoorSystem _door = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] BloodstreamSystem _blood = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
+    [Dependency] ProtectiveBladeSystem _pbs = default!;
+    [Dependency] VoidCurseSystem _voidcurse = default!;
+    [Dependency] VomitSystem _vomit = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] StarMarkSystem _starMark = default!;
+    [Dependency] HereticAbilitySystem _ability = default!;
+    [Dependency] HereticSystem _heretic = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Shared.Body;
 using Content.Shared.EntityEffects;
 using System.Linq;
@@ -26,10 +26,10 @@ public sealed partial class AdjustBoneDamage : EntityEffectBase<AdjustBoneDamage
         => Loc.GetString("reagent-effect-guidebook-adjust-bone-damage", ("amount", Amount));
 }
 
-public sealed class AdjustBoneDamageEffectSystem : EntityEffectSystem<BodyComponent, AdjustBoneDamage>
+public sealed partial class AdjustBoneDamageEffectSystem : EntityEffectSystem<BodyComponent, AdjustBoneDamage>
 {
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] TraumaSystem _trauma = default!;
 
     protected override void Effect(Entity<BodyComponent> ent, ref EntityEffectEvent<AdjustBoneDamage> args)
     {

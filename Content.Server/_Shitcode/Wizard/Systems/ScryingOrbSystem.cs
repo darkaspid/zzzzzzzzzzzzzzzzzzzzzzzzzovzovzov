@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Wizard.ScryingOrb;
 using Content.Shared.Eye;
@@ -13,14 +13,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class ScryingOrbSystem : SharedScryingOrbSystem
+public sealed partial class ScryingOrbSystem : SharedScryingOrbSystem
 {
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedGhostSystem _ghost = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] MetaDataSystem _meta = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] SharedGhostSystem _ghost = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     private static readonly EntProtoId ObserverProto = "MobObserverWizard";
 

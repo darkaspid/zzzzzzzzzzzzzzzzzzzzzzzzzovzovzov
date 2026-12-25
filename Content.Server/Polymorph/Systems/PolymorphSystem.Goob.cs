@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Shared.Polymorph;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
@@ -7,7 +7,7 @@ namespace Content.Server.Polymorph.Systems;
 
 public sealed partial class PolymorphSystem
 {
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
 
     private void TransferStorage(EntityUid old, EntityUid @new, PolymorphInventoryChange inventory)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.Salvage.Components;
 using Content.Shared._Lavaland.UnclaimedOre;
@@ -12,11 +12,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Salvage.Systems;
 
-public sealed class MiningPointsSystem : EntitySystem
+public sealed partial class MiningPointsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] SharedIdCardSystem _idCard = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     private EntityQuery<MiningPointsComponent> _query;
 

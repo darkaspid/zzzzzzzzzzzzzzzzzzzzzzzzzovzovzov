@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Client.Chat.UI;
 using Content.Client.Examine;
 using Content.Client.Silicons.StationAi;
@@ -22,7 +22,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._ES.NamePeek;
 
-public sealed class ESNamePeekOverlay : Overlay
+public sealed partial class ESNamePeekOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
     private const string RegularFontPath = "/Fonts/NotoSans/NotoSans-Bold.ttf";

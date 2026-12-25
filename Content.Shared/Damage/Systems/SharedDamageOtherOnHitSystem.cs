@@ -1,4 +1,4 @@
-using Content.Shared.CombatMode.Pacification;
+﻿using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Events;
 
@@ -6,8 +6,8 @@ namespace Content.Shared.Damage.Systems;
 
 public abstract partial class SharedDamageOtherOnHitSystem : EntitySystem // Trauma - made partial
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly DamageExamineSystem _damageExamine = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] DamageExamineSystem _damageExamine = default!;
 
     public override void Initialize()
     {

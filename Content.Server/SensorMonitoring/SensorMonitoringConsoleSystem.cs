@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Atmos.Monitor.Components;
 using Content.Server.Atmos.Monitor.Systems;
@@ -31,9 +31,9 @@ public sealed partial class SensorMonitoringConsoleSystem : EntitySystem
 
     private EntityQuery<DeviceNetworkComponent> _deviceNetworkQuery;
 
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] UserInterfaceSystem _userInterface = default!;
 
     public override void Initialize()
     {

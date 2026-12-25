@@ -1,4 +1,4 @@
-/* Goob - fucking hell
+﻿/* Goob - fucking hell
 using Content.Shared.Actions;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Armor;
@@ -24,21 +24,21 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Changeling.Systems;
 
-public sealed class ChangelingDevourSystem : EntitySystem
+public sealed partial class ChangelingDevourSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    //[Dependency] private readonly SharedChangelingIdentitySystem _changelingIdentitySystem = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    //[Dependency] SharedChangelingIdentitySystem _changelingIdentitySystem = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
 
     public override void Initialize()
     {

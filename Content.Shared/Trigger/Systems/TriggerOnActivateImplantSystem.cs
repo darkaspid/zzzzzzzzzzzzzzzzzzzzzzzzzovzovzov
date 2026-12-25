@@ -14,7 +14,7 @@ public sealed partial class TriggerOnActivateImplantSystem : TriggerOnXSystem
 
     private void OnActivateImplant(Entity<TriggerOnActivateImplantComponent> ent, ref ActivateImplantEvent args)
     {
-        Trigger.Trigger(ent.Owner, args.Performer, ent.Comp.KeyOut);
+        _trigger.Trigger(ent.Owner, args.Performer, ent.Comp.KeyOut);
         args.Handled = true;
     }
 }

@@ -1,0 +1,105 @@
+light_mode unshaded;
+
+uniform sampler2D MASK_TEXTURE;
+uniform sampler2D LIGHT_TEXTURE;
+uniform highp float intensity;
+uniform highp vec2 worldCenter;
+uniform highp vec2 worldSize;
+uniform highp float eyeCos;
+uniform highp float eyeSin;
+uniform highp vec2 texelSize;
+
+highp float rippleHeight(highp vec2 wPos, highp float t)
+{
+    highp float w1 = sin(wPos.x * 13.5 + wPos.y * 5.2 + t * 2.1);
+    highp float w2 = sin(wPos.x * -7.3 + wPos.y * 15.8 - t * 1.7);
+    highp float w3 = cos((wPos.x + wPos.y) * 21.0 + t * 2.8) * 0.45;
+    highp float n = (zNoise(wPos * 4.5 + vec2(t * 0.32, -t * 0.24)) - 0.5) * 1.6;
+    return w1 * 0.35 + w2 * 0.30 + w3 * 0.20 + n * 0.45;
+}
+
+void fragment()
+{
+    highp vec4 mask = zTextureSpec(MASK_TEXTURE, UV);
+    if (mask.a <= 0.01)
+    {
+        discard;
+    }
+
+    highp vec2 localOffset = (UV - vec2(0.5)) * worldSize;
+    highp vec2 worldPos = worldCenter + vec2(
+        localOffset.x * eyeCos - localOffset.y * eyeSin,
+        localOffset.x * eyeSin + localOffset.y * eyeCos
+    );
+
+    highp float t = TIME;
+    highp float eps = 0.035;
+    highp float hC = rippleHeight(worldPos, t);
+    highp float hX = rippleHeight(worldPos + vec2(eps, 0.0), t);
+    highp float hY = rippleHeight(worldPos + vec2(0.0, eps), t);
+
+    highp vec2 grad = vec2(hX - hC, hY - hC) / eps;
+    highp vec2 rippleOffset = grad * texelSize * vec2(0.28, 0.38);
+
+    highp vec2 sampleUv = clamp(UV + rippleOffset, texelSize, vec2(1.0) - texelSize);
+    highp float sampleMaskA = zTextureSpec(MASK_TEXTURE, sampleUv).a;
+    sampleUv = mix(UV, sampleUv, smoothstep(0.02, 0.25, sampleMaskA));
+
+    // 5-tap edge-respecting soft liquid blur for realistic wet surface diffusion.
+    highp vec2 blurStep = texelSize * 1.35;
+    highp vec4 tap0 = zTexture(sampleUv);
+    highp vec4 tap1 = zTexture(clamp(sampleUv + vec2(blurStep.x, 0.0), texelSize, vec2(1.0) - texelSize));
+    highp vec4 tap2 = zTexture(clamp(sampleUv - vec2(blurStep.x, 0.0), texelSize, vec2(1.0) - texelSize));
+    highp vec4 tap3 = zTexture(clamp(sampleUv + vec2(0.0, blurStep.y), texelSize, vec2(1.0) - texelSize));
+    highp vec4 tap4 = zTexture(clamp(sampleUv - vec2(0.0, blurStep.y), texelSize, vec2(1.0) - texelSize));
+
+    // The reflection target is premultiplied and cleared to transparent black, so weighted taps stay
+    // premultiplied-correct. Unpremultiply only after the whole blur accumulation.
+    highp vec4 reflAccum = tap0 * 0.44 + (tap1 + tap2 + tap3 + tap4) * 0.14;
+    highp vec3 reflRgb = reflAccum.a > 0.002 ? (reflAccum.rgb / reflAccum.a) : vec3(0.0);
+    reflRgb = clamp(reflRgb, vec3(0.0), vec3(1.0));
+
+    // Fluid properties: clear water reflects crisply; dark/vivid fluids tint reflections.
+    highp vec3 maskSrgb = pow(max(mask.rgb, vec3(0.0)), vec3(0.4545));
+    highp float luma = dot(maskSrgb, vec3(0.2126, 0.7152, 0.0722));
+    highp float maxC = max(maskSrgb.r, max(maskSrgb.g, maskSrgb.b));
+    highp float minC = min(maskSrgb.r, min(maskSrgb.g, maskSrgb.b));
+    highp float sat = maxC > 0.001 ? (maxC - minC) / maxC : 0.0;
+
+    highp float clarity = mix(0.62, 0.96, clamp(luma * (1.0 - sat * 0.35), 0.0, 1.0));
+    highp vec3 fluidTint = mix(vec3(0.88, 0.95, 1.0), clamp(mask.rgb * 1.55 + vec3(0.14), 0.0, 1.0), clamp(sat * 0.85, 0.0, 0.78));
+    highp vec3 tintedRefl = reflRgb * fluidTint;
+
+    // Scene light for wet surface specular highlights & caustic sheen.
+    highp vec3 sceneLight = zTextureSpec(LIGHT_TEXTURE, Pos).rgb;
+    highp float lightStrength = clamp(dot(sceneLight, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.25);
+
+    highp vec3 normal3 = normalize(vec3(-grad.x * 0.06, -grad.y * 0.06, 1.0));
+    highp vec3 lightDir = normalize(vec3(0.38, 0.55, 0.74));
+    highp vec3 viewDir = vec3(0.0, 0.0, 1.0);
+    highp vec3 halfVec = normalize(lightDir + viewDir);
+    highp float spec = pow(max(dot(normal3, halfVec), 0.0), 42.0) * 0.30;
+
+    // Subtle meniscus highlight near puddle shoreline.
+    highp vec2 edgeStep = texelSize * 1.5;
+    highp float nA = min(
+        min(zTextureSpec(MASK_TEXTURE, UV + vec2(edgeStep.x, 0.0)).a,
+            zTextureSpec(MASK_TEXTURE, UV - vec2(edgeStep.x, 0.0)).a),
+        min(zTextureSpec(MASK_TEXTURE, UV + vec2(0.0, edgeStep.y)).a,
+            zTextureSpec(MASK_TEXTURE, UV - vec2(0.0, edgeStep.y)).a)
+    );
+    highp float edgeRim = clamp((mask.a - nA) * 2.2, 0.0, 1.0) * smoothstep(0.08, 0.45, mask.a);
+
+    highp float reflAlpha = clamp(reflAccum.a, 0.0, 1.0) * clarity * intensity * smoothstep(0.04, 0.35, mask.a);
+    highp vec3 sheenColor = sceneLight * mix(vec3(0.75, 0.90, 1.0), clamp(mask.rgb * 1.4 + vec3(0.25), 0.0, 1.0), 0.45);
+    highp vec3 specularGlow = sheenColor * (spec + edgeRim * 0.14) * lightStrength * mask.a * intensity;
+
+    highp float outAlpha = clamp(reflAlpha + max(specularGlow.r, max(specularGlow.g, specularGlow.b)), 0.0, 0.95);
+    if (outAlpha <= 0.002)
+    {
+        discard;
+    }
+
+    highp vec3 outRgb = (tintedRefl * reflAlpha + specularGlow) / max(outAlpha, 0.001);
+    COLOR = vec4(outRgb, outAlpha);
+}

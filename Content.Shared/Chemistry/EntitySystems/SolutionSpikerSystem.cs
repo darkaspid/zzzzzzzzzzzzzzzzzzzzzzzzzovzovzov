@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Popups;
 using Content.Shared.Chemistry.Components;
@@ -16,10 +16,10 @@ namespace Content.Shared.Chemistry.EntitySystems;
 ///     Examples of spikable entity interactions include pills being dropped into glasses,
 ///     eggs being cracked into bowls, and so on.
 /// </summary>
-public sealed class SolutionSpikerSystem : EntitySystem
+public sealed partial class SolutionSpikerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {

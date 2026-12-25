@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Administration.Managers;
@@ -22,17 +22,17 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._White.Xenomorphs.Xenomorph;
 
-public sealed class XenomorphSystem : SharedXenomorphSystem
+public sealed partial class XenomorphSystem : SharedXenomorphSystem
 {
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IGameTiming _timing = default!;
 
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly WoundSystem _wounds = default!; // Goobstation
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!; // Goobstation
-    [Dependency] private readonly BodySystem _body = default!; // Goobstation
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] LanguageSystem _language = default!;
+    [Dependency] WoundSystem _wounds = default!; // Goobstation
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!; // Goobstation
+    [Dependency] BodySystem _body = default!; // Goobstation
 
     public override void Initialize()
     {

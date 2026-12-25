@@ -139,6 +139,53 @@
     sprite: Clothing/Shoes/Boots/magboots-ert.rsi
 
 - type: entity
+  parent: [ClothingShoesBootsMagBase, BaseGrandTheftContraband]
+  id: ClothingShoesBootsMagGod
+  name: godforged magboots
+  description: Boots imbued with a miniature magnetic singularity. While active, the wearer is nearly invincible, regenerates rapidly, leaps like a god, and drags everything around them across the floor. Do not ask questions.
+  components:
+  - type: ClothingSpeedModifier
+    walkModifier: 3.5
+    sprintModifier: 4
+  - type: MagnetGod
+    pullRadius: 12
+    pullStrength: 15
+    pullInterval: 0.2
+    pullDamage: 5
+    pullStun: 0.5
+    reflectDamage: 10
+    damageMultiplier: 0.2
+    novaRadius: 8
+    novaStrength: 250
+    novaDamage: 30
+    healFraction: 0
+    healInterval: 1
+  - type: JumpAbility
+    action: ActionMagnetJump
+    jumpDistance: 12
+    jumpThrowSpeed: 20
+  - type: ActionGrant
+    actions:
+    - ActionMagnetJump
+  - type: ItemActionGrant
+    actions:
+    - ActionMagnetJump
+    activeIfWorn: true
+    restrictedSlots:
+    - FEET
+  - type: PhysicalComposition #Goobstation - Recycle update
+    materialComposition:
+      Steel: 500
+      Gold: 100
+      Plasma: 50
+  - type: StaticPrice
+    price: 5000
+  - type: Tag
+    tags:
+    - HighRiskItem
+    - WhitelistChameleon
+
+- type: entity
   parent: BaseAction
   id: ActionToggleMagboots
   name: Toggle Magboots
@@ -148,3 +195,18 @@
     itemIconStyle: BigItem
   - type: InstantAction
     event: !type:ToggleActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionMagnetJump
+  name: Magnet Jump
+  description: Propels you in the direction of your gaze using the magnetic field of your boots.
+  components:
+  - type: Action
+    useDelay: 5
+    itemIconStyle: BigItem
+    icon:
+      sprite: Interface/Actions/jump.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:GravityJumpEvent {}

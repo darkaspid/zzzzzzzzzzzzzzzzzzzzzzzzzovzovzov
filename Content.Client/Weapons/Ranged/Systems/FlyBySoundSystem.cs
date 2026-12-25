@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
@@ -10,11 +10,11 @@ using Robust.Shared.Random;
 
 namespace Content.Client.Weapons.Ranged.Systems;
 
-public sealed class FlyBySoundSystem : SharedFlyBySoundSystem
+public sealed partial class FlyBySoundSystem : SharedFlyBySoundSystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

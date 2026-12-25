@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.StatusEffectNew;
@@ -26,21 +26,21 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedStarMarkSystem : EntitySystem
+public abstract partial class SharedStarMarkSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
 
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SharedStaminaSystem _stam = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedBroadphaseSystem _broadphase = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] SharedStaminaSystem _stam = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedBroadphaseSystem _broadphase = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedHereticSystem _heretic = default!;
 
     public static readonly EntProtoId StarMarkStatusEffect = "StatusEffectStarMark";
     public static readonly EntProtoId CosmicField = "WallFieldCosmic";

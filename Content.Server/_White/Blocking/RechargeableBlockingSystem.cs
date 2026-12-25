@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Server.Power.Components;
@@ -15,12 +15,12 @@ using Content.Shared.PowerCell.Components;
 
 namespace Content.Server._White.Blocking;
 
-public sealed class RechargeableBlockingSystem : EntitySystem
+public sealed partial class RechargeableBlockingSystem : EntitySystem
 {
-    [Dependency] private readonly BatterySystem _battery = default!;
-    [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] BatterySystem _battery = default!;
+    [Dependency] ItemToggleSystem _itemToggle = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
 
     public override void Initialize()
     {

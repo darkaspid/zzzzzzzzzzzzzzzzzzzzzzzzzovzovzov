@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Advertise.Components;
 using Content.Server.Chat.Systems;
@@ -11,12 +11,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Advertise.EntitySystems;
 
-public sealed class AdvertiseSystem : EntitySystem
+public sealed partial class AdvertiseSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] ChatSystem _chat = default!;
 
     /// <summary>
     /// The maximum amount of time between checking if advertisements should be displayed
@@ -103,7 +103,7 @@ public sealed class AdvertiseSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct AttemptAdvertiseEvent(EntityUid? Advertiser)
+public partial record struct AttemptAdvertiseEvent(EntityUid? Advertiser)
 {
     public bool Cancelled = false;
 }

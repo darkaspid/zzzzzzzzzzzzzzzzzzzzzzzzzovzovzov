@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
@@ -16,7 +16,7 @@ namespace Content.Client._Shitmed.UserInterface.Systems.PartStatus.Widgets;
 [GenerateTypedNameReferences]
 public sealed partial class PartStatusControl : UIWidget
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IGameTiming _timing = default!;
     private readonly Dictionary<TargetBodyPart, TextureRect> _partStatusControls;
     private readonly PartStatusUIController _controller;
     public event Action<GUIBoundKeyEventArgs>? OnMouseDown;

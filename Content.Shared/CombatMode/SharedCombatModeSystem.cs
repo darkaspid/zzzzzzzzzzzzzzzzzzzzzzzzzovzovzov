@@ -12,13 +12,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.CombatMode;
 
-public abstract class SharedCombatModeSystem : EntitySystem
+public abstract partial class SharedCombatModeSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private   readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private   readonly SharedPopupSystem _popup = default!;
-    [Dependency] private   readonly SharedMindSystem  _mind = default!;
-    [Dependency] private   readonly ESForcedFacingSystem _forcedFacing = default!; // Goob
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedMindSystem  _mind = default!;
+    [Dependency] ESForcedFacingSystem _forcedFacing = default!; // Goob
 
     public override void Initialize()
     {

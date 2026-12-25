@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Administration.Logs;
@@ -34,21 +34,21 @@ using System.Threading.Tasks;
 
 namespace Content.Server.MassMedia.Systems;
 
-public sealed class NewsSystem : SharedNewsSystem
+public sealed partial class NewsSystem : SharedNewsSystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly CartridgeLoaderSystem _cartridgeLoaderSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly DiscordWebhook _discord = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IBaseServer _baseServer = default!;
+    [Dependency] AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] CartridgeLoaderSystem _cartridgeLoaderSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] GameTicker _ticker = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] DiscordWebhook _discord = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IBaseServer _baseServer = default!;
 
     private WebhookIdentifier? _webhookId = null;
     private Color _webhookEmbedColor;

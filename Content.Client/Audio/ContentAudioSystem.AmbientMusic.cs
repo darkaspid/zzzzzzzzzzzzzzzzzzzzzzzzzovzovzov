@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Gameplay;
@@ -22,15 +22,15 @@ namespace Content.Client.Audio;
 
 public sealed partial class ContentAudioSystem
 {
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IStateManager _state = default!;
-    [Dependency] private readonly RulesSystem _rules = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IStateManager _state = default!;
+    [Dependency] RulesSystem _rules = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     private readonly TimeSpan _minAmbienceTime = TimeSpan.FromSeconds(30);
     private readonly TimeSpan _maxAmbienceTime = TimeSpan.FromSeconds(60);

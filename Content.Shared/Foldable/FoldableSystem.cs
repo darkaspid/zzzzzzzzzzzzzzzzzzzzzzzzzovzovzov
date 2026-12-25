@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Body.Components;
 using Content.Shared.Buckle;
@@ -15,13 +15,13 @@ using Robust.Shared.Utility;
 namespace Content.Shared.Foldable;
 
 // TODO: This system could arguably be refactored into a general state system, as it is being utilized for a lot of different objects with various needs.
-public sealed class FoldableSystem : EntitySystem
+public sealed partial class FoldableSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly AnchorableSystem _anchorable = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedBuckleSystem _buckle = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] AnchorableSystem _anchorable = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
@@ -178,7 +178,7 @@ public sealed class FoldableSystem : EntitySystem
 /// </summary>
 /// <param name="Cancelled"></param>
 [ByRefEvent]
-public record struct FoldAttemptEvent(FoldableComponent Comp, bool Cancelled = false);
+public partial record struct FoldAttemptEvent(FoldableComponent Comp, bool Cancelled = false);
 
 /// <summary>
 /// Event raised on an entity after it has been folded.

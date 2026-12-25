@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
@@ -10,11 +10,11 @@ namespace Content.Shared.Actions;
 /// <summary>
 /// Handles action priming, confirmation and automatic unpriming.
 /// </summary>
-public sealed class ConfirmableActionSystem : EntitySystem
+public sealed partial class ConfirmableActionSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!; // Goobstation
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedActionsSystem _actions = default!; // Goobstation
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

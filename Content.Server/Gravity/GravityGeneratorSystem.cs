@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -6,10 +6,10 @@ using Content.Shared.Gravity;
 
 namespace Content.Server.Gravity;
 
-public sealed class GravityGeneratorSystem : SharedGravityGeneratorSystem
+public sealed partial class GravityGeneratorSystem : SharedGravityGeneratorSystem
 {
-    [Dependency] private readonly GravitySystem _gravitySystem = default!;
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
+    [Dependency] GravitySystem _gravitySystem = default!;
+    [Dependency] SharedPointLightSystem _lights = default!;
 
     public override void Initialize()
     {

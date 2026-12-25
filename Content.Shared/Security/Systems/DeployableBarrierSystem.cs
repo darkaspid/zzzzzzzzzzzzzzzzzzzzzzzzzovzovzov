@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Lock;
 using Content.Shared.Movement.Pulling.Components;
@@ -8,13 +8,13 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Security.Systems;
 
-public sealed class DeployableBarrierSystem : EntitySystem
+public sealed partial class DeployableBarrierSystem : EntitySystem
 {
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] FixtureSystem _fixtures = default!;
+    [Dependency] SharedPointLightSystem _pointLight = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

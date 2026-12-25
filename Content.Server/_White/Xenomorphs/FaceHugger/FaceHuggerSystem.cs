@@ -1,4 +1,4 @@
-using Content.Server.Body.Systems;
+﻿using Content.Server.Body.Systems;
 using Content.Server.Popups;
 using Content.Server.Stunnable;
 using Content.Shared.Clothing.Components;
@@ -35,24 +35,24 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._White.Xenomorphs.FaceHugger;
 
-public sealed class FaceHuggerSystem : EntitySystem
+public sealed partial class FaceHuggerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ReactiveSystem _reactiveSystem = default!; // Goobstation
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!; // Goobstation
-    [Dependency] private readonly SharedTransformSystem _transform = default!; // Goobstation
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ReactiveSystem _reactiveSystem = default!; // Goobstation
+    [Dependency] SharedSolutionContainerSystem _solutions = default!; // Goobstation
+    [Dependency] SharedTransformSystem _transform = default!; // Goobstation
 
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] BodySystem _body = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] StunSystem _stun = default!;
 
     public override void Initialize()
     {

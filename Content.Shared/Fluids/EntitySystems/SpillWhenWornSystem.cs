@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Clothing;
@@ -7,10 +7,10 @@ using Content.Shared.Fluids.Components;
 namespace Content.Shared.Fluids.EntitySystems;
 
 /// <inheritdoc cref="SpillWhenWornComponent"/>
-public sealed class SpillWhenWornSystem : EntitySystem
+public sealed partial class SpillWhenWornSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] SharedPuddleSystem _puddle = default!;
 
     public override void Initialize()
     {

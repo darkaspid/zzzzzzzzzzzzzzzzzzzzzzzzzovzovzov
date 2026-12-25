@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Destructible;
 using Content.Shared.DoAfter;
@@ -14,17 +14,17 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Kitchen.EntitySystems;
 
-internal sealed class HandheldGrinderSystem : EntitySystem
+internal sealed partial class HandheldGrinderSystem : EntitySystem
 {
-    [Dependency] private readonly SharedReagentGrinderSystem _reagentGrinder = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedStackSystem _stackSystem = default!;
-    [Dependency] private readonly SharedDestructibleSystem _destructibleSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedReagentGrinderSystem _reagentGrinder = default!;
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
+    [Dependency] SharedStackSystem _stackSystem = default!;
+    [Dependency] SharedDestructibleSystem _destructibleSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedPuddleSystem _puddle = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

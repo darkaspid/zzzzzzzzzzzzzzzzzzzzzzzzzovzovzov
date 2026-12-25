@@ -5,11 +5,11 @@ using Content.Shared.Objectives.Systems;
 using Content.Server.Body.Systems;
 
 namespace Content.Server.Gibbing.Systems;
-public sealed class GibOnRoundEndSystem : EntitySystem
+public sealed partial class GibOnRoundEndSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedObjectivesSystem _objectives = default!;
+    [Dependency] BodySystem _body = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedObjectivesSystem _objectives = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Interaction;
@@ -24,15 +24,15 @@ namespace Content.Server.Mech.Equipment.EntitySystems;
 /// <summary>
 /// Handles <see cref="MechGrabberComponent"/> and all related UI logic
 /// </summary>
-public sealed class MechGrabberSystem : EntitySystem
+public sealed partial class MechGrabberSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly MechSystem _mech = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly InteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!; // Goobstation - added blacklist
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] MechSystem _mech = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] InteractionSystem _interaction = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!; // Goobstation - added blacklist
 
     /// <inheritdoc/>
     public override void Initialize()

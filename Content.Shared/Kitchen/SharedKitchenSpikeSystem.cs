@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Goobstation.Common.Changeling;
 using Content.Shared.Administration.Logs;
@@ -36,21 +36,21 @@ namespace Content.Shared.Kitchen;
 /// <summary>
 /// Used to butcher some entities like monkeys.
 /// </summary>
-public sealed class SharedKitchenSpikeSystem : EntitySystem
+public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly ISharedAdminLogManager _logger = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] ISharedAdminLogManager _logger = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] ExamineSystemShared _examineSystem = default!;
+    [Dependency] MetaDataSystem _metaDataSystem = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] SharedBodySystem _bodySystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {

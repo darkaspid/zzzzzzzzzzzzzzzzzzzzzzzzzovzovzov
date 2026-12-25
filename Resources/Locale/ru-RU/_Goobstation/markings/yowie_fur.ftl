@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2024 BeeRobynn <166929042+BeeRobynn@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+marking-YowieFur = Шерсть йови на теле
+
+marking-YowieFurHead = Шерсть йови на голове
+marking-YowieFurHead-yowie_fur_head = Шерсть йови на голове
+
+marking-YowieFurChest = Шерсть йови на груди
+marking-YowieFurChest-yowie_fur_chest = Шерсть йови на груди
+
+marking-YowieFurGroin = Шерсть йови в паху
+marking-YowieFurGroin-yowie_fur_groin = Шерсть йови в паху
+
+marking-YowieFurArmRight = Шерсть йови на правой руке
+marking-YowieFurArmRight-yowie_fur_arm_right = Шерсть йови на правой руке
+
+marking-YowieFurArmLeft = Шерсть йови на левой руке
+marking-YowieFurArmLeft-yowie_fur_arm_left = Шерсть йови на левой руке
+
+marking-YowieFurLegRight = Шерсть йови на правой ноге
+marking-YowieFurLegRight-yowie_fur_leg_right = Шерсть йови на правой ноге
+
+marking-YowieFurLegLeft = Шерсть йови на левой ноге
+marking-YowieFurLegLeft-yowie_fur_leg_left = Шерсть йови на левой ноге
+
+marking-YowieFurFeetRight = Шерсть йови на правой ступне
+marking-YowieFurFeetRight-yowie_fur_feet_right = Шерсть йови на правой ступне
+
+marking-YowieFurFeetLeft = Шерсть йови на левой ступне
+marking-YowieFurFeetLeft-yowie_fur_feet_left = Шерсть йови на левой ступне

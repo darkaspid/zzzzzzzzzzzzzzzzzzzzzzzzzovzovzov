@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Alert;
 using Content.Shared.Inventory;
@@ -9,7 +9,7 @@ namespace Content.Shared.Strip;
 
 public sealed partial class ThievingSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
+    [Dependency] AlertsSystem _alertsSystem = default!;
 
     public override void Initialize()
     {

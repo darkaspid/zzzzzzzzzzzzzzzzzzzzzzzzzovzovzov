@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Access.Components;
 using Content.Server.GameTicking;
@@ -10,12 +10,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Access.Systems;
 
-public sealed class PresetIdCardSystem : EntitySystem
+public sealed partial class PresetIdCardSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IdCardSystem _cardSystem = default!;
-    [Dependency] private readonly SharedAccessSystem _accessSystem = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IdCardSystem _cardSystem = default!;
+    [Dependency] SharedAccessSystem _accessSystem = default!;
+    [Dependency] StationSystem _stationSystem = default!;
 
     public override void Initialize()
     {

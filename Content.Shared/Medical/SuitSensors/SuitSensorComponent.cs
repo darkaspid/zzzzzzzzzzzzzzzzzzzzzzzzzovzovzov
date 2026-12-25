@@ -11,7 +11,7 @@ namespace Content.Shared.Medical.SuitSensors;
 ///     If enabled, will report to crew monitoring console owners position and status.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[Access(typeof(SharedSuitSensorSystem))]
+[Access(typeof(SharedSuitSensorSystem), Other = AccessPermissions.ReadWrite)]
 [AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class SuitSensorComponent : Component
 {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Administration.Logs;
@@ -14,14 +14,14 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Goobstation.Wizard.SupermatterHalberd;
 
-public sealed class SupermatterHalberdSystem : EntitySystem
+public sealed partial class SupermatterHalberdSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _admin = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly RaysSystem _rays = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] ISharedAdminLogManager _admin = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] RaysSystem _rays = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {

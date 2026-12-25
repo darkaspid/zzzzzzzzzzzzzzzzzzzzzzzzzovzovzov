@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Eui;
 using Robust.Shared.Network;
 
 namespace Content.Client.Eui
 {
-    public abstract class BaseEui
+    public abstract partial class BaseEui
     {
-        [Dependency] private readonly IClientNetManager _netManager = default!;
+        [Dependency] IClientNetManager _netManager = default!;
 
         public EuiManager Manager { get; private set; } = default!;
         public uint Id { get; private set; }

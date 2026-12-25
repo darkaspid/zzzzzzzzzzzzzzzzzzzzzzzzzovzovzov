@@ -1,4 +1,4 @@
-using Content.Shared.NameModifier.EntitySystems;
+﻿using Content.Shared.NameModifier.EntitySystems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.NameIdentifier;
@@ -6,9 +6,9 @@ namespace Content.Shared.NameIdentifier;
 /// <summary>
 ///     Handles unique name identifiers for entities e.g. `monkey (MK-912)`
 /// </summary>
-public abstract class SharedNameIdentifierSystem : EntitySystem
+public abstract partial class SharedNameIdentifierSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
 
     public override void Initialize()
     {

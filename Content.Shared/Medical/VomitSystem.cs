@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Medical;
+﻿using Content.Goobstation.Common.Medical;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -20,21 +20,21 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Medical;
 
-public sealed class VomitSystem : EntitySystem
+public sealed partial class VomitSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly HungerSystem _hunger = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly ThirstSystem _thirst = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedForensicsSystem _forensics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] HungerSystem _hunger = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] MovementModStatusSystem _movementMod = default!;
+    [Dependency] ThirstSystem _thirst = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] SharedForensicsSystem _forensics = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedPuddleSystem _puddle = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {
@@ -153,4 +153,4 @@ public sealed class VomitSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct TryVomitEvent(Solution Sol, bool Forced = false, bool Handled = false);
+public partial record struct TryVomitEvent(Solution Sol, bool Forced = false, bool Handled = false);

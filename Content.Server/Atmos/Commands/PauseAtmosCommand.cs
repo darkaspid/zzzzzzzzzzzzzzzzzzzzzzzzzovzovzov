@@ -1,4 +1,4 @@
-using Content.Server.Administration;
+﻿using Content.Server.Administration;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Administration;
@@ -7,9 +7,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Atmos.Commands;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class PauseAtmosCommand : LocalizedEntityCommands
+public sealed partial class PauseAtmosCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] AtmosphereSystem _atmosphereSystem = default!;
 
     public override string Command => "pauseatmos";
 

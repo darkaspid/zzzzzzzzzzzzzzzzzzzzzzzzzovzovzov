@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Objectives.Components;
 using Content.Server.Objectives.Systems;
@@ -8,7 +8,7 @@ namespace Content.Server._Goobstation.Objectives.Systems;
 
 public sealed partial class HereticObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly NumberObjectiveSystem _number = default!;
+    [Dependency] NumberObjectiveSystem _number = default!;
 
     public override void Initialize()
     {

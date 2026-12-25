@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Wizard.Mutate;
 using Content.Shared.Weapons.Ranged.Events;
@@ -8,7 +8,7 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 public abstract partial class SharedGunSystem
 {
 
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] SharedGunSystem _gun = default!;
 
     protected virtual void InitializeBasicHitScan()
     {

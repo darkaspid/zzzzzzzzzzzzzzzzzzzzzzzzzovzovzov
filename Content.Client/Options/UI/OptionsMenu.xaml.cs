@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Options.UI.Tabs;
 using Content.Client.Administration.Managers;
@@ -11,7 +11,7 @@ namespace Content.Client.Options.UI
     [GenerateTypedNameReferences]
     public sealed partial class OptionsMenu : DefaultWindow
     {
-        [Dependency] private readonly IClientAdminManager _adminManager = default!;
+        [Dependency] IClientAdminManager _adminManager = default!;
 
         public OptionsMenu()
         {

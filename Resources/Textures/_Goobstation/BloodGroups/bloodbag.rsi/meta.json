@@ -1,0 +1,436 @@
+{
+ "version": 1,
+ "license": "CC-BY-SA-3.0",
+ "copyright": "Bag, liquid and in-hand sprites from vanilla medical.rsi: Taken from cev-eris at https://github.com/discordia-space/CEV-Eris/commit/740ff31a81313086cf16761f3677cf1e2ab46c93 and Taken from tgstation at https://github.com/tgstation/tgstation/blob/623290915c2292b56da11048deb62d758e1e3fb4/icons/obj/bloodpack.dmi, Blood pack redone by Ubaser. Taken from https://github.com/tgstation/tgstation/blob/a3568da5634e756d0849480104afda402c6f1c3c/icons/obj/medical/stack_medical.dmi. Tourniquet Sprite by PoorMansDreams,  bruise pack and ointment recolor by InfinityPandaRed,  in-hand sprites of tourniquet, gauze, and bloodpack made by SeamLesss (github). Labels and test kit: original.",
+ "size": {
+  "x": 32,
+  "y": 32
+ },
+ "states": [
+  {
+   "name": "bag"
+  },
+  {
+   "name": "inhand-left",
+   "directions": 4
+  },
+  {
+   "name": "inhand-right",
+   "directions": 4
+  },
+  {
+   "name": "label-Arachnid_C0_CuNeg"
+  },
+  {
+   "name": "label-Arachnid_C0_CuPos"
+  },
+  {
+   "name": "label-Arachnid_C1_CuNeg"
+  },
+  {
+   "name": "label-Arachnid_C1_CuPos"
+  },
+  {
+   "name": "label-Arachnid_C2_CuNeg"
+  },
+  {
+   "name": "label-Arachnid_C2_CuPos"
+  },
+  {
+   "name": "label-Arachnid_C3_CuNeg"
+  },
+  {
+   "name": "label-Arachnid_C3_CuPos"
+  },
+  {
+   "name": "label-Chitinid_X0_ChNeg"
+  },
+  {
+   "name": "label-Chitinid_X0_ChPos"
+  },
+  {
+   "name": "label-Chitinid_X1_ChNeg"
+  },
+  {
+   "name": "label-Chitinid_X1_ChPos"
+  },
+  {
+   "name": "label-Chitinid_X2_ChNeg"
+  },
+  {
+   "name": "label-Chitinid_X2_ChPos"
+  },
+  {
+   "name": "label-Diona_LX_MoNeg"
+  },
+  {
+   "name": "label-Diona_LX_MoPos"
+  },
+  {
+   "name": "label-Diona_L_MoNeg"
+  },
+  {
+   "name": "label-Diona_L_MoPos"
+  },
+  {
+   "name": "label-Diona_X_MoNeg"
+  },
+  {
+   "name": "label-Diona_X_MoPos"
+  },
+  {
+   "name": "label-Dwarf_AB_Neg"
+  },
+  {
+   "name": "label-Dwarf_AB_Pos"
+  },
+  {
+   "name": "label-Dwarf_A_Neg"
+  },
+  {
+   "name": "label-Dwarf_A_Pos"
+  },
+  {
+   "name": "label-Dwarf_B_Neg"
+  },
+  {
+   "name": "label-Dwarf_B_Pos"
+  },
+  {
+   "name": "label-Dwarf_O_Neg"
+  },
+  {
+   "name": "label-Dwarf_O_Pos"
+  },
+  {
+   "name": "label-Felinid_AB_MikNeg"
+  },
+  {
+   "name": "label-Felinid_AB_MikPos"
+  },
+  {
+   "name": "label-Felinid_A_MikNeg"
+  },
+  {
+   "name": "label-Felinid_A_MikPos"
+  },
+  {
+   "name": "label-Felinid_B_MikNeg"
+  },
+  {
+   "name": "label-Felinid_B_MikPos"
+  },
+  {
+   "name": "label-Feroxi_M_GiNeg"
+  },
+  {
+   "name": "label-Feroxi_M_GiPos"
+  },
+  {
+   "name": "label-Feroxi_S0_GiNeg"
+  },
+  {
+   "name": "label-Feroxi_S0_GiPos"
+  },
+  {
+   "name": "label-Feroxi_SM_GiNeg"
+  },
+  {
+   "name": "label-Feroxi_SM_GiPos"
+  },
+  {
+   "name": "label-Feroxi_S_GiNeg"
+  },
+  {
+   "name": "label-Feroxi_S_GiPos"
+  },
+  {
+   "name": "label-Harpy_VW_PlNeg"
+  },
+  {
+   "name": "label-Harpy_VW_PlPos"
+  },
+  {
+   "name": "label-Harpy_V_PlNeg"
+  },
+  {
+   "name": "label-Harpy_V_PlPos"
+  },
+  {
+   "name": "label-Harpy_W_PlNeg"
+  },
+  {
+   "name": "label-Harpy_W_PlPos"
+  },
+  {
+   "name": "label-Human_AB_Neg"
+  },
+  {
+   "name": "label-Human_AB_Pos"
+  },
+  {
+   "name": "label-Human_A_Neg"
+  },
+  {
+   "name": "label-Human_A_Pos"
+  },
+  {
+   "name": "label-Human_B_Neg"
+  },
+  {
+   "name": "label-Human_B_Pos"
+  },
+  {
+   "name": "label-Human_O_Neg"
+  },
+  {
+   "name": "label-Human_O_Pos"
+  },
+  {
+   "name": "label-Hydrakin_J0_FnNeg"
+  },
+  {
+   "name": "label-Hydrakin_J0_FnPos"
+  },
+  {
+   "name": "label-Hydrakin_J1_FnNeg"
+  },
+  {
+   "name": "label-Hydrakin_J1_FnPos"
+  },
+  {
+   "name": "label-Hydrakin_J2_FnNeg"
+  },
+  {
+   "name": "label-Hydrakin_J2_FnPos"
+  },
+  {
+   "name": "label-Mixed"
+  },
+  {
+   "name": "label-Moth_H0_LmNeg"
+  },
+  {
+   "name": "label-Moth_H0_LmPos"
+  },
+  {
+   "name": "label-Moth_H12_LmNeg"
+  },
+  {
+   "name": "label-Moth_H12_LmPos"
+  },
+  {
+   "name": "label-Moth_H1_LmNeg"
+  },
+  {
+   "name": "label-Moth_H1_LmPos"
+  },
+  {
+   "name": "label-Moth_H2_LmNeg"
+  },
+  {
+   "name": "label-Moth_H2_LmPos"
+  },
+  {
+   "name": "label-Raw"
+  },
+  {
+   "name": "label-Reptilian_Z0_ThNeg"
+  },
+  {
+   "name": "label-Reptilian_Z0_ThPos"
+  },
+  {
+   "name": "label-Reptilian_Za_ThNeg"
+  },
+  {
+   "name": "label-Reptilian_Za_ThPos"
+  },
+  {
+   "name": "label-Reptilian_Zab_ThNeg"
+  },
+  {
+   "name": "label-Reptilian_Zab_ThPos"
+  },
+  {
+   "name": "label-Reptilian_Zb_ThNeg"
+  },
+  {
+   "name": "label-Reptilian_Zb_ThPos"
+  },
+  {
+   "name": "label-Resomi_Q0_DnNeg"
+  },
+  {
+   "name": "label-Resomi_Q0_DnPos"
+  },
+  {
+   "name": "label-Resomi_Q1_DnNeg"
+  },
+  {
+   "name": "label-Resomi_Q1_DnPos"
+  },
+  {
+   "name": "label-Resomi_Q2_DnNeg"
+  },
+  {
+   "name": "label-Resomi_Q2_DnPos"
+  },
+  {
+   "name": "label-Rodentia_R0_SqNeg"
+  },
+  {
+   "name": "label-Rodentia_R0_SqPos"
+  },
+  {
+   "name": "label-Rodentia_R1_SqNeg"
+  },
+  {
+   "name": "label-Rodentia_R1_SqPos"
+  },
+  {
+   "name": "label-Rodentia_R2_SqNeg"
+  },
+  {
+   "name": "label-Rodentia_R2_SqPos"
+  },
+  {
+   "name": "label-Shadowkin_E_VdNeg"
+  },
+  {
+   "name": "label-Shadowkin_E_VdPos"
+  },
+  {
+   "name": "label-Shadowkin_UE_VdNeg"
+  },
+  {
+   "name": "label-Shadowkin_UE_VdPos"
+  },
+  {
+   "name": "label-Shadowkin_U_VdNeg"
+  },
+  {
+   "name": "label-Shadowkin_U_VdPos"
+  },
+  {
+   "name": "label-SlimePerson_GT_NuNeg"
+  },
+  {
+   "name": "label-SlimePerson_GT_NuPos"
+  },
+  {
+   "name": "label-SlimePerson_G_NuNeg"
+  },
+  {
+   "name": "label-SlimePerson_G_NuPos"
+  },
+  {
+   "name": "label-SlimePerson_T_NuNeg"
+  },
+  {
+   "name": "label-SlimePerson_T_NuPos"
+  },
+  {
+   "name": "label-Tajaran_P0_MwNeg"
+  },
+  {
+   "name": "label-Tajaran_P0_MwPos"
+  },
+  {
+   "name": "label-Tajaran_PQ_MwNeg"
+  },
+  {
+   "name": "label-Tajaran_PQ_MwPos"
+  },
+  {
+   "name": "label-Tajaran_P_MwNeg"
+  },
+  {
+   "name": "label-Tajaran_P_MwPos"
+  },
+  {
+   "name": "label-Tajaran_Q_MwNeg"
+  },
+  {
+   "name": "label-Tajaran_Q_MwPos"
+  },
+  {
+   "name": "label-Vox_N0_ZnNeg"
+  },
+  {
+   "name": "label-Vox_N0_ZnPos"
+  },
+  {
+   "name": "label-Vox_N12_ZnNeg"
+  },
+  {
+   "name": "label-Vox_N12_ZnPos"
+  },
+  {
+   "name": "label-Vox_N1_ZnNeg"
+  },
+  {
+   "name": "label-Vox_N1_ZnPos"
+  },
+  {
+   "name": "label-Vox_N2_ZnNeg"
+  },
+  {
+   "name": "label-Vox_N2_ZnPos"
+  },
+  {
+   "name": "label-Vox_N3_ZnNeg"
+  },
+  {
+   "name": "label-Vox_N3_ZnPos"
+  },
+  {
+   "name": "label-Vulpkanin_D1Neg_D4Neg"
+  },
+  {
+   "name": "label-Vulpkanin_D1Neg_D4Pos"
+  },
+  {
+   "name": "label-Vulpkanin_D1Pos_D4Neg"
+  },
+  {
+   "name": "label-Vulpkanin_D1Pos_D4Pos"
+  },
+  {
+   "name": "label-Yowie_K_FuNeg"
+  },
+  {
+   "name": "label-Yowie_K_FuPos"
+  },
+  {
+   "name": "label-Yowie_Y0_FuNeg"
+  },
+  {
+   "name": "label-Yowie_Y0_FuPos"
+  },
+  {
+   "name": "label-Yowie_Y_FuNeg"
+  },
+  {
+   "name": "label-Yowie_Y_FuPos"
+  },
+  {
+   "name": "liquid-1"
+  },
+  {
+   "name": "liquid-2"
+  },
+  {
+   "name": "liquid-3"
+  },
+  {
+   "name": "liquid-4"
+  },
+  {
+   "name": "liquid-5"
+  },
+  {
+   "name": "testkit"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Alert;
 using Content.Shared.Movement.Components;
@@ -17,12 +17,12 @@ namespace Content.Shared.Nutrition.EntitySystems;
 [UsedImplicitly]
 public sealed partial class ThirstSystem : EntitySystem // Goob
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private readonly SharedJetpackSystem _jetpack = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] MovementSpeedModifierSystem _movement = default!;
+    [Dependency] SharedJetpackSystem _jetpack = default!;
 
     private static readonly ProtoId<SatiationIconPrototype> ThirstIconOverhydratedId = "ThirstIconOverhydrated";
     private static readonly ProtoId<SatiationIconPrototype> ThirstIconThirstyId = "ThirstIconThirsty";

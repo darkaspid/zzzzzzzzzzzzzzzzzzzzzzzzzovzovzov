@@ -36,7 +36,7 @@ namespace Content.Server.Administration
     /// <param name="LastModernHWIds">
     /// The set of last known modern HWIDs the user connected with.
     /// </param>
-    public sealed record LocatedPlayerData(
+    public sealed partial record LocatedPlayerData(
         NetUserId UserId,
         IPAddress? LastAddress,
         ImmutableTypedHwid? LastHWId,
@@ -72,12 +72,12 @@ namespace Content.Server.Administration
         Task<LocatedPlayerData?> LookupIdAsync(NetUserId userId, CancellationToken cancel = default);
     }
 
-    internal sealed class PlayerLocator : IPlayerLocator, IDisposable, IPostInjectInit
+    internal sealed partial class PlayerLocator : IPlayerLocator, IDisposable, IPostInjectInit
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-        [Dependency] private readonly IServerDbManager _db = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
+        [Dependency] IServerDbManager _db = default!;
+        [Dependency] ILogManager _logManager = default!;
 
         private readonly HttpClient _httpClient = new();
         private ISawmill _sawmill = default!;
@@ -193,7 +193,7 @@ namespace Content.Server.Administration
         }
 
         [UsedImplicitly]
-        private sealed record UserDataResponse(string UserName, Guid UserId)
+        private sealed partial record UserDataResponse(string UserName, Guid UserId)
         {
         }
 

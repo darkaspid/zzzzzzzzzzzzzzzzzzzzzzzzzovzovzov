@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._EinsteinEngines.Forensics.Components;
 using Content.Server.Body.Components;
@@ -30,14 +30,14 @@ using Robust.Shared.Timing; // Goobstation
 
 namespace Content.Server.Forensics
 {
-    public sealed class ForensicsSystem : SharedForensicsSystem
+    public sealed partial class ForensicsSystem : SharedForensicsSystem
     {
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly InventorySystem _inventory = default!;
-        [Dependency] private readonly DoAfterSystem _doAfterSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly IGameTiming _timing = default!; // Goobstation
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] InventorySystem _inventory = default!;
+        [Dependency] DoAfterSystem _doAfterSystem = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] IGameTiming _timing = default!; // Goobstation
 
         public override void Initialize()
         {

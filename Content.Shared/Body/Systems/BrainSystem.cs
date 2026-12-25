@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Body;
 using Content.Shared._Shitmed.Body.Organ;
@@ -13,10 +13,10 @@ using Content.Shared.Pointing;
 
 namespace Content.Shared.Body.Systems
 {
-    public sealed class BrainSystem : EntitySystem
+    public sealed partial class BrainSystem : EntitySystem
     {
-        [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-        [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change
+        [Dependency] SharedMindSystem _mindSystem = default!;
+        [Dependency] SharedBodySystem _bodySystem = default!; // Shitmed Change
         public override void Initialize()
         {
             base.Initialize();

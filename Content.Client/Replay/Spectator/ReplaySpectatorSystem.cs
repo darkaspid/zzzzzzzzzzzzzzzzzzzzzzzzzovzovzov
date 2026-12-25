@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Movement.Systems;
 using Content.Shared.Verbs;
@@ -24,13 +24,13 @@ namespace Content.Client.Replay.Spectator;
 /// </remarks>
 public sealed partial class ReplaySpectatorSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IConsoleHost _conHost = default!;
-    [Dependency] private readonly IStateManager _stateMan = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly SharedContentEyeSystem _eye = default!;
-    [Dependency] private readonly IReplayPlaybackManager _replayPlayback = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IConsoleHost _conHost = default!;
+    [Dependency] IStateManager _stateMan = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] SharedContentEyeSystem _eye = default!;
+    [Dependency] IReplayPlaybackManager _replayPlayback = default!;
 
     private SpectatorData? _spectatorData;
     public const string SpectateCmd = "replay_spectate";

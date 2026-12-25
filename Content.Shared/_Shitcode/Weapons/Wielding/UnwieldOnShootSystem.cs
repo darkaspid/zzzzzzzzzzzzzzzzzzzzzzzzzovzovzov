@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Wieldable;
@@ -6,9 +6,9 @@ using Content.Shared.Wieldable.Components;
 
 namespace Content.Shared._Goobstation.Weapons.Wielding;
 
-public sealed class UnwieldOnShootSystem : EntitySystem
+public sealed partial class UnwieldOnShootSystem : EntitySystem
 {
-    [Dependency] private readonly SharedWieldableSystem _wieldable = default!;
+    [Dependency] SharedWieldableSystem _wieldable = default!;
 
     public override void Initialize()
     {

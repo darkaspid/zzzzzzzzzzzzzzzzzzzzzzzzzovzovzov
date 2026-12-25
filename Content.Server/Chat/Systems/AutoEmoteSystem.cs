@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Shared.Chat; // Einstein Engines - Languages
@@ -10,12 +10,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Chat.Systems;
 
-public sealed class AutoEmoteSystem : EntitySystem
+public sealed partial class AutoEmoteSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
 
     public override void Initialize()
     {

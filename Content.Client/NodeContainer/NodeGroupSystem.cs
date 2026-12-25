@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.NodeContainer;
@@ -11,13 +11,13 @@ using Robust.Shared.Map;
 namespace Content.Client.NodeContainer
 {
     [UsedImplicitly]
-    public sealed class NodeGroupSystem : EntitySystem
+    public sealed partial class NodeGroupSystem : EntitySystem
     {
-        [Dependency] private readonly IOverlayManager _overlayManager = default!;
-        [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-        [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IResourceCache _resourceCache = default!;
+        [Dependency] IOverlayManager _overlayManager = default!;
+        [Dependency] EntityLookupSystem _entityLookup = default!;
+        [Dependency] SharedMapSystem _mapSystem = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IResourceCache _resourceCache = default!;
 
         public bool VisEnabled { get; private set; }
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Chat.Managers;
@@ -10,10 +10,10 @@ using Robust.Shared.Player;
 
 namespace Content.Server.InteractionVerbs;
 
-public sealed class InteractionVerbsSystem : SharedInteractionVerbsSystem
+public sealed partial class InteractionVerbsSystem : SharedInteractionVerbsSystem
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactions = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] SharedInteractionSystem _interactions = default!;
 
     private EntityQuery<OccluderComponent> _occluderQuery;
 

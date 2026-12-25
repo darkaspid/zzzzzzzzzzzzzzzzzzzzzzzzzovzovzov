@@ -1,4 +1,4 @@
-using Content.Server.Atmos.EntitySystems;
+﻿using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Components;
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
 using Content.Server.Audio;
@@ -10,16 +10,16 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicSpireSystem : EntitySystem
+public sealed partial class CosmicSpireSystem : EntitySystem
 {
-    [Dependency] private readonly AmbientSoundSystem _ambient = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly CosmicCultRuleSystem _cosmicRule = default!;
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly GasVentScrubberSystem _scrub = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] AmbientSoundSystem _ambient = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] CosmicCultRuleSystem _cosmicRule = default!;
+    [Dependency] SharedPointLightSystem _lights = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] GasVentScrubberSystem _scrub = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     public override void Initialize()
     {

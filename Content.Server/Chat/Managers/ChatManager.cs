@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -37,19 +37,19 @@ internal sealed partial class ChatManager : IChatManager
         { "revolutionary", "#aa00ff" }
     };
 
-    [Dependency] private readonly IReplayRecordingManager _replay = default!;
-    [Dependency] private readonly IServerNetManager _netManager = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly INetConfigurationManager _netConfigManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly PlayerRateLimitManager _rateLimitManager = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly DiscordChatLink _discordLink = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly LinkAccountManager _linkAccount = default!; // RMC - Patreon
+    [Dependency] IReplayRecordingManager _replay = default!;
+    [Dependency] IServerNetManager _netManager = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IServerPreferencesManager _preferencesManager = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
+    [Dependency] INetConfigurationManager _netConfigManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] PlayerRateLimitManager _rateLimitManager = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] DiscordChatLink _discordLink = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] LinkAccountManager _linkAccount = default!; // RMC - Patreon
 
     private ISawmill _sawmill = default!;
 

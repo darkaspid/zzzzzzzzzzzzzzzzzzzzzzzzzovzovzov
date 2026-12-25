@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Reflection;
@@ -13,12 +13,12 @@ namespace Content.Server.Administration.Managers;
 /// <summary>
 /// Manages the control of CVars via the <see cref="Content.Shared.CCVar.CVarAccess.CVarControl"/> attribute.
 /// </summary>
-public sealed class CVarControlManager : IPostInjectInit
+public sealed partial class CVarControlManager : IPostInjectInit
 {
-    [Dependency] private readonly IReflectionManager _reflectionManager = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly ILocalizationManager _localizationManager = default!;
-    [Dependency] private readonly ILogManager _logger = default!;
+    [Dependency] IReflectionManager _reflectionManager = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] ILocalizationManager _localizationManager = default!;
+    [Dependency] ILogManager _logger = default!;
 
     private readonly List<ChangableCVar> _changableCvars = new();
     private ISawmill _sawmill = default!;
@@ -91,7 +91,7 @@ public sealed class CVarControlManager : IPostInjectInit
     }
 }
 
-public sealed class ChangableCVar
+public sealed partial class ChangableCVar
 {
     private const string LocPrefix = "changecvar";
 

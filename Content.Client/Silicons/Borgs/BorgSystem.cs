@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Alert;
 using Content.Shared.Mobs;
@@ -16,14 +16,14 @@ namespace Content.Client.Silicons.Borgs;
 /// <inheritdoc/>
 public sealed partial class BorgSystem : SharedBorgSystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     public override void Initialize()
     {

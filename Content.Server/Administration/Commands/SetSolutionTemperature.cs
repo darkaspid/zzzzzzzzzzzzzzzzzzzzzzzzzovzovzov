@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Administration;
@@ -9,9 +9,9 @@ using System.Linq;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.Fun)]
-    public sealed class SetSolutionTemperature : IConsoleCommand
+    public sealed partial class SetSolutionTemperature : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
 
         public string Command => "setsolutiontemperature";
         public string Description => "Set the temperature of some solution.";

@@ -1,4 +1,4 @@
-using Content.Shared.Access;
+﻿using Content.Shared.Access;
 using Content.Shared.Access.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Turrets;
@@ -13,12 +13,12 @@ namespace Content.Shared.TurretController;
 /// </summary>
 public abstract partial class SharedDeployableTurretControllerSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessreader = default!;
-    [Dependency] private readonly TurretTargetSettingsSystem _turretTargetingSettings = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] AccessReaderSystem _accessreader = default!;
+    [Dependency] TurretTargetSettingsSystem _turretTargetingSettings = default!;
+    [Dependency] SharedUserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

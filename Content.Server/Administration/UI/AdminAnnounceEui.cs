@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
@@ -9,10 +9,10 @@ using Content.Shared.Eui;
 
 namespace Content.Server.Administration.UI
 {
-    public sealed class AdminAnnounceEui : BaseEui
+    public sealed partial class AdminAnnounceEui : BaseEui
     {
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] IChatManager _chatManager = default!;
         private readonly ChatSystem _chatSystem;
 
         public AdminAnnounceEui()

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics;
 using Content.Server.Administration;
@@ -11,9 +11,9 @@ using Robust.Shared.Utility;
 namespace Content.Server.Chat.V2.Commands;
 
 [ToolshedCommand, AdminCommand(AdminFlags.Admin)]
-public sealed class DeleteChatMessageCommand : ToolshedCommand
+public sealed partial class DeleteChatMessageCommand : ToolshedCommand
 {
-    [Dependency] private readonly IEntitySystemManager _manager = default!;
+    [Dependency] IEntitySystemManager _manager = default!;
 
     [CommandImplementation("id")]
     public void DeleteChatMessage(IInvocationContext ctx, uint messageId)
@@ -25,7 +25,7 @@ public sealed class DeleteChatMessageCommand : ToolshedCommand
     }
 }
 
-public record struct MessageIdDoesNotExist() : IConError
+public partial record struct MessageIdDoesNotExist() : IConError
 {
     public FormattedMessage DescribeInner()
     {

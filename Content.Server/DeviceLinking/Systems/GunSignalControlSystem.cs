@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.DeviceLinking.Components;
 using Content.Shared.DeviceLinking.Events;
@@ -9,8 +9,8 @@ namespace Content.Server.DeviceLinking.Systems;
 
 public sealed partial class GunSignalControlSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _signalSystem = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] DeviceLinkSystem _signalSystem = default!;
+    [Dependency] SharedGunSystem _gun = default!;
 
     public override void Initialize()
     {

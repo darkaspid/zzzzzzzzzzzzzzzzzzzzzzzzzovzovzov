@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Text;
 using System.Text.RegularExpressions;
@@ -10,10 +10,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems
 {
-    public sealed class StutteringSystem : SharedStutteringSystem
+    public sealed partial class StutteringSystem : SharedStutteringSystem
     {
-        [Dependency] private readonly Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsSystem = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
+        [Dependency] Content.Shared.StatusEffectNew.StatusEffectsSystem _statusEffectsSystem = default!;
+        [Dependency] IRobustRandom _random = default!;
 
         // Regex of characters to stutter.
         private static readonly Regex Stutter = new(@"[b-df-hj-np-tv-wxyz]",

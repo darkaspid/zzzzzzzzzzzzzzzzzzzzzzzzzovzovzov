@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Shared.Chemistry.Components;
@@ -17,14 +17,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Payload.EntitySystems;
 
-public sealed class PayloadSystem : EntitySystem
+public sealed partial class PayloadSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ISerializationManager _serializationManager = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] ISerializationManager _serializationManager = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] TagSystem _tagSystem = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     private static readonly ProtoId<TagPrototype> PayloadTag = "Payload";
 

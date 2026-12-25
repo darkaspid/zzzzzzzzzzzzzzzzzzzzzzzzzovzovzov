@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Goobstation.Common.BlockTeleport;
 using Content.Goobstation.Common.Physics;
 using Content.Shared._Shitcode.Heretic.Components;
@@ -18,18 +18,18 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class SharedStarTouchSystem : EntitySystem
+public sealed partial class SharedStarTouchSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IGameTiming _timing = default!;
 
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMagicSystem _magic = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedStarGazerSystem _starGazer = default!;
-    [Dependency] private readonly SharedHereticAbilitySystem _hereticAbility = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedMagicSystem _magic = default!;
+    [Dependency] SharedStarMarkSystem _starMark = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedStarGazerSystem _starGazer = default!;
+    [Dependency] SharedHereticAbilitySystem _hereticAbility = default!;
+    [Dependency] SharedHereticSystem _heretic = default!;
 
     public static readonly EntProtoId StarTouchStatusEffect = "StatusEffectStarTouched";
     public static readonly EntProtoId DrowsinessStatusEffect = "StatusEffectDrowsiness";

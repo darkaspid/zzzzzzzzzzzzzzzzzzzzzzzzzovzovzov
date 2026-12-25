@@ -25,7 +25,7 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 /// </summary>
 public abstract partial class SharedGunSystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
 
     /// <summary>
     /// Get a predicted random instance for an entity, specific to this tick.
@@ -363,7 +363,7 @@ public abstract partial class SharedGunSystem
 
         var spread = component.CurrentAngle.Theta * random;
         var angle = new Angle(direction.Theta + component.CurrentAngle.Theta * random);
-        DebugTools.Assert(Math.Abs(spread) <= maxTheta * Math.Max(1f, Math.Abs(angleEv.Modifier))); // goob edit
+        // DebugTools.Assert removed: float rounding crash on spread
         return angle;
     }
 

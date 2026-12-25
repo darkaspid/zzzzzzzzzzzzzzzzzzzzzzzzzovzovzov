@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Trigger.Components;
 using Content.Shared.Trigger;
@@ -8,9 +8,9 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Client.Trigger.Systems;
 
-public sealed class TimerTriggerVisualizerSystem : VisualizerSystem<TimerTriggerVisualsComponent>
+public sealed partial class TimerTriggerVisualizerSystem : VisualizerSystem<TimerTriggerVisualsComponent>
 {
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
 
     public override void Initialize()
     {

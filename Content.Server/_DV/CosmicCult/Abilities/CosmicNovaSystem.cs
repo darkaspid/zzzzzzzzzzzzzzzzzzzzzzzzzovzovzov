@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Goobstation.Common.Religion;
@@ -19,17 +19,17 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicNovaSystem : EntitySystem
+public sealed partial class CosmicNovaSystem : EntitySystem
 {
-    [Dependency] private readonly CosmicCultSystem _cult = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly SharedCosmicCultSystem _cosmicCult = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] CosmicCultSystem _cult = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] SharedCosmicCultSystem _cosmicCult = default!;
+    [Dependency] SharedGunSystem _gun = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     private static readonly EntProtoId Projectile = "ProjectileCosmicNova";
 

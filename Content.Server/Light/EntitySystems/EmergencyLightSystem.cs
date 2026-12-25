@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.AlertLevel;
 using Content.Server.Audio;
@@ -17,13 +17,13 @@ using Color = Robust.Shared.Maths.Color;
 
 namespace Content.Server.Light.EntitySystems;
 
-public sealed class EmergencyLightSystem : SharedEmergencyLightSystem
+public sealed partial class EmergencyLightSystem : SharedEmergencyLightSystem
 {
-    [Dependency] private readonly AmbientSoundSystem _ambient = default!;
-    [Dependency] private readonly BatterySystem _battery = default!;
-    [Dependency] private readonly PointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] AmbientSoundSystem _ambient = default!;
+    [Dependency] BatterySystem _battery = default!;
+    [Dependency] PointLightSystem _pointLight = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] StationSystem _station = default!;
 
     public override void Initialize()
     {

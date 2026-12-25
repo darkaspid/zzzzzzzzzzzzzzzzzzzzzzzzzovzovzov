@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.Chat.Systems;
@@ -25,21 +25,21 @@ using System.Globalization;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
+public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!; // Einstein Engines - Zombie Improvements Take 2
-    [Dependency] private readonly ZombieSystem _zombie = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!; // Goobstation
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] RoundEndSystem _roundEnd = default!;
+    [Dependency] SharedMindSystem _mindSystem = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] GameTicker _gameTicker = default!; // Einstein Engines - Zombie Improvements Take 2
+    [Dependency] ZombieSystem _zombie = default!;
+    [Dependency] SharedAudioSystem _audio = default!; // Goobstation
 
     public override void Initialize()
     {

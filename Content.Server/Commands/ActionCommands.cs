@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Actions;
@@ -9,9 +9,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Commands;
 
 [AdminCommand(AdminFlags.Fun)]
-internal sealed class UpgradeActionCommand : IConsoleCommand
+internal sealed partial class UpgradeActionCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entMan = default!;
+    [Dependency] IEntityManager _entMan = default!;
 
     public string Command => "upgradeaction";
     public string Description => Loc.GetString("upgradeaction-command-description");

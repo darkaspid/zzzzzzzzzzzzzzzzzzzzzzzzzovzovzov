@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -10,10 +10,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.GameTicking.Commands
 {
     [AdminCommand(AdminFlags.Round)]
-    public sealed class ForcePresetCommand : LocalizedEntityCommands
+    public sealed partial class ForcePresetCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly GameTicker _ticker = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] GameTicker _ticker = default!;
 
         public override string Command => "forcepreset";
 

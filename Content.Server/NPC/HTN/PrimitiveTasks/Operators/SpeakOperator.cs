@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Shared.Chat; // Einstein Engines - Languages
@@ -15,8 +15,8 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators;
 public sealed partial class SpeakOperator : HTNOperator
 {
     private ChatSystem _chat = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     [DataField(required: true)]
     public SpeakOperatorSpeech Speech;

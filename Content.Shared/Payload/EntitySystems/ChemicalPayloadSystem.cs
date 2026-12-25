@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Payload.Components;
@@ -6,10 +6,10 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared.Payload.EntitySystems;
 
-public sealed class ChemicalPayloadSystem : EntitySystem
+public sealed partial class ChemicalPayloadSystem : EntitySystem
 {
-    [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

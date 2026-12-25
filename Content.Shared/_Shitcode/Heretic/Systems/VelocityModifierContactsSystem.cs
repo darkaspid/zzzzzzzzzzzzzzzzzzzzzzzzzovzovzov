@@ -1,4 +1,4 @@
-using Content.Shared._Shitcode.Heretic.Components;
+﻿using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -6,10 +6,10 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class VelocityModifierContactsSystem : EntitySystem
+public sealed partial class VelocityModifierContactsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     private readonly HashSet<EntityUid> _toUpdate = new();
     private readonly HashSet<EntityUid> _toRemove = new();

@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Client.Graphics;
 using Content.Client.Light;
@@ -52,7 +52,7 @@ public sealed partial class WallStainOverlay : Overlay
     private readonly Dictionary<EntityUid, StencilCacheEntry> _stencilCache = new();
     private static readonly TimeSpan StencilCacheLifetime = TimeSpan.FromSeconds(2);
 
-    private sealed class StencilCacheEntry
+    private sealed partial class StencilCacheEntry
     {
         public TimeSpan ComputedAt;
         public readonly List<EntityUid> Entities = new();
@@ -69,7 +69,7 @@ public sealed partial class WallStainOverlay : Overlay
 
     private readonly record struct SplatInstance(Vector2 Offset);
 
-    private sealed class SplatLayout
+    private sealed partial class SplatLayout
     {
         public int Seed;
         public float FillLevel;
@@ -334,7 +334,7 @@ public sealed partial class WallStainOverlay : Overlay
         base.DisposeBehavior();
     }
 
-    private sealed class CachedResources : IDisposable
+    private sealed partial class CachedResources : IDisposable
     {
         public IRenderTexture? StainTarget;
 

@@ -1,4 +1,4 @@
-using Content.Client.UserInterface.Controls;
+﻿using Content.Client.UserInterface.Controls;
 using Content.Shared.NameIdentifier;
 using Content.Shared.Xenoarchaeology.Artifact;
 using Content.Shared.Xenoarchaeology.Artifact.Components;
@@ -13,8 +13,8 @@ namespace Content.Client.Xenoarchaeology.Ui;
 [GenerateTypedNameReferences]
 public sealed partial class NodeScannerDisplay : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _ent = default!;
-    [Dependency] private readonly IGameTiming _timing= default!;
+    [Dependency] IEntityManager _ent = default!;
+    [Dependency] IGameTiming _timing= default!;
 
     private readonly SharedXenoArtifactSystem _artifact;
     private TimeSpan? _nextUpdate;

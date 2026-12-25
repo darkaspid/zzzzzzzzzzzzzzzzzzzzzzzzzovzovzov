@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Threading;
@@ -15,15 +15,15 @@ using Color = System.Drawing.Color;
 
 namespace Content.Server._RMC14.LinkAccount;
 
-public sealed class LinkAccountManager : IPostInjectInit
+public sealed partial class LinkAccountManager : IPostInjectInit
 {
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!; // Goob
-    [Dependency] private readonly ILogManager _log = default!; // Goob
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly UserDbDataManager _userDb = default!;
+    [Dependency] IServerDbManager _db = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _prototypes = default!; // Goob
+    [Dependency] ILogManager _log = default!; // Goob
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] UserDbDataManager _userDb = default!;
 
     private readonly Dictionary<NetUserId, TimeSpan> _lastRequest = new();
     private readonly TimeSpan _minimumWait = TimeSpan.FromSeconds(0.5);

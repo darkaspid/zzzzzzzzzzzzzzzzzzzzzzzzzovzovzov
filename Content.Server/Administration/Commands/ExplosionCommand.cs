@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.UI;
 using Content.Server.EUI;
@@ -15,9 +15,9 @@ using Robust.Server.GameObjects;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class OpenExplosionEui : LocalizedEntityCommands
+public sealed partial class OpenExplosionEui : LocalizedEntityCommands
 {
-    [Dependency] private readonly EuiManager _euiManager = default!;
+    [Dependency] EuiManager _euiManager = default!;
 
     public override string Command => "explosionui";
 
@@ -36,11 +36,11 @@ public sealed class OpenExplosionEui : LocalizedEntityCommands
 }
 
 [AdminCommand(AdminFlags.Fun)] // for the admin. Not so much for anyone else.
-public sealed class ExplosionCommand : LocalizedEntityCommands
+public sealed partial class ExplosionCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] ExplosionSystem _explosion = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     public override string Command => "explosion";
 

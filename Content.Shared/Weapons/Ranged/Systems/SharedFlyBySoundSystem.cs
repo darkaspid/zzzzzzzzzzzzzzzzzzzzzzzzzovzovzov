@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Physics;
 using Content.Shared.Weapons.Ranged.Components;
@@ -8,9 +8,9 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
-public abstract class SharedFlyBySoundSystem : EntitySystem
+public abstract partial class SharedFlyBySoundSystem : EntitySystem
 {
-    [Dependency] private readonly FixtureSystem _fixtures = default!;
+    [Dependency] FixtureSystem _fixtures = default!;
 
     public const string FlyByFixture = "fly-by";
 

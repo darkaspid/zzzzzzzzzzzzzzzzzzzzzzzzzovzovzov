@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared._EinsteinEngines.Language.Components;
@@ -10,9 +10,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._EinsteinEngines.Language.Systems;
 
-public sealed class LanguageSystem : SharedLanguageSystem
+public sealed partial class LanguageSystem : SharedLanguageSystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     /// <summary>
     ///     Invoked when the Languages of the local player entity change, for use in UI.

@@ -1,8 +1,9 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Frozen;
 using System.Linq;
 using Content.Shared.Administration.Logs;
+using Content.Shared._Goobstation.BloodGroups;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Database;
@@ -16,7 +17,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Chemistry.Reaction
 {
-    public sealed class ChemicalReactionSystem : EntitySystem
+    public sealed partial class ChemicalReactionSystem : EntitySystem
     {
         /// <summary>
         /// Foam reaction protoId.
@@ -28,12 +29,12 @@ namespace Content.Shared.Chemistry.Reaction
         /// </summary>
         private const int MaxReactionIterations = 20;
 
-        [Dependency] private readonly INetManager _netMan = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-        [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
+        [Dependency] INetManager _netMan = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] SharedTransformSystem _transformSystem = default!;
+        [Dependency] SharedEntityEffectsSystem _entityEffects = default!;
 
         /// <summary>
         /// A cache of all reactions indexed by at most ONE of their required reactants.
@@ -45,6 +46,9 @@ namespace Content.Shared.Chemistry.Reaction
         ///     A cache of all reactions indexed by one of their required reactants.
         /// </summary>
         private FrozenDictionary<string, List<ReactionPrototype>> _reactions = default!;
+        private readonly HashSet<string> _bloodReagents = new();
+        private readonly HashSet<string> _bloodReactantReagents = new();
+        private readonly HashSet<string> _typedBloodReagents = new();
 
         public override void Initialize()
         {
@@ -59,14 +63,36 @@ namespace Content.Shared.Chemistry.Reaction
         /// </summary>
         private void InitializeReactionCache()
         {
-            // Construct single-reaction dictionary.
+            _bloodReagents.Clear();
+            _bloodReactantReagents.Clear();
+            _typedBloodReagents.Clear();
+            foreach (var system in _prototypeManager.EnumeratePrototypes<BloodSystemPrototype>())
+            {
+                _bloodReagents.Add(system.DefaultReagent.Id);
+                _bloodReactantReagents.Add(system.DefaultReagent.Id);
+                foreach (var legacy in system.LegacyReagents)
+                {
+                    _bloodReagents.Add(legacy.Id);
+                    _bloodReactantReagents.Add(legacy.Id);
+                }
+            }
+            foreach (var group in _prototypeManager.EnumeratePrototypes<BloodGroupPrototype>())
+            {
+                _bloodReagents.Add(group.Reagent.Id);
+                _typedBloodReagents.Add(group.Reagent.Id);
+            }
+
+            // Index blood reactions under every typed reagent, so any group blood can trigger them.
             var dict = new Dictionary<string, List<ReactionPrototype>>();
             foreach (var reaction in _prototypeManager.EnumeratePrototypes<ReactionPrototype>())
             {
-                // For this dictionary we only need to cache based on the first reagent.
                 var reagent = reaction.Reactants.Keys.First();
-                var list = dict.GetOrNew(reagent);
-                list.Add(reaction);
+                dict.GetOrNew(reagent).Add(reaction);
+                if (reaction.Reactants.Keys.Any(r => _bloodReactantReagents.Contains(r.Id)))
+                {
+                    foreach (var blood in _typedBloodReagents)
+                        dict.GetOrNew(blood).Add(reaction);
+                }
             }
             _reactionsSingle = dict.ToFrozenDictionary();
 
@@ -74,9 +100,11 @@ namespace Content.Shared.Chemistry.Reaction
             foreach (var reaction in _prototypeManager.EnumeratePrototypes<ReactionPrototype>())
             {
                 foreach (var reagent in reaction.Reactants.Keys)
+                    dict.GetOrNew(reagent).Add(reaction);
+                if (reaction.Reactants.Keys.Any(r => _bloodReactantReagents.Contains(r.Id)))
                 {
-                    var list = dict.GetOrNew(reagent);
-                    list.Add(reaction);
+                    foreach (var blood in _typedBloodReagents)
+                        dict.GetOrNew(blood).Add(reaction);
                 }
             }
             _reactions = dict.ToFrozenDictionary();
@@ -135,7 +163,7 @@ namespace Content.Shared.Chemistry.Reaction
                 var reactantName = reactantData.Key;
                 var reactantCoefficient = reactantData.Value.Amount;
 
-                var reactantQuantity = solution.GetTotalPrototypeQuantity(reactantName);
+                var reactantQuantity = GetReactantQuantity(solution, reactantName);
 
                 if (reactantQuantity <= FixedPoint2.Zero)
                     return false;
@@ -165,6 +193,47 @@ namespace Content.Shared.Chemistry.Reaction
             return lowestUnitReactions > 0;
         }
 
+        private FixedPoint2 GetReactantQuantity(Solution solution, ProtoId<ReagentPrototype> reactant)
+        {
+            var total = solution.GetTotalPrototypeQuantity(reactant);
+            if (!_bloodReactantReagents.Contains(reactant.Id))
+                return total;
+
+            foreach (var quantity in solution.Contents)
+            {
+                var id = quantity.Reagent.Prototype.Id;
+                if (id != reactant.Id && _bloodReagents.Contains(id))
+                    total += quantity.Quantity;
+            }
+
+            return total;
+        }
+
+        private void RemoveBloodReactant(Solution solution, ProtoId<ReagentPrototype> reactant, FixedPoint2 amount)
+        {
+            var exact = solution.GetTotalPrototypeQuantity(reactant);
+            var exactTake = FixedPoint2.Min(exact, amount);
+            if (exactTake > FixedPoint2.Zero)
+                solution.RemoveReagent(reactant.Id, exactTake, ignoreReagentData: true);
+
+            var remaining = amount - exactTake;
+            if (remaining <= FixedPoint2.Zero)
+                return;
+
+            foreach (var quantity in solution.Contents.ToArray())
+            {
+                var id = quantity.Reagent.Prototype.Id;
+                if (!_bloodReagents.Contains(id) || id == reactant.Id)
+                    continue;
+
+                var take = FixedPoint2.Min(quantity.Quantity, remaining);
+                solution.RemoveReagent(quantity.Reagent, take, ignoreReagentData: true);
+                remaining -= take;
+                if (remaining <= FixedPoint2.Zero)
+                    break;
+            }
+        }
+
         /// <summary>
         ///     Perform a reaction on a solution. This assumes all reaction criteria are met.
         ///     Removes the reactants from the solution, adds products, and returns a list of products.
@@ -182,7 +251,10 @@ namespace Content.Shared.Chemistry.Reaction
                 if (!reactant.Value.Catalyst)
                 {
                     var amountToRemove = unitReactions * reactant.Value.Amount;
-                    solution.RemoveReagent(reactant.Key, amountToRemove, ignoreReagentData: true);
+                    if (_bloodReactantReagents.Contains(reactant.Key.Id))
+                        RemoveBloodReactant(solution, reactant.Key, amountToRemove);
+                    else
+                        solution.RemoveReagent(reactant.Key, amountToRemove, ignoreReagentData: true);
                 }
             }
 
@@ -293,7 +365,7 @@ namespace Content.Shared.Chemistry.Reaction
     ///     Some solution containers (e.g., bloodstream, smoke, foam) use this to block certain reactions from occurring.
     /// </reamrks>
     [ByRefEvent]
-    public record struct ReactionAttemptEvent(ReactionPrototype Reaction, Entity<SolutionComponent> Solution)
+    public partial record struct ReactionAttemptEvent(ReactionPrototype Reaction, Entity<SolutionComponent> Solution)
     {
         public readonly ReactionPrototype Reaction = Reaction;
         public readonly Entity<SolutionComponent> Solution = Solution;

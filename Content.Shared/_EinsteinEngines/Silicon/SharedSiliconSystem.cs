@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared.Alert;
@@ -11,10 +11,10 @@ using Content.Goobstation.Common.Mind;
 namespace Content.Shared._EinsteinEngines.Silicon.Systems;
 
 
-public sealed class SharedSiliconChargeSystem : EntitySystem
+public sealed partial class SharedSiliconChargeSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    [Dependency] AlertsSystem _alertsSystem = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
 
     public override void Initialize()
     {
@@ -113,7 +113,7 @@ public enum SiliconType
 ///     Event raised when a Silicon's charge state needs to be updated.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class SiliconChargeStateUpdateEvent : EntityEventArgs
+public sealed partial class SiliconChargeStateUpdateEvent : EntityEventArgs
 {
     public short ChargePercent { get; }
 

@@ -92,51 +92,51 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Goobstation.Wizard;
 
-public abstract class SharedSpellsSystem : EntitySystem
+public abstract partial class SharedSpellsSystem : EntitySystem
 {
     #region Dependencies
 
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly IRobustRandom Random = default!;
-    [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
-    [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
-    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] protected readonly SharedMapSystem Map = default!;
-    [Dependency] protected readonly SharedStunSystem Stun = default!;
-    [Dependency] protected readonly SharedPhysicsSystem Physics = default!;
-    [Dependency] protected readonly SharedMindSystem Mind = default!;
-    [Dependency] protected readonly SharedContainerSystem Container = default!;
-    [Dependency] protected readonly SharedHandsSystem Hands = default!;
-    [Dependency] protected readonly MetaDataSystem Meta = default!;
-    [Dependency] protected readonly SharedBodySystem Body = default!;
-    [Dependency] protected readonly NpcFactionSystem Faction = default!;
-    [Dependency] protected readonly SharedRoleSystem Role = default!;
-    [Dependency] protected readonly DamageableSystem Damageable = default!;
-    [Dependency] protected readonly GrammarSystem Grammar = default!;
-    [Dependency] protected readonly SharedAudioSystem Audio = default!;
-    [Dependency] protected readonly ActionContainerSystem ActionContainer = default!;
-    [Dependency] protected readonly TagSystem Tag = default!;
-    [Dependency] protected readonly SharedActionsSystem Actions = default!;
-    [Dependency] private   readonly INetManager _net = default!;
-    [Dependency] private   readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private   readonly InventorySystem _inventory = default!;
-    [Dependency] private   readonly SharedJitteringSystem _jitter = default!;
-    [Dependency] private   readonly SharedStutteringSystem _stutter = default!;
-    [Dependency] private   readonly SharedMagicSystem _magic = default!;
-    [Dependency] private   readonly SharedPopupSystem _popup = default!;
-    [Dependency] private   readonly SharedGunSystem _gunSystem = default!;
-    [Dependency] private   readonly MobStateSystem _mobState = default!;
-    [Dependency] private   readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private   readonly SharedBindSoulSystem _bindSoul = default!;
-    [Dependency] private   readonly SharedTeslaBlastSystem _teslaBlast = default!;
-    [Dependency] private   readonly ExamineSystemShared _examine = default!;
-    [Dependency] private   readonly ConfirmableActionSystem _confirmableAction = default!;
-    [Dependency] private   readonly SharedWizardTeleportSystem _teleport = default!;
-    [Dependency] private   readonly PullingSystem _pulling = default!;
-    [Dependency] private   readonly MobThresholdSystem _threshold = default!;
-    [Dependency] private   readonly TurfSystem _turf = default!;
-    [Dependency] private   readonly SharedProjectileSystem _projectile = default!;
-    [Dependency] private   readonly SharedChargesSystem _charges = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected IRobustRandom Random = default!;
+    [Dependency] protected IPrototypeManager ProtoMan = default!;
+    [Dependency] protected SharedTransformSystem TransformSystem = default!;
+    [Dependency] protected EntityLookupSystem Lookup = default!;
+    [Dependency] protected SharedMapSystem Map = default!;
+    [Dependency] protected SharedStunSystem Stun = default!;
+    [Dependency] protected SharedPhysicsSystem Physics = default!;
+    [Dependency] protected SharedMindSystem Mind = default!;
+    [Dependency] protected SharedContainerSystem Container = default!;
+    [Dependency] protected SharedHandsSystem Hands = default!;
+    [Dependency] protected MetaDataSystem Meta = default!;
+    [Dependency] protected SharedBodySystem Body = default!;
+    [Dependency] protected NpcFactionSystem Faction = default!;
+    [Dependency] protected SharedRoleSystem Role = default!;
+    [Dependency] protected DamageableSystem Damageable = default!;
+    [Dependency] protected GrammarSystem Grammar = default!;
+    [Dependency] protected SharedAudioSystem Audio = default!;
+    [Dependency] protected ActionContainerSystem ActionContainer = default!;
+    [Dependency] protected TagSystem Tag = default!;
+    [Dependency] protected SharedActionsSystem Actions = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] StatusEffectsSystem _statusEffects = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedJitteringSystem _jitter = default!;
+    [Dependency] SharedStutteringSystem _stutter = default!;
+    [Dependency] SharedMagicSystem _magic = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedGunSystem _gunSystem = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedBindSoulSystem _bindSoul = default!;
+    [Dependency] SharedTeslaBlastSystem _teslaBlast = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] ConfirmableActionSystem _confirmableAction = default!;
+    [Dependency] SharedWizardTeleportSystem _teleport = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] MobThresholdSystem _threshold = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] SharedProjectileSystem _projectile = default!;
+    [Dependency] SharedChargesSystem _charges = default!;
 
     #endregion
 
@@ -1542,16 +1542,16 @@ public abstract class SharedSpellsSystem : EntitySystem
 }
 
 [Serializable, NetSerializable]
-public sealed class StopTargetingEvent : EntityEventArgs;
+public sealed partial class StopTargetingEvent : EntityEventArgs;
 
 [Serializable, NetSerializable]
-public sealed class ChargeSpellRaysEffectEvent(NetEntity uid) : EntityEventArgs
+public sealed partial class ChargeSpellRaysEffectEvent(NetEntity uid) : EntityEventArgs
 {
     public NetEntity Uid = uid;
 }
 
 [Serializable, NetSerializable]
-public sealed class SetSwapSecondaryTarget(NetEntity action, NetEntity? target) : EntityEventArgs
+public sealed partial class SetSwapSecondaryTarget(NetEntity action, NetEntity? target) : EntityEventArgs
 {
     public NetEntity Action = action;
 

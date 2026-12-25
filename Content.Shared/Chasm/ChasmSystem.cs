@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Movement.Events;
@@ -13,13 +13,13 @@ namespace Content.Shared.Chasm;
 /// <summary>
 ///     Handles making entities fall into chasms when stepped on.
 /// </summary>
-public sealed class ChasmSystem : EntitySystem
+public sealed partial class ChasmSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedGrapplingGunSystem _grapple = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedGrapplingGunSystem _grapple = default!;
 
     public override void Initialize()
     {

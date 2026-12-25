@@ -1,4 +1,4 @@
-using Content.Shared.Access.Systems;
+﻿using Content.Shared.Access.Systems;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
@@ -18,14 +18,14 @@ namespace Content.Shared.Turrets;
 
 public abstract partial class SharedDeployableTurretSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedWiresSystem _wires = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
+    [Dependency] AccessReaderSystem _accessReader = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedWiresSystem _wires = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

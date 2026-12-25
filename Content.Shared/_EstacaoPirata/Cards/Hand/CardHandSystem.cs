@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared._EstacaoPirata.Cards.Card;
@@ -22,18 +22,18 @@ namespace Content.Shared._EstacaoPirata.Cards.Hand;
 /// This handles...
 /// </summary>
 
-public sealed class CardHandSystem : EntitySystem
+public sealed partial class CardHandSystem : EntitySystem
 {
     public readonly EntProtoId CardHandBaseName = "CardHandBase";
     public readonly EntProtoId CardDeckBaseName = "CardDeckBase";
 
-    [Dependency] private readonly CardStackSystem _cardStack = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!; // Frontier
+    [Dependency] CardStackSystem _cardStack = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedStorageSystem _storage = default!; // Frontier
 
     /// <inheritdoc/>
     public override void Initialize()

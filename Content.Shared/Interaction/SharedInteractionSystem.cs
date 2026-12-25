@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -58,26 +58,26 @@ namespace Content.Shared.Interaction
     [UsedImplicitly]
     public abstract partial class SharedInteractionSystem : EntitySystem
     {
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly ISharedChatManager _chat = default!;
-        [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-        [Dependency] private readonly EntityLookupSystem _lookup = default!;
-        [Dependency] private readonly SharedHandsSystem _hands = default!;
-        [Dependency] private readonly InventorySystem _inventory = default!;
-        [Dependency] private readonly PullingSystem _pullSystem = default!;
-        [Dependency] private readonly RotateToFaceSystem _rotateToFaceSystem = default!;
-        [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-        [Dependency] private readonly SharedPhysicsSystem _broadphase = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly SharedVerbSystem _verbSystem = default!;
-        [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-        [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-        [Dependency] private readonly SharedStrippableSystem _strippable = default!;
-        [Dependency] private readonly SharedPlayerRateLimitManager _rateLimit = default!;
-        [Dependency] private readonly TagSystem _tagSystem = default!;
-        [Dependency] private readonly UseDelaySystem _useDelay = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] SharedMapSystem _mapSystem = default!;
+        [Dependency] ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] ISharedChatManager _chat = default!;
+        [Dependency] ActionBlockerSystem _actionBlockerSystem = default!;
+        [Dependency] EntityLookupSystem _lookup = default!;
+        [Dependency] SharedHandsSystem _hands = default!;
+        [Dependency] InventorySystem _inventory = default!;
+        [Dependency] PullingSystem _pullSystem = default!;
+        [Dependency] RotateToFaceSystem _rotateToFaceSystem = default!;
+        [Dependency] SharedContainerSystem _containerSystem = default!;
+        [Dependency] SharedPhysicsSystem _broadphase = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] SharedVerbSystem _verbSystem = default!;
+        [Dependency] SharedPopupSystem _popupSystem = default!;
+        [Dependency] SharedUserInterfaceSystem _ui = default!;
+        [Dependency] SharedStrippableSystem _strippable = default!;
+        [Dependency] SharedPlayerRateLimitManager _rateLimit = default!;
+        [Dependency] TagSystem _tagSystem = default!;
+        [Dependency] UseDelaySystem _useDelay = default!;
 
         // <Trauma>
         private EntityQuery<TargetInteractionRelayComponent> _targetRelayQuery;
@@ -1555,7 +1555,7 @@ namespace Content.Shared.Interaction
     ///     Raised when a player attempts to activate an item in an inventory slot or hand slot
     /// </summary>
     [Serializable, NetSerializable]
-    public sealed class InteractInventorySlotEvent : EntityEventArgs
+    public sealed partial class InteractInventorySlotEvent : EntityEventArgs
     {
         /// <summary>
         ///     Entity that was interacted with.
@@ -1578,7 +1578,7 @@ namespace Content.Shared.Interaction
     ///     Raised directed by-ref on an entity to determine what item will be used in interactions.
     /// </summary>
     [ByRefEvent]
-    public record struct GetUsedEntityEvent(EntityUid User)
+    public partial record struct GetUsedEntityEvent(EntityUid User)
     {
         public EntityUid User = User;
         public EntityUid? Used = null;
@@ -1592,14 +1592,14 @@ namespace Content.Shared.Interaction
     /// </summary>
     /// <param name="Cancelled">Whether the hand interaction should be cancelled.</param>
     [ByRefEvent]
-    public record struct CombatModeShouldHandInteractEvent(bool Cancelled = false);
+    public partial record struct CombatModeShouldHandInteractEvent(bool Cancelled = false);
 
     /// <summary>
     /// Override event raised directed on the user to say the target is accessible.
     /// </summary>
     /// <param name="Target">Entity we're targeting</param>
     [ByRefEvent]
-    public record struct AccessibleOverrideEvent(EntityUid User, EntityUid Target)
+    public partial record struct AccessibleOverrideEvent(EntityUid User, EntityUid Target)
     {
         public readonly EntityUid User = User;
         public readonly EntityUid Target = Target;
@@ -1613,7 +1613,7 @@ namespace Content.Shared.Interaction
     /// Override event raised directed on a user to check InRangeUnoccluded AND InRangeUnobstructed to the target if you require custom logic.
     /// </summary>
     [ByRefEvent]
-    public record struct InRangeOverrideEvent(EntityUid User, EntityUid Target)
+    public partial record struct InRangeOverrideEvent(EntityUid User, EntityUid Target)
     {
         public readonly EntityUid User = User;
         public readonly EntityUid Target = Target;
@@ -1626,7 +1626,7 @@ namespace Content.Shared.Interaction
     /// Raised to allow systems to provide entities which are interacting with the target entity.
     /// </summary>
     [ByRefEvent]
-    public record struct GetInteractingEntitiesEvent(EntityUid Target, HashSet<EntityUid> InteractingEntities)
+    public partial record struct GetInteractingEntitiesEvent(EntityUid Target, HashSet<EntityUid> InteractingEntities)
     {
         public readonly EntityUid Target = Target;
         public HashSet<EntityUid> InteractingEntities = InteractingEntities;

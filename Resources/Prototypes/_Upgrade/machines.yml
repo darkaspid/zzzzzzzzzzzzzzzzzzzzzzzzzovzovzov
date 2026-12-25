@@ -1,0 +1,182 @@
+- type: entity
+  parent: BaseMachinePowered
+  id: DegradolatMachine
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Machines/degradolat.rsi
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UpgradeMachineVisuals.Mode:
+        base:
+          Off: { state: off }
+          Idle: { state: idle }
+          EmagIdle: { state: idle }
+          Working: { state: working }
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: WiresPanel
+  - type: UpgradableMachine
+  - type: Degradolat
+
+- type: entity
+  parent: BaseMachinePowered
+  id: BureaucratomatMachine
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Machines/bureaucratomat.rsi
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UpgradeMachineVisuals.Mode:
+        base:
+          Off: { state: off }
+          Idle: { state: idle }
+          EmagIdle: { state: idle }
+          Working: { state: working }
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: WiresPanel
+  - type: UpgradableMachine
+  - type: Bureaucratomat
+
+- type: entity
+  parent: BaseMachinePowered
+  id: BioVendMachine
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Machines/biovend.rsi
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UpgradeMachineVisuals.Mode:
+        base:
+          Off: { state: off }
+          Idle: { state: idle }
+          EmagIdle: { state: idle }
+          Working: { state: working }
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: WiresPanel
+  - type: UpgradableMachine
+  - type: BioVend
+
+- type: entity
+  parent: BaseMachinePowered
+  id: SonicCannonMachine
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Machines/sonic_cannon.rsi
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UpgradeMachineVisuals.Mode:
+        base:
+          Off: { state: off }
+          Idle: { state: idle }
+          Charging: { state: charging }
+          Working: { state: working }
+          EmagIdle: { state: idle }
+          EmagCharging: { state: charging }
+          EmagWorking: { state: working }
+  - type: ApcPowerReceiver
+    powerLoad: 15000
+  - type: WiresPanel
+  - type: UpgradableMachine
+  - type: SonicCannon
+
+- type: entity
+  parent: SonicCannonMachine
+  id: SonicCannonMachinePlus
+  name: sonic cannon plus
+  description: An admin only sonic cannon with no safeties. Its pulse crosses the whole world, ignores obstacles, and deals maximum representable damage to every damageable entity.
+  components:
+  - type: Sprite
+    color: "#FF40FF"
+  - type: SonicCannon
+    adminMode: true
+    chargeSeconds: 5.039
+    emagChargeSeconds: 5.039
+    cooldownSeconds: 0
+    emagCooldownSeconds: 0
+
+- type: entity
+  parent: BaseMachinePowered
+  id: WaterCannonMachine
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Machines/water_cannon.rsi
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UpgradeMachineVisuals.Mode:
+        base:
+          Off: { state: off }
+          Idle: { state: idle }
+          Charging: { state: charging }
+          Working: { state: working }
+          EmagIdle: { state: idle }
+          EmagCharging: { state: charging }
+          EmagWorking: { state: working }
+  - type: ApcPowerReceiver
+    powerLoad: 2000
+  - type: WiresPanel
+  - type: UpgradableMachine
+  - type: WaterCannon
+  - type: ItemSlots
+    slots:
+      beaker_slot:
+        name: water-cannon-slot-beaker
+        whitelist:
+          components:
+          - FitsInDispenser
+      igniter_slot:
+        name: water-cannon-slot-igniter
+        whitelist:
+          components:
+          - IgnitionSource
+      payload_slot:
+        name: water-cannon-slot-payload
+        whitelist:
+          components:
+          - WaterCannonPayload
+
+- type: entity
+  parent: BaseMachinePowered
+  id: SayThreeMachine
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Machines/say_three.rsi
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.UpgradeMachineVisuals.Mode:
+        base:
+          Off: { state: off }
+          Idle: { state: idle }
+          EmagIdle: { state: idle }
+          Working: { state: working }
+  - type: ApcPowerReceiver
+    powerLoad: 400
+  - type: WiresPanel
+  - type: UpgradableMachine
+  - type: Speech
+  - type: SayThreeMachine

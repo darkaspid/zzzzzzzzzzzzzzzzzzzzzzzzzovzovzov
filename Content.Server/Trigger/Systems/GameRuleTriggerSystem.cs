@@ -1,4 +1,4 @@
-using Content.Server.Administration.Logs;
+﻿using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
 using Content.Shared.Database;
 using Content.Shared.Trigger;
@@ -9,10 +9,10 @@ namespace Content.Server.Trigger.Systems;
 /// <summary>
 /// Trigger system for game rules.
 /// </summary>
-public sealed class GameRuleTriggerSystem : EntitySystem
+public sealed partial class GameRuleTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] GameTicker _ticker = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Client.GameObjects;
 using Content.Shared._DV.CosmicCult.Components;
@@ -8,10 +8,10 @@ namespace Content.Client._DV.CosmicCult;
 /// <summary>
 /// Visualizer for The Monument of the Cosmic Cult.
 /// </summary>
-public sealed class MonumentVisualizerSystem : EntitySystem
+public sealed partial class MonumentVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

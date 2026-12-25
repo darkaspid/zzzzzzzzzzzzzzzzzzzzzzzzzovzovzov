@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Weapons.Misc;
 using Robust.Client.GameObjects;
@@ -10,15 +10,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Weapons.Misc;
 
-public sealed class TetherGunSystem : SharedTetherGunSystem
+public sealed partial class TetherGunSystem : SharedTetherGunSystem
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IInputManager _input = default!;
+    [Dependency] IOverlayManager _overlay = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] MapSystem _mapSystem = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

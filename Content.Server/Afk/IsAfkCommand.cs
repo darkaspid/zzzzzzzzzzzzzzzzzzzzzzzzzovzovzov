@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -8,10 +8,10 @@ using Robust.Shared.Console;
 namespace Content.Server.Afk
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class IsAfkCommand : LocalizedCommands
+    public sealed partial class IsAfkCommand : LocalizedCommands
     {
-        [Dependency] private readonly IAfkManager _afkManager = default!;
-        [Dependency] private readonly IPlayerManager _players = default!;
+        [Dependency] IAfkManager _afkManager = default!;
+        [Dependency] IPlayerManager _players = default!;
 
         public override string Command => "isafk";
 

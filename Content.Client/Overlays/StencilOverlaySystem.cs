@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Parallax;
 using Content.Client.Weather;
@@ -7,14 +7,14 @@ using Robust.Client.Graphics;
 
 namespace Content.Client.Overlays;
 
-public sealed class StencilOverlaySystem : EntitySystem
+public sealed partial class StencilOverlaySystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly ParallaxSystem _parallax = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly WeatherSystem _weather = default!;
+    [Dependency] IOverlayManager _overlay = default!;
+    [Dependency] ParallaxSystem _parallax = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] WeatherSystem _weather = default!;
 
     public override void Initialize()
     {

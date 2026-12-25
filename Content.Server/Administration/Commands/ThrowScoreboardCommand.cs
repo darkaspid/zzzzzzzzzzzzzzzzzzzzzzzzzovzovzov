@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.GameTicking;
 using Content.Shared.Administration;
@@ -7,9 +7,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.VarEdit)]
-public sealed class ThrowScoreboardCommand : IConsoleCommand
+public sealed partial class ThrowScoreboardCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _e = default!;
+    [Dependency] IEntityManager _e = default!;
 
     public string Command => "throwscoreboard";
 

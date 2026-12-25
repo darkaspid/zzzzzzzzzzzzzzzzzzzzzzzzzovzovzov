@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Net.Http;
@@ -37,17 +37,17 @@ namespace Content.Server.Administration.Systems
     {
         private const string RateLimitKey = "AdminHelp";
 
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IConfigurationManager _config = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IPlayerLocator _playerLocator = default!;
-        [Dependency] private readonly GameTicker _gameTicker = default!;
-        [Dependency] private readonly SharedMindSystem _minds = default!;
-        [Dependency] private readonly IAfkManager _afkManager = default!;
-        [Dependency] private readonly IServerDbManager _dbManager = default!;
-        [Dependency] private readonly PlayerRateLimitManager _rateLimit = default!;
-        [Dependency] private readonly IServerPreferencesManager _preferencesManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] IConfigurationManager _config = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IPlayerLocator _playerLocator = default!;
+        [Dependency] GameTicker _gameTicker = default!;
+        [Dependency] SharedMindSystem _minds = default!;
+        [Dependency] IAfkManager _afkManager = default!;
+        [Dependency] IServerDbManager _dbManager = default!;
+        [Dependency] PlayerRateLimitManager _rateLimit = default!;
+        [Dependency] IServerPreferencesManager _preferencesManager = default!;
 
         [GeneratedRegex(@"^https://(?:(?:canary|ptb)\.)?discord\.com/api/webhooks/(\d+)/((?!.*/).*)$")]
         private static partial Regex DiscordRegex();
@@ -891,7 +891,7 @@ namespace Content.Server.Administration.Systems
             };
         }
 
-        private record struct DiscordRelayedData
+        private partial record struct DiscordRelayedData
         {
             /// <summary>
             /// Was anyone online to receive it.
@@ -907,7 +907,7 @@ namespace Content.Server.Administration.Systems
         /// <summary>
         ///  Class specifically for holding information regarding existing Discord embeds
         /// </summary>
-        private sealed class DiscordRelayInteraction
+        private sealed partial class DiscordRelayInteraction
         {
             public string? Id;
 
@@ -932,7 +932,7 @@ namespace Content.Server.Administration.Systems
         }
     }
 
-    public sealed class AHelpMessageParams
+    public sealed partial class AHelpMessageParams
     {
         public string Username { get; set; }
         public string Message { get; set; }
@@ -970,7 +970,7 @@ namespace Content.Server.Administration.Systems
         }
     }
 
-    public sealed class BwoinkParams
+    public sealed partial class BwoinkParams
     {
         public SharedBwoinkSystem.BwoinkTextMessage Message { get; set; }
         public NetUserId SenderId { get; set; }

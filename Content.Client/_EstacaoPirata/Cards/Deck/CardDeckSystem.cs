@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -11,10 +11,10 @@ namespace Content.Client._EstacaoPirata.Cards.Deck;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class CardDeckSystem : EntitySystem
+public sealed partial class CardDeckSystem : EntitySystem
 {
     private readonly Dictionary<Entity<CardDeckComponent>, int> _notInitialized = [];
-    [Dependency] private readonly CardSpriteSystem _cardSpriteSystem = default!;
+    [Dependency] CardSpriteSystem _cardSpriteSystem = default!;
 
 
     /// <inheritdoc/>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -20,17 +20,17 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Salvage.JobBoard;
 
-public sealed class SalvageJobBoardSystem : EntitySystem
+public sealed partial class SalvageJobBoardSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly CargoSystem _cargo = default!;
-    [Dependency] private readonly LabelSystem _label = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] CargoSystem _cargo = default!;
+    [Dependency] LabelSystem _label = default!;
+    [Dependency] PaperSystem _paper = default!;
+    [Dependency] RadioSystem _radio = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     /// <summary>
     /// Radio channel that unlock messages are broadcast on.

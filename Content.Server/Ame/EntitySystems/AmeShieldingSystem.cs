@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Ame.Components;
 using Content.Shared.Ame.Components;
@@ -6,10 +6,10 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Ame.EntitySystems;
 
-public sealed class AmeShieldingSystem : EntitySystem
+public sealed partial class AmeShieldingSystem : EntitySystem
 {
-    [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly PointLightSystem _pointLightSystem = default!;
+    [Dependency] AppearanceSystem _appearanceSystem = default!;
+    [Dependency] PointLightSystem _pointLightSystem = default!;
 
     public void SetCore(EntityUid uid, bool value, AmeShieldComponent? shield = null)
     {

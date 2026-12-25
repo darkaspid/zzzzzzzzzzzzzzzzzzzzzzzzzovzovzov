@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -11,9 +11,9 @@ namespace Content.Server.Maps;
 /// Toggles GridDragging on the system.
 /// </summary>
 [AdminCommand(AdminFlags.Fun)]
-public sealed class GridDraggingCommand : LocalizedEntityCommands
+public sealed partial class GridDraggingCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly GridDraggingSystem _grid = default!;
+    [Dependency] GridDraggingSystem _grid = default!;
 
     public override string Command => SharedGridDraggingSystem.CommandName;
 

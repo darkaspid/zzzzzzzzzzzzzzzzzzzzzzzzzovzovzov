@@ -1,0 +1,103 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingBeltBase
+  id: ClothingBeltExplosive
+  name: explosive belt
+  description: A webbing belt packed with explosive charges. Detonate it from the context menu, or slot a trigger device into it and arm it.
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/explosive_belt.rsi
+    layers:
+    - state: icon
+    - state: led-off
+      map: [ "led" ]
+  - type: Clothing
+    sprite: Clothing/Belt/explosive_belt.rsi
+  - type: Item
+    size: Normal
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 150
+    intensitySlope: 4
+    maxIntensity: 8
+  - type: ExplosiveDevice
+    armDelay: 5
+    fuseTime: 3
+    allowManualDetonation: true
+    beepSound:
+      path: /Audio/Machines/Nuke/general_beep.ogg
+      params:
+        volume: -2
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ExplosiveDeviceVisuals.Armed:
+        led:
+          True: { state: led-on }
+          False: { state: led-off }
+  - type: PayloadCase
+  - type: ItemSlots
+    slots:
+      payloadTrigger:
+        name: payload-slot-trigger
+        whitelist:
+          components:
+          - PayloadTrigger
+
+- type: wireLayout
+  id: ExplosiveCollar
+  dummyCount: 2
+  wires:
+  - !type:ExplosiveDisarmWireAction
+  - !type:ExplosiveDetonateWireAction
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckExplosiveCollar
+  name: explosive collar
+  description: A neck collar with a small explosive charge. Locks onto the wearer once armed and must be disarmed via wires.
+  components:
+  - type: Sprite
+    sprite: Clothing/Neck/explosive_collar.rsi
+    layers:
+    - state: icon
+    - state: led-off
+      map: [ "led" ]
+  - type: Clothing
+    sprite: Clothing/Neck/explosive_collar.rsi
+  - type: Item
+    size: Small
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 40
+    intensitySlope: 5
+    maxIntensity: 4
+  - type: ExplosiveDevice
+    armDelay: 5
+    fuseTime: 0
+    allowManualDetonation: false
+    unremovableUntilDisarmed: true
+    requiresWireDisarm: true
+    beepSound:
+      path: /Audio/Machines/Nuke/general_beep.ogg
+      params:
+        volume: -2
+  - type: WiresPanel
+  - type: Wires
+    layoutId: ExplosiveCollar
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ExplosiveDeviceVisuals.Armed:
+        led:
+          True: { state: led-on }
+          False: { state: led-off }
+  - type: PayloadCase
+  - type: ItemSlots
+    slots:
+      payloadTrigger:
+        name: payload-slot-trigger
+        whitelist:
+          components:
+          - PayloadTrigger

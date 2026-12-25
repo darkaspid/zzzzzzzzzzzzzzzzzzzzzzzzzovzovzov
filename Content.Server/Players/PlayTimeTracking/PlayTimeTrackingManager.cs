@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
@@ -56,15 +56,15 @@ public delegate void CalcPlayTimeTrackersCallback(ICommonSession player, HashSet
 /// Operations like refreshing and sending play time info to clients are deferred until the next frame (note: not tick).
 /// </para>
 /// </remarks>
-public sealed class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjectInit
+public sealed partial class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjectInit
 {
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly IServerNetManager _net = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ITaskManager _task = default!;
-    [Dependency] private readonly IRuntimeLog _runtimeLog = default!;
-    [Dependency] private readonly UserDbDataManager _userDb = default!;
+    [Dependency] IServerDbManager _db = default!;
+    [Dependency] IServerNetManager _net = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ITaskManager _task = default!;
+    [Dependency] IRuntimeLog _runtimeLog = default!;
+    [Dependency] UserDbDataManager _userDb = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -439,7 +439,7 @@ public sealed class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjec
     /// <summary>
     /// Play time info for a particular player.
     /// </summary>
-    private sealed class PlayTimeData
+    private sealed partial class PlayTimeData
     {
         // Queued update flags
         public bool IsDirty;

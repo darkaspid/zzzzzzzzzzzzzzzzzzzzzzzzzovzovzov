@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Temperature;
+﻿using Content.Goobstation.Common.Temperature;
 using Content.Goobstation.Common.Temperature.Components;
 using Content.Goobstation.Shared.Temperature;
 using Content.Server.Administration.Logs;
@@ -23,10 +23,10 @@ namespace Content.Server.Temperature.Systems;
 /// </summary>
 public sealed partial class TemperatureSystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
 
     private EntityQuery<TemperatureDamageComponent> _tempDamageQuery;
     private EntityQuery<ContainerTemperatureComponent> _containerTemperatureQuery;

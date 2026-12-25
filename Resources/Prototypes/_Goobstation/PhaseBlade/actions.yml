@@ -1,0 +1,42 @@
+- type: entity
+  parent: BaseAction
+  id: ActionPhaseBladeBlink
+  name: Фазовый рывок
+  description: Рывок за спину ближайшей цели.
+  components:
+  - type: Action
+    useDelay: 0.5
+    itemIconStyle: NoItem
+    icon: { sprite: _Goobstation/PhaseBlade/actions.rsi, state: blink }
+  - type: InstantAction
+    event: !type:PhaseBladeBlinkEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionPhaseBladeSpiral
+  name: Фазовая звезда
+  description: Метнуть клинок вокруг вас в форме звезды.
+  components:
+  - type: Action
+    useDelay: 2
+    itemIconStyle: NoItem
+    icon: { sprite: _Goobstation/PhaseBlade/actions.rsi, state: spiral }
+  - type: InstantAction
+    event: !type:PhaseBladeSpiralEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionPhaseBladeThrow
+  name: Бросок клинка
+  description: Метнуть клинок по дуге на упреждение в цель.
+  components:
+  - type: Action
+    useDelay: 2
+    itemIconStyle: NoItem
+    icon: { sprite: _Goobstation/PhaseBlade/actions.rsi, state: throw }
+  - type: TargetAction
+    range: 30
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:PhaseBladeThrowEvent
+

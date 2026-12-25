@@ -30,7 +30,7 @@
   - type: ItemToggleMeleeWeapon
     activatedDamage:
       types:
-        Shock: 5
+        Shock: 12
   - type: Stunbaton
     energyPerUse: 120
     lightAttackEnergyMultiplier: 1.5 # Goob edit
@@ -42,13 +42,23 @@
         Blunt: 9
     animation: WeaponArcThrust
   - type: StaminaDamageOnHit # goob edited
-    damage: 15
-    overtime: 40
+    damage: 25
+    overtime: 30
     lightAttackDamageMultiplier: 4
     lightAttackOvertimeDamageMultiplier: 0
     sound: /Audio/Weapons/egloves.ogg
   - type: DelayedKnockdownOnHit # Goobstation
+    delay: 1.5
+    knockdownTime: 7
     useDelay: stunbaton
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 2
+    paralyzeBonus: 1
+    knockdownBonus: 3
+    damageBonus: 18
+    damageType: Shock
+    slowTo: 0.5
+    slowDuration: 4
   - type: UseDelayBlockMelee # Goobstation
     delays:
     - stunbaton

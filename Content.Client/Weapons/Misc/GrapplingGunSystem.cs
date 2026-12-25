@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Hands.Systems;
 using Content.Shared.CombatMode;
@@ -12,11 +12,11 @@ using Robust.Shared.Physics.Dynamics.Joints;
 
 namespace Content.Client.Weapons.Misc;
 
-public sealed class GrapplingGunSystem : SharedGrapplingGunSystem
+public sealed partial class GrapplingGunSystem : SharedGrapplingGunSystem
 {
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly InputSystem _input = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] InputSystem _input = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     public override void Update(float frameTime)
     {

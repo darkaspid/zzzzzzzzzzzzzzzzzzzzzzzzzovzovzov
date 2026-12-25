@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Xenoarchaeology.Artifact.Components;
 using Robust.Shared.Audio;
@@ -10,7 +10,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact;
 
 public abstract partial class SharedXenoArtifactSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     private EntityQuery<XenoArtifactUnlockingComponent> _unlockingQuery;
 
@@ -175,11 +175,11 @@ public abstract partial class SharedXenoArtifactSystem
 /// Event for starting artifact unlocking stage.
 /// </summary>
 [ByRefEvent]
-public record struct ArtifactUnlockingStartedEvent;
+public partial record struct ArtifactUnlockingStartedEvent;
 
 /// <summary>
 /// Event for finishing artifact unlocking stage.
 /// </summary>
 /// <param name="UnlockedNode">Node which were unlocked. Null if stage was finished without new unlocks.</param>
 [ByRefEvent]
-public record struct ArtifactUnlockingFinishedEvent(EntityUid? UnlockedNode);
+public partial record struct ArtifactUnlockingFinishedEvent(EntityUid? UnlockedNode);

@@ -10,14 +10,22 @@ uniform highp float t;
 const highp float PI = 3.14159265;
 
 void fragment() {
-	highp vec4 base = texture2D(TEXTURE, UV);
-	highp float bw = zGrayscale(base.rgb * intensity);
-	highp vec4 color = vec4(vec3(color1), alpha);
+    highp vec4 base = texture2D(TEXTURE, UV);
+    highp float bw = zGrayscale(base.rgb * intensity);
 
-	if (sin(PI * (UV.y + t) * texHeight) < 0.0)
-	{
-		color = vec4(vec3(color2), alpha);
-	}
+    // Projector fringe: brighten silhouette edges.
+    highp float side = min(texture2D(TEXTURE, UV + vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a,
+                           texture2D(TEXTURE, UV - vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a);
+    highp float rim = base.a * (1.0 - side);
 
-	COLOR = vec4(vec3(bw), base.a) * color;
+    // Soft scanlines instead of hard two-colour stripes.
+    highp float line = smoothstep(-0.35, 0.35, sin(PI * (UV.y + t) * texHeight));
+    highp vec3 tint = mix(color2, color1, line);
+
+    highp float flicker = 0.93 + 0.07 * zNoise(vec2(TIME * 14.0, 0.5));
+    highp float sweep = pow(max(sin((UV.y * texHeight * 0.12 + TIME * 0.8) * PI), 0.0), 24.0);
+    highp float grain = 0.9 + 0.2 * fract(zRandom(FRAGCOORD.xy + floor(TIME * 30.0)).x);
+
+    highp vec3 rgb = tint * (bw * grain + rim * 0.5 + sweep * 0.25);
+    COLOR = vec4(rgb, base.a * alpha * flicker);
 }

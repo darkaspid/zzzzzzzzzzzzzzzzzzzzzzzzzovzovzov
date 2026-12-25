@@ -1,0 +1,281 @@
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceCoffee
+  name: coffee
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/coffee.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroGreenCoffee
+          Quantity: 10
+        - ReagentId: Nutriment
+          Quantity: 3
+  - type: Produce
+    seedId: coffee
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceMint
+  name: mint
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/mint.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroMintOil
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: Produce
+    seedId: mint
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceHops
+  name: hops
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hops.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroHop
+          Quantity: 10
+  - type: Produce
+    seedId: hops
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceBarley
+  name: barley
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/barley.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroBarley
+          Quantity: 10
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Produce
+    seedId: barley
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceOlive
+  name: olives
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/olive.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Cornoil
+          Quantity: 10
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: Produce
+    seedId: olive
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceHazelnut
+  name: hazelnuts
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hazelnut.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Cornoil
+          Quantity: 6
+  - type: Produce
+    seedId: hazelnut
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceBeans
+  name: beans
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/beans.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 3
+  - type: Produce
+    seedId: beans
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceVanilla
+  name: vanilla
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/vanilla.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroRawVanilla
+          Quantity: 10
+  - type: Produce
+    seedId: vanilla
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceCinnamon
+  name: cinnamon
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/cinnamon.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroCinnamon
+          Quantity: 10
+  - type: Produce
+    seedId: cinnamon
+  - type: Log
+    spawnedPrototype: MaterialWoodPlank1
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceGinger
+  name: ginger
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/ginger.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroGinger
+          Quantity: 10
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: Produce
+    seedId: ginger
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceCucumber
+  name: cucumber
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/cucumber.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Water
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: Produce
+    seedId: cucumber
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceBeet
+  name: sugar beet
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/beet.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroBeetJuice
+          Quantity: 10
+        - ReagentId: Nutriment
+          Quantity: 5
+  - type: Produce
+    seedId: beet
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceFlax
+  name: flax
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/flax.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Cornoil
+          Quantity: 8
+  - type: Produce
+    seedId: flax
+  - type: Log
+    spawnedPrototype: MaterialCloth1
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceBamboo
+  name: bamboo
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/bamboo.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+  - type: Produce
+    seedId: bamboo
+  - type: Log
+    spawnedPrototype: MaterialWoodPlank1
+
+- type: entity
+  parent: ProduceBase
+  id: HydroProduceHevea
+  name: hevea
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hevea.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: HydroLatex
+          Quantity: 10
+  - type: Produce
+    seedId: hevea
+

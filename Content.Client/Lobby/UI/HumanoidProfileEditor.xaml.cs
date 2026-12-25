@@ -40,6 +40,8 @@ using Robust.Shared.Utility;
 using Direction = Robust.Shared.Maths.Direction;
 using Content.Goobstation.Common.CCVar; // Goob Station - Barks
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
+using Content.Goobstation.Shared.TTS;
+using Content.Goobstation.Common.TTS;
 namespace Content.Client.Lobby.UI
 {
     [GenerateTypedNameReferences]
@@ -189,6 +191,7 @@ namespace Content.Client.Lobby.UI
 
             TabContainer.SetTabTitle(0, Loc.GetString("humanoid-profile-editor-identity-tab")); // Goob
             TabContainer.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-appearance-tab")); // Goob
+            TabContainer.SetTabTitle(2, Loc.GetString("humanoid-profile-editor-interact-tab"));
 
             #region Sex
 
@@ -235,6 +238,9 @@ namespace Content.Client.Lobby.UI
                 BarksContainer.Visible = true;
                 InitializeBarkVoice();
             }
+
+            TTSVoiceContainer.Visible = true;
+            InitializeTTSVoice();
 
             #endregion
 
@@ -434,7 +440,7 @@ namespace Content.Client.Lobby.UI
 
             #region Jobs
 
-            TabContainer.SetTabTitle(2, Loc.GetString("humanoid-profile-editor-jobs-tab")); // Goob
+            TabContainer.SetTabTitle(3, Loc.GetString("humanoid-profile-editor-jobs-tab")); // Goob
 
             PreferenceUnavailableButton.AddItem(
                 Loc.GetString("humanoid-profile-editor-unavailable-stay"), // Goob
@@ -458,13 +464,13 @@ namespace Content.Client.Lobby.UI
 
             #endregion Jobs
 
-            TabContainer.SetTabTitle(3, Loc.GetString("humanoid-profile-editor-antags-tab")); // Goob
+            TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-antags-tab")); // Goob
 
             RefreshTraits();
 
             #region Markings
 
-            TabContainer.SetTabTitle(5, Loc.GetString("humanoid-profile-editor-markings-tab")); // Goob
+            TabContainer.SetTabTitle(6, Loc.GetString("humanoid-profile-editor-markings-tab")); // Goob
 
             Markings.OnMarkingAdded += OnMarkingChange;
             Markings.OnMarkingRemoved += OnMarkingChange;
@@ -542,7 +548,7 @@ namespace Content.Client.Lobby.UI
             TraitsList.RemoveAllChildren();
 
             var traits = _prototypeManager.EnumeratePrototypes<TraitPrototype>().OrderBy(t => Loc.GetString(t.Name)).ToList();
-            TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-traits-tab")); // Goob
+            TabContainer.SetTabTitle(5, Loc.GetString("humanoid-profile-editor-traits-tab")); // Goob
 
             if (traits.Count < 1)
             {
@@ -797,7 +803,10 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshLoadouts()
         {
-            _loadoutWindow?.Dispose();
+            if (_loadoutWindow != null)
+            {
+                _loadoutWindow.Parent?.RemoveChild(_loadoutWindow);
+            }
         }
 
         /// <summary>
@@ -853,6 +862,7 @@ namespace Content.Client.Lobby.UI
             UpdateSaveButton();
             UpdateMarkings();
             UpdateBarkVoice(); // Goob Station - Barks
+            UpdateTTSVoice();
             UpdateHairPickers();
             UpdateCMarkingsHair();
             UpdateCMarkingsFacialHair();
@@ -1290,6 +1300,7 @@ namespace Content.Client.Lobby.UI
             UpdateSpeciesGuidebookIcon();
             ReloadPreview();
             UpdateBarkVoice(); // Goob Station - Barks
+            UpdateTTSVoice();
             // begin Goobstation: port EE height/width sliders
             // Changing species provides inaccurate sliders without these
             UpdateHeightWidthSliders();
@@ -1333,6 +1344,12 @@ namespace Content.Client.Lobby.UI
         {
             Profile = Profile?.WithBarkVoice(newVoice);
             IsDirty = true;
+        }
+
+        private void SetTTSVoice(TTSVoicePrototype newVoice)
+        {
+            Profile = Profile?.WithTTSVoice(newVoice);
+            SetDirty();
         }
         // Goob Station - End
 

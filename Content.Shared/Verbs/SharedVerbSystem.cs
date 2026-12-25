@@ -8,11 +8,11 @@ using Robust.Shared.Map;
 
 namespace Content.Shared.Verbs
 {
-    public abstract class SharedVerbSystem : EntitySystem
+    public abstract partial class SharedVerbSystem : EntitySystem
     {
-        [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-        [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-        [Dependency] protected readonly SharedContainerSystem ContainerSystem = default!;
+        [Dependency] SharedInteractionSystem _interactionSystem = default!;
+        [Dependency] ActionBlockerSystem _actionBlockerSystem = default!;
+        [Dependency] protected SharedContainerSystem ContainerSystem = default!;
 
         public override void Initialize()
         {
@@ -182,7 +182,7 @@ namespace Content.Shared.Verbs
     /// Raised directed when trying to get the entity menu visibility for entities.
     /// </summary>
     [ByRefEvent]
-    public record struct MenuVisibilityEvent
+    public partial record struct MenuVisibilityEvent
     {
         public MapCoordinates TargetPos;
         public MenuVisibility Visibility;

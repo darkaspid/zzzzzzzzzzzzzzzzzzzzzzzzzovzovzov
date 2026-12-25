@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -14,9 +14,9 @@ namespace Content.Shared.Repairable;
 
 public sealed partial class RepairableSystem
 {
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!;
-    [Dependency] private readonly HealingSystem _healingSystem = default!;
-    [Dependency] private readonly WoundSystem _wounds = default!;
+    [Dependency] SharedBodySystem _bodySystem = default!;
+    [Dependency] HealingSystem _healingSystem = default!;
+    [Dependency] WoundSystem _wounds = default!;
 
     private bool UsesPartRepair(Entity<RepairableComponent> ent)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text.Json.Serialization.Metadata;
 using Content.Shared.CCVar;
@@ -12,10 +12,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Movement.Systems
 {
-    public sealed class MovementSpeedModifierSystem : EntitySystem
+    public sealed partial class MovementSpeedModifierSystem : EntitySystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IConfigurationManager _configManager = default!;
 
         private float _frictionModifier;
         private float _airDamping;
@@ -179,7 +179,7 @@ namespace Content.Shared.Movement.Systems
     ///     should hook into this event and set it then. If you want this event to be raised,
     ///     call <see cref="MovementSpeedModifierSystem.RefreshMovementSpeedModifiers"/>.
     /// </summary>
-    public sealed class RefreshMovementSpeedModifiersEvent : EntityEventArgs, IInventoryRelayEvent
+    public sealed partial class RefreshMovementSpeedModifiersEvent : EntityEventArgs, IInventoryRelayEvent
     {
         public SlotFlags TargetSlots { get; } = ~SlotFlags.POCKET;
 
@@ -216,7 +216,7 @@ namespace Content.Shared.Movement.Systems
     }
 
     [ByRefEvent]
-    public record struct RefreshWeightlessModifiersEvent
+    public partial record struct RefreshWeightlessModifiersEvent
     {
         public float WeightlessAcceleration;
         public float WeightlessAccelerationMod;
@@ -252,7 +252,7 @@ namespace Content.Shared.Movement.Systems
         }
     }
     [ByRefEvent]
-    public record struct RefreshFrictionModifiersEvent : IInventoryRelayEvent
+    public partial record struct RefreshFrictionModifiersEvent : IInventoryRelayEvent
     {
         public float Friction;
         public float FrictionNoInput;

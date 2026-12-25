@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Actions;
@@ -11,14 +11,14 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Goobstation.Wizard.TeslaBlast;
 
-public abstract class SharedTeslaBlastSystem : EntitySystem
+public abstract partial class SharedTeslaBlastSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

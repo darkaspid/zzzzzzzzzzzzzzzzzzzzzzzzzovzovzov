@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
@@ -7,9 +7,9 @@ using Content.Shared.Nutrition.Components;
 
 namespace Content.Server._DV.Feroxi;
 
-public sealed class FeroxiDehydrateSystem : EntitySystem
+public sealed partial class FeroxiDehydrateSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] BodySystem _body = default!;
 
     public override void Update(float frameTime) /// Goob start, reverted this section back to what it was on DV (Durks change broke things)
     {

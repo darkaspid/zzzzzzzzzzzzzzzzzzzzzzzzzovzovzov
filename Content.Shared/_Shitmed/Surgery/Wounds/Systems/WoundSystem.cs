@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+﻿using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.CCVar;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -33,36 +33,36 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 public sealed partial class WoundSystem : EntitySystem
 {
     private Dictionary<string, DamageGroupPrototype?> _damageTypeToGroup = new();
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IComponentFactory _factory = default!;
 
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IGameTiming _timing = default!;
 
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] MobStateSystem _mobState = default!;
 
     // I'm the one.... who throws........
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] TraumaSystem _trauma = default!;
     private float _medicalHealingTickrate = 0.5f;
     private TimeSpan _minimumTimeBeforeHeal = TimeSpan.FromSeconds(2f);
 
     private const double WoundJobTime = 0.005;
     private readonly JobQueue _woundJobQueue = new(WoundJobTime);
-    public sealed class WoundJob : Job<object>
+    public sealed partial class WoundJob : Job<object>
     {
         private readonly WoundSystem _self;
         private readonly Entity<WoundableComponent> _ent;

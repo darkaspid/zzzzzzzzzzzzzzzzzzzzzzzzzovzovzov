@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._Shitcode.Wizard.Systems;
 using Content.Client.Movement.Systems;
@@ -11,15 +11,15 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Ghost
 {
-    public sealed class GhostSystem : SharedGhostSystem
+    public sealed partial class GhostSystem : SharedGhostSystem
     {
-        [Dependency] private readonly IClientConsoleHost _console = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly SharedActionsSystem _actions = default!;
-        [Dependency] private readonly PointLightSystem _pointLightSystem = default!;
-        [Dependency] private readonly ContentEyeSystem _contentEye = default!;
-        [Dependency] private readonly SpriteSystem _sprite = default!;
-        [Dependency] private readonly GhostVisibilitySystem _ghostVisSystem = default!; // Goobstation
+        [Dependency] IClientConsoleHost _console = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] SharedActionsSystem _actions = default!;
+        [Dependency] PointLightSystem _pointLightSystem = default!;
+        [Dependency] ContentEyeSystem _contentEye = default!;
+        [Dependency] SpriteSystem _sprite = default!;
+        [Dependency] GhostVisibilitySystem _ghostVisSystem = default!; // Goobstation
 
         public int AvailableGhostRoleCount { get; private set; }
 

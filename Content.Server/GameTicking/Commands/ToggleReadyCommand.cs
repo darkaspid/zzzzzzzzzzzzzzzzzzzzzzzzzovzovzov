@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -6,9 +6,9 @@ using Robust.Shared.Console;
 namespace Content.Server.GameTicking.Commands;
 
 [AnyCommand]
-public sealed class ToggleReadyCommand : LocalizedEntityCommands
+public sealed partial class ToggleReadyCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
+    [Dependency] GameTicker _gameTicker = default!;
 
     public override string Command => "toggleready";
 

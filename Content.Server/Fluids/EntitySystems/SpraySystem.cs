@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chemistry.Components;
 using Content.Server.Chemistry.EntitySystems;
@@ -28,24 +28,24 @@ using Content.Goobstation.Shared.OfficeChair; // Goobstation - Vehicle Spray Pus
 
 namespace Content.Server.Fluids.EntitySystems;
 
-public sealed class SpraySystem : SharedSpraySystem
+public sealed partial class SpraySystem : SharedSpraySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly GravitySystem _gravity = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly VaporSystem _vapor = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!; // Assmos - Extinguisher Nozzle
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!; // Assmos - Extinguisher Nozzle
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!; // Assmos - Extinguisher Nozzle
-    [Dependency] private readonly SprayPushableVehicleSystem _sprayPushSys = default!; // Goobstation - Vehicle Spray Pushback (Office chairs)
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] GravitySystem _gravity = default!;
+    [Dependency] PhysicsSystem _physics = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] VaporSystem _vapor = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] InventorySystem _inventory = default!; // Assmos - Extinguisher Nozzle
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!; // Assmos - Extinguisher Nozzle
+    [Dependency] SharedHandsSystem _handsSystem = default!; // Assmos - Extinguisher Nozzle
+    [Dependency] SprayPushableVehicleSystem _sprayPushSys = default!; // Goobstation - Vehicle Spray Pushback (Office chairs)
 
     private float _gridImpulseMultiplier;
 

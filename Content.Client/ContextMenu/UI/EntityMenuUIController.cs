@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -37,17 +37,17 @@ namespace Content.Client.ContextMenu.UI
     /// </remarks>
     public sealed partial class EntityMenuUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>
     {
-        [Dependency] private readonly IEntitySystemManager _systemManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IStateManager _stateManager = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IEyeManager _eyeManager = default!;
-        [Dependency] private readonly ContextMenuUIController _context = default!;
-        [Dependency] private readonly VerbMenuUIController _verb = default!;
+        [Dependency] IEntitySystemManager _systemManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IStateManager _stateManager = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IEyeManager _eyeManager = default!;
+        [Dependency] ContextMenuUIController _context = default!;
+        [Dependency] VerbMenuUIController _verb = default!;
 
         [UISystemDependency] private readonly VerbSystem _verbSystem = default!;
         [UISystemDependency] private readonly ExamineSystem _examineSystem = default!;

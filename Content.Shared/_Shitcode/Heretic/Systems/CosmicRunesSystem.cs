@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Goobstation.Common.BlockTeleport;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Common.MartialArts;
@@ -19,19 +19,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class CosmicRunesSystem : EntitySystem
+public sealed partial class CosmicRunesSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
 
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly SharedHereticAbilitySystem _heretic = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedStarMarkSystem _starMark = default!;
+    [Dependency] SharedHereticAbilitySystem _heretic = default!;
 
     public override void Initialize()
     {

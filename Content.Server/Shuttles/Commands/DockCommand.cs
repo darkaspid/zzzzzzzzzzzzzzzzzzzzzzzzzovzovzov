@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Server.Shuttles.Components;
@@ -9,9 +9,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Shuttles.Commands;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class DockCommand : LocalizedEntityCommands
+public sealed partial class DockCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly DockingSystem _dockSystem = default!;
+    [Dependency] DockingSystem _dockSystem = default!;
 
     public override string Command => "dock";
 

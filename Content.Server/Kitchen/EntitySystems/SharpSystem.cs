@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Goobstation - start
 using Content.Goobstation.Common.Kitchen;
@@ -26,17 +26,17 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Kitchen.EntitySystems;
 
-public sealed class SharpSystem : EntitySystem
+public sealed partial class SharpSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _bodySystem = default!;
-    [Dependency] private readonly SharedDestructibleSystem _destructibleSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly ContainerSystem _containerSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] BodySystem _bodySystem = default!;
+    [Dependency] SharedDestructibleSystem _destructibleSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] ContainerSystem _containerSystem = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
 
     public override void Initialize()
     {

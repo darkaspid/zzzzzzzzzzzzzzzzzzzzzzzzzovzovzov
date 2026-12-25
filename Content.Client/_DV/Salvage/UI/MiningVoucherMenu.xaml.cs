@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared._DV.Salvage.Components;
@@ -15,8 +15,8 @@ namespace Content.Client._DV.Salvage.UI;
 [GenerateTypedNameReferences]
 public sealed partial class MiningVoucherMenu : RadialMenu
 {
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IEntityManager _entMan = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     private readonly SpriteSystem _sprite;
 

@@ -1,4 +1,4 @@
-using Content.Shared.Mobs.Components;
+﻿using Content.Shared.Mobs.Components;
 using Content.Shared.Xenoarchaeology.Artifact.XAE.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -8,12 +8,12 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System that handles mob entities spacial shuffling effect.
 /// </summary>
-public sealed class XAEShuffleSystem : BaseXAESystem<XAEShuffleComponent>
+public sealed partial class XAEShuffleSystem : BaseXAESystem<XAEShuffleComponent>
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private EntityQuery<MobStateComponent> _mobState;
 

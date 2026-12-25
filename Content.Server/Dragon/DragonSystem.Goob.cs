@@ -1,4 +1,4 @@
-using Content.Server.Stunnable;
+﻿using Content.Server.Stunnable;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Dragon;
 using Content.Shared.NPC.Components;
@@ -10,10 +10,10 @@ namespace Content.Server.Dragon;
 // GOOB TODO: many of this stuff can be goobmod
 public sealed partial class DragonSystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
-    [Dependency] private readonly ISerializationManager _serManager = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] StunSystem _stun = default!;
+    [Dependency] ISerializationManager _serManager = default!;
+    [Dependency] DamageableSystem _damage = default!;
 
     public void InitializeGoob()
     {

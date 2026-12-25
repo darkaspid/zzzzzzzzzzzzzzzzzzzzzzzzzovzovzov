@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Emp;
 using Content.Shared.Examine;
 using Content.Shared.Power.Components;
@@ -11,15 +11,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Power.EntitySystems;
 
-public sealed class ChargerSystem : EntitySystem
+public sealed partial class ChargerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _receiver = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] SharedPowerReceiverSystem _receiver = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

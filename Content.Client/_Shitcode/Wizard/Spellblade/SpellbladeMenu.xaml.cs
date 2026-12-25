@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
@@ -14,8 +14,8 @@ namespace Content.Client._Shitcode.Wizard.Spellblade;
 [GenerateTypedNameReferences]
 public sealed partial class SpellbladeMenu : RadialMenu
 {
-    [Dependency] private readonly EntityManager _entManager = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] EntityManager _entManager = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
 
     private SpriteSystem _sprites;
 
@@ -87,7 +87,7 @@ public sealed partial class SpellbladeMenu : RadialMenu
     }
 }
 
-public sealed class SpellbladeMenuButton : RadialMenuButtonWithSector
+public sealed partial class SpellbladeMenuButton : RadialMenuButtonWithSector
 {
     public ProtoId<SpellbladeEnchantmentPrototype> ProtoId { get; set; }
 }

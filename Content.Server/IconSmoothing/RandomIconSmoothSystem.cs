@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.IconSmoothing;
 using Robust.Shared.Random;
@@ -7,8 +7,8 @@ namespace Content.Server.IconSmoothing;
 
 public sealed partial class RandomIconSmoothSystem : SharedRandomIconSmoothSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

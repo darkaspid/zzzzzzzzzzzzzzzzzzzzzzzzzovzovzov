@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Client.Administration.UI.Notes;
@@ -14,7 +14,7 @@ namespace Content.Client.Administration.UI.AdminRemarks;
 [GenerateTypedNameReferences]
 public sealed partial class AdminRemarksWindow : FancyWindow
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
+    [Dependency] IEntitySystemManager _entitySystem = default!;
     private readonly SpriteSystem _sprites;
     private readonly Dictionary<(int, NoteType), AdminNotesLine> _inputs = new();
 

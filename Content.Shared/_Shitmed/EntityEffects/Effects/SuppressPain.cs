@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+﻿using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Systems;
 using Content.Shared.Body.Components;
@@ -30,11 +30,11 @@ public sealed partial class SuppressPain : EntityEffectBase<SuppressPain>
         => Loc.GetString("reagent-effect-guidebook-suppress-pain");
 }
 
-public sealed class SuppressPainEffectSystem : EntityEffectSystem<BodyComponent, SuppressPain>
+public sealed partial class SuppressPainEffectSystem : EntityEffectSystem<BodyComponent, SuppressPain>
 {
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
-    [Dependency] private readonly PainSystem _pain = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
+    [Dependency] PainSystem _pain = default!;
+    [Dependency] SharedBodySystem _body = default!;
 
     protected override void Effect(Entity<BodyComponent> ent, ref EntityEffectEvent<SuppressPain> args)
     {

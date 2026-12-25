@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Effects;
 using Content.Server._Goobstation.Wizard.Components;
@@ -11,12 +11,12 @@ using Content.Shared.Throwing;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class ThrownLightningSystem : EntitySystem
+public sealed partial class ThrownLightningSystem : EntitySystem
 {
-    [Dependency] private readonly ElectrocutionSystem _electrocution = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SpellsSystem _spells = default!;
-    [Dependency] private readonly SparksSystem _sparks = default!;
+    [Dependency] ElectrocutionSystem _electrocution = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
+    [Dependency] SpellsSystem _spells = default!;
+    [Dependency] SparksSystem _sparks = default!;
 
     public override void Initialize()
     {

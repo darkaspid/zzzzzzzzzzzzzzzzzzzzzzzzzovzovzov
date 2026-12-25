@@ -1,4 +1,4 @@
-using Content.Shared._White.Xenomorphs.Infection;
+﻿using Content.Shared._White.Xenomorphs.Infection;
 using Content.Shared._White.Xenomorphs.Larva;
 using Content.Shared.Body.Events;
 using Content.Shared.EntityEffects;
@@ -9,13 +9,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._White.Xenomorphs.Infection;
 
-public sealed class XenomorphInfectionSystem : EntitySystem
+public sealed partial class XenomorphInfectionSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedEntityEffectsSystem _effect = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedEntityEffectsSystem _effect = default!;
 
     public override void Initialize()
     {

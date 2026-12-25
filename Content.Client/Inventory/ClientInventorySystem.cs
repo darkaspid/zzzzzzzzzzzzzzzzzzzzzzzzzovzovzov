@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Clothing;
@@ -19,12 +19,12 @@ using Robust.Shared.Timing;
 namespace Content.Client.Inventory
 {
     [UsedImplicitly]
-    public sealed class ClientInventorySystem : InventorySystem
+    public sealed partial class ClientInventorySystem : InventorySystem
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IUserInterfaceManager _ui = default!;
-        [Dependency] private readonly ClientClothingSystem _clothingVisualsSystem = default!;
-        [Dependency] private readonly ExamineSystem _examine = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IUserInterfaceManager _ui = default!;
+        [Dependency] ClientClothingSystem _clothingVisualsSystem = default!;
+        [Dependency] ExamineSystem _examine = default!;
 
         public Action<SlotData>? EntitySlotUpdate = null;
         public Action<SlotData>? OnSlotAdded = null;
@@ -273,7 +273,7 @@ namespace Content.Client.Inventory
                 ReloadInventory(inventorySlots);
         }
 
-        public sealed class SlotData
+        public sealed partial class SlotData
         {
             [ViewVariables] public SlotDefinition SlotDef;
             [ViewVariables] public EntityUid? HeldEntity => Container?.ContainedEntity;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -13,10 +13,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Damage.Commands
 {
     [AdminCommand(AdminFlags.Fun)]
-    sealed class DamageCommand : IConsoleCommand
+    sealed partial class DamageCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
 
         public string Command => "damage";
         public string Description => Loc.GetString("damage-command-description");

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Hands.Systems;
 using Content.Server.Popups;
@@ -15,12 +15,12 @@ namespace Content.Server.Weapons.Melee.Balloon;
 /// <summary>
 /// This handles popping ballons when attacked with <see cref="BalloonPopperComponent"/>
 /// </summary>
-public sealed class BalloonPopperSystem : EntitySystem
+public sealed partial class BalloonPopperSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] TagSystem _tag = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

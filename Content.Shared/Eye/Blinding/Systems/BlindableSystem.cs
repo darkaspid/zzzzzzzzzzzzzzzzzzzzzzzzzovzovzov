@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Camera;
 using Content.Shared.Eye.Blinding.Components;
@@ -14,12 +14,12 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 
 namespace Content.Shared.Eye.Blinding.Systems;
 
-public sealed class BlindableSystem : EntitySystem
+public sealed partial class BlindableSystem : EntitySystem
 {
-    [Dependency] private readonly BlurryVisionSystem _blurriness = default!;
-    [Dependency] private readonly EyeClosingSystem _eyelids = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!; // Shitmed Change
-    [Dependency] private readonly TraumaSystem _trauma = default!; // Shitmed Change
+    [Dependency] BlurryVisionSystem _blurriness = default!;
+    [Dependency] EyeClosingSystem _eyelids = default!;
+    [Dependency] SharedBodySystem _body = default!; // Shitmed Change
+    [Dependency] TraumaSystem _trauma = default!; // Shitmed Change
 
     public override void Initialize()
     {
@@ -147,24 +147,24 @@ public sealed class BlindableSystem : EntitySystem
 ///     This event is raised when an entity's blindness changes
 /// </summary>
 [ByRefEvent]
-public record struct BlindnessChangedEvent(bool Blind);
+public partial record struct BlindnessChangedEvent(bool Blind);
 
 /// <summary>
 ///     This event is raised when an entity's eye damage changes
 /// </summary>
 [ByRefEvent]
-public record struct EyeDamageChangedEvent(int Damage);
+public partial record struct EyeDamageChangedEvent(int Damage);
 
 /// <summary>
 ///     Raised directed at an entity to see whether the entity is currently blind or not.
 /// </summary>
-public sealed class CanSeeAttemptEvent : CancellableEntityEventArgs, IInventoryRelayEvent
+public sealed partial class CanSeeAttemptEvent : CancellableEntityEventArgs, IInventoryRelayEvent
 {
     public bool Blind => Cancelled;
     public SlotFlags TargetSlots => SlotFlags.EYES | SlotFlags.MASK | SlotFlags.HEAD;
 }
 
-public sealed class GetEyeProtectionEvent : EntityEventArgs, IInventoryRelayEvent
+public sealed partial class GetEyeProtectionEvent : EntityEventArgs, IInventoryRelayEvent
 {
     /// <summary>
     ///     Time to subtract from any temporary blindness sources.

@@ -15,17 +15,17 @@ using Content.Shared.Whitelist; // Goobstation
 
 namespace Content.Shared.Station;
 
-public abstract class SharedStationSpawningSystem : EntitySystem
+public abstract partial class SharedStationSpawningSystem : EntitySystem
 {
-    [Dependency] protected readonly IPrototypeManager PrototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] protected readonly InventorySystem InventorySystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly SharedTransformSystem _xformSystem = default!;
-    [Dependency] private readonly InternalEncryptionKeySpawner _internalEncryption = default!; // DeltaV
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!; // Goobstation
+    [Dependency] protected IPrototypeManager PrototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] protected InventorySystem InventorySystem = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
+    [Dependency] SharedTransformSystem _xformSystem = default!;
+    [Dependency] InternalEncryptionKeySpawner _internalEncryption = default!; // DeltaV
+    [Dependency] EntityWhitelistSystem _whitelist = default!; // Goobstation
     private EntityQuery<HandsComponent> _handsQuery;
     private EntityQuery<InventoryComponent> _inventoryQuery;
     private EntityQuery<StorageComponent> _storageQuery;

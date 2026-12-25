@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Damage;
@@ -14,12 +14,12 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Goobstation.Wizard.Chuuni;
 
-public sealed class ChuuniEyepatchSystem : EntitySystem
+public sealed partial class ChuuniEyepatchSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly ClothingSystem _clothing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] ClothingSystem _clothing = default!;
 
     public override void Initialize()
     {
@@ -124,7 +124,7 @@ public sealed class ChuuniEyepatchSystem : EntitySystem
     }
 }
 
-public sealed class GetSpellInvocationEvent(MagicSchool school, EntityUid performer)
+public sealed partial class GetSpellInvocationEvent(MagicSchool school, EntityUid performer)
     : EntityEventArgs, IInventoryRelayEvent
 {
     public SlotFlags TargetSlots => SlotFlags.EYES;
@@ -138,7 +138,7 @@ public sealed class GetSpellInvocationEvent(MagicSchool school, EntityUid perfor
     public LocId? Invocation;
 }
 
-public sealed class GetMessageColorOverrideEvent : EntityEventArgs, IInventoryRelayEvent
+public sealed partial class GetMessageColorOverrideEvent : EntityEventArgs, IInventoryRelayEvent
 {
     public SlotFlags TargetSlots => SlotFlags.EYES;
 

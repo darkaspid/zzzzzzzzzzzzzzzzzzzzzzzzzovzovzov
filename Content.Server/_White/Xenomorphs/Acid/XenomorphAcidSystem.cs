@@ -1,13 +1,13 @@
-using Content.Shared._White.Xenomorphs.Acid;
+﻿using Content.Shared._White.Xenomorphs.Acid;
 using Content.Shared._White.Xenomorphs.Acid.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 
 namespace Content.Server._White.Xenomorphs.Acid;
 
-public sealed class XenomorphAcidSystem : SharedXenomorphAcidSystem
+public sealed partial class XenomorphAcidSystem : SharedXenomorphAcidSystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] DamageableSystem _damageable = default!;
 
     public override void Update(float frameTime)
     {

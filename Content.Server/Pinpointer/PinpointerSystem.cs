@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Interaction;
 using Content.Shared.Pinpointer;
@@ -11,11 +11,11 @@ using Content.Shared.Whitelist;
 
 namespace Content.Server.Pinpointer;
 
-public sealed class PinpointerSystem : SharedPinpointerSystem
+public sealed partial class PinpointerSystem : SharedPinpointerSystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!; // WD EDIT
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] AlertsSystem _alerts = default!; // WD EDIT
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
 

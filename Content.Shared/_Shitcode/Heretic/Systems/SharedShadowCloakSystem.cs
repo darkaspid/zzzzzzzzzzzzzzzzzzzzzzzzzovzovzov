@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Heretic;
+﻿using Content.Goobstation.Common.Heretic;
 using Content.Goobstation.Common.Identity;
 using Content.Goobstation.Common.Speech;
 using Content.Shared._Shitcode.Heretic.Components;
@@ -23,20 +23,20 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedShadowCloakSystem : EntitySystem
+public abstract partial class SharedShadowCloakSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IRobustRandom _random = default!;
 
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _modifier = default!;
-    [Dependency] private readonly DamageableSystem _dmg = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] MovementSpeedModifierSystem _modifier = default!;
+    [Dependency] DamageableSystem _dmg = default!;
+    [Dependency] StandingStateSystem _standing = default!;
 
     private EntityQuery<ShadowCloakEntityComponent> _cloakQuery;
 

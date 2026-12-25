@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
@@ -26,13 +26,13 @@ namespace Content.Server.Medical;
 
 public sealed partial class CryoPodSystem : SharedCryoPodSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly GasCanisterSystem _gasCanisterSystem = default!;
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-    [Dependency] private readonly SleepingSystem _sleepingSystem = default!; // Shitmed change
+    [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] GasCanisterSystem _gasCanisterSystem = default!;
+    [Dependency] NodeContainerSystem _nodeContainer = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] SleepingSystem _sleepingSystem = default!; // Shitmed change
 
     public override void Initialize()
     {

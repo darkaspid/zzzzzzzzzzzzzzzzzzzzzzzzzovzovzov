@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Damage.Components;
 using Content.Shared.Damage;
@@ -9,9 +9,9 @@ namespace Content.Server.Damage.Systems
     /// <summary>
     /// Damages the thrown item when it lands.
     /// </summary>
-    public sealed class DamageOnLandSystem : EntitySystem
+    public sealed partial class DamageOnLandSystem : EntitySystem
     {
-        [Dependency] private readonly Shared.Damage.Systems.DamageableSystem _damageableSystem = default!;
+        [Dependency] Shared.Damage.Systems.DamageableSystem _damageableSystem = default!;
 
         public override void Initialize()
         {

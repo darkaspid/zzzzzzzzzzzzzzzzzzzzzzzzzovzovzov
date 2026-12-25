@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
@@ -15,16 +15,16 @@ namespace Content.Shared.Storage.EntitySystems;
 /// <summary>
 /// <see cref="MagnetPickupComponent"/>
 /// </summary>
-public sealed class MagnetPickupSystem : EntitySystem
+public sealed partial class MagnetPickupSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!; // White Dream
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
+    [Dependency] ItemToggleSystem _itemToggle = default!;
+    [Dependency] SharedItemSystem _item = default!; // White Dream
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
 
     private static readonly TimeSpan ScanDelay = TimeSpan.FromSeconds(1);

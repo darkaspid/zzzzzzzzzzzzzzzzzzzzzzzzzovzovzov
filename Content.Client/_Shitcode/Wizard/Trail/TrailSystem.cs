@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -16,13 +16,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._Shitcode.Wizard.Trail;
 
-public sealed class TrailSystem : EntitySystem
+public sealed partial class TrailSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] IOverlayManager _overlay = default!;
+    [Dependency] IEyeManager _eye = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<FrozenComponent> _frozenQuery;

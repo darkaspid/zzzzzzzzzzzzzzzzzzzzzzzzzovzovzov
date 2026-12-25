@@ -16,6 +16,7 @@ public abstract class HealthAnalyzerBaseMessage : BoundUserInterfaceMessage
     public readonly NetEntity? TargetEntity;
     public readonly float Temperature;
     public readonly float BloodLevel;
+    public readonly string? BloodGroup;
     public readonly bool? ScanMode;
     public readonly HealthAnalyzerMode ActiveMode;
     public Dictionary<TargetBodyPart, WoundableSeverity>? Body;
@@ -30,11 +31,13 @@ public abstract class HealthAnalyzerBaseMessage : BoundUserInterfaceMessage
         HealthAnalyzerMode activeMode,
         Dictionary<TargetBodyPart, WoundableSeverity>? body,
         Dictionary<TargetBodyPart, bool> bleeding,
-        FixedPoint2 vitalDamage)  // Goobstation
+        FixedPoint2 vitalDamage,
+        string? bloodGroup = null)  // Goobstation
     {
         TargetEntity = targetEntity;
         Temperature = temperature;
         BloodLevel = bloodLevel;
+        BloodGroup = bloodGroup;
         ScanMode = scanMode;
         ActiveMode = activeMode;
         Body = body;
@@ -65,8 +68,9 @@ public sealed class HealthAnalyzerBodyMessage : HealthAnalyzerBaseMessage
         Dictionary<NetEntity, List<WoundableTraumaData>> traumas,
         Dictionary<NetEntity, FixedPoint2> nervePainFeels,
         bool bloodLevelLow, // Goobstation
-        NetEntity? selectedPart = null)
-        : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Body, body, bleeding, vitalDamage)  // Goobstation
+        NetEntity? selectedPart = null,
+        string? bloodGroup = null)
+        : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Body, body, bleeding, vitalDamage, bloodGroup)  // Goobstation
     {
         Unrevivable = unrevivable;
         SelectedPart = selectedPart;
@@ -90,8 +94,9 @@ public sealed class HealthAnalyzerOrgansMessage : HealthAnalyzerBaseMessage
         Dictionary<TargetBodyPart, bool> bleeding,
         FixedPoint2 vitalDamage, // Goobstation
         Dictionary<TargetBodyPart, WoundableSeverity>? body,
-        Dictionary<NetEntity, OrganTraumaData> organs)
-        : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Organs, body, bleeding, vitalDamage) // Goobstation
+        Dictionary<NetEntity, OrganTraumaData> organs,
+        string? bloodGroup = null)
+        : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Organs, body, bleeding, vitalDamage, bloodGroup) // Goobstation
     {
         Organs = organs;
     }
@@ -111,8 +116,9 @@ public sealed class HealthAnalyzerChemicalsMessage : HealthAnalyzerBaseMessage
         Dictionary<TargetBodyPart, bool> bleeding,
         FixedPoint2 vitalDamage, // Goobstation
         Dictionary<TargetBodyPart, WoundableSeverity>? body,
-        Dictionary<NetEntity, Solution> solutions)
-        : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Chemicals, body, bleeding, vitalDamage) // Goobstation
+        Dictionary<NetEntity, Solution> solutions,
+        string? bloodGroup = null)
+        : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Chemicals, body, bleeding, vitalDamage, bloodGroup) // Goobstation
     {
         Solutions = solutions;
     }

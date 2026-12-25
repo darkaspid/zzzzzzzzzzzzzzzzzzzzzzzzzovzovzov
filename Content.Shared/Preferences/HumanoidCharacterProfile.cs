@@ -60,6 +60,7 @@ using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
+using Content.Goobstation.Common.TTS;
 using Content.Shared.Traits;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
@@ -132,6 +133,9 @@ namespace Content.Shared.Preferences
         public ProtoId<BarkPrototype> BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
 
         [DataField]
+        public ProtoId<TTSVoicePrototype> TTSVoice { get; set; } = "Taskmaster";
+
+        [DataField]
         public int Age { get; set; } = 18;
 
         [DataField]
@@ -140,12 +144,11 @@ namespace Content.Shared.Preferences
         [DataField]
         public Gender Gender { get; private set; } = Gender.Male;
 
-        // begin Goobstation: port EE height/width sliders
         [DataField]
-        public float Height { get; private set; }
+        public float Height { get; set; } // Goobstation: port EE height/width sliders
 
         [DataField]
-        public float Width { get; private set; }
+        public float Width { get; set; }
         // end Goobstation: port EE height/width sliders
 
         /// <summary>
@@ -202,7 +205,8 @@ namespace Content.Shared.Preferences
             HashSet<ProtoId<AntagPrototype>> antagPreferences,
             HashSet<ProtoId<TraitPrototype>> traitPreferences,
             Dictionary<string, RoleLoadout> loadouts,
-            ProtoId<BarkPrototype> barkVoice) // Goob Station - Barks
+            ProtoId<BarkPrototype> barkVoice, // Goob Station - Barks
+            ProtoId<TTSVoicePrototype> ttsVoice)
         {
             Name = name;
             FlavorText = flavortext;
@@ -220,6 +224,7 @@ namespace Content.Shared.Preferences
             _traitPreferences = traitPreferences;
             _loadouts = loadouts;
             BarkVoice = barkVoice; // Goob Station - Barks
+            TTSVoice = ttsVoice;
 
             var hasHighPrority = false;
             foreach (var (key, value) in _jobPriorities)
@@ -253,8 +258,10 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<AntagPrototype>>(other.AntagPreferences),
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts),
-                other.BarkVoice) // Goob Station - Barks
+                other.BarkVoice, // Goob Station - Barks
+                other.TTSVoice)
         {
+            TTSVoice = other.TTSVoice;
         }
 
         /// <summary>
@@ -324,6 +331,13 @@ namespace Content.Shared.Preferences
             );
             //  Goob Station - Barks End
 
+            var ttsVoices = prototypeManager
+                .EnumeratePrototypes<TTSVoicePrototype>()
+                .ToArray();
+            var ttsVoiceId = ttsVoices.Length > 0
+                ? random.Pick(ttsVoices).ID
+                : "Taskmaster";
+
             var gender = Gender.Epicene;
 
             switch (sex)
@@ -350,6 +364,7 @@ namespace Content.Shared.Preferences
                 Height = height, // Goobstation: port EE height/width sliders
                 Appearance = HumanoidCharacterAppearance.Random(species, sex),
                 BarkVoice = barkvoiceId, // Goob Station - Barks
+                TTSVoice = ttsVoiceId,
             };
         }
 
@@ -410,6 +425,11 @@ namespace Content.Shared.Preferences
             return new(this) { BarkVoice = barkVoice };
         }
         // Goob Station - Barks End
+
+        public HumanoidCharacterProfile WithTTSVoice(TTSVoicePrototype voice)
+        {
+            return new(this) { TTSVoice = voice.ID };
+        }
 
         public HumanoidCharacterProfile WithJobPriorities(IEnumerable<KeyValuePair<ProtoId<JobPrototype>, JobPriority>> jobPriorities)
         {
@@ -573,6 +593,7 @@ namespace Content.Shared.Preferences
             if (Height != other.Height) return false; // Goobstation: port EE height/width sliders
             if (Width != other.Width) return false; // Goobstation: port EE height/width sliders
             if (BarkVoice != other.BarkVoice) return false; // Goob Station - Barks
+            if (TTSVoice != other.TTSVoice) return false;
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
             if (!_jobPriorities.SequenceEqual(other._jobPriorities)) return false;
@@ -674,6 +695,10 @@ namespace Content.Shared.Preferences
             // end Goobstation: port EE height/width sliders
 
             var appearance = HumanoidCharacterAppearance.EnsureValid(Appearance, Species, Sex);
+            if (!prototypeManager.TryIndex(TTSVoice, out _))
+            {
+                TTSVoice = "Taskmaster";
+            }
 
             var prefsUnavailableMode = PreferenceUnavailable switch
             {
@@ -850,6 +875,7 @@ namespace Content.Shared.Preferences
             hashCode.Add((int) Gender);
             hashCode.Add(Appearance);
             hashCode.Add(BarkVoice); // Goob Station - Barks
+            hashCode.Add(TTSVoice);
             hashCode.Add((int) SpawnPriority);
             hashCode.Add((int) PreferenceUnavailable);
             return hashCode.ToHashCode();

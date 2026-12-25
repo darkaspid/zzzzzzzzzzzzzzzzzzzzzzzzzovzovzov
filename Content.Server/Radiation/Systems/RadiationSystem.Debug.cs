@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Server.Radiation.Components;
@@ -89,9 +89,9 @@ public partial class RadiationSystem
 ///     Toggle visibility of radiation rays coming from rad sources.
 /// </summary>
 [AdminCommand(AdminFlags.Admin)]
-public sealed class RadiationViewCommand : LocalizedEntityCommands
+public sealed partial class RadiationViewCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly RadiationSystem _radiation = default!;
+    [Dependency] RadiationSystem _radiation = default!;
 
     public override string Command => "showradiation";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Client.Audio;
@@ -16,9 +16,9 @@ namespace Content.Client.Options.UI.Tabs;
 [GenerateTypedNameReferences]
 public sealed partial class AudioTab : Control
 {
-    [Dependency] private readonly IAudioManager _audio = default!;
-    [Dependency] private readonly IClientAdminManager _admin = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IAudioManager _audio = default!;
+    [Dependency] IClientAdminManager _admin = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     public AudioTab()
     {
@@ -37,6 +37,11 @@ public sealed partial class AudioTab : Control
             SliderVolumeBarks,
             scale: ContentAudioSystem.BarksMultiplier);
         // Goob Station - Barks-end
+
+        // Goob Station - TTS-start
+        Control.AddOptionPercentSlider(GoobCVars.TTSVolume, SliderVolumeTts, max: 2);
+        Control.AddOptionPercentSlider(GoobCVars.TTSRadioVolume, SliderVolumeTtsRadio, max: 2);
+        // Goob Station - TTS-end
 
         Control.AddOptionPercentSlider(
             CVars.MidiVolume,

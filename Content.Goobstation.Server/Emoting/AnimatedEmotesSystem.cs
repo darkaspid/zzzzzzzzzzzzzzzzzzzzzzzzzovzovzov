@@ -8,6 +8,7 @@ using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using Content.Goobstation.Common.CCVar;
 using Content.Shared.CCVar;
 
@@ -17,6 +18,7 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private AlmanacBladeSystem _almanac = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
     private bool _flipDodgeEnabled = default!;
 
     public override void Initialize()
@@ -29,6 +31,10 @@ public sealed partial class AnimatedEmotesSystem : SharedAnimatedEmotesSystem
 
     private void OnEmote(Entity<AnimatedEmotesComponent> ent, ref EmoteEvent args)
     {
+        // Mark the entity as busy for the whole animation so emotes can't be spammed/overlapped.
+        if (args.Emote.Event is AnimationEmoteEvent anim)
+            ent.Comp.BusyUntil = _gameTiming.CurTime + TimeSpan.FromSeconds(anim.ResolvedDuration);
+
         PlayEmoteAnimation(ent, args.Emote.ID);
     }
 

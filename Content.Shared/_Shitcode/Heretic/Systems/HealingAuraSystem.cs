@@ -1,4 +1,4 @@
-using Content.Shared._Shitcode.Heretic.Components;
+﻿using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -7,14 +7,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class HealingAuraSystem : EntitySystem
+public sealed partial class HealingAuraSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IComponentFactory _compFact = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IComponentFactory _compFact = default!;
 
-    [Dependency] private readonly SharedHereticAbilitySystem _heretic = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedHereticAbilitySystem _heretic = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Update(float frameTime)
     {

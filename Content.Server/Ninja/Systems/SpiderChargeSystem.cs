@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Mind;
@@ -16,13 +16,13 @@ namespace Content.Server.Ninja.Systems;
 /// <summary>
 /// Prevents planting a spider charge outside of its location and handles greentext.
 /// </summary>
-public sealed class SpiderChargeSystem : SharedSpiderChargeSystem
+public sealed partial class SpiderChargeSystem : SharedSpiderChargeSystem
 {
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SpaceNinjaSystem _ninja = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SpaceNinjaSystem _ninja = default!;
 
     public override void Initialize()
     {

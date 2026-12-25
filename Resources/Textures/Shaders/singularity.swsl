@@ -1,5 +1,4 @@
-//Gravitational lensing effect. Loosely inspired by https://unionassets.com/blog/the-effect-of-the-gravitational-lens-195 to be Clyde based (based on what)
-
+// Gravitational lensing with spectral dispersion and a shadowed core.
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp vec2 renderScale;
 uniform highp float maxDistance;
@@ -8,38 +7,43 @@ uniform lowp int count;
 uniform highp float[5] falloffPower;
 uniform highp float[5] intensity;
 uniform highp vec2[5] position;
-// the `5`s in the array lengths correspond to the upper limit on the simultaneous distortion sources that can be present on screen at a time. 
-// If you want to change this, make sure to change all of them here, in the for loop, and, in whatever overlay assigns the uniforms
-// (apparently #define is an unknown preprocessor directive)
+// 5 is the limit of simultaneous sources; keep in sync with the overlay.
 
 void fragment() {
-
     highp vec2 finalCoords = FRAGCOORD.xy;
-    highp vec2 delta;
-    highp float distance;
-    highp float deformation;
-    
-    for (int i = 0; i < 5 && i < count; i++) {
-    
-        delta = FRAGCOORD.xy - position[i];
-	    distance = length(delta / renderScale);
+    highp vec2 bend = vec2(0.0);
+    highp float shade = 1.0;
 
-        deformation = intensity[i] / pow(distance, falloffPower[i]);
-        
-        // ensure deformation goes to zero at max distance
-        // avoids long-range single-pixel shifts that are noticeable when leaving PVS.
-        
-        if (distance >= maxDistance) {
+    for (int i = 0; i < 5; i++) {
+        if (i >= count)
+            break;
+
+        highp vec2 delta = FRAGCOORD.xy - position[i];
+        highp float dist = max(length(delta / renderScale), 0.001);
+        highp float deformation = intensity[i] / pow(dist, falloffPower[i]);
+
+        if (dist >= maxDistance)
             deformation = 0.0;
-        } else {
-            deformation *= (1.0 - pow(distance/maxDistance, 4.0));
-        }
-        
-        if(deformation > 0.8)
+        else
+            deformation *= (1.0 - pow(dist / maxDistance, 4.0));
+
+        if (deformation > 0.8)
             deformation = pow(deformation, 0.3);
 
         finalCoords -= deformation * delta;
+        bend += deformation * delta;
+        // Light falling past the horizon never comes back.
+        shade *= 1.0 - smoothstep(0.9, 1.25, deformation) * 0.85;
     }
-    
-    COLOR = zTextureSpec(SCREEN_TEXTURE, finalCoords*SCREEN_PIXEL_SIZE );
+
+    highp vec2 uv = finalCoords * SCREEN_PIXEL_SIZE;
+    highp vec2 disp = bend * SCREEN_PIXEL_SIZE * 0.04;
+    highp vec4 col = zTextureSpec(SCREEN_TEXTURE, uv);
+    col.r = zTextureSpec(SCREEN_TEXTURE, uv + disp).r;
+    col.b = zTextureSpec(SCREEN_TEXTURE, uv - disp).b;
+    col.rgb *= shade;
+    // Thin photon ring where light orbits the shadow.
+    highp float ring = max(1.0 - shade, 0.0) * shade * 4.0;
+    col.rgb += vec3(0.55, 0.30, 0.10) * ring * ring * 0.6;
+    COLOR = col;
 }

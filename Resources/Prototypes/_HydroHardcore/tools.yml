@@ -1,0 +1,351 @@
+- type: entity
+  parent: BaseItem
+  id: HydroAnalyzer
+  name: hydroponics analyzer
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydroanalyzer.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: Analyzer
+    consumable: false
+
+- type: entity
+  parent: BaseItem
+  id: HydroBrush
+  name: pollination brush
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydrobrush.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: PollinationBrush
+    consumable: false
+
+- type: entity
+  parent: BaseItem
+  id: HydroSecateurs
+  name: secateurs
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydrosecateurs.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: Secateurs
+    consumable: false
+
+- type: entity
+  parent: BaseItem
+  id: HydroAerator
+  name: root aerator
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydroaerator.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: Aerator
+    consumable: false
+
+- type: entity
+  parent: BaseItem
+  id: HydroTrellis
+  name: trellis
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydrotrellis.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: Trellis
+    consumable: true
+
+- type: entity
+  parent: BaseItem
+  id: HydroStickyTrap
+  name: sticky trap
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydrostickytrap.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: StickyTrap
+    consumable: true
+
+- type: entity
+  parent: BaseItem
+  id: HydroLadybugs
+  name: jar of ladybugs
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydroladybugs.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: Ladybugs
+    consumable: true
+
+- type: entity
+  parent: BaseItem
+  id: HydroPredatoryMites
+  name: predatory mites
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/hydropredatorymites.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: HydroTool
+    kind: PredatoryMites
+    consumable: true
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottleNitrogen
+  suffix: HydroNitrogen
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroNitrogen
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroNitrogen
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottlePhosphorus
+  suffix: HydroPhosphorus
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroPhosphorus
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroPhosphorus
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottlePotassium
+  suffix: HydroPotassium
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroPotassium
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroPotassium
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottleMicro
+  suffix: HydroMicro
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroMicro
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroMicro
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottlePhUp
+  suffix: HydroPhUp
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroPhUp
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroPhUp
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottlePhDown
+  suffix: HydroPhDown
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroPhDown
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroPhDown
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottlePeroxide
+  suffix: HydroPeroxide
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroPeroxide
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroPeroxide
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottleFungicide
+  suffix: HydroFungicide
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroFungicide
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroFungicide
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottleBactericide
+  suffix: HydroBactericide
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroBactericide
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroBactericide
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottleInsectSoap
+  suffix: HydroInsectSoap
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroInsectSoap
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroInsectSoap
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: HydroBottleAcaricide
+  suffix: HydroAcaricide
+  components:
+  - type: Label
+    currentLabel: reagent-name-HydroAcaricide
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HydroAcaricide
+          Quantity: 30
+
+- type: entity
+  id: HydroGrowLamp
+  name: grow lamp
+  description: A phytolamp. Shade plants hate being too close to it.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: _HydroHardcore/growlamp.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: PointLight
+    color: "#e0a0ff"
+    radius: 3
+    energy: 1.2
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateHydroCare
+  name: agronomy crate
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: HydroAnalyzer
+          amount: 2
+        - id: HydroBrush
+          amount: 2
+        - id: HydroSecateurs
+          amount: 2
+        - id: HydroAerator
+        - id: HydroTrellis
+          amount: 8
+        - id: HydroStickyTrap
+          amount: 4
+        - id: HydroLadybugs
+          amount: 2
+        - id: HydroPredatoryMites
+          amount: 2
+        - id: HydroGrowLamp
+          amount: 2
+        - id: HydroBottleNitrogen
+          amount: 3
+        - id: HydroBottlePhosphorus
+          amount: 2
+        - id: HydroBottlePotassium
+          amount: 3
+        - id: HydroBottleMicro
+          amount: 2
+        - id: HydroBottlePhUp
+          amount: 3
+        - id: HydroBottlePhDown
+          amount: 2
+        - id: HydroBottlePeroxide
+          amount: 2
+        - id: HydroBottleFungicide
+          amount: 2
+        - id: HydroBottleBactericide
+          amount: 2
+        - id: HydroBottleInsectSoap
+          amount: 2
+        - id: HydroBottleAcaricide
+          amount: 2
+
+- type: cargoProduct
+  id: HydroCareCrate
+  icon:
+    sprite: _HydroHardcore/hydroanalyzer.rsi
+    state: icon
+  product: CrateHydroCare
+  cost: 800
+  category: cargoproduct-category-name-hydroponics
+  group: market

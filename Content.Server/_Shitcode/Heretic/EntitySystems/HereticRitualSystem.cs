@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Heretic.Components;
 using Content.Shared.Heretic.Prototypes;
@@ -21,15 +21,15 @@ namespace Content.Server.Heretic.EntitySystems;
 
 public sealed partial class HereticRitualSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly GhoulSystem _ghoul = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] HereticSystem _heretic = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedStackSystem _stack = default!;
+    [Dependency] GhoulSystem _ghoul = default!;
 
     public SoundSpecifier RitualSuccessSound = new SoundPathSpecifier("/Audio/_Goobstation/Heretic/castsummon.ogg");
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -26,11 +26,11 @@ namespace Content.Client._Shitcode.UserActions.Tabs;
 [GenerateTypedNameReferences]
 public sealed partial class ConfigTabControl : BaseTabControl
 {
-    [Dependency] private readonly EntityManager _entManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IClientConsoleHost _console = default!;
+    [Dependency] EntityManager _entManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] ISharedPlayerManager _playerManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IClientConsoleHost _console = default!;
 
     public ConfigTabControl()
     {

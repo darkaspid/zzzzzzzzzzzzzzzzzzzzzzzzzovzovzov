@@ -1,4 +1,4 @@
-using Content.Server._Obelisk.Species.Components;
+﻿using Content.Server._Obelisk.Species.Components;
 using Content.Server.Popups;
 using Content.Server.Temperature.Systems;
 using Content.Shared._Mono.Species.Systems;
@@ -11,13 +11,13 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._Obelisk.Species.Systems;
 
-public sealed class HydrakinSystem : EntitySystem
+public sealed partial class HydrakinSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly TemperatureSystem _temp = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] TemperatureSystem _temp = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {

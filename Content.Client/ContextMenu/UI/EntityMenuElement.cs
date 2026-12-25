@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Administration.Managers;
@@ -12,9 +12,9 @@ namespace Content.Client.ContextMenu.UI
 {
     public sealed partial class EntityMenuElement : ContextMenuElement, IEntityControl
     {
-        [Dependency] private readonly IClientAdminManager _adminManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] IClientAdminManager _adminManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
 
         private AdminSystem _adminSystem;
 

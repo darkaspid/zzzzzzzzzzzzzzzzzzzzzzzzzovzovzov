@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.UserInterface.Systems.Bwoink;
 using Content.Shared.Administration;
@@ -9,9 +9,9 @@ using Robust.Shared.Network;
 namespace Content.Client.Commands;
 
 [AnyCommand]
-public sealed class OpenAHelpCommand : LocalizedCommands
+public sealed partial class OpenAHelpCommand : LocalizedCommands
 {
-    [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
+    [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
 
     public override string Command => "openahelp";
 

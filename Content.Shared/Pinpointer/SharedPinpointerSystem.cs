@@ -12,12 +12,12 @@ using Content.Shared.Whitelist;
 
 namespace Content.Shared.Pinpointer;
 
-public abstract class SharedPinpointerSystem : EntitySystem
+public abstract partial class SharedPinpointerSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] protected readonly EntityWhitelistSystem Whitelist = default!; // Goob edit
-    [Dependency] private readonly SharedPopupSystem _popup = default!; // Goob edit
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] protected EntityWhitelistSystem Whitelist = default!; // Goob edit
+    [Dependency] SharedPopupSystem _popup = default!; // Goob edit
 
     public override void Initialize()
     {

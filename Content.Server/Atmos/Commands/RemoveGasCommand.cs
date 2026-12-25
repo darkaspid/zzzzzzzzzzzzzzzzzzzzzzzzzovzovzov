@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Server.Atmos.EntitySystems;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Atmos.Commands
 {
     [AdminCommand(AdminFlags.Debug)]
-    public sealed class RemoveGasCommand : IConsoleCommand
+    public sealed partial class RemoveGasCommand : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _entManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
 
         public string Command => "removegas";
         public string Description => "Removes an amount of gases.";

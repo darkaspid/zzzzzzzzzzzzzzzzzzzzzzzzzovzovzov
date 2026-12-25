@@ -1,5 +1,7 @@
-﻿void fragment() {
+void fragment() {
     highp vec4 color = zTexture(UV);
-
-    COLOR = vec4(vec3(zGrayscale(color.rgb)), color.a);
+    highp float g = clamp(zGrayscale(color.rgb), 0.0, 1.0);
+    // Mild filmic curve keeps sprite detail readable without colour.
+    g = mix(g, g * g * (3.0 - 2.0 * g), 0.2);
+    COLOR = vec4(vec3(g), color.a);
 }

@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Shared.Interaction;
 using Content.Shared.Projectiles;
 using Content.Shared._Mono.FireControl;
@@ -10,11 +10,11 @@ namespace Content.Server._Mono.Projectiles.TargetGuided;
 /// <summary>
 /// Handles the logic for cursor-guided projectiles.
 /// </summary>
-public sealed class TargetGuidedSystem : EntitySystem
+public sealed partial class TargetGuidedSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = null!;
-    [Dependency] private readonly RotateToFaceSystem _rotateToFace = null!;
-    [Dependency] private readonly PhysicsSystem _physics = null!;
+    [Dependency] SharedTransformSystem _transform = null!;
+    [Dependency] RotateToFaceSystem _rotateToFace = null!;
+    [Dependency] PhysicsSystem _physics = null!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -15,12 +15,12 @@ using static Content.Shared.Administration.PermissionsEuiMsg;
 
 namespace Content.Server.Administration.UI
 {
-    public sealed class PermissionsEui : BaseEui
+    public sealed partial class PermissionsEui : BaseEui
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IServerDbManager _db = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IServerDbManager _db = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] ILogManager _logManager = default!;
 
         private readonly ISawmill _sawmill;
         private bool _isLoading;

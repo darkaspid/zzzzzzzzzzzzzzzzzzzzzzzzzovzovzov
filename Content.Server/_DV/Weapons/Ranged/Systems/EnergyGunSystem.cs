@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Server._DV.Weapons.Ranged.Components;
@@ -14,12 +14,12 @@ using System.Linq;
 
 namespace Content.Server._DV.Weapons.Ranged.Systems;
 
-public sealed class EnergyGunSystem : EntitySystem
+public sealed partial class EnergyGunSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedItemSystem _item = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

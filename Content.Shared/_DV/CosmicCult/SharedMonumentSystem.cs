@@ -1,4 +1,4 @@
-using Content.Shared._DV.CosmicCult;
+﻿using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._DV.CosmicCult.Prototypes;
 using Content.Shared.Actions;
@@ -14,17 +14,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.CosmicCult;
 
-public abstract class SharedMonumentSystem : EntitySystem
+public abstract partial class SharedMonumentSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedCosmicCultSystem _cosmicCult = default!;
-    [Dependency] private readonly SharedCosmicGlyphSystem _glyph = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] IComponentFactory _componentFactory = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedCosmicCultSystem _cosmicCult = default!;
+    [Dependency] SharedCosmicGlyphSystem _glyph = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

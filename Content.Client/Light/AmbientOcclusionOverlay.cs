@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Client.Graphics;
 using Content.Shared.CCVar;
 using Content.Shared.Maps;
@@ -15,17 +15,17 @@ namespace Content.Client.Light;
 /// <summary>
 /// Applies ambient-occlusion to the viewport.
 /// </summary>
-public sealed class AmbientOcclusionOverlay : Overlay
+public sealed partial class AmbientOcclusionOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
     private static readonly ProtoId<ShaderPrototype> StencilMaskShader = "StencilMask";
     private static readonly ProtoId<ShaderPrototype> StencilEqualDrawShader = "StencilEqualDraw";
 
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IClyde _clyde = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
     private List<Entity<MapGridComponent>> _cachedGrids = new();
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
@@ -155,7 +155,7 @@ public sealed class AmbientOcclusionOverlay : Overlay
         base.DisposeBehavior();
     }
 
-    private sealed class CachedResources : IDisposable
+    private sealed partial class CachedResources : IDisposable
     {
         public IRenderTexture? AOTarget;
         public IRenderTexture? AOBlurBuffer;

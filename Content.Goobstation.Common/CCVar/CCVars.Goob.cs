@@ -665,6 +665,12 @@ public sealed partial class GoobCVars
         CVarDef.Create("misc.fire_stack_heat", 1500, CVar.SERVER);
 
     /// <summary>
+    /// Multiplier applied to damage dealt by fire stacks.
+    /// </summary>
+    public static readonly CVarDef<float> FireDamageMul =
+        CVarDef.Create("misc.fire_damage_mul", 1.75f, CVar.SERVER);
+
+    /// <summary>
     /// Set to true to enable the dynamic hostname system.
     /// </summary>
     public static readonly CVarDef<bool> UseDynamicHostname =
@@ -810,6 +816,83 @@ public sealed partial class GoobCVars
     /// </summary>
     public static readonly CVarDef<float> GunLagCompRange =
         CVarDef.Create("gun.lag_comp_range", 0.6f, CVar.SERVER | CVar.SERVERONLY);
+
+    #endregion
+
+    #region TTS (Text-To-Speech)
+
+    /// <summary>
+    /// Enable or disable TTS system
+    /// </summary>
+    public static readonly CVarDef<bool> TTSEnabled =
+        CVarDef.Create("tts.enabled", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
+
+    /// <summary>
+    /// URL of the TTS server API
+    /// </summary>
+    public static readonly CVarDef<string> TTSApiUrl =
+        CVarDef.Create("tts.api_url", "", CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Auth token of the TTS server API
+    /// </summary>
+    public static readonly CVarDef<string> TTSApiToken =
+        CVarDef.Create("tts.api_token", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    /// Amount of seconds before timeout for API
+    /// </summary>
+    public static readonly CVarDef<int> TTSApiTimeout =
+        CVarDef.Create("tts.api_timeout", 5, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Volume of TTS radio messages
+    /// </summary>
+    public static readonly CVarDef<float> TTSRadioVolume =
+        CVarDef.Create("tts.radio_volume", 1.2f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Default volume setting of TTS sound
+    /// </summary>
+    public static readonly CVarDef<float> TTSVolume =
+        CVarDef.Create("tts.volume", 1.2f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Count of in-memory cached tts voice lines
+    /// </summary>
+    public static readonly CVarDef<int> TTSMaxCache =
+        CVarDef.Create("tts.max_cache", 250, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Tts rate limit values are accounted in periods of this size (seconds)
+    /// After the period has passed, the count resets
+    /// </summary>
+    public static readonly CVarDef<float> TTSRateLimitPeriod =
+        CVarDef.Create("tts.rate_limit_period", 2f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// How many tts preview messages are allowed in a single rate limit period
+    /// </summary>
+    public static readonly CVarDef<int> TTSRateLimitCount =
+        CVarDef.Create("tts.rate_limit_count", 3, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Request WAV from the API and apply audio filters on the server. Falls back to plain speech.
+    /// </summary>
+    public static readonly CVarDef<bool> TTSAudioEffects =
+        CVarDef.Create("tts.audio_effects", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Global intensity multiplier for state-dependent TTS DSP effects.
+    /// </summary>
+    public static readonly CVarDef<float> TTSEffectIntensity =
+        CVarDef.Create("tts.effect_intensity", 1.75f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Longer messages are cut before being voiced.
+    /// </summary>
+    public static readonly CVarDef<int> TTSMaxLength =
+        CVarDef.Create("tts.max_length", 200, CVar.SERVERONLY | CVar.ARCHIVE);
 
     #endregion
 }

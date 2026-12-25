@@ -1,0 +1,142 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float FxTime;
+uniform highp float Pain;     // 0..1 physical damage
+uniform highp float Oxygen;   // 0..1 asphyxia
+uniform highp float Crit;     // 0..1 critical state (animated)
+uniform highp float Dead;     // 0..1 death fade
+uniform highp float Pulse;    // 0..1 heartbeat envelope (lub-dub)
+uniform highp float Breath;   // 0..1 gasping cycle
+uniform highp float Hit;      // 0..1 fresh-damage kick
+uniform highp float Flash;    // 0..1 flashbang envelope
+
+highp float hash21(highp vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+highp float vnoise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+    highp float a = hash21(i);
+    highp float b = hash21(i + vec2(1.0, 0.0));
+    highp float c = hash21(i + vec2(0.0, 1.0));
+    highp float d = hash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+highp float fbm(highp vec2 p) {
+    highp float v = 0.0;
+    highp float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+        v += a * vnoise(p);
+        p = p * 2.03 + 11.7;
+        a *= 0.5;
+    }
+    return v;
+}
+
+// Thin branching lines: ridges of warped noise, used as blood vessels.
+highp float vessels(highp vec2 p) {
+    p += vec2(fbm(p * 1.7), fbm(p * 1.7 + 5.2)) * 0.9;
+    highp float a = 1.0 - abs(fbm(p * 2.2) * 2.0 - 1.0);
+    highp float b = 1.0 - abs(fbm(p * 4.7 + 3.1) * 2.0 - 1.0);
+    return clamp(pow(a, 16.0) + pow(b, 22.0) * 0.6, 0.0, 1.0);
+}
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 c = uv - 0.5;
+    highp float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+    highp vec2 ca = vec2(c.x * aspect, c.y);
+    highp float r = length(ca);
+    highp vec2 dir = c / (length(c) + 0.0001);
+
+    highp float sick = max(Oxygen, Crit);
+    highp float closing = clamp(max(max(Oxygen * 0.85, Crit * 0.92), Dead), 0.0, 1.0);
+    highp float edge = smoothstep(0.15, 0.9, r);
+
+    // --- swaying consciousness, breathing zoom -------------------------------
+    highp vec2 warpN = vec2(fbm(ca * 2.5 + FxTime * 0.25),
+                            fbm(ca * 2.5 - FxTime * 0.22 + 7.0)) - 0.5;
+    highp vec2 wuv = uv + warpN * edge * (sick * 0.045 + Hit * 0.02 + Flash * 0.015);
+    wuv -= c * (Pulse * 0.012 * Pain + Breath * 0.02 * Oxygen + Hit * 0.015);
+    wuv += vec2(sin(FxTime * 0.53), cos(FxTime * 0.41)) * 0.008 * Crit;
+
+    // --- lens: peripheral defocus + chromatic aberration (golden spiral) ------
+    highp float ab = (0.001 + sick * 0.010 + Hit * 0.010 + Flash * 0.012 + Pain * Pulse * 0.004)
+                     * (0.2 + r * r * 2.2);
+    highp float defocus = (sick * 0.010 + Pain * 0.003 + Hit * 0.006 + Flash * 0.012)
+                          * (0.15 + edge);
+    highp float spin = hash21(FRAGCOORD.xy) * 6.2831853;
+
+    highp vec3 col = vec3(0.0);
+    for (int i = 0; i < 12; i++) {
+        highp float fi = float(i);
+        highp float a = fi * 2.3999632 + spin;
+        highp vec2 o = vec2(cos(a) / aspect, sin(a)) * sqrt((fi + 0.5) / 12.0) * defocus;
+        col.r += zTextureSpec(SCREEN_TEXTURE, wuv + o + dir * ab).r;
+        col.g += zTextureSpec(SCREEN_TEXTURE, wuv + o).g;
+        col.b += zTextureSpec(SCREEN_TEXTURE, wuv + o - dir * ab).b;
+    }
+    col /= 12.0;
+
+    // --- double vision: eyes lose convergence in crit ------------------------
+    highp float diplo = smoothstep(0.1, 1.0, Crit) * 0.45;
+    highp vec2 split = vec2(sin(FxTime * 0.8) * 0.018, cos(FxTime * 0.57) * 0.006) * Crit;
+    col = mix(col, zTextureSpec(SCREEN_TEXTURE, wuv + split).rgb, diplo);
+
+    // --- colour grading: cones fail first, then rods turn blue-grey ----------
+    highp float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+    highp float desat = clamp(Crit * 0.75 + Dead + Oxygen * 0.45 + Pain * 0.2 + Flash * 0.4, 0.0, 1.0);
+    col = mix(col, vec3(luma) * mix(vec3(1.0), vec3(0.82, 0.92, 1.12), sick), desat);
+    col = mix(col, col * col * 1.4, sick * 0.3);
+    col += vec3(0.015, 0.0, 0.045) * Oxygen * Breath * edge;
+
+    // --- tunnel vision -------------------------------------------------------
+    highp float n = fbm(ca * 3.0 + vec2(0.0, FxTime * 0.15));
+    highp float inner = mix(1.20, -0.02, closing);
+    inner -= Pulse * 0.05 * (Pain + Crit * 0.5) + Breath * 0.06 * Oxygen;
+    highp float width = mix(0.60, 0.42, closing);
+    highp float tun = smoothstep(inner, inner + width, r + (n - 0.5) * 0.18 * (0.3 + closing));
+    highp float wCrit = Crit / (Crit + Oxygen + 0.001);
+    highp vec3 dark = mix(vec3(0.001, 0.0015, 0.008), vec3(0.006, 0.0, 0.0005), wCrit);
+    dark = mix(dark, vec3(0.0), Dead);
+    col = mix(col, dark, clamp(tun * closing * 1.45, 0.0, 1.0));
+
+    // --- hypoxia: drifting blind spots and "stars" ---------------------------
+    highp float spots = smoothstep(0.55, 0.90, fbm(ca * 6.0 + vec2(FxTime * 0.11, -FxTime * 0.07)));
+    col *= 1.0 - spots * smoothstep(0.35, 1.0, sick) * smoothstep(0.2, 0.6, r) * 0.55;
+    highp vec2 cell = floor(FRAGCOORD.xy / 3.0);
+    highp float twinkle = pow(max(sin(FxTime * 3.0 + hash21(cell + 9.1) * 40.0), 0.0), 8.0);
+    highp float star = step(0.9985, hash21(cell)) * twinkle;
+    col += vec3(0.55, 0.62, 0.8) * star * Oxygen * edge * (1.0 - Dead);
+
+    // --- pain: pulsing blood vignette with vessels ---------------------------
+    highp float pv = smoothstep(0.28, 1.0, r + (n - 0.5) * 0.25) * Pain;
+    pv *= 0.6 + 0.4 * Pulse;
+    highp float veins = smoothstep(0.12, 0.75, vessels(ca / max(r, 0.001) * 3.4 + ca * 0.9)) * smoothstep(0.34, 0.85, r + (n - 0.5) * 0.3) * Pain * (0.6 + 0.4 * Pulse);
+    col *= mix(vec3(1.0), vec3(0.55, 0.10, 0.09), clamp(pv, 0.0, 1.0));
+    col += vec3(0.045, 0.0, 0.001) * pv;
+    col = mix(col, vec3(0.085, 0.0, 0.002), clamp(veins * 0.95, 0.0, 1.0) * (1.0 - Dead));
+
+    // --- fresh hit -----------------------------------------------------------
+    highp float hv = smoothstep(0.15, 0.95, r + (fbm(ca * 7.0) - 0.5) * 0.5) * Hit;
+    col = mix(col, vec3(0.11, 0.0, 0.001), clamp(hv * 0.85, 0.0, 1.0));
+    col += vec3(0.035, 0.0, 0.0) * Hit;
+
+    // --- flashbang: white-out + bleached-retina afterimage -------------------
+    col = mix(col, vec3(1.0, 0.98, 0.92), clamp(pow(Flash, 0.7), 0.0, 1.0));
+    highp float ghost = smoothstep(0.5, 0.0, r) * Flash * (1.0 - Flash) * 4.0;
+    col = mix(col, col * vec3(0.5, 0.45, 0.65), ghost * 0.6);
+
+    // --- visual snow ---------------------------------------------------------
+    highp float g = hash21(FRAGCOORD.xy + fract(FxTime) * 100.0) - 0.5;
+    col += g * (0.045 * clamp(sick + Hit, 0.0, 1.0)) * (0.25 + luma);
+    col *= 1.0 - smoothstep(0.55, 1.0, Dead);
+
+    COLOR = vec4(clamp(col, 0.0, 1.0), 1.0);
+}

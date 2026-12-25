@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.GameTicking.Rules;
 using Content.Server._Goobstation.Objectives.Components;
@@ -15,14 +15,14 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles kill person condition logic and picking random kill targets.
 /// </summary>
-public sealed class KillPersonConditionSystem : EntitySystem
+public sealed partial class KillPersonConditionSystem : EntitySystem
 {
-    [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly TargetObjectiveSystem _target = default!;
-    [Dependency] private readonly TraitorRuleSystem _traitor = default!;
+    [Dependency] EmergencyShuttleSystem _emergencyShuttle = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedJobSystem _job = default!;
+    [Dependency] TargetObjectiveSystem _target = default!;
+    [Dependency] TraitorRuleSystem _traitor = default!;
 
     public override void Initialize()
     {

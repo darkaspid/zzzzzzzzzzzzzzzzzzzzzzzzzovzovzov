@@ -1,4 +1,4 @@
-using Content.Server.Body.Systems;
+﻿using Content.Server.Body.Systems;
 using Content.Server.DoAfter;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Jittering;
@@ -21,15 +21,15 @@ using Content.Shared.Damage.Systems; // Omu
 
 namespace Content.Server._White.Xenomorphs.Larva;
 
-public sealed class XenomorphLarvaSystem : EntitySystem
+public sealed partial class XenomorphLarvaSystem : EntitySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly JitteringSystem _jitter = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!; // Omu
-    [Dependency] private readonly MobThresholdSystem _threshold = default!; // Goob
+    [Dependency] BodySystem _body = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] JitteringSystem _jitter = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!; // Omu
+    [Dependency] MobThresholdSystem _threshold = default!; // Goob
 
     public override void Initialize()
     {

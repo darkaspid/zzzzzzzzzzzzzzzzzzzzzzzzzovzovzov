@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
@@ -24,18 +24,18 @@ using Robust.Shared.Utility;
 namespace Content.Client.Verbs
 {
     [UsedImplicitly]
-    public sealed class VerbSystem : SharedVerbSystem
+    public sealed partial class VerbSystem : SharedVerbSystem
     {
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly ExamineSystem _examine = default!;
-        [Dependency] private readonly SpriteTreeSystem _tree = default!;
-        [Dependency] private readonly TagSystem _tagSystem = default!;
-        [Dependency] private readonly IStateManager _stateManager = default!;
-        [Dependency] private readonly IEyeManager _eyeManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly SharedContainerSystem _containers = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly EntityLookupSystem _lookup = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] ExamineSystem _examine = default!;
+        [Dependency] SpriteTreeSystem _tree = default!;
+        [Dependency] TagSystem _tagSystem = default!;
+        [Dependency] IStateManager _stateManager = default!;
+        [Dependency] IEyeManager _eyeManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] SharedContainerSystem _containers = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] EntityLookupSystem _lookup = default!;
 
         private float _lookupSize;
 

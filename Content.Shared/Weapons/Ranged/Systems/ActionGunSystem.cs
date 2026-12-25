@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // <Trauma>
 using Robust.Shared.Map;
@@ -9,10 +9,10 @@ using Content.Shared.Weapons.Ranged.Components;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
-public sealed class ActionGunSystem : EntitySystem
+public sealed partial class ActionGunSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedGunSystem _gun = default!;
 
     public override void Initialize()
     {

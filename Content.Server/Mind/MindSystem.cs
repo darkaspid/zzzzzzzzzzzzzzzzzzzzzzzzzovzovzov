@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
@@ -27,15 +27,15 @@ using Content.Goobstation.Shared.MisandryBox.Thunderdome;
 
 namespace Content.Server.Mind;
 
-public sealed class MindSystem : SharedMindSystem
+public sealed partial class MindSystem : SharedMindSystem
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly GhostSystem _ghosts = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvsOverride = default!;
-    [Dependency] private readonly TagSystem _tag = default!; // Goobstation
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IPlayerManager _players = default!;
+    [Dependency] GhostSystem _ghosts = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] PvsOverrideSystem _pvsOverride = default!;
+    [Dependency] TagSystem _tag = default!; // Goobstation
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Managers;
 using Content.Server.DeviceNetwork.Systems;
@@ -21,18 +21,18 @@ namespace Content.Server.Silicons.Borgs;
 /// <inheritdoc/>
 public sealed partial class BorgSystem : SharedBorgSystem
 {
-    [Dependency] private readonly IBanManager _banManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private readonly TriggerSystem _trigger = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] IBanManager _banManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] TriggerSystem _trigger = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] MobThresholdSystem _mobThresholdSystem = default!;
+    [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
 
     public static readonly ProtoId<JobPrototype> BorgJobId = "Borg";
 

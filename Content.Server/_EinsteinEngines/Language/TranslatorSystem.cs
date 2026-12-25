@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Popups;
@@ -18,12 +18,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._EinsteinEngines.Language;
 
-public sealed class TranslatorSystem : SharedTranslatorSystem
+public sealed partial class TranslatorSystem : SharedTranslatorSystem
 {
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] SharedContainerSystem _containers = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] LanguageSystem _language = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.Station.Components;
@@ -12,9 +12,9 @@ namespace Content.Server.StationEvents.Events;
 /// <summary>
 /// Station event component for spawning this rules antags in space around a station.
 /// </summary>
-public sealed class SpaceSpawnRule : StationEventSystem<SpaceSpawnRuleComponent>
+public sealed partial class SpaceSpawnRule : StationEventSystem<SpaceSpawnRuleComponent>
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.StationRecords;
 
-public sealed class StationRecordKeyStorageSystem : EntitySystem
+public sealed partial class StationRecordKeyStorageSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStationRecordsSystem _records = default!;
+    [Dependency] SharedStationRecordsSystem _records = default!;
 
     public override void Initialize()
     {

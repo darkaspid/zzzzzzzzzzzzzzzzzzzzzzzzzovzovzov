@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -20,14 +20,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Ame.EntitySystems;
 
-public sealed class AmeControllerSystem : EntitySystem
+public sealed partial class AmeControllerSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] AppearanceSystem _appearanceSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
 
     public override void Initialize()
     {

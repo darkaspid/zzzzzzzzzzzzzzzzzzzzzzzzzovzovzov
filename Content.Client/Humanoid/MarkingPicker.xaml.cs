@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Shared.Humanoid;
@@ -19,9 +19,9 @@ namespace Content.Client.Humanoid;
 [GenerateTypedNameReferences]
 public sealed partial class MarkingPicker : Control
 {
-    [Dependency] private readonly MarkingManager _markingManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] MarkingManager _markingManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
 
     private readonly SpriteSystem _sprite;
 

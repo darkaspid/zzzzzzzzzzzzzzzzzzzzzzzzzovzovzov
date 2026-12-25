@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage.Components;
 using Content.Shared.Whitelist;
@@ -9,12 +9,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class DamageContactsSystem : EntitySystem
+public sealed partial class DamageContactsSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Client.Parallax;
 using Content.Client.Parallax.Data;
 using Content.Goobstation.Shared.Parallax;
@@ -228,7 +228,7 @@ public sealed partial class MeteorField
     public float NextHero;
 }
 
-public struct Meteor
+public partial struct Meteor
 {
     public Vector2 Home;
     public Vector2 Offset;

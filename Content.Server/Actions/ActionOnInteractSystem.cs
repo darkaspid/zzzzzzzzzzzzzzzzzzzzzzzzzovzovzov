@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Actions;
@@ -14,12 +14,12 @@ namespace Content.Server.Actions;
 /// <summary>
 ///     This System handled interactions for the <see cref="ActionOnInteractComponent"/>.
 /// </summary>
-public sealed class ActionOnInteractSystem : EntitySystem
+public sealed partial class ActionOnInteractSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] SharedChargesSystem _charges = default!;
 
     public override void Initialize()
     {

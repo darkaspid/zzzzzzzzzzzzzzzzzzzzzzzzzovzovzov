@@ -1,4 +1,4 @@
-using Content.Shared.DoAfter;
+﻿using Content.Shared.DoAfter;
 using Content.Shared.Engineering.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Verbs;
@@ -8,9 +8,9 @@ namespace Content.Shared.Engineering.Systems;
 
 public sealed partial class DisassembleOnAltVerbSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

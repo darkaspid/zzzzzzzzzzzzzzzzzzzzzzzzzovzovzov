@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._DV.CosmicCult.Prototypes;
@@ -13,8 +13,8 @@ namespace Content.Client._DV.CosmicCult.UI.Monument;
 [GenerateTypedNameReferences]
 public sealed partial class InfluenceUIBox : BoxContainer
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     private readonly SpriteSystem _sprite;
 

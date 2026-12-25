@@ -1,11 +1,11 @@
-using Content.Shared.Stunnable;
+﻿using Content.Shared.Stunnable;
 using Content.Shared.Trigger.Components.Effects;
 
 namespace Content.Shared.Trigger.Systems;
 
-public sealed class KnockdownOnTriggerSystem : XOnTriggerSystem<KnockdownOnTriggerComponent>
+public sealed partial class KnockdownOnTriggerSystem : XOnTriggerSystem<KnockdownOnTriggerComponent>
 {
-    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] SharedStunSystem _stun = default!;
 
     protected override void OnTrigger(Entity<KnockdownOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {

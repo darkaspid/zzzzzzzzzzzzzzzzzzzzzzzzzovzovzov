@@ -673,3 +673,16 @@ binds:
   type: State
   key: MouseRight
   canFocus: true
+
+- function: OsouZoom
+  type: State
+  key: L
+  canFocus: true
+
+- function: OsouMark
+  type: State
+  key: J
+
+- function: OsouMarkCycle
+  type: State
+  key: N

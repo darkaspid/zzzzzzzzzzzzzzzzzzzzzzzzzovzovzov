@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Interaction;
 using Content.Server.Weapons.Ranged.Systems;
@@ -15,15 +15,15 @@ namespace Content.Server.NPC.Systems;
 /// </summary>
 public sealed partial class NPCCombatSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly InteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly NPCSteeringSystem _steering = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] InteractionSystem _interaction = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] NPCSteeringSystem _steering = default!;
+    [Dependency] SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     /// <summary>
     /// If disabled we'll move into range but not attack.

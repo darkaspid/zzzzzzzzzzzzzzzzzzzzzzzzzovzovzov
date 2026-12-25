@@ -1,0 +1,275 @@
+# Спрайты и части тела дрона-демонтажника (вместо человеческих текстур)
+
+- type: speciesBaseSprites
+  id: MobDisassemblyDroneSprites
+  sprites:
+    Head: MobDisassemblyDroneHead
+    Chest: MobDisassemblyDroneChest
+    Groin: MobDisassemblyDroneGroin
+    LArm: MobDisassemblyDroneLArm
+    RArm: MobDisassemblyDroneRArm
+    LHand: MobDisassemblyDroneLHand
+    RHand: MobDisassemblyDroneRHand
+    LLeg: MobDisassemblyDroneLLeg
+    RLeg: MobDisassemblyDroneRLeg
+    LFoot: MobDisassemblyDroneLFoot
+    RFoot: MobDisassemblyDroneRFoot
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneHead
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneHeadMale
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneHeadFemale
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: head_f
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneChest
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneChestMale
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneChestFemale
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: chest_f
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneGroin
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneGroinMale
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneGroinFemale
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: groin_f
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneLArm
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneRArm
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneLHand
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneRHand
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneLLeg
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneRLeg
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneLFoot
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: MobDisassemblyDroneRFoot
+  baseSprite:
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_foot
+
+# --- Части тела (отрубленные конечности и т.п.): те же компоненты, что у человеческих, но свой спрайт ---
+- type: entity
+  id: ChestDisassemblyDrone
+  name: "drone chest"
+  parent: ChestHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: chest_m
+
+- type: entity
+  id: GroinDisassemblyDrone
+  name: "drone groin"
+  parent: GroinHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: groin_m
+
+- type: entity
+  id: HeadDisassemblyDrone
+  name: "drone head"
+  parent: HeadHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: head_m
+
+- type: entity
+  id: LeftArmDisassemblyDrone
+  name: "left drone arm"
+  parent: LeftArmHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_arm
+
+- type: entity
+  id: RightArmDisassemblyDrone
+  name: "right drone arm"
+  parent: RightArmHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_arm
+
+- type: entity
+  id: LeftHandDisassemblyDrone
+  name: "left drone hand"
+  parent: LeftHandHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_hand
+
+- type: entity
+  id: RightHandDisassemblyDrone
+  name: "right drone hand"
+  parent: RightHandHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_hand
+
+- type: entity
+  id: LeftLegDisassemblyDrone
+  name: "left drone leg"
+  parent: LeftLegHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_leg
+
+- type: entity
+  id: RightLegDisassemblyDrone
+  name: "right drone leg"
+  parent: RightLegHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_leg
+
+- type: entity
+  id: LeftFootDisassemblyDrone
+  name: "left drone foot"
+  parent: LeftFootHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: l_foot
+
+- type: entity
+  id: RightFootDisassemblyDrone
+  name: "right drone foot"
+  parent: RightFootHuman
+  components:
+  - type: Sprite
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: r_foot
+
+- type: body
+  id: DisassemblyDrone
+  name: "disassembly drone"
+  root: chest
+  slots:
+    head:
+      part: HeadDisassemblyDrone
+      connections:
+      - chest
+      organs:
+        brain: OrganHumanBrain
+        eyes: OrganHumanEyes
+    chest:
+      part: ChestDisassemblyDrone
+      connections:
+      - groin
+      - right arm
+      - left arm
+      - head
+      organs:
+        heart: OrganHumanHeart
+        lungs: OrganHumanLungs
+    groin:
+      part: GroinDisassemblyDrone
+      connections:
+      - right leg
+      - left leg
+      organs:
+        stomach: OrganHumanStomach
+        liver: OrganHumanLiver
+        kidneys: OrganHumanKidneys
+        butt: Butt
+    right arm:
+      part: RightArmDisassemblyDrone
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmDisassemblyDrone
+      connections:
+      - left hand
+    right hand:
+      part: RightHandDisassemblyDrone
+    left hand:
+      part: LeftHandDisassemblyDrone
+    right leg:
+      part: RightLegDisassemblyDrone
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegDisassemblyDrone
+      connections:
+      - left foot
+    right foot:
+      part: RightFootDisassemblyDrone
+    left foot:
+      part: LeftFootDisassemblyDrone

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared._Trauma.Throwing; // Trauma
@@ -22,13 +22,13 @@ namespace Content.Shared.Throwing
     /// </summary>
     public sealed partial class ThrownItemSystem : EntitySystem // Goob
     {
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly INetManager _netMan = default!;
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly FixtureSystem _fixtures = default!;
-        [Dependency] private readonly SharedBroadphaseSystem _broadphase = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-        [Dependency] private readonly SharedGravitySystem _gravity = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] INetManager _netMan = default!;
+        [Dependency] ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] FixtureSystem _fixtures = default!;
+        [Dependency] SharedBroadphaseSystem _broadphase = default!;
+        [Dependency] SharedPhysicsSystem _physics = default!;
+        [Dependency] SharedGravitySystem _gravity = default!;
 
         private const string ThrowingFixture = "throw-fixture";
 

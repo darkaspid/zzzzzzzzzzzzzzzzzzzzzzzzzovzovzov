@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
@@ -24,18 +24,18 @@ namespace Content.Server.Nutrition.EntitySystems
 {
     public sealed partial class SmokingSystem : EntitySystem
     {
-        [Dependency] private readonly ReactiveSystem _reactiveSystem = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
-        [Dependency] private readonly AtmosphereSystem _atmos = default!;
-        [Dependency] private readonly TransformSystem _transformSystem = default!;
-        [Dependency] private readonly InventorySystem _inventorySystem = default!;
-        [Dependency] private readonly ClothingSystem _clothing = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedItemSystem _items = default!;
-        [Dependency] private readonly SharedContainerSystem _container = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly ForensicsSystem _forensics = default!;
+        [Dependency] ReactiveSystem _reactiveSystem = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] BloodstreamSystem _bloodstreamSystem = default!;
+        [Dependency] AtmosphereSystem _atmos = default!;
+        [Dependency] TransformSystem _transformSystem = default!;
+        [Dependency] InventorySystem _inventorySystem = default!;
+        [Dependency] ClothingSystem _clothing = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] SharedItemSystem _items = default!;
+        [Dependency] SharedContainerSystem _container = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] ForensicsSystem _forensics = default!;
 
         private const float UpdateTimer = 3f;
 
@@ -169,7 +169,7 @@ namespace Content.Server.Nutrition.EntitySystems
     /// <summary>
     ///     Directed event raised when the smokable solution is empty.
     /// </summary>
-    public sealed class SmokableSolutionEmptyEvent : EntityEventArgs
+    public sealed partial class SmokableSolutionEmptyEvent : EntityEventArgs
     {
     }
 }

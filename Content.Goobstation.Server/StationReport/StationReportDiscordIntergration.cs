@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Text.RegularExpressions;
 using System.Net.Http;
 using System.Text;
@@ -85,7 +85,7 @@ public sealed partial class StationReportDiscordIntergration : EntitySystem
         }
     }
 
-    public struct TagReplacement
+    public partial struct TagReplacement
     {
         public string Tag, Replacement;
         public TagReplacement(string tag, string replacement)

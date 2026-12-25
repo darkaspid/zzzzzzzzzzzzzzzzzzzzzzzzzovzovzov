@@ -1,4 +1,4 @@
-using Content.Shared.Silicons.StationAi;
+﻿using Content.Shared.Silicons.StationAi;
 using Content.Server.EUI;
 using Content.Server.Ghost;
 using Content.Server.Mind;
@@ -10,11 +10,11 @@ namespace Content.Server.Silicons.StationAi;
 
 public sealed partial class StationAiFixerConsoleSystem : SharedStationAiFixerConsoleSystem
 {
-    [Dependency] private readonly EuiManager _eui = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] EuiManager _eui = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     protected override void FinalizeAction(Entity<StationAiFixerConsoleComponent> ent)
     {

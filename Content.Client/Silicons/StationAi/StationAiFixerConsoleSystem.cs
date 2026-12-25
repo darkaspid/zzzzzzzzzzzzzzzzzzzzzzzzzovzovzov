@@ -1,11 +1,11 @@
-using Content.Shared.Silicons.StationAi;
+﻿using Content.Shared.Silicons.StationAi;
 using Robust.Client.GameObjects;
 
 namespace Content.Client.Silicons.StationAi;
 
 public sealed partial class StationAiFixerConsoleSystem : SharedStationAiFixerConsoleSystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
+    [Dependency] SharedUserInterfaceSystem _userInterface = default!;
 
     public override void Initialize()
     {

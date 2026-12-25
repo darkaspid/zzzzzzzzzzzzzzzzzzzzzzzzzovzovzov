@@ -1,11 +1,11 @@
-using Content.Shared.Clothing.Components;
+﻿using Content.Shared.Clothing.Components;
 using Robust.Shared.Containers;
 
 namespace Content.Shared.Clothing.EntitySystems;
 
 public sealed partial class HideLayerClothingSystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     public void SetWearerLayersHidden(EntityUid clothing, bool hide)
     {

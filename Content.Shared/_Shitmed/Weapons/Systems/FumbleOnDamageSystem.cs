@@ -1,4 +1,4 @@
-using Content.Shared.Body.Systems;
+﻿using Content.Shared.Body.Systems;
 using Content.Shared.Body.Part;
 using Content.Shared.Hands.Components;
 using Content.Shared._Shitmed.Weapons.Melee.Events;
@@ -9,10 +9,10 @@ using Content.Shared.Wieldable.Components;
 
 namespace Content.Shared._Shitmed.Weapons.Systems;
 
-public sealed class FumbleOnDamageSystem : EntitySystem
+public sealed partial class FumbleOnDamageSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

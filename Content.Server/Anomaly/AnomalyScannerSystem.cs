@@ -1,4 +1,4 @@
-using Content.Server.Anomaly.Components;
+﻿using Content.Server.Anomaly.Components;
 using Content.Server.Anomaly.Effects;
 using Content.Shared.Anomaly;
 using Content.Shared.Anomaly.Components;
@@ -7,10 +7,10 @@ using Content.Shared.DoAfter;
 namespace Content.Server.Anomaly;
 
 /// <inheritdoc cref="SharedAnomalyScannerSystem"/>
-public sealed class AnomalyScannerSystem : SharedAnomalyScannerSystem
+public sealed partial class AnomalyScannerSystem : SharedAnomalyScannerSystem
 {
-    [Dependency] private readonly SecretDataAnomalySystem _secretData = default!;
-    [Dependency] private readonly AnomalySystem _anomaly = default!;
+    [Dependency] SecretDataAnomalySystem _secretData = default!;
+    [Dependency] AnomalySystem _anomaly = default!;
 
     public override void Initialize()
     {

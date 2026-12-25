@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.Traitor.Components;
@@ -11,10 +11,10 @@ namespace Content.Server.Traitor.Systems;
 /// <summary>
 /// Makes entities with <see cref="AutoTraitorComponent"/> a traitor either immediately if they have a mind or when a mind is added.
 /// </summary>
-public sealed class AutoTraitorSystem : EntitySystem
+public sealed partial class AutoTraitorSystem : EntitySystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
 
     public override void Initialize()
     {

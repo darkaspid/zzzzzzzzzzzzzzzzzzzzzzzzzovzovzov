@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Wizard.TimeStop;
 using Content.Shared.Interaction;
@@ -9,12 +9,12 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared._Goobstation.Wizard.Projectiles;
 
-public sealed class HomingProjectileSystem : EntitySystem
+public sealed partial class HomingProjectileSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly RotateToFaceSystem _rotate = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] RotateToFaceSystem _rotate = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] INetManager _net = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<FrozenComponent> _frozenQuery;

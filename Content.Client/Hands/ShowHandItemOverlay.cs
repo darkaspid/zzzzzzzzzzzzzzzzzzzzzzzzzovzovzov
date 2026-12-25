@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Hands.Systems;
@@ -23,13 +23,13 @@ namespace Content.Client.Hands
 {
     public sealed partial class ShowHandItemOverlay : Overlay // Goob
     {
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IClyde _clyde = default!;
-        [Dependency] private readonly IEntityManager _entMan = default!;
-        [Dependency] private readonly IPlayerManager _player = default!; // Goobstation
-        [Dependency] private readonly IPrototypeManager _protoMan = default!; // Goobstation
-        [Dependency] private readonly IResourceCache _resourceCache = default!; // Goobstation
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IClyde _clyde = default!;
+        [Dependency] IEntityManager _entMan = default!;
+        [Dependency] IPlayerManager _player = default!; // Goobstation
+        [Dependency] IPrototypeManager _protoMan = default!; // Goobstation
+        [Dependency] IResourceCache _resourceCache = default!; // Goobstation
 
         private readonly SpriteSystem _sprite; // Goobstation
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server.Polymorph.Components;
@@ -11,10 +11,10 @@ using Robust.Shared.Player;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class WizardJauntSystem : EntitySystem
+public sealed partial class WizardJauntSystem : EntitySystem
 {
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] AudioSystem _audio = default!;
 
     public override void Initialize()
     {

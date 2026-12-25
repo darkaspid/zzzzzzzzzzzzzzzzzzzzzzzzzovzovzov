@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Electrocution;
 using Content.Server.Emp;
@@ -11,15 +11,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Anomaly.Effects;
 
-public sealed class ElectricityAnomalySystem : EntitySystem
+public sealed partial class ElectricityAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly LightningSystem _lightning = default!;
-    [Dependency] private readonly ElectrocutionSystem _electrocution = default!;
-    [Dependency] private readonly EmpSystem _emp = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] LightningSystem _lightning = default!;
+    [Dependency] ElectrocutionSystem _electrocution = default!;
+    [Dependency] EmpSystem _emp = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

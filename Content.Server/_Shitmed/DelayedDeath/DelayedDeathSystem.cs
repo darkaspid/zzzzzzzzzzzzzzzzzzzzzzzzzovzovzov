@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.DelayedDeath;
 using Content.Server.Chat.Systems;
@@ -13,9 +13,9 @@ namespace Content.Server._Shitmed.DelayedDeath;
 
 public partial class DelayedDeathSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!; // Goobstation
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!; // Goobstation
 
     public override void Initialize()
     {

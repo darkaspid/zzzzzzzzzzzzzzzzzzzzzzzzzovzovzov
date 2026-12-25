@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Components;
 using Content.Server.DoAfter;
@@ -24,12 +24,12 @@ namespace Content.Server.Nutrition.EntitySystems
 {
     public sealed partial class SmokingSystem
     {
-        [Dependency] private readonly DoAfterSystem _doAfterSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-        [Dependency] private readonly EmagSystem _emag = default!;
-        [Dependency] private readonly IngestionSystem _ingestion = default!;
-        [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
+        [Dependency] DoAfterSystem _doAfterSystem = default!;
+        [Dependency] DamageableSystem _damageableSystem = default!;
+        [Dependency] EmagSystem _emag = default!;
+        [Dependency] IngestionSystem _ingestion = default!;
+        [Dependency] ExplosionSystem _explosionSystem = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
 
         private void InitializeVapes()
         {

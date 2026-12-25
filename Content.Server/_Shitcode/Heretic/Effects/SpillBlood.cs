@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.Fluids.EntitySystems;
@@ -11,8 +11,8 @@ namespace Content.Server._Goobstation.Heretic.Effects;
 
 public sealed partial class SpillBloodSystem : EntityEffectSystem<BloodstreamComponent, SpillBlood>
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
+    [Dependency] PuddleSystem _puddle = default!;
 
     protected override void Effect(Entity<BloodstreamComponent> entity, ref EntityEffectEvent<SpillBlood> args)
     {

@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+﻿using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -10,12 +10,12 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Shitmed.Medical.Trauma;
 
-public sealed class TraumaCauseSystem : EntitySystem
+public sealed partial class TraumaCauseSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] TraumaSystem _trauma = default!;
+    [Dependency] SharedBodySystem _body = default!;
 
     private static readonly FixedPoint2 CausedTraumaSeverity = 12;
 

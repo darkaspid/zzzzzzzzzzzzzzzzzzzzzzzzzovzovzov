@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Actions;
 using Content.Server.Animals.Components;
@@ -19,15 +19,15 @@ namespace Content.Server.Animals.Systems;
 ///     Gives the ability to lay eggs/other things;
 ///     produces endlessly if the owner does not have a HungerComponent.
 /// </summary>
-public sealed class EggLayerSystem : EntitySystem
+public sealed partial class EggLayerSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly HungerSystem _hunger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] HungerSystem _hunger = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] MobStateSystem _mobState = default!;
 
     public override void Initialize()
     {

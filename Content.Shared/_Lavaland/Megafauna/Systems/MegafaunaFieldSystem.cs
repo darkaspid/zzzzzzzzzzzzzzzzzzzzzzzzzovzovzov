@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared._Lavaland.EntityShapes;
@@ -9,10 +9,10 @@ using Robust.Shared.Threading;
 // ReSharper disable EnforceForeachStatementBraces
 namespace Content.Shared._Lavaland.Megafauna.Systems;
 
-public sealed class MegafaunaFieldSystem : EntitySystem
+public sealed partial class MegafaunaFieldSystem : EntitySystem
 {
-    [Dependency] private readonly EntityShapeSystem _entityShape = default!;
-    [Dependency] private readonly IParallelManager _parallel = default!;
+    [Dependency] EntityShapeSystem _entityShape = default!;
+    [Dependency] IParallelManager _parallel = default!;
 
     private MegafaunaSpawnFieldJob _job;
 
@@ -68,7 +68,7 @@ public sealed class MegafaunaFieldSystem : EntitySystem
         ent.Comp.Enabled = false;
     }
 
-    private record struct MegafaunaSpawnFieldJob : IRobustJob
+    private partial record struct MegafaunaSpawnFieldJob : IRobustJob
     {
         public required MegafaunaFieldSystem System;
         public Entity<MegafaunaFieldGeneratorComponent> Entity;

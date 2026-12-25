@@ -69,7 +69,7 @@ public sealed partial class DeltaPressureComponent : Component
     {
         DamageDict = new Dictionary<string, FixedPoint2>
         {
-            { "Structural", 10 },
+            { "Structural", 18 },
         },
     };
 
@@ -80,21 +80,21 @@ public sealed partial class DeltaPressureComponent : Component
     /// This is needed because we don't correctly handle 2-layer windows yet.
     /// </summary>
     [DataField]
-    public float MinPressure = 10000;
+    public float MinPressure = 3000;
 
     /// <summary>
     /// The minimum difference in pressure between any side required for the entity to start taking damage.
     /// </summary>
     [DataField]
     [GuidebookData]
-    public float MinPressureDelta = 7500;
+    public float MinPressureDelta = 2200;
 
     /// <summary>
     /// The maximum pressure at which damage will no longer scale.
     /// If the effective pressure goes beyond this, the damage will be considered at this pressure.
     /// </summary>
     [DataField]
-    public float MaxEffectivePressure = 10000;
+    public float MaxEffectivePressure = 20000;
 
     /// <summary>
     /// Simple constant to affect the scaling behavior.

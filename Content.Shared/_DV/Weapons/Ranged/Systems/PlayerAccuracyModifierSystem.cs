@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared._DV.Weapons.Ranged.Components;
@@ -6,9 +6,9 @@ using Content.Shared.Whitelist;
 
 namespace Content.Shared._DV.Weapons.Ranged.Systems;
 
-public sealed class GunAccuracyModifierSystem : EntitySystem
+public sealed partial class GunAccuracyModifierSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {

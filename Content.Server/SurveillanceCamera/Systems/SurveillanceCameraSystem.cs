@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.DeviceNetwork.Systems;
@@ -17,15 +17,15 @@ using Content.Shared.DeviceNetwork.Components;
 
 namespace Content.Server.SurveillanceCamera;
 
-public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
+public sealed partial class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ViewSubscriberSystem _viewSubscriberSystem = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!; // Goobstation
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] ViewSubscriberSystem _viewSubscriberSystem = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] UserInterfaceSystem _userInterface = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] TransformSystem _transformSystem = default!; // Goobstation
+    [Dependency] IAdminLogManager _adminLogger = default!;
 
 
     // Pings a surveillance camera subnet. All cameras will always respond
@@ -414,18 +414,18 @@ public sealed class SurveillanceCameraSystem : SharedSurveillanceCameraSystem
     }
 }
 
-public sealed class OnSurveillanceCameraViewerAddEvent : EntityEventArgs
+public sealed partial class OnSurveillanceCameraViewerAddEvent : EntityEventArgs
 {
 
 }
 
-public sealed class OnSurveillanceCameraViewerRemoveEvent : EntityEventArgs
+public sealed partial class OnSurveillanceCameraViewerRemoveEvent : EntityEventArgs
 {
 
 }
 
 // What happens when a camera deactivates.
-public sealed class SurveillanceCameraDeactivateEvent : EntityEventArgs
+public sealed partial class SurveillanceCameraDeactivateEvent : EntityEventArgs
 {
     public EntityUid Camera { get; }
 
@@ -436,4 +436,4 @@ public sealed class SurveillanceCameraDeactivateEvent : EntityEventArgs
 }
 
 [ByRefEvent]
-public record struct SurveillanceCameraSetActiveAttemptEvent(bool Cancelled);
+public partial record struct SurveillanceCameraSetActiveAttemptEvent(bool Cancelled);

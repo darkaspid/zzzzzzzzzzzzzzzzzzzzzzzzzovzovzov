@@ -84,6 +84,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         </ScrollContainer>
                     </PanelContainer>
                 </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6" Visible="False" Name="TTSVoiceContainer">
+                    <Label Text="{Loc 'humanoid-profile-editor-tts-voice-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Top" />
+                    <PanelContainer StyleClasses="HullInset" HorizontalExpand="True">
+                        <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" MaxHeight="180">
+                            <hull:VoiceList Name="TTSVoiceButton" Margin="4" />
+                        </ScrollContainer>
+                    </PanelContainer>
+                </BoxContainer>
 
                 <Label Text="{Loc 'humanoid-profile-editor-section-arrival'}" StyleClasses="HullSection" Margin="0 8 0 0" />
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
@@ -139,6 +147,26 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </BoxContainer>
             </BoxContainer>
 
+        <!-- Interact -->
+        <BoxContainer Orientation="Vertical" Margin="12 10" SeparationOverride="8">
+            <PanelContainer StyleClasses="HullCard">
+                <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Label Text="{Loc 'humanoid-profile-editor-erp-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
+                        <hull:SegmentedOptions Name="ErpButton" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Label Text="{Loc 'humanoid-profile-editor-virginity-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
+                        <hull:SegmentedOptions Name="VirginityButton" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Label Text="{Loc 'humanoid-profile-editor-anal-virginity-label'}" StyleClasses="HullFieldLabel" MinWidth="130" VAlign="Center" />
+                        <hull:SegmentedOptions Name="AnalVirginityButton" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+
         <!-- Jobs -->
         <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
             <BoxContainer Orientation="Horizontal" SeparationOverride="6">
@@ -170,6 +198,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <BoxContainer Name="MarkingsTab" Orientation="Vertical" Margin="10">
             <goob:MarkingGridPicker Name="Markings" IgnoreCategories="Hair,FacialHair" />
         </BoxContainer>
+
     </TabContainer>
     </ScrollContainer>
 </BoxContainer>

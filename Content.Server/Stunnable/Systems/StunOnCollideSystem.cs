@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Stunnable.Components;
 using Content.Shared.StatusEffect;
@@ -11,11 +11,11 @@ using Content.Shared.Whitelist; // DeltaV
 namespace Content.Server.Stunnable.Systems;
 
 [UsedImplicitly]
-internal sealed class StunOnCollideSystem : EntitySystem
+internal sealed partial class StunOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly StunSystem _stunSystem = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!; // DeltaV
+    [Dependency] StunSystem _stunSystem = default!;
+    [Dependency] MovementModStatusSystem _movementMod = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!; // DeltaV
 
     public override void Initialize()
     {

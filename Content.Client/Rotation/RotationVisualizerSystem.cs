@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Rotation;
 using Robust.Client.Animations;
@@ -7,11 +7,11 @@ using Robust.Shared.Animations;
 
 namespace Content.Client.Rotation;
 
-public sealed class RotationVisualizerSystem : SharedRotationVisualsSystem
+public sealed partial class RotationVisualizerSystem : SharedRotationVisualsSystem
 {
 
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] AnimationPlayerSystem _animation = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Religion;
 using Content.Server.Database;
@@ -26,22 +26,22 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicSiphonSystem : EntitySystem
+public sealed partial class CosmicSiphonSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly CosmicCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly CosmicCultSystem _cosmicCult = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly DivineInterventionSystem _divineIntervention = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] CosmicCultRuleSystem _cultRule = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] GhostSystem _ghost = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] StatusEffectsSystem _statusEffects = default!;
+    [Dependency] CosmicCultSystem _cosmicCult = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] DivineInterventionSystem _divineIntervention = default!;
 
     private readonly HashSet<Entity<PoweredLightComponent>> _lights = [];
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using System.Numerics;
@@ -26,10 +26,10 @@ namespace Content.Client.TextScreen;
 /// <summary>
 ///     The TextScreenSystem draws text in the game world using 3x5 sprite states for each character.
 /// </summary>
-public sealed class TextScreenSystem : VisualizerSystem<TextScreenVisualsComponent>
+public sealed partial class TextScreenSystem : VisualizerSystem<TextScreenVisualsComponent>
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     /// <summary>
     ///     Contains char/state Key/Value pairs. <br/>
@@ -347,9 +347,9 @@ public sealed class TextScreenSystem : VisualizerSystem<TextScreenVisualsCompone
         if (CharStatePairs.TryGetValue(character.Value, out var value))
             return value;
 
-        // Or else it checks if its a normal letter or digit
-        if (char.IsLetterOrDigit(character.Value))
-            return character.Value.ToString().ToLower();
+        // Or else it checks if its a supported ASCII letter or digit
+        if (character.Value is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9')
+            return char.ToLowerInvariant(character.Value).ToString();
 
         return null;
     }

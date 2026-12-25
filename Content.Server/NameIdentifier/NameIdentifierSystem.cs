@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.GameTicking;
 using Content.Shared.NameIdentifier;
@@ -9,11 +9,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server.NameIdentifier;
 
-public sealed class NameIdentifierSystem : SharedNameIdentifierSystem
+public sealed partial class NameIdentifierSystem : SharedNameIdentifierSystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly NameModifierSystem _nameModifier = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] NameModifierSystem _nameModifier = default!;
 
     /// <summary>
     /// Free IDs available per <see cref="NameIdentifierGroupPrototype"/>.

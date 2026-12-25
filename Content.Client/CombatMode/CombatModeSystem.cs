@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.Hands.Systems;
 using Content.Client.NPC.HTN;
@@ -11,13 +11,13 @@ using Robust.Shared.Configuration;
 
 namespace Content.Client.CombatMode;
 
-public sealed class CombatModeSystem : SharedCombatModeSystem
+public sealed partial class CombatModeSystem : SharedCombatModeSystem
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IEyeManager _eye = default!;
+    [Dependency] IOverlayManager _overlayManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] IEyeManager _eye = default!;
 
     /// <summary>
     /// Raised whenever combat mode changes.

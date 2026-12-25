@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
@@ -8,10 +8,10 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.NameColor)]
-    internal sealed class SetAdminOOC : LocalizedCommands
+    internal sealed partial class SetAdminOOC : LocalizedCommands
     {
-        [Dependency] private readonly IServerDbManager _dbManager = default!;
-        [Dependency] private readonly IServerPreferencesManager _preferenceManager = default!;
+        [Dependency] IServerDbManager _dbManager = default!;
+        [Dependency] IServerPreferencesManager _preferenceManager = default!;
 
         public override string Command => "setadminooc";
 

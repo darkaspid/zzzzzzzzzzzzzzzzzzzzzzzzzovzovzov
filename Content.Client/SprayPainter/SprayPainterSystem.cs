@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Items;
@@ -20,9 +20,9 @@ namespace Content.Client.SprayPainter;
 /// <summary>
 /// Client-side spray painter functions. Caches information for spray painter windows and updates the UI to reflect component state.
 /// </summary>
-public sealed class SprayPainterSystem : SharedSprayPainterSystem
+public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     public List<SprayPainterDecalEntry> Decals = [];
     public Dictionary<string, List<string>> PaintableGroupsByCategory = new();
@@ -90,7 +90,7 @@ public sealed class SprayPainterSystem : SharedSprayPainterSystem
         }
     }
 
-    private sealed class StatusControl : Control
+    private sealed partial class StatusControl : Control
     {
         private readonly RichTextLabel _label;
         private readonly Entity<SprayPainterComponent> _entity;
@@ -128,4 +128,4 @@ public sealed class SprayPainterSystem : SharedSprayPainterSystem
 /// <summary>
 /// A spray paintable decal, mapped by ID.
 /// </summary>
-public sealed record SprayPainterDecalEntry(string Name, SpriteSpecifier Sprite);
+public sealed partial record SprayPainterDecalEntry(string Name, SpriteSpecifier Sprite);

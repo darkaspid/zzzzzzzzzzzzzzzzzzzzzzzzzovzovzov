@@ -1,4 +1,4 @@
-using Content.Shared.DoAfter;
+﻿using Content.Shared.DoAfter;
 using Content.Shared.EntityTable;
 using Content.Shared.RatKing.Components;
 using Content.Shared.Verbs;
@@ -9,13 +9,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.RatKing.Systems;
 
-public sealed class RummagerSystem : EntitySystem
+public sealed partial class RummagerSystem : EntitySystem
 {
-    [Dependency] private readonly EntityTableSystem _entityTable =  default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!; // Goobstation
+    [Dependency] EntityTableSystem _entityTable =  default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] IGameTiming _gameTiming = default!; // Goobstation
 
     /// <inheritdoc/>
     public override void Initialize()

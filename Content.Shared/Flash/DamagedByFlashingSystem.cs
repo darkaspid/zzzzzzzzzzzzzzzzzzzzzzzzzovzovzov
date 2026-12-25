@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Flash.Components;
 using Content.Shared.Damage.Systems;
 
 namespace Content.Shared.Flash;
 
-public sealed class DamagedByFlashingSystem : EntitySystem
+public sealed partial class DamagedByFlashingSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] DamageableSystem _damageable = default!;
 
     public override void Initialize()
     {

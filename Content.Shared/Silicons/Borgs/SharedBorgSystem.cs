@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._CorvaxNext.Silicons.Borgs.Components;
 using Content.Shared.Access.Systems;
@@ -45,30 +45,30 @@ namespace Content.Shared.Silicons.Borgs;
 /// </summary>
 public abstract partial class SharedBorgSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedHandheldLightSystem _handheldLight = default!;
-    [Dependency] private readonly SharedAccessSystem _access = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!; // Goob
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IConfigurationManager _configuration = default!;
+    [Dependency] ISharedAdminLogManager _adminLog = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedHandheldLightSystem _handheldLight = default!;
+    [Dependency] SharedAccessSystem _access = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!; // Goob
 
     /// <inheritdoc/>
     public override void Initialize()

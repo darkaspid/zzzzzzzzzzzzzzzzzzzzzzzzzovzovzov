@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.CCVar;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
@@ -27,24 +27,24 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Pain.Systems;
 
 public sealed partial class PainSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedBodySystem _body = default!;
 
-    [Dependency] private readonly SharedAudioSystem _IHaveNoMouthAndIMustScream = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedJitteringSystem _jitter = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] SharedAudioSystem _IHaveNoMouthAndIMustScream = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedJitteringSystem _jitter = default!;
+    [Dependency] SharedStunSystem _stun = default!;
 
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] MobStateSystem _mobState = default!;
 
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] StandingStateSystem _standing = default!;
 
-    [Dependency] private readonly WoundSystem _wound = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
+    [Dependency] WoundSystem _wound = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
+    [Dependency] TraumaSystem _trauma = default!;
 
     private bool _screamsEnabled = false;
     private float _screamChance = 0.20f;

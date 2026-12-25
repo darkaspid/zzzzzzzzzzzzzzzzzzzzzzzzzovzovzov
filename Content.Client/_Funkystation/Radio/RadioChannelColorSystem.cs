@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using Content.Goobstation.Common.CCVar;
 using Content.Shared.Radio;
 using Robust.Shared.Configuration;
@@ -8,7 +8,7 @@ namespace Content.Client._Funkystation.Radio;
 /// <summary>
 /// Resolves the color a radio channel should be drawn with, honoring the player's custom channel colors.
 /// </summary>
-public sealed class RadioChannelColorSystem : EntitySystem
+public sealed partial class RadioChannelColorSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
 

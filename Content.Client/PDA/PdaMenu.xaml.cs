@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.GameTicking.Managers;
 using Content.Shared.PDA;
@@ -17,9 +17,9 @@ namespace Content.Client.PDA
     [GenerateTypedNameReferences]
     public sealed partial class PdaMenu : PdaWindow
     {
-        [Dependency] private readonly IClipboardManager _clipboard = null!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
+        [Dependency] IClipboardManager _clipboard = null!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IEntitySystemManager _entitySystem = default!;
         private readonly ClientGameTicker _gameTicker;
 
         public const int HomeView = 0;

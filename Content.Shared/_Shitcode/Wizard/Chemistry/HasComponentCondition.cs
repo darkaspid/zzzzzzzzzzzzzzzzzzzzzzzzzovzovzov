@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.EntityConditions;
@@ -10,8 +10,8 @@ namespace Content.Shared._Shitcode.Wizard.Chemistry;
 
 public sealed partial class HasComponentConditionSystem : EntityConditionSystem<MetaDataComponent, HasComponentCondition>
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly EntityManager _ent = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] EntityManager _ent = default!;
 
     protected override void Condition(Entity<MetaDataComponent> ent, ref EntityConditionEvent<HasComponentCondition> args)
     {

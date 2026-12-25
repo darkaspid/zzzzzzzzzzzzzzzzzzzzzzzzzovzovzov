@@ -1,4 +1,4 @@
-using Content.Shared._DV.CosmicCult.Components;
+﻿using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared.Antag;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
@@ -14,12 +14,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._DV.CosmicCult;
 
-public abstract class SharedCosmicCultSystem : EntitySystem
+public abstract partial class SharedCosmicCultSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
 
     public override void Initialize()
     {

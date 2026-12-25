@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reaction;
@@ -6,11 +6,11 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared.Chemistry.EntitySystems;
 
-public sealed class ReactiveContainerSystem : EntitySystem
+public sealed partial class ReactiveContainerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly ReactiveSystem _reactiveSystem = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] ReactiveSystem _reactiveSystem = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
     public override void Initialize()
     {

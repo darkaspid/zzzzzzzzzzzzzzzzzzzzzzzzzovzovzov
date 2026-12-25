@@ -1,0 +1,10 @@
+advertisement-ammo-1 = «Станция освобождения»: всё для второй поправки!
+advertisement-ammo-2 = Прояви патриотизм — купи оружие!
+advertisement-ammo-3 = Качественное оружие по низким ценам!
+advertisement-ammo-4 = Лучше смерть, чем красные!
+advertisement-ammo-5 = Парите, как астронавт, жалите, как пуля!
+advertisement-ammo-6 = Воспользуйтесь второй поправкой!
+advertisement-ammo-7 = Оружие не убивает людей, но вы можете!
+advertisement-ammo-8 = Зачем ответственность, когда есть оружие?
+advertisement-ammo-9 = Убивать людей весело!
+advertisement-ammo-10 = Идите и постреляйте!

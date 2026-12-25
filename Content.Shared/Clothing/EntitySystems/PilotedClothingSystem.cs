@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory.Events;
@@ -13,9 +13,9 @@ namespace Content.Shared.Clothing.EntitySystems;
 
 public sealed partial class PilotedClothingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMoverController _moverController = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedMoverController _moverController = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {
@@ -148,24 +148,24 @@ public sealed partial class PilotedClothingSystem : EntitySystem
 /// Raised on the Pilot when they gain control of the Wearer.
 /// </summary>
 [ByRefEvent]
-public record struct StartedPilotingClothingEvent(EntityUid Clothing, EntityUid Wearer);
+public partial record struct StartedPilotingClothingEvent(EntityUid Clothing, EntityUid Wearer);
 
 /// <summary>
 /// Raised on the Pilot when they lose control of the Wearer,
 /// due to the Pilot exiting the clothing or the clothing being unequipped by the Wearer.
 /// </summary>
 [ByRefEvent]
-public record struct StoppedPilotingClothingEvent(EntityUid Clothing, EntityUid Wearer);
+public partial record struct StoppedPilotingClothingEvent(EntityUid Clothing, EntityUid Wearer);
 
 /// <summary>
 /// Raised on the Wearer when the Pilot gains control of them.
 /// </summary>
 [ByRefEvent]
-public record struct StartingBeingPilotedByClothing(EntityUid Clothing, EntityUid Pilot);
+public partial record struct StartingBeingPilotedByClothing(EntityUid Clothing, EntityUid Pilot);
 
 /// <summary>
 /// Raised on the Wearer when the Pilot loses control of them
 /// due to the Pilot exiting the clothing or the clothing being unequipped by the Wearer.
 /// </summary>
 [ByRefEvent]
-public record struct StoppedBeingPilotedByClothing(EntityUid Clothing, EntityUid Pilot);
+public partial record struct StoppedBeingPilotedByClothing(EntityUid Clothing, EntityUid Pilot);

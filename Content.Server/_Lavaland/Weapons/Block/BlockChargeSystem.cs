@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Lavaland.Weapons.Block;
 using Content.Shared.Popups;
@@ -6,10 +6,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Lavaland.Weapons.Block;
 
-public sealed class BlockChargeSystem : SharedBlockChargeSystem
+public sealed partial class BlockChargeSystem : SharedBlockChargeSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Update(float frameTime)
     {

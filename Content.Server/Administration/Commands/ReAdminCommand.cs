@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
@@ -7,9 +7,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AnyCommand]
-    public sealed class ReAdminCommand : LocalizedCommands
+    public sealed partial class ReAdminCommand : LocalizedCommands
     {
-        [Dependency] private readonly IAdminManager _adminManager = default!;
+        [Dependency] IAdminManager _adminManager = default!;
 
         public override string Command => "readmin";
 

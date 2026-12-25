@@ -1,4 +1,4 @@
-using Content.Shared.Access.Systems;
+﻿using Content.Shared.Access.Systems;
 using Content.Shared.Doors.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
@@ -14,13 +14,13 @@ namespace Content.Shared.Doors.Systems;
 /// </summary>
 public abstract partial class SharedTurnstileSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] AccessReaderSystem _accessReader = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

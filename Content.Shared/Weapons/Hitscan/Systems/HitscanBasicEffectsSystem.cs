@@ -1,4 +1,4 @@
-// <Trauma>
+﻿// <Trauma>
 using Content.Shared._Trauma.Projectiles;
 using Robust.Shared.Network;
 // </Trauma>
@@ -11,11 +11,11 @@ using Robust.Shared.Player;
 
 namespace Content.Shared.Weapons.Hitscan.Systems;
 
-public sealed class HitscanBasicEffectsSystem : EntitySystem
+public sealed partial class HitscanBasicEffectsSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!; // Trauma
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] INetManager _net = default!; // Trauma
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] SharedGunSystem _gun = default!;
 
     public override void Initialize()
     {

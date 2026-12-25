@@ -37,6 +37,7 @@ public abstract partial class SharedHumanoidAppearanceSystem
         targetHumanoid.MarkingSet.EnsureDefault(targetHumanoid.SkinColor, targetHumanoid.EyeColor, _markingManager);
 
         SetBarkVoice(target, sourceHumanoid.BarkVoice, targetHumanoid);
+        SetTTSVoice(target, sourceHumanoid.TTSVoice, targetHumanoid);
 
         if (TryComp<GrammarComponent>(target, out var grammar))
             _grammarSystem.SetGender((target, grammar), sourceHumanoid.Gender);

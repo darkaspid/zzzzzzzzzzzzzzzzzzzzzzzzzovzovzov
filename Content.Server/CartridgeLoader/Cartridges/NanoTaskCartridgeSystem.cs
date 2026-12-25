@@ -1,4 +1,4 @@
-using Content.Shared.CartridgeLoader.Cartridges;
+﻿using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -13,13 +13,13 @@ namespace Content.Server.CartridgeLoader.Cartridges;
 /// <summary>
 ///     Server-side class implementing the core UI logic of NanoTask
 /// </summary>
-public sealed class NanoTaskCartridgeSystem : SharedNanoTaskCartridgeSystem
+public sealed partial class NanoTaskCartridgeSystem : SharedNanoTaskCartridgeSystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem _cartridgeLoader = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] CartridgeLoaderSystem _cartridgeLoader = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] PaperSystem _paper = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Client.Graphics;
 
@@ -6,7 +6,7 @@ namespace Content.Client.Shuttles.Systems;
 
 public sealed partial class ShuttleSystem
 {
-    [Dependency] private readonly IOverlayManager _overlays = default!;
+    [Dependency] IOverlayManager _overlays = default!;
 
     public override void Initialize()
     {

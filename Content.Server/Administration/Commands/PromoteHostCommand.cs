@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration.Managers;
 using JetBrains.Annotations;
@@ -8,10 +8,10 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [UsedImplicitly]
-    public sealed class PromoteHostCommand : LocalizedCommands
+    public sealed partial class PromoteHostCommand : LocalizedCommands
     {
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
 
         public override string Command => "promotehost";
 

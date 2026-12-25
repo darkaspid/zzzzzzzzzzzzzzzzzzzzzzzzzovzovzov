@@ -1,4 +1,4 @@
-using Content.Server.Popups;
+﻿using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared.Popups;
@@ -7,13 +7,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicHibernateSystem : EntitySystem
+public sealed partial class CosmicHibernateSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

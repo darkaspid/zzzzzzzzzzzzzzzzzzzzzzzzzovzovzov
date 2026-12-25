@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Lavaland.Atmos;
 using Content.Shared._Lavaland.Procedural.Components;
@@ -9,7 +9,7 @@ namespace Content.Shared._Lavaland.EntityEffects.EffectConditions;
 
 public sealed partial class PressureThresholdEntityConditionSystem : EntityConditionSystem<TransformComponent, PressureThresholdCondition>
 {
-    [Dependency] private readonly SharedLavalandAtmosphereSystem _atmosLavaland = default!;
+    [Dependency] SharedLavalandAtmosphereSystem _atmosLavaland = default!;
 
     protected override void Condition(Entity<TransformComponent> entity, ref EntityConditionEvent<PressureThresholdCondition> args)
     {

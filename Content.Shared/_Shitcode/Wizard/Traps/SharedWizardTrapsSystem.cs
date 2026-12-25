@@ -25,21 +25,21 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Goobstation.Wizard.Traps;
 
-public abstract class SharedWizardTrapsSystem : EntitySystem
+public abstract partial class SharedWizardTrapsSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
-    [Dependency] private   readonly SharedTransformSystem _transform = default!;
-    [Dependency] private   readonly SharedPopupSystem _popup = default!;
-    [Dependency] private   readonly SharedMindSystem _mind = default!;
-    [Dependency] private   readonly SparksSystem _spark = default!;
-    [Dependency] private   readonly SharedElectrocutionSystem _electrocution = default!;
-    [Dependency] private   readonly SharedStunSystem _stun = default!;
-    [Dependency] private   readonly StatusEffectsSystem _status = default!;
-    [Dependency] private   readonly DamageableSystem _damageable = default!;
-    [Dependency] private   readonly SharedAudioSystem _audio = default!;
-    [Dependency] private   readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private   readonly INetManager _net = default!;
-    [Dependency] private   readonly ISharedPlayerManager _player = default!;
+    [Dependency] protected SharedAppearanceSystem Appearance = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SparksSystem _spark = default!;
+    [Dependency] SharedElectrocutionSystem _electrocution = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
 
     public override void Initialize()
     {
@@ -236,7 +236,7 @@ public abstract class SharedWizardTrapsSystem : EntitySystem
     }
 }
 
-public sealed class TrapTriggeredEvent(EntityUid victim) : EntityEventArgs
+public sealed partial class TrapTriggeredEvent(EntityUid victim) : EntityEventArgs
 {
     public EntityUid Victim = victim;
 }

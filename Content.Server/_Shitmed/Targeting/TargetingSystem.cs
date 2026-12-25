@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Weapons.Ranged;
 using Content.Shared._Lavaland.Weapons.Ranged.Events;
@@ -9,9 +9,9 @@ using Content.Shared._Shitmed.Targeting.Events;
 using Content.Shared.Mobs;
 
 namespace Content.Server._Shitmed.Targeting;
-public sealed class TargetingSystem : SharedTargetingSystem
+public sealed partial class TargetingSystem : SharedTargetingSystem
 {
-    [Dependency] private readonly WoundSystem _woundSystem = default!;
+    [Dependency] WoundSystem _woundSystem = default!;
 
     public override void Initialize()
     {

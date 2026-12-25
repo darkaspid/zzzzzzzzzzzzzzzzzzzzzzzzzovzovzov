@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Teleportation.Systems;
 using Content.Server._Goobstation.Wizard.Components;
@@ -8,10 +8,10 @@ using Content.Shared.Whitelist;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class RandomTeleportOnProjectileHitSystem : EntitySystem
+public sealed partial class RandomTeleportOnProjectileHitSystem : EntitySystem
 {
-    [Dependency] private readonly SharedRandomTeleportSystem _teleport = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedRandomTeleportSystem _teleport = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {

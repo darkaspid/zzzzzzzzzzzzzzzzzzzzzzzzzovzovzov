@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Shared._White.Grab;
 using Content.Shared.ActionBlocker;
 using Content.Shared.CombatMode;
@@ -30,19 +30,19 @@ namespace Content.Shared._Trauma.Hands;
 /// <summary>
 /// Predicting hand-related stuff that used to be serverside for no reason.
 /// </summary>
-public sealed class PredictedHandsSystem : EntitySystem
+public sealed partial class PredictedHandsSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly GrabThrownSystem _grabThrown = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] GrabThrownSystem _grabThrown = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedStackSystem _stack = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<VirtualItemComponent> _virtualQuery;

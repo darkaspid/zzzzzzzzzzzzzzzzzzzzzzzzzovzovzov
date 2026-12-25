@@ -1,4 +1,4 @@
-using Content.Shared._DV.EntityEffects.Effects.CosmicCult;
+﻿using Content.Shared._DV.EntityEffects.Effects.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared.EntityEffects;
 
@@ -10,7 +10,7 @@ namespace Content.Server._DV.EntityEffects.Effects.CosmicCult;
 /// <inheritdoc cref="EntityEffectSystem{T, TEffect}"/>
 public sealed partial class CleanseCosmicCultEntityEffectSystem : EntityEffectSystem<TransformComponent, CleanseCosmicCult>
 {
-    [Dependency] private readonly EntityManager _ent = default!;
+    [Dependency] EntityManager _ent = default!;
     protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<CleanseCosmicCult> args)
     {
         if (_ent.HasComponent<CosmicCultComponent>(entity))

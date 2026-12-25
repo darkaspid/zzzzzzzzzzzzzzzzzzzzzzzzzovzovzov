@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.DeviceNetwork.Components.Devices;
 using Content.Shared.DeviceNetwork;
@@ -8,9 +8,9 @@ using Content.Shared.DeviceNetwork.Components;
 
 namespace Content.Server.DeviceNetwork.Systems.Devices
 {
-    public sealed class ApcNetSwitchSystem : EntitySystem
+    public sealed partial class ApcNetSwitchSystem : EntitySystem
     {
-        [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
+        [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
 
         public override void Initialize()
         {

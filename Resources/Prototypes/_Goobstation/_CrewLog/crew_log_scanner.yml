@@ -1,0 +1,15 @@
+- type: entity
+  parent: BaseItem
+  id: CrewLogScanner
+  name: сканер журнала экипажа
+  description: Админский прибор. Считывает полный журнал действий цели.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/healthanalyzer.rsi
+    state: icon
+  - type: Item
+  - type: CrewLogScanner
+  - type: UserInterface
+    interfaces:
+      enum.CrewLogUiKey.Key:
+        type: CrewLogScannerBoundUserInterface

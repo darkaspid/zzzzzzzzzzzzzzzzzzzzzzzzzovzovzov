@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._Goobstation.Wizard.HighFrequencyBlade;
 
-public sealed class LightAttackDamageMultiplierSystem : EntitySystem
+public sealed partial class LightAttackDamageMultiplierSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

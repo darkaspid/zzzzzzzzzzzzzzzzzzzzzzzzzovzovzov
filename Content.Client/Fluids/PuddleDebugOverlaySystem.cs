@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Fluids;
 using Robust.Client.Graphics;
 
 namespace Content.Client.Fluids;
 
-public sealed class PuddleDebugOverlaySystem : SharedPuddleDebugOverlaySystem
+public sealed partial class PuddleDebugOverlaySystem : SharedPuddleDebugOverlaySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
+    [Dependency] IOverlayManager _overlayManager = default!;
 
     public readonly Dictionary<EntityUid, PuddleOverlayDebugMessage> TileData = new();
     private PuddleOverlay? _overlay;

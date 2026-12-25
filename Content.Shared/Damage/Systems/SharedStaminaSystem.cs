@@ -47,17 +47,17 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 {
     public static readonly EntProtoId StaminaLow = "StatusEffectStaminaLow";
 
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _status = default!;
-    [Dependency] protected readonly SharedStunSystem StunSystem = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] MovementModStatusSystem _movementMod = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] StatusEffectNew.StatusEffectsSystem _status = default!;
+    [Dependency] protected SharedStunSystem StunSystem = default!;
 
 
     /// <summary>
@@ -584,7 +584,7 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     }
 
     [Serializable, NetSerializable]
-    public sealed class StaminaAnimationEvent(NetEntity entity) : EntityEventArgs
+    public sealed partial class StaminaAnimationEvent(NetEntity entity) : EntityEventArgs
     {
         public NetEntity Entity = entity;
     }

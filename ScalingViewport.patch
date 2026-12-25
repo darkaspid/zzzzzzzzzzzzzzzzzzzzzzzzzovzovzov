@@ -1,0 +1,79 @@
+diff --git a/Content.Client/Viewport/ScalingViewport.cs b/Content.Client/Viewport/ScalingViewport.cs
+index c77f408ad..0b6d7cb0d 100644
+--- a/Content.Client/Viewport/ScalingViewport.cs
++++ b/Content.Client/Viewport/ScalingViewport.cs
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: AGPL-3.0-or-later
+ 
+ using System.Numerics;
++using Content.Client._Goob.FirstPerson; // Goob - first person
+ using Robust.Client.Graphics;
+ using Robust.Client.Input;
+ using Robust.Client.UserInterface;
+@@ -33,6 +34,14 @@ public sealed class ScalingViewport : Control, IViewportControl
+ 
+         private readonly List<CopyPixelsDelegate<Rgba32>> _queuedScreenshots = new();
+ 
++        // Goob - first person
++        private FirstPersonRenderer? _firstPerson;
++        [Dependency] private readonly IEyeManager _eyeManager = default!;
++
++        private bool FirstPerson => _eye != null
++            && ReferenceEquals(_eyeManager.MainViewport, this)
++            && _entityManager.System<FirstPersonSystem>().Active;
++
+         public int CurrentRenderScale => _curRenderScale;
+ 
+         /// <summary>
+@@ -146,6 +155,21 @@ protected override void Draw(IRenderHandle handle)
+ 
+             DebugTools.AssertNotNull(_viewport);
+             var transform = handle.DrawingHandleScreen.GetTransform(); //goobstation 
++
++            // Goob - first person replaces the top-down world render, screen overlays stay.
++            if (FirstPerson)
++            {
++                _firstPerson ??= new FirstPersonRenderer();
++                var box = GetDrawBox();
++                var globalBox = box.Translated(GlobalPixelPosition);
++                _viewport!.RenderScreenOverlaysBelow(handle, this, globalBox);
++                handle.DrawingHandleScreen.SetTransform(transform);
++                _firstPerson.Draw(handle.DrawingHandleScreen, box, _eye!);
++                handle.DrawingHandleScreen.SetTransform(transform);
++                _viewport.RenderScreenOverlaysAbove(handle, this, globalBox);
++                return;
++            }
++
+             _viewport!.Render();
+ 
+             if (_queuedScreenshots.Count != 0)
+@@ -276,6 +300,9 @@ public MapCoordinates ScreenToMap(Vector2 coords)
+ 
+             EnsureViewportCreated();
+ 
++            if (FirstPerson && _firstPerson != null) // Goob - first person
++                return _firstPerson.Pick(coords - GlobalPixelPosition, _eye!);
++
+             Matrix3x2.Invert(GetLocalToScreenMatrix(), out var matrix);
+             coords = Vector2.Transform(coords, matrix);
+ 
+@@ -290,6 +317,9 @@ public MapCoordinates PixelToMap(Vector2 coords)
+ 
+             EnsureViewportCreated();
+ 
++            if (FirstPerson && _firstPerson != null) // Goob - first person
++                return _firstPerson.Pick(coords - GlobalPixelPosition, _eye!);
++
+             Matrix3x2.Invert(GetLocalToScreenMatrix(), out var matrix);
+             coords = Vector2.Transform(coords, matrix);
+ 
+@@ -306,6 +336,9 @@ public Vector2 WorldToScreen(Vector2 map)
+ 
+             EnsureViewportCreated();
+ 
++            if (FirstPerson && _firstPerson != null) // Goob - first person
++                return _firstPerson.Unpick(map) + GlobalPixelPosition;
++
+             var vpLocal = _viewport!.WorldToLocal(map);
+ 
+             var matrix = GetLocalToScreenMatrix();

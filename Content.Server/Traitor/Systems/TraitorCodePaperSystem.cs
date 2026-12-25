@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.GameTicking;
@@ -13,11 +13,11 @@ using Content.Shared.Paper;
 
 namespace Content.Server.Traitor.Systems;
 
-public sealed class TraitorCodePaperSystem : EntitySystem
+public sealed partial class TraitorCodePaperSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
-    [Dependency] private readonly CodewordSystem _codewordSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] PaperSystem _paper = default!;
+    [Dependency] CodewordSystem _codewordSystem = default!;
 
     public override void Initialize()
     {

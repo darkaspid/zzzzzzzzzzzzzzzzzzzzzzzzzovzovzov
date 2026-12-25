@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.DeviceLinking;
 using Content.Server.DeviceLinking.Components;
@@ -10,12 +10,12 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.DeviceLinking.Systems;
 
-public sealed class SignalSwitchSystem : EntitySystem
+public sealed partial class SignalSwitchSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!; // CorvaxGoob-ButtonsVisuals
+    [Dependency] DeviceLinkSystem _deviceLink = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] LockSystem _lock = default!;
+    [Dependency] AppearanceSystem _appearance = default!; // CorvaxGoob-ButtonsVisuals
 
     public override void Initialize()
     {

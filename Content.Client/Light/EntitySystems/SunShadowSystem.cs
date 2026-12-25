@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Diagnostics.Contracts;
 using System.Numerics;
@@ -10,11 +10,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Light.EntitySystems;
 
-public sealed class SunShadowSystem : SharedSunShadowSystem
+public sealed partial class SunShadowSystem : SharedSunShadowSystem
 {
-    [Dependency] private readonly ClientGameTicker _ticker = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
+    [Dependency] ClientGameTicker _ticker = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
 
     public override void Update(float frameTime)
     {

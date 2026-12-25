@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -37,14 +37,14 @@ namespace Content.Shared.Mind;
 
 public abstract partial class SharedMindSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedObjectivesSystem _objectives = default!;
-    [Dependency] private readonly SharedPlayerSystem _player = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedObjectivesSystem _objectives = default!;
+    [Dependency] SharedPlayerSystem _player = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     [ViewVariables]
     protected readonly Dictionary<NetUserId, EntityUid> UserMinds = new();
@@ -753,13 +753,13 @@ public abstract partial class SharedMindSystem : EntitySystem
 /// </summary>
 /// <param name="Dead"></param>
 [ByRefEvent]
-public record struct GetCharactedDeadIcEvent(bool? Dead);
+public partial record struct GetCharactedDeadIcEvent(bool? Dead);
 
 /// <summary>
 ///     Shitmed Change: Raised on an entity to notify that an objective has been added to the mind.
 /// </summary>
 /// <param name="Objective"></param>
-public record struct ObjectiveAddedEvent(EntityUid Objective);
+public partial record struct ObjectiveAddedEvent(EntityUid Objective);
 
 /// <summary>
 /// Raised on an entity to determine whether or not they are "unrevivable" in IC-logic.
@@ -767,9 +767,9 @@ public record struct ObjectiveAddedEvent(EntityUid Objective);
 /// </summary>
 /// <param name="Unrevivable"></param>
 [ByRefEvent]
-public record struct GetCharacterUnrevivableIcEvent(bool? Unrevivable);
+public partial record struct GetCharacterUnrevivableIcEvent(bool? Unrevivable);
 
-public sealed record MindStringRepresentation(EntityStringRepresentation? OwnedEntity, bool PlayerPresent, NetUserId? Player) : IAdminLogsPlayerValue
+public sealed partial record MindStringRepresentation(EntityStringRepresentation? OwnedEntity, bool PlayerPresent, NetUserId? Player) : IAdminLogsPlayerValue
 {
     public override string ToString()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Body.Organ;
 using Content.Shared.StatusEffect;
@@ -6,10 +6,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Shitmed.Body.Organ;
 
-public sealed class StatusEffectOrganSystem : EntitySystem
+public sealed partial class StatusEffectOrganSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly StatusEffectsSystem _effects = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] StatusEffectsSystem _effects = default!;
 
     public override void Update(float frameTime)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -18,14 +18,14 @@ using Content.Server.Kitchen.EntitySystems;
 
 namespace Content.Server.Access.Systems;
 
-public sealed class IdCardSystem : SharedIdCardSystem
+public sealed partial class IdCardSystem : SharedIdCardSystem
 {
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly MicrowaveSystem _microwave = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] MicrowaveSystem _microwave = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Prototypes;
@@ -14,9 +14,9 @@ namespace Content.Shared.NPC.Systems;
 /// </summary>
 public sealed partial class NpcFactionSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     private EntityQuery<StealthComponent> _stealthQuery; // Goobstation
 

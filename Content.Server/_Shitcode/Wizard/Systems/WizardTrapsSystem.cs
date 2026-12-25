@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -7,9 +7,9 @@ using Content.Shared.Atmos.Components;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class WizardTrapsSystem : SharedWizardTrapsSystem
+public sealed partial class WizardTrapsSystem : SharedWizardTrapsSystem
 {
-    [Dependency] private readonly FlammableSystem _flammable = default!;
+    [Dependency] FlammableSystem _flammable = default!;
 
     public override void Initialize()
     {

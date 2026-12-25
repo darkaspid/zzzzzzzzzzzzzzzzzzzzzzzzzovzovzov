@@ -1,11 +1,12 @@
+# INFERNO-PATCHED
 # Same as the Default / MicroBomb / Minibomb explosions, but with invisible fire so the explosion visuals show instead.
 - type: explosion
   id: Transparent
   damagePerIntensity:
     types:
-      Heat: 5
-      Blunt: 5
-      Slash: 5
+      Heat: 8
+      Blunt: 8
+      Slash: 8
   fireColor: Transparent
   tileBreakChance: [0, 0.5, 1]
   tileBreakIntensity: [0, 10, 30]
@@ -19,10 +20,10 @@
   id: TransparentMicroBomb
   damagePerIntensity:
     types:
-      Heat: 6
-      Blunt: 6
-      Slash: 6
-      Structural: 20
+      Heat: 9.6
+      Blunt: 9.6
+      Slash: 9.6
+      Structural: 32
   fireColor: Transparent
   tileBreakChance: [ 0, 0.5, 1 ]
   tileBreakIntensity: [ 1, 10, 15 ]
@@ -37,9 +38,9 @@
   id: TransparentMinibomb
   damagePerIntensity:
     types:
-      Heat: 8
-      Blunt: 14
-      Slash: 8
+      Heat: 12.8
+      Blunt: 22.4
+      Slash: 12.8
   fireColor: Transparent
   tileBreakChance: [0, 0.5, 1]
   tileBreakIntensity: [0, 10, 30]

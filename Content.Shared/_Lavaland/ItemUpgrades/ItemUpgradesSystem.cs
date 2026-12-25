@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
@@ -13,9 +13,9 @@ namespace Content.Shared._Lavaland.ItemUpgrades;
 
 public sealed partial class ItemUpgradesSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] SharedGunSystem _gun = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

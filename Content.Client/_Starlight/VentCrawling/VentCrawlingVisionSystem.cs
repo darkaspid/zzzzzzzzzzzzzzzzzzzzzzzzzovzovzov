@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.SubFloor;
 using Content.Shared._Starlight.VentCrawling;
@@ -7,11 +7,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._Starlight.VentCrawling;
 
-public sealed class VentCrawlingSystem : EntitySystem
+public sealed partial class VentCrawlingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly SubFloorHideSystem _subFloorHideSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] SubFloorHideSystem _subFloorHideSystem = default!;
 
     public override void Update(float frameTime)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text.RegularExpressions;
 using Content.Client.MainMenu.UI;
@@ -19,15 +19,15 @@ namespace Content.Client.MainMenu
     ///     Main menu screen that is the first screen to be displayed when the game starts.
     /// </summary>
     // Instantiated dynamically through the StateManager, Dependencies will be resolved.
-    public sealed class MainScreen : Robust.Client.State.State
+    public sealed partial class MainScreen : Robust.Client.State.State
     {
-        [Dependency] private readonly IBaseClient _client = default!;
-        [Dependency] private readonly IClientNetManager _netManager = default!;
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-        [Dependency] private readonly IGameController _controllerProxy = default!;
-        [Dependency] private readonly IResourceCache _resourceCache = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
+        [Dependency] IBaseClient _client = default!;
+        [Dependency] IClientNetManager _netManager = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
+        [Dependency] IGameController _controllerProxy = default!;
+        [Dependency] IResourceCache _resourceCache = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] ILogManager _logManager = default!;
 
         private ISawmill _sawmill = default!;
 

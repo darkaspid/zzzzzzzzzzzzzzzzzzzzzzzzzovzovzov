@@ -1,9 +1,9 @@
-using Content.Shared._Funkystation.Explosion.EntitySystems;
+﻿using Content.Shared._Funkystation.Explosion.EntitySystems;
 using Robust.Client.Graphics;
 
 namespace Content.Client._Funkystation.Explosion.EntitySystem;
 
-public sealed class ExplosionEffectSystem : SharedExplosionEffectSystem
+public sealed partial class ExplosionEffectSystem : SharedExplosionEffectSystem
 {
     [Dependency] private IOverlayManager _overlay = default!;
 

@@ -1,12 +1,12 @@
-using Content.Goobstation.Maths.FixedPoint;
+﻿using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._White.Xenomorphs.Plasma.Components;
 using Content.Shared.Alert;
 
 namespace Content.Shared._White.Xenomorphs.Plasma;
 
-public abstract class SharedPlasmaSystem : EntitySystem
+public abstract partial class SharedPlasmaSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] AlertsSystem _alerts = default!;
 
     public override void Initialize()
     {

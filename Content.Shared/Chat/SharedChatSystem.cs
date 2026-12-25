@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Collections.Frozen;
 using Content.Shared._Starlight.CollectiveMind; // Goobstation - Starlight collective mind port
@@ -52,14 +52,14 @@ public abstract partial class SharedChatSystem : EntitySystem
     public static readonly string DefaultChannelPrefix = $"{RadioChannelPrefix}{DefaultChannelKey}";
     public static readonly ProtoId<SpeechVerbPrototype> DefaultSpeechVerb = "Default";
 
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedLanguageSystem _language = default!; // Einstein Engines - Language
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedLanguageSystem _language = default!; // Einstein Engines - Language
 
     /// <summary>
     /// Cache of the keycodes for faster lookup.

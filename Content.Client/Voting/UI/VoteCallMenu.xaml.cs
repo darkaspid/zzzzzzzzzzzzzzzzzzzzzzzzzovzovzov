@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -25,14 +25,14 @@ namespace Content.Client.Voting.UI
     [GenerateTypedNameReferences]
     public sealed partial class VoteCallMenu : BaseWindow
     {
-        [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-        [Dependency] private readonly IVoteManager _voteManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IClientNetManager _netManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IEntityNetworkManager _entNetManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IStateManager _state = default!;
+        [Dependency] IClientConsoleHost _consoleHost = default!;
+        [Dependency] IVoteManager _voteManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IClientNetManager _netManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] IEntityNetworkManager _entNetManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IStateManager _state = default!;
 
         private VotingSystem _votingSystem;
 
@@ -276,7 +276,7 @@ namespace Content.Client.Voting.UI
     }
 
     [UsedImplicitly, AnyCommand]
-    public sealed class VoteMenuCommand : LocalizedCommands
+    public sealed partial class VoteMenuCommand : LocalizedCommands
     {
         public override string Command => "votemenu";
 
@@ -286,7 +286,7 @@ namespace Content.Client.Voting.UI
         }
     }
 
-    public record struct CreateVoteOption
+    public partial record struct CreateVoteOption
     {
         public string Name;
         public List<Dictionary<string, string>> Dropdowns;

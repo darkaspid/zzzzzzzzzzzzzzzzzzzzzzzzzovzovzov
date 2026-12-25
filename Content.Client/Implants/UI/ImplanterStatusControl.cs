@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Message;
 using Content.Client.Stylesheets;
@@ -11,9 +11,9 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Implants.UI;
 
-public sealed class ImplanterStatusControl : Control
+public sealed partial class ImplanterStatusControl : Control
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
     private readonly ImplanterComponent _parent;
     private readonly RichTextLabel _label;
 

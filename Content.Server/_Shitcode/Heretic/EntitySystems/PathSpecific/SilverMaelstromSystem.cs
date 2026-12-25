@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Heretic.Components;
 
 namespace Content.Server.Heretic.EntitySystems.PathSpecific;
 
-public sealed class SilverMaelstromSystem : EntitySystem
+public sealed partial class SilverMaelstromSystem : EntitySystem
 {
-    [Dependency] private readonly ProtectiveBladeSystem _pblade = default!;
+    [Dependency] ProtectiveBladeSystem _pblade = default!;
 
     public override void Initialize()
     {

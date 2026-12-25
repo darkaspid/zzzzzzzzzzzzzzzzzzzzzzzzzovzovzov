@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Construction.Completions;
@@ -20,17 +20,17 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Zombies; // Goob
 
 namespace Content.Server._Starlight.VentCrawling;
-public sealed class VentCrawlerTubeSystem : EntitySystem
+public sealed partial class VentCrawlerTubeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedVentCrawableSystem _ventCrawableSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly VentCrawlerTubeSystem _VentCrawlerTubeSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly ServerInventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] SharedVentCrawableSystem _ventCrawableSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] VentCrawlerTubeSystem _VentCrawlerTubeSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] ServerInventorySystem _inventory = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

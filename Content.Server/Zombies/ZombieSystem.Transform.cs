@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Managers;
 using Content.Server.Atmos.Components;
@@ -67,27 +67,27 @@ namespace Content.Server.Zombies;
 /// </remarks>
 public sealed partial class ZombieSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IBanManager _ban = default!;
-    [Dependency] private readonly IChatManager _chatMan = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearance = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
-    [Dependency] private readonly ServerInventorySystem _inventory = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifier = default!;
-    [Dependency] private readonly NameModifierSystem _nameMod = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IBanManager _ban = default!;
+    [Dependency] IChatManager _chatMan = default!;
+    [Dependency] SharedCombatModeSystem _combat = default!;
+    [Dependency] NpcFactionSystem _faction = default!;
+    [Dependency] GhostSystem _ghost = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] IdentitySystem _identity = default!;
+    [Dependency] ServerInventorySystem _inventory = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] NameModifierSystem _nameMod = default!;
+    [Dependency] NPCSystem _npc = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
 
     // <Goobstation>
-    [Dependency] private readonly MechSystem _mech = default!;
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
+    [Dependency] MechSystem _mech = default!;
+    [Dependency] PolymorphSystem _polymorph = default!;
+    [Dependency] MetaDataSystem _meta = default!;
     // </Goobstation>
 
     private static readonly ProtoId<TagPrototype> InvalidForGlobalSpawnSpellTag = "InvalidForGlobalSpawnSpell";

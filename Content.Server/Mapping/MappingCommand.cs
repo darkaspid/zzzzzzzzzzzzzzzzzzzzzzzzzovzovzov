@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -15,12 +15,12 @@ using Robust.Shared.Utility;
 namespace Content.Server.Mapping
 {
     [AdminCommand(AdminFlags.Server | AdminFlags.Mapping)]
-    public sealed class MappingCommand : LocalizedEntityCommands
+    public sealed partial class MappingCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IResourceManager _resourceMgr = default!;
-        [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-        [Dependency] private readonly MappingSystem _mappingSystem = default!;
-        [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
+        [Dependency] IResourceManager _resourceMgr = default!;
+        [Dependency] SharedMapSystem _mapSystem = default!;
+        [Dependency] MappingSystem _mappingSystem = default!;
+        [Dependency] MapLoaderSystem _mapLoader = default!;
 
         public override string Command => "mapping";
 

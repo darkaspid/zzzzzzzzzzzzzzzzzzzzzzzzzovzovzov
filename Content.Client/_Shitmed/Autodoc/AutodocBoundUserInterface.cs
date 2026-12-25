@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Autodoc;
 using Robust.Client.Player;
 
 namespace Content.Client._Shitmed.Autodoc;
 
-public sealed class AutodocBoundUserInterface : BoundUserInterface
+public sealed partial class AutodocBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IEntityManager _entMan = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     [ViewVariables]
     private AutodocWindow? _window;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
@@ -21,14 +21,14 @@ using Robust.Shared.Map;
 namespace Content.Server.RatKing
 {
     /// <inheritdoc/>
-    public sealed class RatKingSystem : SharedRatKingSystem
+    public sealed partial class RatKingSystem : SharedRatKingSystem
     {
-        [Dependency] private readonly AtmosphereSystem _atmos = default!;
-        [Dependency] private readonly ChatSystem _chat = default!;
-        [Dependency] private readonly HTNSystem _htn = default!;
-        [Dependency] private readonly HungerSystem _hunger = default!;
-        [Dependency] private readonly NPCSystem _npc = default!;
-        [Dependency] private readonly PopupSystem _popup = default!;
+        [Dependency] AtmosphereSystem _atmos = default!;
+        [Dependency] ChatSystem _chat = default!;
+        [Dependency] HTNSystem _htn = default!;
+        [Dependency] HungerSystem _hunger = default!;
+        [Dependency] NPCSystem _npc = default!;
+        [Dependency] PopupSystem _popup = default!;
 
         public override void Initialize()
         {

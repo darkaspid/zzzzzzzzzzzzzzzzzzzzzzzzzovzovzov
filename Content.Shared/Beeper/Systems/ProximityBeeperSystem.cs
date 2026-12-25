@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Beeper.Components;
 using Content.Shared.ProximityDetection;
@@ -8,9 +8,9 @@ namespace Content.Shared.Beeper.Systems;
 /// <summary>
 /// This handles controlling a beeper from proximity detector events.
 /// </summary>
-public sealed class ProximityBeeperSystem : EntitySystem
+public sealed partial class ProximityBeeperSystem : EntitySystem
 {
-    [Dependency] private readonly BeeperSystem _beeper = default!;
+    [Dependency] BeeperSystem _beeper = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

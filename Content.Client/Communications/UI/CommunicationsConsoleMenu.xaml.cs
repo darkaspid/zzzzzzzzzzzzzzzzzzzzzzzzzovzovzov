@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Globalization;
 using Content.Client.UserInterface.Controls;
@@ -17,11 +17,11 @@ namespace Content.Client.Communications.UI
     [GenerateTypedNameReferences]
     public sealed partial class CommunicationsConsoleMenu : FancyWindow
     {
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly ILocalizationManager _loc = default!;
-        [Dependency] private readonly IEntityManager _entManager = default!; // Goobstation - Voice chat
-        [Dependency] private readonly IPlayerManager _player = default!; // Goobstation - Voice chat
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] ILocalizationManager _loc = default!;
+        [Dependency] IEntityManager _entManager = default!; // Goobstation - Voice chat
+        [Dependency] IPlayerManager _player = default!; // Goobstation - Voice chat
 
         public bool CanAnnounce;
         public bool CanBroadcast;

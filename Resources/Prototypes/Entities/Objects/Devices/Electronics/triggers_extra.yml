@@ -1,0 +1,189 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Extra payload triggers (logic, proximity, impact, pressure plate, radio voice, light, pulse, atmos).
+
+- type: entity
+  parent: BaseItem
+  id: LogicTrigger
+  name: logic trigger
+  description: Does nothing. Yet.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/logic.rsi
+    state: logic
+  - type: StaticPrice
+    price: 40
+  - type: PayloadTrigger
+    components:
+    - type: LogicTrigger
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25
+
+- type: entity
+  parent: BaseItem
+  id: ProximityTrigger
+  name: proximity trigger
+  description: Triggers when something moves nearby.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/proximity.rsi
+    state: proximity
+  - type: StaticPrice
+    price: 60
+  - type: PayloadTrigger
+    components:
+    - type: TriggerOnProximity
+      shape: !type:PhysShapeCircle
+        radius: 3
+      enabled: true
+      requiresAnchored: false
+      cooldown: 2
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25
+
+- type: entity
+  parent: BaseItem
+  id: ImpactTrigger
+  name: impact trigger
+  description: Triggers on collision.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/impact.rsi
+    state: impact
+  - type: StaticPrice
+    price: 50
+  - type: PayloadTrigger
+    components:
+    - type: TriggerOnCollide
+      fixtureID: fix1
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25
+
+- type: entity
+  parent: BaseItem
+  id: PressurePlateTrigger
+  name: pressure plate trigger
+  description: Triggers when stepped on.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/pressureplate.rsi
+    state: pressureplate
+  - type: StaticPrice
+    price: 50
+  - type: PayloadTrigger
+    components:
+    - type: StepTrigger
+      intersectRatio: 0.2
+      requiredTriggeredSpeed: 0
+    - type: TriggerOnStepTrigger
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25
+
+- type: entity
+  parent: BaseItem
+  id: RadioVoiceTrigger
+  name: radio voice trigger
+  description: Like a voice trigger, but also listens to radio channels.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/radiovoice.rsi
+    state: radiovoice
+  - type: StaticPrice
+    price: 80
+  - type: PayloadTrigger
+    components:
+    - type: TriggerOnVoice
+    - type: TriggerOnRadioVoice
+      channels: [Common, Command, Security, Engineering, Medical, Science, Supply, Service, Syndicate]
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25
+
+- type: entity
+  parent: BaseItem
+  id: LightTrigger
+  name: light trigger
+  description: Triggers when the lighting around it changes.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/light.rsi
+    state: light
+  - type: StaticPrice
+    price: 60
+  - type: PayloadTrigger
+    components:
+    - type: TriggerOnLightChange
+      threshold: 0.25
+      range: 8
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25
+
+- type: entity
+  parent: BaseItem
+  id: PulseTrigger
+  name: pulse trigger
+  description: Triggers when its carrier goes into critical condition or dies.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/pulse.rsi
+    state: pulse
+  - type: StaticPrice
+    price: 70
+  - type: PayloadTrigger
+    components:
+    - type: TriggerOnPulse
+      states: [Critical, Dead]
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25
+
+- type: entity
+  parent: BaseItem
+  id: AtmosTrigger
+  name: atmospheric trigger
+  description: Triggers on pressure swings, extreme temperatures, or plasma, tritium, ammonia and frezon in the air.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Devices/atmos.rsi
+    state: atmos
+  - type: StaticPrice
+    price: 90
+  - type: PayloadTrigger
+    components:
+    - type: TriggerOnAtmos
+      pressureDelta: 20
+      maxTemperature: 360
+      minTemperature: 255
+      gasThreshold: 0.2
+      gases: [Plasma, Tritium, Ammonia, Frezon]
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 75
+      Plastic: 25

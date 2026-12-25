@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.EntitySystems;
 using Content.Server.Stack;
@@ -28,20 +28,20 @@ using Content.Shared.Power;
 namespace Content.Server.Kitchen.EntitySystems
 {
     [UsedImplicitly]
-    internal sealed class ReagentGrinderSystem : SharedReagentGrinderSystem
+    internal sealed partial class ReagentGrinderSystem : SharedReagentGrinderSystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainersSystem = default!;
-        [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-        [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-        [Dependency] private readonly StackSystem _stackSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-        [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-        [Dependency] private readonly SharedDestructibleSystem _destructible = default!;
-        [Dependency] private readonly RandomHelperSystem _randomHelper = default!;
-        [Dependency] private readonly JitteringSystem _jitter = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainersSystem = default!;
+        [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+        [Dependency] SharedPopupSystem _popupSystem = default!;
+        [Dependency] UserInterfaceSystem _userInterfaceSystem = default!;
+        [Dependency] StackSystem _stackSystem = default!;
+        [Dependency] SharedAudioSystem _audioSystem = default!;
+        [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+        [Dependency] SharedContainerSystem _containerSystem = default!;
+        [Dependency] SharedDestructibleSystem _destructible = default!;
+        [Dependency] RandomHelperSystem _randomHelper = default!;
+        [Dependency] JitteringSystem _jitter = default!;
 
         public override void Initialize()
         {

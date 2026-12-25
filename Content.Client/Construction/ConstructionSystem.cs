@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -24,13 +24,13 @@ namespace Content.Client.Construction
     /// The client-side implementation of the construction system, which is used for constructing entities in game.
     /// </summary>
     [UsedImplicitly]
-    public sealed class ConstructionSystem : SharedConstructionSystem
+    public sealed partial class ConstructionSystem : SharedConstructionSystem
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
-        [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-        [Dependency] private readonly SpriteSystem _sprite = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] ExamineSystemShared _examineSystem = default!;
+        [Dependency] SharedTransformSystem _transformSystem = default!;
+        [Dependency] SpriteSystem _sprite = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
 
         private readonly Dictionary<int, EntityUid> _ghosts = new();
         private readonly Dictionary<string, ConstructionGuide> _guideCache = new();
@@ -424,7 +424,7 @@ namespace Content.Client.Construction
         }
     }
 
-    public sealed class CraftingAvailabilityChangedArgs : EventArgs
+    public sealed partial class CraftingAvailabilityChangedArgs : EventArgs
     {
         public bool Available { get; }
 

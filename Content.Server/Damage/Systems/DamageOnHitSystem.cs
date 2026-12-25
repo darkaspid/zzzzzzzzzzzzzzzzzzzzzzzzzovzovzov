@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Damage.Components;
 using Content.Shared.Weapons.Melee.Events;
@@ -7,9 +7,9 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server.Damage.Systems;
 
-public sealed class DamageOnHitSystem : EntitySystem
+public sealed partial class DamageOnHitSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
 
     public override void Initialize()
     {

@@ -1,14 +1,14 @@
-using Content.Shared._Shitmed.Targeting;
+﻿using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Components;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class PassiveDamageSystem : EntitySystem
+public sealed partial class PassiveDamageSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

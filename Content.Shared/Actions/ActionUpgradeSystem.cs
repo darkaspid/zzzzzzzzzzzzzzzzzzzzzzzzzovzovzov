@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -9,10 +9,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Actions;
 
-public sealed class ActionUpgradeSystem : EntitySystem
+public sealed partial class ActionUpgradeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
 
     public override void Initialize()
     {

@@ -1,0 +1,3803 @@
+- type: damageModifierSet
+  id: VehicleVwTyp82ArmorNorth
+  coefficients:
+    Blunt: 0.85
+    Slash: 0.8
+    Piercing: 0.85
+    Heat: 1
+
+- type: damageModifierSet
+  id: VehicleVwTyp82ArmorSouth
+  coefficients:
+    Blunt: 0.95
+    Slash: 0.9
+    Piercing: 0.95
+    Heat: 1
+
+- type: damageModifierSet
+  id: VehicleVwTyp82ArmorEast
+  coefficients:
+    Blunt: 0.9
+    Slash: 0.85
+    Piercing: 0.9
+    Heat: 1
+
+- type: damageModifierSet
+  id: VehicleVwTyp82ArmorWest
+  coefficients:
+    Blunt: 0.9
+    Slash: 0.85
+    Piercing: 0.9
+    Heat: 1
+
+- type: entity
+  id: VehicleVwTyp82
+  name: Volkswagen Typ 82
+  description: Немецкий «Кюбельваген». Лёгкий и юркий. Двигатель сзади, а бак и багажник спереди - берегите капот.
+  components:
+  - type: Sprite
+    sprite: _Vehicles/shapes.rsi
+    drawdepth: Mobs
+    layers:
+    - state: blob
+      map: [ "shadow" ]
+      offset: 0.07,-0.12
+      scale: 1.1,2.4
+      color: "#00000075"
+    - state: base
+      map: [ "underbody" ]
+      offset: 0,0
+      scale: 0.96,2.3
+      color: "#14140f"
+    - state: base
+      map: [ "axle_f" ]
+      offset: 0,0.95
+      scale: 1.2,0.06
+      color: "#1c1c18"
+    - state: base
+      map: [ "axle_r" ]
+      offset: 0,-0.9
+      scale: 1.2,0.06
+      color: "#1c1c18"
+    - state: pill
+      map: [ "wheel_fl" ]
+      offset: -0.6,0.95
+      scale: 0.26,0.58
+      color: "#0e0e0e"
+    - state: base
+      map: [ "wheel_fl_d3093" ]
+      offset: -0.662,0.72
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3094" ]
+      offset: -0.538,0.72
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3095" ]
+      offset: -0.662,0.812
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3096" ]
+      offset: -0.538,0.812
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3097" ]
+      offset: -0.662,0.904
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3098" ]
+      offset: -0.538,0.904
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3099" ]
+      offset: -0.662,0.996
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3100" ]
+      offset: -0.538,0.996
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3101" ]
+      offset: -0.662,1.088
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3102" ]
+      offset: -0.538,1.088
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3103" ]
+      offset: -0.662,1.18
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3104" ]
+      offset: -0.538,1.18
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fl_d3105" ]
+      offset: -0.72,0.95
+      scale: 0.025,0.522
+      color: "#3a3a34"
+    - state: base
+      map: [ "wheel_fl_d3106" ]
+      offset: -0.48,0.95
+      scale: 0.025,0.522
+      color: "#050505"
+    - state: base
+      map: [ "wheel_fl_fx0" ]
+      offset: -0.6,0.757
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_fl_fx1" ]
+      offset: -0.6,0.95
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_fl_fx2" ]
+      offset: -0.6,1.143
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: pill
+      map: [ "wheel_fr" ]
+      offset: 0.6,0.95
+      scale: 0.26,0.58
+      color: "#0e0e0e"
+    - state: base
+      map: [ "wheel_fr_d3107" ]
+      offset: 0.538,0.72
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3108" ]
+      offset: 0.662,0.72
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3109" ]
+      offset: 0.538,0.812
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3110" ]
+      offset: 0.662,0.812
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3111" ]
+      offset: 0.538,0.904
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3112" ]
+      offset: 0.662,0.904
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3113" ]
+      offset: 0.538,0.996
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3114" ]
+      offset: 0.662,0.996
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3115" ]
+      offset: 0.538,1.088
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3116" ]
+      offset: 0.662,1.088
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3117" ]
+      offset: 0.538,1.18
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3118" ]
+      offset: 0.662,1.18
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_fr_d3119" ]
+      offset: 0.48,0.95
+      scale: 0.025,0.522
+      color: "#3a3a34"
+    - state: base
+      map: [ "wheel_fr_d3120" ]
+      offset: 0.72,0.95
+      scale: 0.025,0.522
+      color: "#050505"
+    - state: base
+      map: [ "wheel_fr_fx0" ]
+      offset: 0.6,0.757
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_fr_fx1" ]
+      offset: 0.6,0.95
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_fr_fx2" ]
+      offset: 0.6,1.143
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: pill
+      map: [ "wheel_rl" ]
+      offset: -0.6,-0.9
+      scale: 0.26,0.58
+      color: "#0e0e0e"
+    - state: base
+      map: [ "wheel_rl_d3121" ]
+      offset: -0.662,-1.13
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3122" ]
+      offset: -0.538,-1.13
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3123" ]
+      offset: -0.662,-1.038
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3124" ]
+      offset: -0.538,-1.038
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3125" ]
+      offset: -0.662,-0.946
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3126" ]
+      offset: -0.538,-0.946
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3127" ]
+      offset: -0.662,-0.854
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3128" ]
+      offset: -0.538,-0.854
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3129" ]
+      offset: -0.662,-0.762
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3130" ]
+      offset: -0.538,-0.762
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3131" ]
+      offset: -0.662,-0.67
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3132" ]
+      offset: -0.538,-0.67
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rl_d3133" ]
+      offset: -0.72,-0.9
+      scale: 0.025,0.522
+      color: "#3a3a34"
+    - state: base
+      map: [ "wheel_rl_d3134" ]
+      offset: -0.48,-0.9
+      scale: 0.025,0.522
+      color: "#050505"
+    - state: base
+      map: [ "wheel_rl_fx0" ]
+      offset: -0.6,-1.093
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_rl_fx1" ]
+      offset: -0.6,-0.9
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_rl_fx2" ]
+      offset: -0.6,-0.707
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: pill
+      map: [ "wheel_rr" ]
+      offset: 0.6,-0.9
+      scale: 0.26,0.58
+      color: "#0e0e0e"
+    - state: base
+      map: [ "wheel_rr_d3135" ]
+      offset: 0.538,-1.13
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3136" ]
+      offset: 0.662,-1.13
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3137" ]
+      offset: 0.538,-1.038
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3138" ]
+      offset: 0.662,-1.038
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3139" ]
+      offset: 0.538,-0.946
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3140" ]
+      offset: 0.662,-0.946
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3141" ]
+      offset: 0.538,-0.854
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3142" ]
+      offset: 0.662,-0.854
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3143" ]
+      offset: 0.538,-0.762
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3144" ]
+      offset: 0.662,-0.762
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3145" ]
+      offset: 0.538,-0.67
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3146" ]
+      offset: 0.662,-0.67
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#2a2a25"
+    - state: base
+      map: [ "wheel_rr_d3147" ]
+      offset: 0.48,-0.9
+      scale: 0.025,0.522
+      color: "#3a3a34"
+    - state: base
+      map: [ "wheel_rr_d3148" ]
+      offset: 0.72,-0.9
+      scale: 0.025,0.522
+      color: "#050505"
+    - state: base
+      map: [ "wheel_rr_fx0" ]
+      offset: 0.6,-1.093
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_rr_fx1" ]
+      offset: 0.6,-0.9
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "wheel_rr_fx2" ]
+      offset: 0.6,-0.707
+      scale: 0.239,0.04
+      color: "#46463eb0"
+    - state: base
+      map: [ "body" ]
+      offset: 0,0
+      scale: 1,2.45
+      color: "#b3a77c"
+    - state: base
+      map: [ "d3149" ]
+      offset: 0,1.203
+      scale: 1,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "d3150" ]
+      offset: -0.478,0
+      scale: 0.045,2.45
+      color: "#cfc496"
+    - state: base
+      map: [ "d3151" ]
+      offset: 0,-1.203
+      scale: 1,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "d3152" ]
+      offset: 0.478,0
+      scale: 0.045,2.45
+      color: "#6b644a"
+    - state: base
+      map: [ "d3153" ]
+      offset: -0.46,-0.45
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3154" ]
+      offset: -0.46,-0.25
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3155" ]
+      offset: -0.46,-0.05
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3156" ]
+      offset: -0.46,0.15
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3157" ]
+      offset: -0.46,0.35
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3158" ]
+      offset: -0.46,0.55
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3159" ]
+      offset: -0.5,0
+      scale: 0.03,2.3
+      color: "#7a704e"
+    - state: base
+      map: [ "d3160" ]
+      offset: 0.46,-0.45
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3161" ]
+      offset: 0.46,-0.25
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3162" ]
+      offset: 0.46,-0.05
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3163" ]
+      offset: 0.46,0.15
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3164" ]
+      offset: 0.46,0.35
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3165" ]
+      offset: 0.46,0.55
+      scale: 0.05,0.12
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3166" ]
+      offset: 0.5,0
+      scale: 0.03,2.3
+      color: "#7a704e"
+    - state: base
+      map: [ "d3167" ]
+      offset: -0.58,0.95
+      scale: 0.36,0.8
+      color: "#b3a77c"
+    - state: base
+      map: [ "d3168" ]
+      offset: -0.58,1.328
+      scale: 0.36,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "d3169" ]
+      offset: -0.738,0.95
+      scale: 0.045,0.8
+      color: "#cfc496"
+    - state: base
+      map: [ "d3170" ]
+      offset: -0.58,0.573
+      scale: 0.36,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "d3171" ]
+      offset: -0.423,0.95
+      scale: 0.045,0.8
+      color: "#6b644a"
+    - state: base
+      map: [ "d3172" ]
+      offset: -0.58,1.32
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3173" ]
+      offset: -0.58,0.58
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3174" ]
+      offset: -0.58,0.95
+      scale: 0.03,0.7
+      color: "#7a704e"
+    - state: base
+      map: [ "d3175" ]
+      offset: 0.58,0.95
+      scale: 0.36,0.8
+      color: "#b3a77c"
+    - state: base
+      map: [ "d3176" ]
+      offset: 0.58,1.328
+      scale: 0.36,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "d3177" ]
+      offset: 0.423,0.95
+      scale: 0.045,0.8
+      color: "#cfc496"
+    - state: base
+      map: [ "d3178" ]
+      offset: 0.58,0.573
+      scale: 0.36,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "d3179" ]
+      offset: 0.738,0.95
+      scale: 0.045,0.8
+      color: "#6b644a"
+    - state: base
+      map: [ "d3180" ]
+      offset: 0.58,1.32
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3181" ]
+      offset: 0.58,0.58
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3182" ]
+      offset: 0.58,0.95
+      scale: 0.03,0.7
+      color: "#7a704e"
+    - state: base
+      map: [ "d3183" ]
+      offset: -0.58,-0.9
+      scale: 0.36,0.8
+      color: "#b3a77c"
+    - state: base
+      map: [ "d3184" ]
+      offset: -0.58,-0.523
+      scale: 0.36,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "d3185" ]
+      offset: -0.738,-0.9
+      scale: 0.045,0.8
+      color: "#cfc496"
+    - state: base
+      map: [ "d3186" ]
+      offset: -0.58,-1.278
+      scale: 0.36,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "d3187" ]
+      offset: -0.423,-0.9
+      scale: 0.045,0.8
+      color: "#6b644a"
+    - state: base
+      map: [ "d3188" ]
+      offset: -0.58,-0.53
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3189" ]
+      offset: -0.58,-1.27
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3190" ]
+      offset: -0.58,-0.9
+      scale: 0.03,0.7
+      color: "#7a704e"
+    - state: base
+      map: [ "d3191" ]
+      offset: 0.58,-0.9
+      scale: 0.36,0.8
+      color: "#b3a77c"
+    - state: base
+      map: [ "d3192" ]
+      offset: 0.58,-0.523
+      scale: 0.36,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "d3193" ]
+      offset: 0.423,-0.9
+      scale: 0.045,0.8
+      color: "#cfc496"
+    - state: base
+      map: [ "d3194" ]
+      offset: 0.58,-1.278
+      scale: 0.36,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "d3195" ]
+      offset: 0.738,-0.9
+      scale: 0.045,0.8
+      color: "#6b644a"
+    - state: base
+      map: [ "d3196" ]
+      offset: 0.58,-0.53
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3197" ]
+      offset: 0.58,-1.27
+      scale: 0.3,0.1
+      color: "#cfc496"
+    - state: base
+      map: [ "d3198" ]
+      offset: 0.58,-0.9
+      scale: 0.03,0.7
+      color: "#7a704e"
+    - state: base
+      map: [ "trunk" ]
+      offset: 0,0.9
+      scale: 0.86,0.95
+      color: "#b3a77c"
+    - state: base
+      map: [ "trunk_d3199" ]
+      offset: 0,1.353
+      scale: 0.86,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "trunk_d3200" ]
+      offset: -0.408,0.9
+      scale: 0.045,0.95
+      color: "#cfc496"
+    - state: base
+      map: [ "trunk_d3201" ]
+      offset: 0,0.448
+      scale: 0.86,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "trunk_d3202" ]
+      offset: 0.408,0.9
+      scale: 0.045,0.95
+      color: "#6b644a"
+    - state: base
+      map: [ "trunk_d3203" ]
+      offset: 0,0.9
+      scale: 0.04,0.9
+      color: "#7a704e"
+    - state: base
+      map: [ "trunk_d3204" ]
+      offset: -0.22,1
+      scale: 0.04,0.5
+      color: "#7a704e"
+    - state: base
+      map: [ "trunk_d3205" ]
+      offset: 0.22,1
+      scale: 0.04,0.5
+      color: "#7a704e"
+    - state: base
+      map: [ "trunk_d3206" ]
+      offset: 0,0.5
+      scale: 0.5,0.05
+      color: "#4a4430"
+    - state: base
+      map: [ "trunk_d3207" ]
+      offset: 0,0.5
+      scale: 0.08,0.1
+      color: "#9a9a8c"
+    - state: base
+      map: [ "trunk_d3208" ]
+      offset: 0,1
+      scale: 0.464,0.464
+      color: "#141412"
+    - state: base
+      map: [ "trunk_d3209" ]
+      offset: 0,1
+      scale: 0.464,0.464
+      rotation: 30
+      color: "#141412"
+    - state: base
+      map: [ "trunk_d3210" ]
+      offset: 0,1
+      scale: 0.464,0.464
+      rotation: 60
+      color: "#141412"
+    - state: base
+      map: [ "trunk_d3211" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3212" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 22.5
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3213" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 45
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3214" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 67.5
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3215" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 90
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3216" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 112.5
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3217" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 135
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3218" ]
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 157.5
+      color: "#262622"
+    - state: base
+      map: [ "trunk_d3219" ]
+      offset: 0,1
+      scale: 0.304,0.304
+      color: "#7a704e"
+    - state: base
+      map: [ "trunk_d3220" ]
+      offset: 0,1
+      scale: 0.304,0.304
+      rotation: 30
+      color: "#7a704e"
+    - state: base
+      map: [ "trunk_d3221" ]
+      offset: 0,1
+      scale: 0.304,0.304
+      rotation: 60
+      color: "#7a704e"
+    - state: base
+      map: [ "trunk_d3222" ]
+      offset: 0,1
+      scale: 0.208,0.208
+      color: "#8a7f58"
+    - state: base
+      map: [ "trunk_d3223" ]
+      offset: 0,1
+      scale: 0.208,0.208
+      rotation: 30
+      color: "#8a7f58"
+    - state: base
+      map: [ "trunk_d3224" ]
+      offset: 0,1
+      scale: 0.208,0.208
+      rotation: 60
+      color: "#8a7f58"
+    - state: base
+      map: [ "trunk_d3225" ]
+      offset: 0,1
+      scale: 0.064,0.064
+      color: "#9a9a8c"
+    - state: base
+      map: [ "trunk_d3226" ]
+      offset: 0,1
+      scale: 0.064,0.064
+      rotation: 30
+      color: "#9a9a8c"
+    - state: base
+      map: [ "trunk_d3227" ]
+      offset: 0,1
+      scale: 0.064,0.064
+      rotation: 60
+      color: "#9a9a8c"
+    - state: base
+      map: [ "trunk_d3228" ]
+      offset: 0,1.15
+      scale: 0.032,0.032
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3229" ]
+      offset: 0,1.15
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3230" ]
+      offset: 0.143,1.046
+      scale: 0.032,0.032
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3231" ]
+      offset: 0.143,1.046
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3232" ]
+      offset: 0.088,0.879
+      scale: 0.032,0.032
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3233" ]
+      offset: 0.088,0.879
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3234" ]
+      offset: -0.088,0.879
+      scale: 0.032,0.032
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3235" ]
+      offset: -0.088,0.879
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3236" ]
+      offset: -0.143,1.046
+      scale: 0.032,0.032
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3237" ]
+      offset: -0.143,1.046
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#3a3a30"
+    - state: base
+      map: [ "trunk_d3238" ]
+      offset: 0,1.38
+      scale: 0.04,0.12
+      color: "#7d7d74"
+    - state: base
+      map: [ "trunk_d3239" ]
+      offset: -0.52,1.33
+      scale: 0.17,0.17
+      color: "#1a1a16"
+    - state: base
+      map: [ "trunk_d3240" ]
+      offset: -0.52,1.33
+      scale: 0.17,0.17
+      rotation: 30
+      color: "#1a1a16"
+    - state: base
+      map: [ "trunk_d3241" ]
+      offset: -0.52,1.33
+      scale: 0.17,0.17
+      rotation: 60
+      color: "#1a1a16"
+    - state: base
+      map: [ "trunk_d3242" ]
+      offset: -0.52,1.33
+      scale: 0.136,0.136
+      color: "#6a6a60"
+    - state: base
+      map: [ "trunk_d3243" ]
+      offset: -0.52,1.33
+      scale: 0.136,0.136
+      rotation: 30
+      color: "#6a6a60"
+    - state: base
+      map: [ "trunk_d3244" ]
+      offset: -0.52,1.33
+      scale: 0.136,0.136
+      rotation: 60
+      color: "#6a6a60"
+    - state: base
+      map: [ "trunk_d3245" ]
+      offset: -0.52,1.33
+      scale: 0.106,0.106
+      color: "#e8e0a0"
+    - state: base
+      map: [ "trunk_d3246" ]
+      offset: -0.52,1.33
+      scale: 0.106,0.106
+      rotation: 30
+      color: "#e8e0a0"
+    - state: base
+      map: [ "trunk_d3247" ]
+      offset: -0.52,1.33
+      scale: 0.106,0.106
+      rotation: 60
+      color: "#e8e0a0"
+    - state: base
+      map: [ "trunk_d3248" ]
+      offset: -0.52,1.33
+      scale: 0.041,0.041
+      color: "#ffffff"
+    - state: base
+      map: [ "trunk_d3249" ]
+      offset: -0.52,1.33
+      scale: 0.041,0.041
+      rotation: 45
+      color: "#ffffff"
+    - state: base
+      map: [ "trunk_d3250" ]
+      offset: 0.52,1.33
+      scale: 0.17,0.17
+      color: "#1a1a16"
+    - state: base
+      map: [ "trunk_d3251" ]
+      offset: 0.52,1.33
+      scale: 0.17,0.17
+      rotation: 30
+      color: "#1a1a16"
+    - state: base
+      map: [ "trunk_d3252" ]
+      offset: 0.52,1.33
+      scale: 0.17,0.17
+      rotation: 60
+      color: "#1a1a16"
+    - state: base
+      map: [ "trunk_d3253" ]
+      offset: 0.52,1.33
+      scale: 0.136,0.136
+      color: "#6a6a60"
+    - state: base
+      map: [ "trunk_d3254" ]
+      offset: 0.52,1.33
+      scale: 0.136,0.136
+      rotation: 30
+      color: "#6a6a60"
+    - state: base
+      map: [ "trunk_d3255" ]
+      offset: 0.52,1.33
+      scale: 0.136,0.136
+      rotation: 60
+      color: "#6a6a60"
+    - state: base
+      map: [ "trunk_d3256" ]
+      offset: 0.52,1.33
+      scale: 0.106,0.106
+      color: "#e8e0a0"
+    - state: base
+      map: [ "trunk_d3257" ]
+      offset: 0.52,1.33
+      scale: 0.106,0.106
+      rotation: 30
+      color: "#e8e0a0"
+    - state: base
+      map: [ "trunk_d3258" ]
+      offset: 0.52,1.33
+      scale: 0.106,0.106
+      rotation: 60
+      color: "#e8e0a0"
+    - state: base
+      map: [ "trunk_d3259" ]
+      offset: 0.52,1.33
+      scale: 0.041,0.041
+      color: "#ffffff"
+    - state: base
+      map: [ "trunk_d3260" ]
+      offset: 0.52,1.33
+      scale: 0.041,0.041
+      rotation: 45
+      color: "#ffffff"
+    - state: base
+      map: [ "trunk_d3261" ]
+      offset: 0,1.4
+      scale: 0.12,0.06
+      color: "#bb7a1a"
+    - state: base
+      map: [ "fuel_tank" ]
+      offset: 0.3,0.62
+      scale: 0.2,0.14
+      color: "#6a603e"
+    - state: base
+      map: [ "fuel_tank_d3262" ]
+      offset: 0.3,0.62
+      scale: 0.08,0.08
+      color: "#9a9a8c"
+    - state: base
+      map: [ "fuel_tank_d3263" ]
+      offset: 0.3,0.62
+      scale: 0.08,0.08
+      rotation: 30
+      color: "#9a9a8c"
+    - state: base
+      map: [ "fuel_tank_d3264" ]
+      offset: 0.3,0.62
+      scale: 0.08,0.08
+      rotation: 60
+      color: "#9a9a8c"
+    - state: base
+      map: [ "glass_frame" ]
+      offset: 0,0.4
+      scale: 0.98,0.07
+      color: "#4a4430"
+    - state: base
+      map: [ "glass" ]
+      offset: 0,0.42
+      scale: 0.92,0.04
+      color: "#9fc4d4"
+    - state: base
+      map: [ "wiper_l" ]
+      offset: -0.22,0.46
+      scale: 0.2,0.015
+      rotation: 12
+      color: "#111111"
+    - state: base
+      map: [ "d3265" ]
+      offset: 0,0.28
+      scale: 0.96,0.2
+      color: "#8a7f58"
+    - state: base
+      map: [ "d3266" ]
+      offset: -0.22,0.28
+      scale: 0.096,0.096
+      color: "#0b0b09"
+    - state: base
+      map: [ "d3267" ]
+      offset: -0.22,0.28
+      scale: 0.096,0.096
+      rotation: 30
+      color: "#0b0b09"
+    - state: base
+      map: [ "d3268" ]
+      offset: -0.22,0.28
+      scale: 0.096,0.096
+      rotation: 60
+      color: "#0b0b09"
+    - state: base
+      map: [ "d3269" ]
+      offset: -0.22,0.28
+      scale: 0.064,0.064
+      color: "#c8c8b8"
+    - state: base
+      map: [ "d3270" ]
+      offset: -0.22,0.28
+      scale: 0.064,0.064
+      rotation: 30
+      color: "#c8c8b8"
+    - state: base
+      map: [ "d3271" ]
+      offset: -0.22,0.28
+      scale: 0.064,0.064
+      rotation: 60
+      color: "#c8c8b8"
+    - state: base
+      map: [ "d3272" ]
+      offset: 0.2,0.28
+      scale: 0.3,0.04
+      color: "#7a7a6e"
+    - state: base
+      map: [ "cabin_left" ]
+      offset: -0.47,-0.1
+      scale: 0.07,1.2
+      color: "#b3a77c"
+    - state: base
+      map: [ "cabin_left_d3273" ]
+      offset: -0.47,0.478
+      scale: 0.07,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "cabin_left_d3274" ]
+      offset: -0.483,-0.1
+      scale: 0.045,1.2
+      color: "#cfc496"
+    - state: base
+      map: [ "cabin_left_d3275" ]
+      offset: -0.47,-0.678
+      scale: 0.07,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "cabin_left_d3276" ]
+      offset: -0.458,-0.1
+      scale: 0.045,1.2
+      color: "#6b644a"
+    - state: base
+      map: [ "cabin_left_d3277" ]
+      offset: -0.47,0.12
+      scale: 0.04,0.1
+      color: "#c0c0b0"
+    - state: base
+      map: [ "cabin_left_d3278" ]
+      offset: -0.22,0
+      scale: 0.4,0.38
+      color: "#4a3a28"
+    - state: base
+      map: [ "cabin_left_d3279" ]
+      offset: -0.22,0.168
+      scale: 0.4,0.045
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_left_d3280" ]
+      offset: -0.398,0
+      scale: 0.045,0.38
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_left_d3281" ]
+      offset: -0.22,-0.168
+      scale: 0.4,0.045
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_left_d3282" ]
+      offset: -0.043,0
+      scale: 0.045,0.38
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_left_d3283" ]
+      offset: -0.22,-0.26
+      scale: 0.4,0.12
+      color: "#34291c"
+    - state: base
+      map: [ "cabin_left_d3285" ]
+      offset: -0.22,-0.55
+      scale: 0.4,0.34
+      color: "#4a3a28"
+    - state: base
+      map: [ "cabin_left_d3286" ]
+      offset: -0.22,-0.403
+      scale: 0.4,0.045
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_left_d3287" ]
+      offset: -0.398,-0.55
+      scale: 0.045,0.34
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_left_d3288" ]
+      offset: -0.22,-0.698
+      scale: 0.4,0.045
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_left_d3289" ]
+      offset: -0.043,-0.55
+      scale: 0.045,0.34
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_left_d3290" ]
+      offset: -0.22,-0.79
+      scale: 0.4,0.12
+      color: "#34291c"
+    - state: base
+      map: [ "cabin_right" ]
+      offset: 0.47,-0.1
+      scale: 0.07,1.2
+      color: "#b3a77c"
+    - state: base
+      map: [ "cabin_right_d3292" ]
+      offset: 0.47,0.478
+      scale: 0.07,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "cabin_right_d3293" ]
+      offset: 0.458,-0.1
+      scale: 0.045,1.2
+      color: "#cfc496"
+    - state: base
+      map: [ "cabin_right_d3294" ]
+      offset: 0.47,-0.678
+      scale: 0.07,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "cabin_right_d3295" ]
+      offset: 0.483,-0.1
+      scale: 0.045,1.2
+      color: "#6b644a"
+    - state: base
+      map: [ "cabin_right_d3296" ]
+      offset: 0.47,0.12
+      scale: 0.04,0.1
+      color: "#c0c0b0"
+    - state: base
+      map: [ "cabin_right_d3297" ]
+      offset: 0.22,0
+      scale: 0.4,0.38
+      color: "#4a3a28"
+    - state: base
+      map: [ "cabin_right_d3298" ]
+      offset: 0.22,0.168
+      scale: 0.4,0.045
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_right_d3299" ]
+      offset: 0.043,0
+      scale: 0.045,0.38
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_right_d3300" ]
+      offset: 0.22,-0.168
+      scale: 0.4,0.045
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_right_d3301" ]
+      offset: 0.398,0
+      scale: 0.045,0.38
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_right_d3302" ]
+      offset: 0.22,-0.26
+      scale: 0.4,0.12
+      color: "#34291c"
+    - state: base
+      map: [ "cabin_right_d3304" ]
+      offset: 0.22,-0.55
+      scale: 0.4,0.34
+      color: "#4a3a28"
+    - state: base
+      map: [ "cabin_right_d3305" ]
+      offset: 0.22,-0.403
+      scale: 0.4,0.045
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_right_d3306" ]
+      offset: 0.043,-0.55
+      scale: 0.045,0.34
+      color: "#776b5e"
+    - state: base
+      map: [ "cabin_right_d3307" ]
+      offset: 0.22,-0.698
+      scale: 0.4,0.045
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_right_d3308" ]
+      offset: 0.398,-0.55
+      scale: 0.045,0.34
+      color: "#251d14"
+    - state: base
+      map: [ "cabin_right_d3309" ]
+      offset: 0.22,-0.79
+      scale: 0.4,0.12
+      color: "#34291c"
+    - state: base
+      map: [ "steerw_3311" ]
+      offset: -0.22,0.15
+      scale: 0.24,0.24
+      color: "#15150f"
+    - state: base
+      map: [ "steerw_3312" ]
+      offset: -0.22,0.15
+      scale: 0.24,0.24
+      rotation: 30
+      color: "#15150f"
+    - state: base
+      map: [ "steerw_3313" ]
+      offset: -0.22,0.15
+      scale: 0.24,0.24
+      rotation: 60
+      color: "#15150f"
+    - state: base
+      map: [ "steerw_3314" ]
+      offset: -0.22,0.15
+      scale: 0.187,0.187
+      color: "#2a2418"
+    - state: base
+      map: [ "steerw_3315" ]
+      offset: -0.22,0.15
+      scale: 0.187,0.187
+      rotation: 30
+      color: "#2a2418"
+    - state: base
+      map: [ "steerw_3316" ]
+      offset: -0.22,0.15
+      scale: 0.187,0.187
+      rotation: 60
+      color: "#2a2418"
+    - state: base
+      map: [ "steerw_3317" ]
+      offset: -0.22,0.15
+      scale: 0.24,0.03
+      color: "#15150f"
+    - state: base
+      map: [ "steerw_3318" ]
+      offset: -0.22,0.15
+      scale: 0.03,0.24
+      color: "#15150f"
+    - state: base
+      map: [ "steerw_3319" ]
+      offset: -0.22,0.15
+      scale: 0.048,0.048
+      color: "#7a7a70"
+    - state: base
+      map: [ "steerw_3320" ]
+      offset: -0.22,0.15
+      scale: 0.048,0.048
+      rotation: 45
+      color: "#7a7a70"
+    - state: base
+      map: [ "cabin_left_d3321" ]
+      offset: 0,-0.05
+      scale: 0.05,0.3
+      color: "#222222"
+    - state: base
+      map: [ "cabin_left_d3322" ]
+      offset: 0,0.22
+      scale: 0.12,0.08
+      color: "#444444"
+    - state: base
+      map: [ "d3323" ]
+      offset: 0,-0.25
+      scale: 0.272,0.272
+      color: "#2a2a24"
+    - state: base
+      map: [ "d3324" ]
+      offset: 0,-0.25
+      scale: 0.272,0.272
+      rotation: 30
+      color: "#2a2a24"
+    - state: base
+      map: [ "d3325" ]
+      offset: 0,-0.25
+      scale: 0.272,0.272
+      rotation: 60
+      color: "#2a2a24"
+    - state: base
+      map: [ "d3326" ]
+      offset: 0,-0.25
+      scale: 0.176,0.176
+      color: "#4a4d3c"
+    - state: base
+      map: [ "d3327" ]
+      offset: 0,-0.25
+      scale: 0.176,0.176
+      rotation: 30
+      color: "#4a4d3c"
+    - state: base
+      map: [ "d3328" ]
+      offset: 0,-0.25
+      scale: 0.176,0.176
+      rotation: 60
+      color: "#4a4d3c"
+    - state: base
+      map: [ "d3329" ]
+      offset: 0,-0.45
+      scale: 0.15,0.035
+      color: "#1a1a18"
+    - state: base
+      map: [ "gun_69" ]
+      offset: 0,-0.25
+      scale: 0.1,0.34
+      color: "#2e2e2a"
+    - state: base
+      map: [ "gun_70" ]
+      offset: 0,-0.15
+      scale: 0.045,0.05
+      color: "#7a7a70"
+    - state: base
+      map: [ "gun_71" ]
+      offset: 0.09,-0.27
+      scale: 0.14,0.17
+      color: "#3a4220"
+    - state: base
+      map: [ "gun_72" ]
+      offset: 0.09,-0.27
+      scale: 0.14,0.025
+      color: "#1e2410"
+    - state: base
+      map: [ "gun_73" ]
+      offset: 0,0.12
+      scale: 0.072,0.4
+      color: "#1e1e1c"
+    - state: base
+      map: [ "gun_74" ]
+      offset: 0,-0.008
+      scale: 0.05,0.03
+      color: "#0a0a09"
+    - state: base
+      map: [ "gun_75" ]
+      offset: 0,0.072
+      scale: 0.05,0.03
+      color: "#0a0a09"
+    - state: base
+      map: [ "gun_76" ]
+      offset: 0,0.152
+      scale: 0.05,0.03
+      color: "#0a0a09"
+    - state: base
+      map: [ "gun_77" ]
+      offset: 0,0.232
+      scale: 0.05,0.03
+      color: "#0a0a09"
+    - state: base
+      map: [ "gun_78" ]
+      offset: 0,0.42
+      scale: 0.03,0.2
+      color: "#0e0e0e"
+    - state: base
+      map: [ "gun_79" ]
+      offset: 0,0.54
+      scale: 0.055,0.05
+      color: "#050505"
+    - state: base
+      map: [ "d3330" ]
+      offset: 0,-0.98
+      scale: 0.9,0.22
+      color: "#7d7350"
+    - state: base
+      map: [ "d3331" ]
+      offset: 0,-0.98
+      scale: 0.9,0.03
+      color: "#5a5238"
+    - state: base
+      map: [ "d3332" ]
+      offset: 0,-0.88
+      scale: 0.9,0.02
+      color: "#4a4430"
+    - state: base
+      map: [ "d3333" ]
+      offset: 0,-0.95
+      scale: 0.9,0.02
+      color: "#4a4430"
+    - state: base
+      map: [ "d3334" ]
+      offset: 0,-1.02
+      scale: 0.9,0.02
+      color: "#4a4430"
+    - state: base
+      map: [ "d3335" ]
+      offset: -0.4,-0.4
+      scale: 0.03,0.7
+      color: "#33302a"
+    - state: base
+      map: [ "d3336" ]
+      offset: 0.4,-0.4
+      scale: 0.03,0.7
+      color: "#33302a"
+    - state: base
+      map: [ "engine" ]
+      offset: 0,-1
+      scale: 0.84,0.75
+      color: "#b3a77c"
+    - state: base
+      map: [ "engine_d3337" ]
+      offset: 0,-0.648
+      scale: 0.84,0.045
+      color: "#cfc496"
+    - state: base
+      map: [ "engine_d3338" ]
+      offset: -0.398,-1
+      scale: 0.045,0.75
+      color: "#cfc496"
+    - state: base
+      map: [ "engine_d3339" ]
+      offset: 0,-1.353
+      scale: 0.84,0.045
+      color: "#6b644a"
+    - state: base
+      map: [ "engine_d3340" ]
+      offset: 0.398,-1
+      scale: 0.045,0.75
+      color: "#6b644a"
+    - state: base
+      map: [ "engine_d3341" ]
+      offset: -0.2,-0.76
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3342" ]
+      offset: 0.2,-0.76
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3343" ]
+      offset: -0.2,-0.85
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3344" ]
+      offset: 0.2,-0.85
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3345" ]
+      offset: -0.2,-0.94
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3346" ]
+      offset: 0.2,-0.94
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3347" ]
+      offset: -0.2,-1.03
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3348" ]
+      offset: 0.2,-1.03
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3349" ]
+      offset: -0.2,-1.12
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3350" ]
+      offset: 0.2,-1.12
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3351" ]
+      offset: -0.2,-1.21
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3352" ]
+      offset: 0.2,-1.21
+      scale: 0.28,0.035
+      color: "#1a1a14"
+    - state: base
+      map: [ "engine_d3353" ]
+      offset: 0,-1
+      scale: 0.04,0.7
+      color: "#7a704e"
+    - state: base
+      map: [ "engine_d3354" ]
+      offset: 0,-0.72
+      scale: 0.14,0.05
+      color: "#9a9a8c"
+    - state: base
+      map: [ "engine_d3355" ]
+      offset: 0.34,-1.18
+      scale: 0.1,0.18
+      color: "#2a2a24"
+    - state: base
+      map: [ "bumper_front" ]
+      offset: 0,1.42
+      scale: 0.98,0.09
+      color: "#8a7f58"
+    - state: base
+      map: [ "bumper_front_d3356" ]
+      offset: 0,1.44
+      scale: 0.98,0.02
+      color: "#cfc496"
+    - state: base
+      map: [ "bumper_front_d3357" ]
+      offset: -0.35,1.42
+      scale: 0.1,0.12
+      color: "#4a4430"
+    - state: base
+      map: [ "bumper_front_d3358" ]
+      offset: 0,1.4
+      scale: 0.34,0.1
+      color: "#d8d8cc"
+    - state: base
+      map: [ "bumper_rear" ]
+      offset: 0,-1.4
+      scale: 0.98,0.09
+      color: "#8a7f58"
+    - state: base
+      map: [ "bumper_rear_d3359" ]
+      offset: -0.38,-1.38
+      scale: 0.1,0.07
+      color: "#bb2020"
+    - state: base
+      map: [ "bumper_rear_d3360" ]
+      offset: 0.38,-1.38
+      scale: 0.1,0.07
+      color: "#bb2020"
+    - state: base
+      map: [ "bumper_rear_d3361" ]
+      offset: 0,-1.42
+      scale: 0.26,0.08
+      color: "#d8d8cc"
+    - state: base
+      map: [ "d3362" ]
+      offset: -0.52,-0.3
+      scale: 0.08,0.26
+      color: "#4a5230"
+    - state: base
+      map: [ "d3363" ]
+      offset: 0.52,0
+      scale: 0.04,0.5
+      color: "#6a5a3a"
+    - state: base
+      map: [ "d3364" ]
+      offset: 0.52,0.28
+      scale: 0.08,0.1
+      color: "#7d7d74"
+    - state: base
+      map: [ "d3365" ]
+      offset: -0.3,0.72
+      scale: 0.176,0.058
+      color: "#050505"
+    - state: base
+      map: [ "d3366" ]
+      offset: -0.3,0.72
+      scale: 0.058,0.176
+      color: "#050505"
+    - state: base
+      map: [ "d3367" ]
+      offset: -0.3,0.72
+      scale: 0.152,0.035
+      color: "#e8e8e0"
+    - state: base
+      map: [ "d3368" ]
+      offset: -0.3,0.72
+      scale: 0.035,0.152
+      color: "#e8e8e0"
+    - state: base
+      map: [ "north" ]
+      offset: 0,1.34
+      scale: 0.8,0.06
+      color: "#b3a77c"
+    - state: base
+      map: [ "south" ]
+      offset: 0,-1.34
+      scale: 0.8,0.06
+      color: "#b3a77c"
+    - state: base
+      map: [ "east" ]
+      offset: 0.5,0
+      scale: 0.05,2
+      color: "#b3a77c"
+    - state: base
+      map: [ "west" ]
+      offset: -0.5,0
+      scale: 0.05,2
+      color: "#b3a77c"
+    - state: base
+      map: [ "d3369" ]
+      offset: -0.05,-0.092
+      scale: 0.03,0.274
+      color: "#2a221866"
+    - state: base
+      map: [ "d3370" ]
+      offset: -0.015,-0.507
+      scale: 0.03,0.42
+      color: "#2a221866"
+    - state: base
+      map: [ "d3371" ]
+      offset: 0.307,1.006
+      scale: 0.03,0.286
+      color: "#2a221866"
+    - state: base
+      map: [ "d3372" ]
+      offset: 0.065,0.929
+      scale: 0.03,0.447
+      color: "#2a221866"
+    - state: base
+      map: [ "d3373" ]
+      offset: 0.224,-0.766
+      scale: 0.03,0.363
+      color: "#2a221866"
+    - state: base
+      map: [ "d3374" ]
+      offset: 0.106,0.32
+      scale: 0.03,0.48
+      color: "#2a221866"
+    - state: base
+      map: [ "d3375" ]
+      offset: 0.21,0.659
+      scale: 0.18,0.14
+      color: "#4a3a2a55"
+    - state: base
+      map: [ "d3376" ]
+      offset: -0.244,-0.977
+      scale: 0.18,0.14
+      color: "#4a3a2a55"
+    - state: base
+      map: [ "d3377" ]
+      offset: 0.006,-0.711
+      scale: 0.18,0.14
+      color: "#4a3a2a55"
+    - state: streak
+      map: [ "fx_edge_l" ]
+      offset: -0.564,0
+      scale: 2.755,0.16
+      rotation: 90
+      color: "#00000058"
+    - state: streak
+      map: [ "fx_edge_r" ]
+      offset: 0.564,0
+      scale: 2.755,0.16
+      rotation: -90
+      color: "#00000058"
+    - state: streak
+      map: [ "fx_edge_b" ]
+      offset: 0,-1.298
+      scale: 1.288,0.16
+      rotation: 180
+      color: "#00000058"
+    - state: glow
+      map: [ "fx_sheen" ]
+      offset: -0.161,0.482
+      scale: 0.837,1.378
+      color: "#ffffff1c"
+    - state: glow
+      map: [ "fx_occl" ]
+      offset: 0.225,-0.62
+      scale: 0.708,1.24
+      color: "#00000038"
+    - state: base
+      map: [ "scorch_north_a" ]
+      visible: false
+      offset: 0.175,1.233
+      scale: 0.42,0.3
+      color: "#0a0a0acc"
+    - state: base
+      map: [ "scorch_north_b" ]
+      visible: false
+      offset: -0.21,0.725
+      scale: 0.49,0.435
+      color: "#0a0a0a99"
+    - state: base
+      map: [ "scorch_south_a" ]
+      visible: false
+      offset: -0.14,-1.233
+      scale: 0.42,0.3
+      color: "#0a0a0acc"
+    - state: base
+      map: [ "scorch_south_b" ]
+      visible: false
+      offset: 0.175,-0.725
+      scale: 0.49,0.435
+      color: "#0a0a0a99"
+    - state: base
+      map: [ "scorch_east_a" ]
+      visible: false
+      offset: 0.595,0.435
+      scale: 0.15,0.725
+      color: "#0a0a0acc"
+    - state: base
+      map: [ "scorch_east_b" ]
+      visible: false
+      offset: 0.595,-0.435
+      scale: 0.15,0.58
+      color: "#0a0a0a99"
+    - state: base
+      map: [ "scorch_west_a" ]
+      visible: false
+      offset: -0.595,0.58
+      scale: 0.15,0.725
+      color: "#0a0a0acc"
+    - state: base
+      map: [ "scorch_west_b" ]
+      visible: false
+      offset: -0.595,-0.58
+      scale: 0.15,0.58
+      color: "#0a0a0a99"
+    - state: glow
+      map: [ "light_glow_l" ]
+      visible: false
+      shader: unshaded
+      offset: -0.35,1.57
+      scale: 0.864,0.896
+      color: "#fff3b055"
+    - state: glow
+      map: [ "light_glow_r" ]
+      visible: false
+      shader: unshaded
+      offset: 0.35,1.57
+      scale: 0.864,0.896
+      color: "#fff3b055"
+    - state: glow
+      map: [ "tail_glow_l" ]
+      visible: false
+      shader: unshaded
+      offset: -0.42,-1.55
+      scale: 0.48,0.392
+      color: "#ff2020aa"
+    - state: glow
+      map: [ "tail_glow_r" ]
+      visible: false
+      shader: unshaded
+      offset: 0.42,-1.55
+      scale: 0.48,0.392
+      color: "#ff2020aa"
+    - state: streak
+      map: [ "light_beam_l" ]
+      visible: false
+      shader: unshaded
+      offset: -0.35,2.55
+      scale: 0.75,2
+      rotation: 180
+      color: "#fff3b02e"
+    - state: streak
+      map: [ "light_beam_r" ]
+      visible: false
+      shader: unshaded
+      offset: 0.35,2.55
+      scale: 0.75,2
+      rotation: 180
+      color: "#fff3b02e"
+  - type: Appearance
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: false
+    sleepingAllowed: false
+    linearDamping: 0
+    angularDamping: 0
+  - type: TileFrictionModifier
+    modifier: 0
+  - type: Fixtures
+    fixtures:
+      body:
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.49,-1.45"
+          - "0.49,-1.45"
+          - "0.7,-1.24"
+          - "0.7,1.24"
+          - "0.49,1.45"
+          - "-0.49,1.45"
+          - "-0.7,1.24"
+          - "-0.7,-1.24"
+        density: 230
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+        - MidImpassable
+        - HighImpassable
+  - type: ScabVehicleDrive
+    maxSpeed: 16
+    maxReverseSpeed: 6
+    acceleration: 8.5
+    brakeDecel: 17
+    rollingDrag: 2
+    grip: 7
+    steerRate: 2.3
+    steerSpeedRef: 4
+    steerResponse: 9
+  - type: PointLight
+    enabled: false
+    radius: 9
+    energy: 2
+    softness: 1
+    color: "#fff0c0"
+    offset: 0,2.2
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Storage
+    grid:
+    - 0,0,7,4
+    maxItemSize: Huge
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ScabVehicle
+    halfExtents: 0.7,1.45
+    tintAlive: "#b3a77c"
+    class: Wheeled
+    wreckPrototype: VehicleVwTyp82Wreck
+    ramPower: 1
+    wreckIntegrity: 0.22
+    scrapCount: 5
+    fuelExplosionChance: 1
+    fuelHitExplodeChance: 0.18
+    blastTotal: 600
+    blastSlope: 5
+    blastMaxTile: 32
+    fxExhaust: 0.35,-1.5
+    hitSound:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+    partBreakSound:
+      path: /Audio/Effects/metal_break1.ogg
+    destroySound:
+      path: /Audio/Effects/metal_break2.ogg
+    seats:
+    - id: driver
+      name: scab-vehicle-seat-driver
+      enterVerb: scab-vehicle-verb-enter-driver
+      isDriver: true
+      side: West
+      hitChance: 0.24
+      damageShare: 0.35
+      exitOffset: -1.4,0.2
+    - id: passenger
+      name: scab-vehicle-seat-passenger
+      enterVerb: scab-vehicle-verb-enter-passenger
+      isDriver: false
+      side: East
+      hitChance: 0.24
+      damageShare: 0.35
+      exitOffset: 1.4,0.2
+    - id: rear_1
+      name: scab-vehicle-seat-rear
+      enterVerb: scab-vehicle-verb-enter-rear
+      isDriver: false
+      side: West
+      hitChance: 0.26
+      damageShare: 0.35
+      exitOffset: -1.4,-0.6
+    - id: rear_2
+      name: scab-vehicle-seat-rear
+      enterVerb: scab-vehicle-verb-enter-rear
+      isDriver: false
+      side: East
+      hitChance: 0.26
+      damageShare: 0.35
+      exitOffset: 1.4,-0.6
+    parts:
+    - id: bumper_front
+      name: scab-vehicle-part-bumper-front
+      kind: Chassis
+      side: North
+      weight: 2
+      maxHealth: 70
+      fxOffset: 0,1.42
+      debris: [ VehicleDebrisBumper ]
+      layers: [ "bumper_front", "bumper_front_d3356", "bumper_front_d3357", "bumper_front_d3358" ]
+    - id: trunk
+      name: scab-vehicle-part-trunk
+      kind: Trunk
+      side: North
+      weight: 3
+      maxHealth: 85
+      fxOffset: 0,0.9
+      debris: [ VehicleDebrisPlateSand ]
+      layers: [ "trunk", "trunk_d3199", "trunk_d3200", "trunk_d3201", "trunk_d3202", "trunk_d3203", "trunk_d3204", "trunk_d3205", "trunk_d3206", "trunk_d3207", "trunk_d3208", "trunk_d3209", "trunk_d3210", "trunk_d3211", "trunk_d3212", "trunk_d3213", "trunk_d3214", "trunk_d3215", "trunk_d3216", "trunk_d3217", "trunk_d3218", "trunk_d3219", "trunk_d3220", "trunk_d3221", "trunk_d3222", "trunk_d3223", "trunk_d3224", "trunk_d3225", "trunk_d3226", "trunk_d3227", "trunk_d3228", "trunk_d3229", "trunk_d3230", "trunk_d3231", "trunk_d3232", "trunk_d3233", "trunk_d3234", "trunk_d3235", "trunk_d3236", "trunk_d3237", "trunk_d3238", "trunk_d3239", "trunk_d3240", "trunk_d3241", "trunk_d3242", "trunk_d3243", "trunk_d3244", "trunk_d3245", "trunk_d3246", "trunk_d3247", "trunk_d3248", "trunk_d3249", "trunk_d3250", "trunk_d3251", "trunk_d3252", "trunk_d3253", "trunk_d3254", "trunk_d3255", "trunk_d3256", "trunk_d3257", "trunk_d3258", "trunk_d3259", "trunk_d3260", "trunk_d3261" ]
+    - id: fuel_tank
+      name: scab-vehicle-part-fuel-tank
+      kind: FuelTank
+      side: North
+      weight: 2
+      maxHealth: 55
+      fxOffset: 0.3,0.62
+      debris: [ VehicleDebrisTank ]
+      layers: [ "fuel_tank", "fuel_tank_d3262", "fuel_tank_d3263", "fuel_tank_d3264" ]
+    - id: engine
+      name: scab-vehicle-part-engine
+      kind: Engine
+      side: South
+      weight: 3
+      maxHealth: 100
+      fxOffset: 0,-1
+      debris: [ VehicleDebrisEngine, VehicleDebrisPlateSand ]
+      layers: [ "engine", "engine_d3337", "engine_d3338", "engine_d3339", "engine_d3340", "engine_d3341", "engine_d3342", "engine_d3343", "engine_d3344", "engine_d3345", "engine_d3346", "engine_d3347", "engine_d3348", "engine_d3349", "engine_d3350", "engine_d3351", "engine_d3352", "engine_d3353", "engine_d3354", "engine_d3355" ]
+    - id: bumper_rear
+      name: scab-vehicle-part-bumper-rear
+      kind: Chassis
+      side: South
+      weight: 1
+      maxHealth: 70
+      fxOffset: 0,-1.4
+      debris: [ VehicleDebrisBumper ]
+      layers: [ "bumper_rear", "bumper_rear_d3359", "bumper_rear_d3360", "bumper_rear_d3361" ]
+    - id: wheel_fl
+      name: scab-vehicle-part-wheel-fl
+      kind: Wheels
+      side: West
+      weight: 1
+      maxHealth: 55
+      fxOffset: -0.6,0.95
+      debris: [ VehicleDebrisWheel ]
+      layers: [ "wheel_fl", "wheel_fl_d3093", "wheel_fl_d3094", "wheel_fl_d3095", "wheel_fl_d3096", "wheel_fl_d3097", "wheel_fl_d3098", "wheel_fl_d3099", "wheel_fl_d3100", "wheel_fl_d3101", "wheel_fl_d3102", "wheel_fl_d3103", "wheel_fl_d3104", "wheel_fl_d3105", "wheel_fl_d3106", "wheel_fl_fx0", "wheel_fl_fx1", "wheel_fl_fx2" ]
+    - id: wheel_rl
+      name: scab-vehicle-part-wheel-rl
+      kind: Wheels
+      side: West
+      weight: 1
+      maxHealth: 55
+      fxOffset: -0.6,-0.9
+      debris: [ VehicleDebrisWheel ]
+      layers: [ "wheel_rl", "wheel_rl_d3121", "wheel_rl_d3122", "wheel_rl_d3123", "wheel_rl_d3124", "wheel_rl_d3125", "wheel_rl_d3126", "wheel_rl_d3127", "wheel_rl_d3128", "wheel_rl_d3129", "wheel_rl_d3130", "wheel_rl_d3131", "wheel_rl_d3132", "wheel_rl_d3133", "wheel_rl_d3134", "wheel_rl_fx0", "wheel_rl_fx1", "wheel_rl_fx2" ]
+    - id: cabin_left
+      name: scab-vehicle-part-cabin-left
+      kind: Cabin
+      side: West
+      weight: 2
+      maxHealth: 90
+      fxOffset: -0.47,-0.1
+      debris: [ VehicleDebrisPlateSand, VehicleDebrisSeat, ShardGlass ]
+      layers: [ "cabin_left", "cabin_left_d3273", "cabin_left_d3274", "cabin_left_d3275", "cabin_left_d3276", "cabin_left_d3277", "cabin_left_d3278", "cabin_left_d3279", "cabin_left_d3280", "cabin_left_d3281", "cabin_left_d3282", "cabin_left_d3283", "cabin_left_d3285", "cabin_left_d3286", "cabin_left_d3287", "cabin_left_d3288", "cabin_left_d3289", "cabin_left_d3290", "steerw_3311", "steerw_3312", "steerw_3313", "steerw_3314", "steerw_3315", "steerw_3316", "steerw_3317", "steerw_3318", "steerw_3319", "steerw_3320", "cabin_left_d3321", "cabin_left_d3322" ]
+    - id: wheel_fr
+      name: scab-vehicle-part-wheel-fr
+      kind: Wheels
+      side: East
+      weight: 1
+      maxHealth: 55
+      fxOffset: 0.6,0.95
+      debris: [ VehicleDebrisWheel ]
+      layers: [ "wheel_fr", "wheel_fr_d3107", "wheel_fr_d3108", "wheel_fr_d3109", "wheel_fr_d3110", "wheel_fr_d3111", "wheel_fr_d3112", "wheel_fr_d3113", "wheel_fr_d3114", "wheel_fr_d3115", "wheel_fr_d3116", "wheel_fr_d3117", "wheel_fr_d3118", "wheel_fr_d3119", "wheel_fr_d3120", "wheel_fr_fx0", "wheel_fr_fx1", "wheel_fr_fx2" ]
+    - id: wheel_rr
+      name: scab-vehicle-part-wheel-rr
+      kind: Wheels
+      side: East
+      weight: 1
+      maxHealth: 55
+      fxOffset: 0.6,-0.9
+      debris: [ VehicleDebrisWheel ]
+      layers: [ "wheel_rr", "wheel_rr_d3135", "wheel_rr_d3136", "wheel_rr_d3137", "wheel_rr_d3138", "wheel_rr_d3139", "wheel_rr_d3140", "wheel_rr_d3141", "wheel_rr_d3142", "wheel_rr_d3143", "wheel_rr_d3144", "wheel_rr_d3145", "wheel_rr_d3146", "wheel_rr_d3147", "wheel_rr_d3148", "wheel_rr_fx0", "wheel_rr_fx1", "wheel_rr_fx2" ]
+    - id: cabin_right
+      name: scab-vehicle-part-cabin-right
+      kind: Cabin
+      side: East
+      weight: 2
+      maxHealth: 90
+      fxOffset: 0.47,-0.1
+      debris: [ VehicleDebrisPlateSand, VehicleDebrisSeat, ShardGlass ]
+      layers: [ "cabin_right", "cabin_right_d3292", "cabin_right_d3293", "cabin_right_d3294", "cabin_right_d3295", "cabin_right_d3296", "cabin_right_d3297", "cabin_right_d3298", "cabin_right_d3299", "cabin_right_d3300", "cabin_right_d3301", "cabin_right_d3302", "cabin_right_d3304", "cabin_right_d3305", "cabin_right_d3306", "cabin_right_d3307", "cabin_right_d3308", "cabin_right_d3309" ]
+    hardpoints:
+    - id: pintle_mount
+      kind: MachineGun
+      offset: 0,0.6
+      side: South
+      seat: rear_2
+      projectile: ScabBulletMG
+      cooldown: 0.07
+      speed: 70
+      spread: 2.5
+      arc: 140
+      facing: 0
+      sound: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+    animGroups:
+    - kind: Wheel
+      center: -0.6,0.95
+      length: 0.58
+      steer: true
+      maxAngle: 28
+      layers:
+      - key: wheel_fl
+        offset: -0.6,0.95
+        rotation: 0
+        color: "#0e0e0e"
+        stripe: false
+      - key: wheel_fl_d3093
+        offset: -0.662,0.72
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3094
+        offset: -0.538,0.72
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3095
+        offset: -0.662,0.812
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3096
+        offset: -0.538,0.812
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3097
+        offset: -0.662,0.904
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3098
+        offset: -0.538,0.904
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3099
+        offset: -0.662,0.996
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3100
+        offset: -0.538,0.996
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3101
+        offset: -0.662,1.088
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3102
+        offset: -0.538,1.088
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3103
+        offset: -0.662,1.18
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3104
+        offset: -0.538,1.18
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fl_d3105
+        offset: -0.72,0.95
+        rotation: 0
+        color: "#3a3a34"
+        stripe: false
+      - key: wheel_fl_d3106
+        offset: -0.48,0.95
+        rotation: 0
+        color: "#050505"
+        stripe: false
+      - key: wheel_fl_fx0
+        offset: -0.6,0.757
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_fl_fx1
+        offset: -0.6,0.95
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_fl_fx2
+        offset: -0.6,1.143
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+    - kind: Wheel
+      center: -0.6,-0.9
+      length: 0.58
+      steer: false
+      maxAngle: 28
+      layers:
+      - key: wheel_rl
+        offset: -0.6,-0.9
+        rotation: 0
+        color: "#0e0e0e"
+        stripe: false
+      - key: wheel_rl_d3121
+        offset: -0.662,-1.13
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3122
+        offset: -0.538,-1.13
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3123
+        offset: -0.662,-1.038
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3124
+        offset: -0.538,-1.038
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3125
+        offset: -0.662,-0.946
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3126
+        offset: -0.538,-0.946
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3127
+        offset: -0.662,-0.854
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3128
+        offset: -0.538,-0.854
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3129
+        offset: -0.662,-0.762
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3130
+        offset: -0.538,-0.762
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3131
+        offset: -0.662,-0.67
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3132
+        offset: -0.538,-0.67
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rl_d3133
+        offset: -0.72,-0.9
+        rotation: 0
+        color: "#3a3a34"
+        stripe: false
+      - key: wheel_rl_d3134
+        offset: -0.48,-0.9
+        rotation: 0
+        color: "#050505"
+        stripe: false
+      - key: wheel_rl_fx0
+        offset: -0.6,-1.093
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_rl_fx1
+        offset: -0.6,-0.9
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_rl_fx2
+        offset: -0.6,-0.707
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+    - kind: Wheel
+      center: 0.6,0.95
+      length: 0.58
+      steer: true
+      maxAngle: 28
+      layers:
+      - key: wheel_fr
+        offset: 0.6,0.95
+        rotation: 0
+        color: "#0e0e0e"
+        stripe: false
+      - key: wheel_fr_d3107
+        offset: 0.538,0.72
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3108
+        offset: 0.662,0.72
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3109
+        offset: 0.538,0.812
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3110
+        offset: 0.662,0.812
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3111
+        offset: 0.538,0.904
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3112
+        offset: 0.662,0.904
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3113
+        offset: 0.538,0.996
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3114
+        offset: 0.662,0.996
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3115
+        offset: 0.538,1.088
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3116
+        offset: 0.662,1.088
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3117
+        offset: 0.538,1.18
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3118
+        offset: 0.662,1.18
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_fr_d3119
+        offset: 0.48,0.95
+        rotation: 0
+        color: "#3a3a34"
+        stripe: false
+      - key: wheel_fr_d3120
+        offset: 0.72,0.95
+        rotation: 0
+        color: "#050505"
+        stripe: false
+      - key: wheel_fr_fx0
+        offset: 0.6,0.757
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_fr_fx1
+        offset: 0.6,0.95
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_fr_fx2
+        offset: 0.6,1.143
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+    - kind: Wheel
+      center: 0.6,-0.9
+      length: 0.58
+      steer: false
+      maxAngle: 28
+      layers:
+      - key: wheel_rr
+        offset: 0.6,-0.9
+        rotation: 0
+        color: "#0e0e0e"
+        stripe: false
+      - key: wheel_rr_d3135
+        offset: 0.538,-1.13
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3136
+        offset: 0.662,-1.13
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3137
+        offset: 0.538,-1.038
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3138
+        offset: 0.662,-1.038
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3139
+        offset: 0.538,-0.946
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3140
+        offset: 0.662,-0.946
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3141
+        offset: 0.538,-0.854
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3142
+        offset: 0.662,-0.854
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3143
+        offset: 0.538,-0.762
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3144
+        offset: 0.662,-0.762
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3145
+        offset: 0.538,-0.67
+        rotation: -24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3146
+        offset: 0.662,-0.67
+        rotation: 24
+        color: "#2a2a25"
+        stripe: false
+      - key: wheel_rr_d3147
+        offset: 0.48,-0.9
+        rotation: 0
+        color: "#3a3a34"
+        stripe: false
+      - key: wheel_rr_d3148
+        offset: 0.72,-0.9
+        rotation: 0
+        color: "#050505"
+        stripe: false
+      - key: wheel_rr_fx0
+        offset: 0.6,-1.093
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_rr_fx1
+        offset: 0.6,-0.9
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+      - key: wheel_rr_fx2
+        offset: 0.6,-0.707
+        rotation: 0
+        color: "#46463eb0"
+        stripe: true
+    - kind: SteerHandle
+      center: -0.22,0.15
+      length: 0
+      steer: false
+      maxAngle: 80
+      layers:
+      - key: steerw_3311
+        offset: -0.22,0.15
+        rotation: 0
+        color: "#15150f"
+        stripe: false
+      - key: steerw_3312
+        offset: -0.22,0.15
+        rotation: 30
+        color: "#15150f"
+        stripe: false
+      - key: steerw_3313
+        offset: -0.22,0.15
+        rotation: 60
+        color: "#15150f"
+        stripe: false
+      - key: steerw_3314
+        offset: -0.22,0.15
+        rotation: 0
+        color: "#2a2418"
+        stripe: false
+      - key: steerw_3315
+        offset: -0.22,0.15
+        rotation: 30
+        color: "#2a2418"
+        stripe: false
+      - key: steerw_3316
+        offset: -0.22,0.15
+        rotation: 60
+        color: "#2a2418"
+        stripe: false
+      - key: steerw_3317
+        offset: -0.22,0.15
+        rotation: 0
+        color: "#15150f"
+        stripe: false
+      - key: steerw_3318
+        offset: -0.22,0.15
+        rotation: 0
+        color: "#15150f"
+        stripe: false
+      - key: steerw_3319
+        offset: -0.22,0.15
+        rotation: 0
+        color: "#7a7a70"
+        stripe: false
+      - key: steerw_3320
+        offset: -0.22,0.15
+        rotation: 45
+        color: "#7a7a70"
+        stripe: false
+    - kind: Ground
+      center: 0,0
+      length: 0
+      steer: false
+      maxAngle: 0
+      layers:
+      - key: shadow
+        offset: 0.07,-0.12
+        rotation: 0
+        color: "#00000075"
+        stripe: false
+      - key: underbody
+        offset: 0,0
+        rotation: 0
+        color: "#14140f"
+        stripe: false
+      - key: axle_f
+        offset: 0,0.95
+        rotation: 0
+        color: "#1c1c18"
+        stripe: false
+      - key: axle_r
+        offset: 0,-0.9
+        rotation: 0
+        color: "#1c1c18"
+        stripe: false
+    armor:
+      North: VehicleVwTyp82ArmorNorth
+      South: VehicleVwTyp82ArmorSouth
+      East: VehicleVwTyp82ArmorEast
+      West: VehicleVwTyp82ArmorWest
+
+- type: entity
+  id: VehicleVwTyp82Wreck
+  name: остов Volkswagen Typ 82
+  description: Выгоревший остов. Ещё дымится.
+  components:
+  - type: Sprite
+    sprite: _Vehicles/shapes.rsi
+    layers:
+    - state: base
+      offset: 0,0
+      scale: 0.96,2.3
+      color: "#070705"
+    - state: base
+      offset: 0,0.95
+      scale: 1.2,0.06
+      color: "#0a0a08"
+    - state: base
+      offset: 0,-0.9
+      scale: 1.2,0.06
+      color: "#0a0a08"
+    - state: base
+      offset: -0.6,0.95
+      scale: 0.26,0.58
+      color: "#050505"
+    - state: base
+      offset: -0.538,0.72
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,0.812
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,0.812
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,0.904
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,0.996
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,0.996
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,1.088
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,1.088
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,1.18
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.72,0.95
+      scale: 0.025,0.522
+      color: "#141412"
+    - state: base
+      offset: -0.48,0.95
+      scale: 0.025,0.522
+      color: "#020202"
+    - state: base
+      offset: 0.6,0.95
+      scale: 0.26,0.58
+      color: "#050505"
+    - state: base
+      offset: 0.662,0.72
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,0.812
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,0.812
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,0.904
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,0.996
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,0.996
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,1.088
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,1.088
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,1.18
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.48,0.95
+      scale: 0.025,0.522
+      color: "#141412"
+    - state: base
+      offset: 0.72,0.95
+      scale: 0.025,0.522
+      color: "#020202"
+    - state: base
+      offset: -0.6,-0.9
+      scale: 0.26,0.58
+      color: "#050505"
+    - state: base
+      offset: -0.538,-1.13
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,-1.038
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,-1.038
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,-0.946
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,-0.854
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,-0.854
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.662,-0.762
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,-0.762
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.538,-0.67
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: -0.72,-0.9
+      scale: 0.025,0.522
+      color: "#141412"
+    - state: base
+      offset: -0.48,-0.9
+      scale: 0.025,0.522
+      color: "#020202"
+    - state: base
+      offset: 0.6,-0.9
+      scale: 0.26,0.58
+      color: "#050505"
+    - state: base
+      offset: 0.662,-1.13
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,-1.038
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,-1.038
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,-0.946
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,-0.854
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,-0.854
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.538,-0.762
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,-0.762
+      scale: 0.13,0.035
+      rotation: -24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.662,-0.67
+      scale: 0.13,0.035
+      rotation: 24
+      color: "#0f0f0d"
+    - state: base
+      offset: 0.48,-0.9
+      scale: 0.025,0.522
+      color: "#141412"
+    - state: base
+      offset: 0.72,-0.9
+      scale: 0.025,0.522
+      color: "#020202"
+    - state: base
+      offset: 0,0
+      scale: 1,2.45
+      color: "#3f3a2b"
+    - state: base
+      offset: -0.478,0
+      scale: 0.045,2.45
+      color: "#484534"
+    - state: base
+      offset: 0,-1.203
+      scale: 1,0.045
+      color: "#25231a"
+    - state: base
+      offset: 0.478,0
+      scale: 0.045,2.45
+      color: "#25231a"
+    - state: base
+      offset: -0.46,-0.45
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: -0.46,-0.05
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: -0.46,0.15
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: -0.46,0.35
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: -0.46,0.55
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: 0.46,-0.45
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: 0.46,-0.25
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: 0.46,-0.05
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: 0.46,0.15
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: 0.46,0.55
+      scale: 0.05,0.12
+      color: "#302c1f"
+    - state: base
+      offset: 0.5,0
+      scale: 0.03,2.3
+      color: "#2b271b"
+    - state: base
+      offset: -0.58,0.95
+      scale: 0.36,0.8
+      color: "#3f3a2b"
+    - state: base
+      offset: -0.58,1.328
+      scale: 0.36,0.045
+      color: "#484534"
+    - state: base
+      offset: -0.58,0.573
+      scale: 0.36,0.045
+      color: "#25231a"
+    - state: base
+      offset: -0.423,0.95
+      scale: 0.045,0.8
+      color: "#25231a"
+    - state: base
+      offset: -0.58,1.32
+      scale: 0.3,0.1
+      color: "#484534"
+    - state: base
+      offset: -0.58,0.58
+      scale: 0.3,0.1
+      color: "#484534"
+    - state: base
+      offset: 0.58,0.95
+      scale: 0.36,0.8
+      color: "#3f3a2b"
+    - state: base
+      offset: 0.58,1.328
+      scale: 0.36,0.045
+      color: "#484534"
+    - state: base
+      offset: 0.423,0.95
+      scale: 0.045,0.8
+      color: "#484534"
+    - state: base
+      offset: 0.58,0.573
+      scale: 0.36,0.045
+      color: "#25231a"
+    - state: base
+      offset: 0.58,1.32
+      scale: 0.3,0.1
+      color: "#484534"
+    - state: base
+      offset: 0.58,0.58
+      scale: 0.3,0.1
+      color: "#484534"
+    - state: base
+      offset: 0.58,0.95
+      scale: 0.03,0.7
+      color: "#2b271b"
+    - state: base
+      offset: -0.58,-0.9
+      scale: 0.36,0.8
+      color: "#3f3a2b"
+    - state: base
+      offset: -0.738,-0.9
+      scale: 0.045,0.8
+      color: "#484534"
+    - state: base
+      offset: -0.58,-1.278
+      scale: 0.36,0.045
+      color: "#25231a"
+    - state: base
+      offset: -0.423,-0.9
+      scale: 0.045,0.8
+      color: "#25231a"
+    - state: base
+      offset: -0.58,-0.53
+      scale: 0.3,0.1
+      color: "#484534"
+    - state: base
+      offset: -0.58,-0.9
+      scale: 0.03,0.7
+      color: "#2b271b"
+    - state: base
+      offset: 0.58,-0.9
+      scale: 0.36,0.8
+      color: "#3f3a2b"
+    - state: base
+      offset: 0.58,-0.523
+      scale: 0.36,0.045
+      color: "#484534"
+    - state: base
+      offset: 0.423,-0.9
+      scale: 0.045,0.8
+      color: "#484534"
+    - state: base
+      offset: 0.738,-0.9
+      scale: 0.045,0.8
+      color: "#25231a"
+    - state: base
+      offset: 0.58,-0.53
+      scale: 0.3,0.1
+      color: "#484534"
+    - state: base
+      offset: 0.58,-1.27
+      scale: 0.3,0.1
+      color: "#484534"
+    - state: base
+      offset: 0.58,-0.9
+      scale: 0.03,0.7
+      color: "#2b271b"
+    - state: base
+      offset: 0,1.353
+      scale: 0.86,0.045
+      color: "#484534"
+    - state: base
+      offset: -0.408,0.9
+      scale: 0.045,0.95
+      color: "#484534"
+    - state: base
+      offset: 0,0.448
+      scale: 0.86,0.045
+      color: "#25231a"
+    - state: base
+      offset: 0.408,0.9
+      scale: 0.045,0.95
+      color: "#25231a"
+    - state: base
+      offset: -0.22,1
+      scale: 0.04,0.5
+      color: "#2b271b"
+    - state: base
+      offset: 0.22,1
+      scale: 0.04,0.5
+      color: "#2b271b"
+    - state: base
+      offset: 0,0.5
+      scale: 0.5,0.05
+      color: "#1a1811"
+    - state: base
+      offset: 0,0.5
+      scale: 0.08,0.1
+      color: "#363631"
+    - state: base
+      offset: 0,1
+      scale: 0.464,0.464
+      rotation: 30
+      color: "#070706"
+    - state: base
+      offset: 0,1
+      scale: 0.464,0.464
+      rotation: 60
+      color: "#070706"
+    - state: base
+      offset: 0,1
+      scale: 0.58,0.04
+      color: "#0d0d0c"
+    - state: base
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 22.5
+      color: "#0d0d0c"
+    - state: base
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 67.5
+      color: "#0d0d0c"
+    - state: base
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 90
+      color: "#0d0d0c"
+    - state: base
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 112.5
+      color: "#0d0d0c"
+    - state: base
+      offset: 0,1
+      scale: 0.58,0.04
+      rotation: 135
+      color: "#0d0d0c"
+    - state: base
+      offset: 0,1
+      scale: 0.304,0.304
+      color: "#2b271b"
+    - state: base
+      offset: 0,1
+      scale: 0.304,0.304
+      rotation: 30
+      color: "#2b271b"
+    - state: base
+      offset: 0,1
+      scale: 0.304,0.304
+      rotation: 60
+      color: "#2b271b"
+    - state: base
+      offset: 0,1
+      scale: 0.208,0.208
+      color: "#302c1f"
+    - state: base
+      offset: 0,1
+      scale: 0.208,0.208
+      rotation: 60
+      color: "#302c1f"
+    - state: base
+      offset: 0,1
+      scale: 0.064,0.064
+      color: "#363631"
+    - state: base
+      offset: 0,1
+      scale: 0.064,0.064
+      rotation: 30
+      color: "#363631"
+    - state: base
+      offset: 0,1
+      scale: 0.064,0.064
+      rotation: 60
+      color: "#363631"
+    - state: base
+      offset: 0,1.15
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#141411"
+    - state: base
+      offset: 0.143,1.046
+      scale: 0.032,0.032
+      color: "#141411"
+    - state: base
+      offset: 0.143,1.046
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#141411"
+    - state: base
+      offset: 0.088,0.879
+      scale: 0.032,0.032
+      color: "#141411"
+    - state: base
+      offset: -0.088,0.879
+      scale: 0.032,0.032
+      color: "#141411"
+    - state: base
+      offset: -0.088,0.879
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#141411"
+    - state: base
+      offset: -0.143,1.046
+      scale: 0.032,0.032
+      color: "#141411"
+    - state: base
+      offset: -0.143,1.046
+      scale: 0.032,0.032
+      rotation: 45
+      color: "#141411"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.17,0.17
+      color: "#090908"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.17,0.17
+      rotation: 30
+      color: "#090908"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.17,0.17
+      rotation: 60
+      color: "#090908"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.136,0.136
+      color: "#252522"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.136,0.136
+      rotation: 60
+      color: "#252522"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.106,0.106
+      color: "#514e38"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.106,0.106
+      rotation: 30
+      color: "#514e38"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.106,0.106
+      rotation: 60
+      color: "#514e38"
+    - state: base
+      offset: -0.52,1.33
+      scale: 0.041,0.041
+      rotation: 45
+      color: "#595959"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.17,0.17
+      color: "#090908"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.17,0.17
+      rotation: 30
+      color: "#090908"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.17,0.17
+      rotation: 60
+      color: "#090908"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.136,0.136
+      rotation: 30
+      color: "#252522"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.136,0.136
+      rotation: 60
+      color: "#252522"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.106,0.106
+      color: "#514e38"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.106,0.106
+      rotation: 30
+      color: "#514e38"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.041,0.041
+      color: "#595959"
+    - state: base
+      offset: 0.52,1.33
+      scale: 0.041,0.041
+      rotation: 45
+      color: "#595959"
+    - state: base
+      offset: 0,1.4
+      scale: 0.12,0.06
+      color: "#412b09"
+    - state: base
+      offset: 0.3,0.62
+      scale: 0.2,0.14
+      color: "#252216"
+    - state: base
+      offset: 0.3,0.62
+      scale: 0.08,0.08
+      rotation: 30
+      color: "#363631"
+    - state: base
+      offset: 0.3,0.62
+      scale: 0.08,0.08
+      rotation: 60
+      color: "#363631"
+    - state: base
+      offset: 0,0.28
+      scale: 0.96,0.2
+      color: "#302c1f"
+    - state: base
+      offset: -0.22,0.28
+      scale: 0.096,0.096
+      color: "#040403"
+    - state: base
+      offset: -0.22,0.28
+      scale: 0.096,0.096
+      rotation: 60
+      color: "#040403"
+    - state: base
+      offset: -0.22,0.28
+      scale: 0.064,0.064
+      color: "#464640"
+    - state: base
+      offset: -0.22,0.28
+      scale: 0.064,0.064
+      rotation: 30
+      color: "#464640"
+    - state: base
+      offset: -0.22,0.28
+      scale: 0.064,0.064
+      rotation: 60
+      color: "#464640"
+    - state: base
+      offset: -0.47,-0.1
+      scale: 0.07,1.2
+      color: "#3f3a2b"
+    - state: base
+      offset: -0.47,0.478
+      scale: 0.07,0.045
+      color: "#484534"
+    - state: base
+      offset: -0.483,-0.1
+      scale: 0.045,1.2
+      color: "#484534"
+    - state: base
+      offset: -0.47,-0.678
+      scale: 0.07,0.045
+      color: "#25231a"
+    - state: base
+      offset: -0.47,0.12
+      scale: 0.04,0.1
+      color: "#43433e"
+    - state: base
+      offset: -0.22,0
+      scale: 0.4,0.38
+      color: "#1a140e"
+    - state: base
+      offset: -0.22,0.168
+      scale: 0.4,0.045
+      color: "#2a2521"
+    - state: base
+      offset: -0.398,0
+      scale: 0.045,0.38
+      color: "#2a2521"
+    - state: base
+      offset: -0.043,0
+      scale: 0.045,0.38
+      color: "#0d0a07"
+    - state: base
+      offset: -0.22,-0.26
+      scale: 0.4,0.12
+      color: "#120e0a"
+    - state: base
+      offset: -0.22,-0.55
+      scale: 0.4,0.34
+      color: "#1a140e"
+    - state: base
+      offset: -0.22,-0.403
+      scale: 0.4,0.045
+      color: "#2a2521"
+    - state: base
+      offset: -0.22,-0.698
+      scale: 0.4,0.045
+      color: "#0d0a07"
+    - state: base
+      offset: -0.043,-0.55
+      scale: 0.045,0.34
+      color: "#0d0a07"
+    - state: base
+      offset: -0.22,-0.79
+      scale: 0.4,0.12
+      color: "#120e0a"
+    - state: base
+      offset: 0.47,-0.1
+      scale: 0.07,1.2
+      color: "#3f3a2b"
+    - state: base
+      offset: 0.458,-0.1
+      scale: 0.045,1.2
+      color: "#484534"
+    - state: base
+      offset: 0.47,-0.678
+      scale: 0.07,0.045
+      color: "#25231a"
+    - state: base
+      offset: 0.483,-0.1
+      scale: 0.045,1.2
+      color: "#25231a"
+    - state: base
+      offset: 0.47,0.12
+      scale: 0.04,0.1
+      color: "#43433e"
+    - state: base
+      offset: 0.22,0.168
+      scale: 0.4,0.045
+      color: "#2a2521"
+    - state: base
+      offset: 0.043,0
+      scale: 0.045,0.38
+      color: "#2a2521"
+    - state: base
+      offset: 0.22,-0.168
+      scale: 0.4,0.045
+      color: "#0d0a07"
+    - state: base
+      offset: 0.398,0
+      scale: 0.045,0.38
+      color: "#0d0a07"
+    - state: base
+      offset: 0.22,-0.55
+      scale: 0.4,0.34
+      color: "#1a140e"
+    - state: base
+      offset: 0.22,-0.403
+      scale: 0.4,0.045
+      color: "#2a2521"
+    - state: base
+      offset: 0.043,-0.55
+      scale: 0.045,0.34
+      color: "#2a2521"
+    - state: base
+      offset: 0.22,-0.698
+      scale: 0.4,0.045
+      color: "#0d0a07"
+    - state: base
+      offset: 0.22,-0.79
+      scale: 0.4,0.12
+      color: "#120e0a"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.24,0.24
+      color: "#070705"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.24,0.24
+      rotation: 30
+      color: "#070705"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.24,0.24
+      rotation: 60
+      color: "#070705"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.187,0.187
+      rotation: 30
+      color: "#0f0d08"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.187,0.187
+      rotation: 60
+      color: "#0f0d08"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.24,0.03
+      color: "#070705"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.03,0.24
+      color: "#070705"
+    - state: base
+      offset: -0.22,0.15
+      scale: 0.048,0.048
+      rotation: 45
+      color: "#2b2b27"
+    - state: base
+      offset: 0,-0.05
+      scale: 0.05,0.3
+      color: "#0c0c0c"
+    - state: base
+      offset: 0,0.22
+      scale: 0.12,0.08
+      color: "#181818"
+    - state: base
+      offset: 0,-0.25
+      scale: 0.272,0.272
+      color: "#0f0f0d"
+    - state: base
+      offset: 0,-0.25
+      scale: 0.272,0.272
+      rotation: 60
+      color: "#0f0f0d"
+    - state: base
+      offset: 0,-0.25
+      scale: 0.176,0.176
+      color: "#1a1b15"
+    - state: base
+      offset: 0,-0.25
+      scale: 0.176,0.176
+      rotation: 30
+      color: "#1a1b15"
+    - state: base
+      offset: 0,-0.25
+      scale: 0.176,0.176
+      rotation: 60
+      color: "#1a1b15"
+    - state: base
+      offset: 0,-0.25
+      scale: 0.1,0.34
+      color: "#10100f"
+    - state: base
+      offset: 0,-0.15
+      scale: 0.045,0.05
+      color: "#2b2b27"
+    - state: base
+      offset: 0.09,-0.27
+      scale: 0.14,0.17
+      color: "#14170b"
+    - state: base
+      offset: 0.09,-0.27
+      scale: 0.14,0.025
+      color: "#0a0d06"
+    - state: base
+      offset: 0,-0.008
+      scale: 0.05,0.03
+      color: "#040403"
+    - state: base
+      offset: 0,0.072
+      scale: 0.05,0.03
+      color: "#040403"
+    - state: base
+      offset: 0,0.152
+      scale: 0.05,0.03
+      color: "#040403"
+    - state: base
+      offset: 0,0.232
+      scale: 0.05,0.03
+      color: "#040403"
+    - state: base
+      offset: 0,0.54
+      scale: 0.055,0.05
+      color: "#020202"
+    - state: base
+      offset: 0,-0.98
+      scale: 0.9,0.22
+      color: "#2c281c"
+    - state: base
+      offset: 0,-0.98
+      scale: 0.9,0.03
+      color: "#1f1d14"
+    - state: base
+      offset: 0,-0.88
+      scale: 0.9,0.02
+      color: "#1a1811"
+    - state: base
+      offset: 0,-1.02
+      scale: 0.9,0.02
+      color: "#1a1811"
+    - state: base
+      offset: -0.4,-0.4
+      scale: 0.03,0.7
+      color: "#12110f"
+    - state: base
+      offset: 0.4,-0.4
+      scale: 0.03,0.7
+      color: "#12110f"
+    - state: base
+      offset: 0,-1
+      scale: 0.84,0.75
+      color: "#3f3a2b"
+    - state: base
+      offset: -0.398,-1
+      scale: 0.045,0.75
+      color: "#484534"
+    - state: base
+      offset: 0,-1.353
+      scale: 0.84,0.045
+      color: "#25231a"
+    - state: base
+      offset: 0.398,-1
+      scale: 0.045,0.75
+      color: "#25231a"
+    - state: base
+      offset: -0.2,-0.76
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: -0.2,-0.85
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: 0.2,-0.85
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: -0.2,-0.94
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: 0.2,-0.94
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: 0.2,-1.03
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: -0.2,-1.12
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: 0.2,-1.12
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: -0.2,-1.21
+      scale: 0.28,0.035
+      color: "#090907"
+    - state: base
+      offset: 0,-1
+      scale: 0.04,0.7
+      color: "#2b271b"
+    - state: base
+      offset: 0,-0.72
+      scale: 0.14,0.05
+      color: "#363631"
+    - state: base
+      offset: 0.34,-1.18
+      scale: 0.1,0.18
+      color: "#0f0f0d"
+    - state: base
+      offset: 0,1.42
+      scale: 0.98,0.09
+      color: "#302c1f"
+    - state: base
+      offset: -0.35,1.42
+      scale: 0.1,0.12
+      color: "#1a1811"
+    - state: base
+      offset: 0,1.4
+      scale: 0.34,0.1
+      color: "#4c4c47"
+    - state: base
+      offset: 0,-1.4
+      scale: 0.98,0.09
+      color: "#302c1f"
+    - state: base
+      offset: -0.38,-1.38
+      scale: 0.1,0.07
+      color: "#410b0b"
+    - state: base
+      offset: 0,-1.42
+      scale: 0.26,0.08
+      color: "#4c4c47"
+    - state: base
+      offset: -0.52,-0.3
+      scale: 0.08,0.26
+      color: "#1a1d11"
+    - state: base
+      offset: 0.52,0
+      scale: 0.04,0.5
+      color: "#251f14"
+    - state: base
+      offset: 0.52,0.28
+      scale: 0.08,0.1
+      color: "#2c2c29"
+    - state: base
+      offset: -0.3,0.72
+      scale: 0.058,0.176
+      color: "#020202"
+    - state: base
+      offset: -0.3,0.72
+      scale: 0.152,0.035
+      color: "#51514e"
+    - state: base
+      offset: -0.3,0.72
+      scale: 0.035,0.152
+      color: "#51514e"
+    - state: base
+      offset: 0,1.34
+      scale: 0.8,0.06
+      color: "#3f3a2b"
+    - state: base
+      offset: 0.5,0
+      scale: 0.05,2
+      color: "#3f3a2b"
+    - state: base
+      offset: -0.5,0
+      scale: 0.05,2
+      color: "#3f3a2b"
+    - state: base
+      offset: -0.05,-0.092
+      scale: 0.03,0.274
+      color: "#0f0c0866"
+    - state: base
+      offset: -0.015,-0.507
+      scale: 0.03,0.42
+      color: "#0f0c0866"
+    - state: base
+      offset: 0.065,0.929
+      scale: 0.03,0.447
+      color: "#0f0c0866"
+    - state: base
+      offset: 0.224,-0.766
+      scale: 0.03,0.363
+      color: "#0f0c0866"
+    - state: base
+      offset: 0.106,0.32
+      scale: 0.03,0.48
+      color: "#0f0c0866"
+    - state: base
+      offset: 0.21,0.659
+      scale: 0.18,0.14
+      color: "#1a140f55"
+    - state: base
+      offset: 0.006,-0.711
+      scale: 0.18,0.14
+      color: "#1a140f55"
+    - state: base
+      map: [ "d3599" ]
+      offset: 0.448,0.432
+      scale: 0.443,0.613
+      rotation: 28.218
+      color: "#0a0a0acc"
+    - state: base
+      map: [ "d3600" ]
+      offset: -0.447,-0.71
+      scale: 0.257,0.312
+      rotation: 19.604
+      color: "#1a1410cc"
+    - state: base
+      map: [ "d3601" ]
+      offset: 0.203,1.111
+      scale: 0.334,0.559
+      rotation: -15.444
+      color: "#2a1a0acc"
+    - state: base
+      map: [ "d3602" ]
+      offset: -0.094,-0.354
+      scale: 0.649,0.419
+      rotation: 10.351
+      color: "#3a3a34cc"
+    - state: base
+      map: [ "d3603" ]
+      offset: 0.155,0.313
+      scale: 0.706,0.248
+      rotation: -6.824
+      color: "#0a0a0acc"
+    - state: base
+      map: [ "d3604" ]
+      offset: -0.509,1.056
+      scale: 0.321,0.205
+      rotation: 21.82
+      color: "#1a1410cc"
+    - state: base
+      map: [ "d3605" ]
+      offset: -0.319,-0.072
+      scale: 0.588,0.445
+      rotation: -20.203
+      color: "#2a1a0acc"
+    - state: base
+      map: [ "d3606" ]
+      offset: 0.403,-0.548
+      scale: 0.247,0.198
+      rotation: -23.103
+      color: "#3a3a34cc"
+    - state: base
+      map: [ "d3607" ]
+      offset: 0.242,-0.061
+      scale: 0.474,0.29
+      rotation: -27.758
+      color: "#0a0a0acc"
+    - state: base
+      map: [ "d3608" ]
+      offset: -0.34,0.863
+      scale: 0.709,0.19
+      rotation: -13.574
+      color: "#1a1410cc"
+    - state: base
+      map: [ "d3609" ]
+      offset: 0.05,0.4
+      scale: 0.676,0.349
+      rotation: -33.764
+      color: "#2a1a0acc"
+    - state: base
+      map: [ "d3610" ]
+      offset: -0.154,-0.566
+      scale: 0.375,0.251
+      rotation: 14.12
+      color: "#3a3a34cc"
+    - state: base
+      offset: -0.07,0.508
+      scale: 0.77,0.725
+      color: "#0a0a0acc"
+    - state: base
+      offset: 0.14,-0.58
+      scale: 0.63,0.653
+      color: "#0a0a0a99"
+    - state: base
+      offset: -0.21,-0.145
+      scale: 0.18,0.58
+      color: "#7a3a10"
+    - state: base
+      offset: 0.21,0.29
+      scale: 0.14,0.3
+      color: "#8a4a14"
+    - state: base
+      offset: 0,1.015
+      scale: 0.25,0.2
+      color: "#6a3010"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      body:
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.451,-1.334"
+          - "0.451,-1.334"
+          - "0.644,-1.141"
+          - "0.644,1.141"
+          - "0.451,1.334"
+          - "-0.451,1.334"
+          - "-0.644,1.141"
+          - "-0.644,-1.141"
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+        - MidImpassable
+        - HighImpassable
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: VehicleEmitter
+    kind: SmokeColumn
+    lifetime: 40
+    intensity: 1.6
+  - type: PointLight
+    radius: 4.5
+    energy: 1.8
+    softness: 1
+    color: "#ff7a2a"
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 220
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+

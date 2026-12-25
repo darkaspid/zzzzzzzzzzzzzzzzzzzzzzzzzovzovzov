@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Antags.Abductor;
 using Content.Shared._Shitmed.ItemSwitch.Components;
@@ -13,7 +13,7 @@ namespace Content.Server._Shitmed.Antags.Abductor;
 
 public sealed partial class AbductorSystem : SharedAbductorSystem
 {
-    [Dependency] private readonly ClothingSystem _clothing = default!;
+    [Dependency] ClothingSystem _clothing = default!;
     public void InitializeVest()
     {
         SubscribeLocalEvent<AbductorVestComponent, AfterInteractEvent>(OnVestInteract);

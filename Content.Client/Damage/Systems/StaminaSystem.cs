@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using Content.Client.Stunnable;
@@ -14,10 +14,10 @@ namespace Content.Client.Damage.Systems;
 
 public sealed partial class StaminaSystem : SharedStaminaSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly StunSystem _stun = default!; // Clientside Stun System
+    [Dependency] AnimationPlayerSystem _animation = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] StunSystem _stun = default!; // Clientside Stun System
 
     private const string StaminaAnimationKey = "stamina";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Effects;
 using Content.Shared.Administration.Logs;
@@ -15,14 +15,14 @@ namespace Content.Shared.Ninja.Systems;
 /// <summary>
 /// Handles emagging whitelisted objects when clicked.
 /// </summary>
-public sealed class EmagProviderSystem : EntitySystem
+public sealed partial class EmagProviderSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedNinjaGlovesSystem _gloves = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SparksSystem _sparks = default!; // goob edit - sparks everywhere
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedNinjaGlovesSystem _gloves = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] SparksSystem _sparks = default!; // goob edit - sparks everywhere
 
     public override void Initialize()
     {
@@ -70,4 +70,4 @@ public sealed class EmagProviderSystem : EntitySystem
 /// Raised on the player when access breaking something.
 /// </summary>
 [ByRefEvent]
-public record struct EmaggedSomethingEvent(EntityUid Target);
+public partial record struct EmaggedSomethingEvent(EntityUid Target);

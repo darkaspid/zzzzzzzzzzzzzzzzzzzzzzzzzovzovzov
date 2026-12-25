@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -7,12 +7,12 @@ using Robust.Shared.Console;
 namespace Content.Server.Connection;
 
 [AdminCommand(AdminFlags.Moderator)]
-public sealed class GrantConnectBypassCommand : LocalizedCommands
+public sealed partial class GrantConnectBypassCommand : LocalizedCommands
 {
     private static readonly TimeSpan DefaultDuration = TimeSpan.FromHours(1);
 
-    [Dependency] private readonly IPlayerLocator _playerLocator = default!;
-    [Dependency] private readonly IConnectionManager _connectionManager = default!;
+    [Dependency] IPlayerLocator _playerLocator = default!;
+    [Dependency] IConnectionManager _connectionManager = default!;
 
     public override string Command => "grant_connect_bypass";
 

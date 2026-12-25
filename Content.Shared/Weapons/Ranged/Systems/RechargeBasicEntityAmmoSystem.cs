@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Weapons.Ranged;
 using Content.Shared.Examine;
@@ -10,13 +10,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
-public sealed class RechargeBasicEntityAmmoSystem : EntitySystem
+public sealed partial class RechargeBasicEntityAmmoSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedGunSystem _gun = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Conversion; // Goob
 using Content.Goobstation.Common.Religion;
@@ -20,19 +20,19 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicConversionSystem : EntitySystem
+public sealed partial class CosmicConversionSystem : EntitySystem
 {
-    [Dependency] private readonly CosmicCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly CosmicGlyphSystem _cosmicGlyph = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedCosmicCultSystem _cosmicCult = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly RottingSystem _rotting = default!;
-    [Dependency] private readonly RejuvenateSystem _rejuvenateSystem = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] CosmicCultRuleSystem _cultRule = default!;
+    [Dependency] CosmicGlyphSystem _cosmicGlyph = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedCosmicCultSystem _cosmicCult = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] RottingSystem _rotting = default!;
+    [Dependency] RejuvenateSystem _rejuvenateSystem = default!;
+    [Dependency] SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {

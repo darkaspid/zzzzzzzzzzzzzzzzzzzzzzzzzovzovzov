@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._NF.Mining.Components; // Frontier
 using Content.Shared.Inventory;
@@ -13,11 +13,11 @@ namespace Content.Shared.Mining;
 
 public sealed partial class MiningScannerSystem : EntitySystem // Frontier: partial
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] InventorySystem _inventory = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

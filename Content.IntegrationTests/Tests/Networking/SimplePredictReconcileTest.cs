@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
 using System.Collections.Generic;
@@ -29,7 +29,7 @@ namespace Content.IntegrationTests.Tests.Networking
     // the tick where the server *should* have, but did not, acknowledge the state change.
     // Finally, we run two events inside the prediction area to ensure reconciling does for incremental stuff.
     [TestFixture]
-    public sealed class SimplePredictReconcileTest
+    public sealed partial class SimplePredictReconcileTest
     {
         [Test]
         public async Task Test()
@@ -391,7 +391,7 @@ namespace Content.IntegrationTests.Tests.Networking
             await pair.CleanReturnAsync();
         }
 
-        public sealed class PredictionTestEntitySystem : EntitySystem
+        public sealed partial class PredictionTestEntitySystem : EntitySystem
         {
             public bool Allow { get; set; } = true;
 
@@ -399,7 +399,7 @@ namespace Content.IntegrationTests.Tests.Networking
             public List<(GameTick tick, bool firstPredict, bool old, bool @new, bool value)> EventTriggerList { get; } =
                 new();
 
-            [Dependency] private readonly IGameTiming _gameTiming = default!;
+            [Dependency] IGameTiming _gameTiming = default!;
 
             public override void Initialize()
             {
@@ -425,7 +425,7 @@ namespace Content.IntegrationTests.Tests.Networking
         }
 
         [Serializable, NetSerializable]
-        public sealed class SetFooMessage : EntityEventArgs
+        public sealed partial class SetFooMessage : EntityEventArgs
         {
             public SetFooMessage(NetEntity uid, bool newFoo)
             {

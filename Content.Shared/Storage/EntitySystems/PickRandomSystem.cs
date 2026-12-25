@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Database;
@@ -12,13 +12,13 @@ using Robust.Shared.Random;
 
 namespace Content.Shared.Storage.EntitySystems;
 
-public sealed class PickRandomSystem : EntitySystem
+public sealed partial class PickRandomSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

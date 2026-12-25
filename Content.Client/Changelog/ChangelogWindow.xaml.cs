@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Administration.Managers;
@@ -17,8 +17,8 @@ namespace Content.Client.Changelog
     [GenerateTypedNameReferences]
     public sealed partial class ChangelogWindow : FancyWindow
     {
-        [Dependency] private readonly IClientAdminManager _adminManager = default!;
-        [Dependency] private readonly ChangelogManager _changelog = default!;
+        [Dependency] IClientAdminManager _adminManager = default!;
+        [Dependency] ChangelogManager _changelog = default!;
 
         public ChangelogWindow()
         {
@@ -113,9 +113,9 @@ namespace Content.Client.Changelog
     }
 
     [UsedImplicitly, AnyCommand]
-    public sealed class ChangelogCommand : LocalizedCommands
+    public sealed partial class ChangelogCommand : LocalizedCommands
     {
-        [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
+        [Dependency] IUserInterfaceManager _uiManager = default!;
 
         public override string Command => "changelog";
 

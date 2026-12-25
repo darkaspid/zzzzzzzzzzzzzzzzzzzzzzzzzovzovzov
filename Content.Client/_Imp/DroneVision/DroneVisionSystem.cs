@@ -1,4 +1,4 @@
-using Content.Shared._Imp.Drone;
+﻿using Content.Shared._Imp.Drone;
 using Content.Shared._DV.CCVars;
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
@@ -8,9 +8,9 @@ namespace Content.Client._Imp.DroneVision;
 
 public sealed partial class DroneVisionSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerMan = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ISharedPlayerManager _playerMan = default!;
 
     private DroneVisionOverlay _overlay = default!;
 

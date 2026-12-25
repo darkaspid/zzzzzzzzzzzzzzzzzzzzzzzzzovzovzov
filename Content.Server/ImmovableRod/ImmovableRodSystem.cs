@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Systems;
 using Content.Server.Destructible;
@@ -24,21 +24,21 @@ using Robust.Shared.Random;
 
 namespace Content.Server.ImmovableRod;
 
-public sealed class ImmovableRodSystem : EntitySystem
+public sealed partial class ImmovableRodSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
-    [Dependency] private readonly BodySystem _bodySystem = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly DestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly EntityStorageSystem _entityStorage = default!; // Goobstation
-    [Dependency] private readonly TagSystem _tag = default!; // Goobstation
-    [Dependency] private readonly StunSystem _stun = default!; // Goobstation
+    [Dependency] BodySystem _bodySystem = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] DestructibleSystem _destructible = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] EntityStorageSystem _entityStorage = default!; // Goobstation
+    [Dependency] TagSystem _tag = default!; // Goobstation
+    [Dependency] StunSystem _stun = default!; // Goobstation
 
     private static readonly ProtoId<TagPrototype> IgnoreTag = "IgnoreImmovableRod"; // Goobstation
 

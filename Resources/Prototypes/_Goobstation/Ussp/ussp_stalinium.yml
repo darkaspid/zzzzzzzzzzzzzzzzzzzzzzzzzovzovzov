@@ -1,0 +1,129 @@
+# Сталиниум: материал, стак, листы и неразрушимая стена
+- type: material
+  id: Stalinium
+  stackEntity: SheetStalinium1
+  name: materials-stalinium
+  icon: { sprite: _Goobstation/Ussp/Materials/stalinium.rsi, state: stalinium }
+  color: "#a0141c"
+  price: 0
+
+- type: stack
+  parent: BaseSheetStack
+  id: Stalinium
+  name: stack-stalinium
+  icon: { sprite: /Textures/_Goobstation/Ussp/Materials/stalinium.rsi, state: stalinium }
+  spawn: SheetStalinium1
+
+- type: entity
+  parent: BaseItem
+  id: SheetStalinium
+  name: stalinium sheet
+  suffix: Full
+  description: A sheet of pure ideology, hardened by the will of the working class.
+  components:
+  - type: Stack
+    stackType: Stalinium
+    count: 30
+    baseLayer: base
+    layerStates:
+    - stalinium
+    - stalinium_2
+    - stalinium_3
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Materials/stalinium.rsi
+    state: stalinium_3
+    layers:
+    - state: stalinium_3
+      map: ["base"]
+  - type: Appearance
+  - type: Item
+    sprite: _Goobstation/Ussp/Materials/stalinium.rsi
+    size: Normal
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      Stalinium: 100
+
+- type: entity
+  parent: SheetStalinium
+  id: SheetStalinium1
+  suffix: Single
+  components:
+  - type: Sprite
+    state: stalinium
+  - type: Stack
+    count: 1
+
+- type: damageModifierSet
+  id: UsspStalinium
+  coefficients:
+    Blunt: 0
+    Slash: 0
+    Piercing: 0
+    Heat: 0
+    Cold: 0
+    Shock: 0
+    Structural: 0
+    Radiation: 0
+    Caustic: 0
+    Poison: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+    Cellular: 0
+    Holy: 0
+    Ion: 0
+
+# Родитель BaseWall, а не WallSolid: никакой разборки, РСД и порчи культами.
+- type: entity
+  parent: BaseWall
+  id: WallStalinium
+  name: stalinium wall
+  description: A wall of stalinium. Nothing can break it. Only a chosen comrade can take it down.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Structures/wall.rsi
+  - type: Icon
+    sprite: _Goobstation/Ussp/Structures/wall.rsi
+  - type: IconSmooth
+    key: walls
+    base: stalinium
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: UsspStalinium
+  - type: Destructible
+    thresholds: []
+  - type: Penetratable
+    penetrateDamage: 1000000
+  - type: RustRequiresPathStage
+    pathStage: 99
+  - type: StaliniumWall
+
+- type: constructionGraph
+  id: StaliniumWall
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: wall
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - material: Stalinium
+        amount: 2
+        doAfter: 3
+  - node: wall
+    entity: WallStalinium
+
+- type: construction
+  id: StaliniumWall
+  graph: StaliniumWall
+  startNode: start
+  targetNode: wall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

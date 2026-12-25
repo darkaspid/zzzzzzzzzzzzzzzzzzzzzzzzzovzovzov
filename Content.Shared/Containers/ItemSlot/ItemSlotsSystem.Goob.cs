@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Kitchen;
+﻿using Content.Goobstation.Common.Kitchen;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.Components;
 using Content.Shared.Materials;
@@ -8,7 +8,7 @@ namespace Content.Shared.Containers.ItemSlots;
 // Goobstation & Lavaland partial for the main ItemSlots system
 public sealed partial class ItemSlotsSystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
 
     private void InitializeGoob()
     {

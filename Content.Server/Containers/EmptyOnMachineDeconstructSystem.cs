@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Construction;
 using Content.Shared.Containers.ItemSlots;
@@ -11,9 +11,9 @@ namespace Content.Server.Containers
     /// Implements functionality of EmptyOnMachineDeconstructComponent.
     /// </summary>
     [UsedImplicitly]
-    public sealed class EmptyOnMachineDeconstructSystem : EntitySystem
+    public sealed partial class EmptyOnMachineDeconstructSystem : EntitySystem
     {
-        [Dependency] private readonly SharedContainerSystem _container = default!;
+        [Dependency] SharedContainerSystem _container = default!;
 
         public override void Initialize()
         {

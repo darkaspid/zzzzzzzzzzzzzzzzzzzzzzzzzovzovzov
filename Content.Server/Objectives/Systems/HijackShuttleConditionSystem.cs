@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Objectives.Components;
 using Content.Server.Shuttles.Components;
@@ -13,12 +13,12 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Objectives.Systems;
 
-public sealed class HijackShuttleConditionSystem : EntitySystem
+public sealed partial class HijackShuttleConditionSystem : EntitySystem
 {
-    [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] EmergencyShuttleSystem _emergencyShuttle = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] MobStateSystem _mobState = default!;
 
     public override void Initialize()
     {

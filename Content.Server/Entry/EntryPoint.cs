@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Antag;
 using Content.Server.Acz;
@@ -38,49 +38,49 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Entry
 {
-    public sealed class EntryPoint : GameServer
+    public sealed partial class EntryPoint : GameServer
     {
         internal const string ConfigPresetsDir = "/ConfigPresets/";
         private const string ConfigPresetsDirBuild = $"{ConfigPresetsDir}Build/";
 
-        [Dependency] private readonly CVarControlManager _cvarCtrl = default!;
-        [Dependency] private readonly ContentLocalizationManager _loc = default!;
-        [Dependency] private readonly ContentNetworkResourceManager _netResMan = default!;
-        [Dependency] private readonly DiscordChatLink _discordChatLink = default!;
-        [Dependency] private readonly DiscordLink _discordLink = default!;
-        [Dependency] private readonly EuiManager _euiManager = default!;
-        [Dependency] private readonly GhostKickManager _ghostKick = default!;
-        [Dependency] private readonly IAdminManager _admin = default!;
-        [Dependency] private readonly IAdminLogManager _adminLog = default!;
-        [Dependency] private readonly IAfkManager _afk = default!;
-        [Dependency] private readonly IBanManager _ban = default!;
-        [Dependency] private readonly IChatManager _chatSan = default!;
-        [Dependency] private readonly IChatSanitizationManager _chat = default!;
-        [Dependency] private readonly IComponentFactory _factory = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IConnectionManager _connection = default!;
-        [Dependency] private readonly IEntitySystemManager _entSys = default!;
-        [Dependency] private readonly IGameMapManager _gameMap = default!;
-        [Dependency] private readonly ILogManager _log = default!;
-        [Dependency] private readonly INodeGroupFactory _nodeFactory = default!;
-        [Dependency] private readonly IPrototypeManager _proto = default!;
-        [Dependency] private readonly IResourceManager _res = default!;
-        [Dependency] private readonly IServerDbManager _dbManager = default!;
-        [Dependency] private readonly IServerPreferencesManager _preferences = default!;
-        [Dependency] private readonly IStatusHost _host = default!;
-        [Dependency] private readonly IVoteManager _voteManager = default!;
-        [Dependency] private readonly IWatchlistWebhookManager _watchlistWebhookManager = default!;
-        [Dependency] private readonly JobWhitelistManager _job = default!;
-        [Dependency] private readonly MultiServerKickManager _multiServerKick = default!;
-        [Dependency] private readonly PlayTimeTrackingManager _playTimeTracking = default!;
-        [Dependency] private readonly PlayerRateLimitManager _rateLimit = default!;
-        [Dependency] private readonly RecipeManager _recipe = default!;
-        [Dependency] private readonly RulesManager _rules = default!;
-        [Dependency] private readonly ServerApi _serverApi = default!;
-        [Dependency] private readonly ServerInfoManager _serverInfo = default!;
-        [Dependency] private readonly ServerUpdateManager _updateManager = default!;
+        [Dependency] CVarControlManager _cvarCtrl = default!;
+        [Dependency] ContentLocalizationManager _loc = default!;
+        [Dependency] ContentNetworkResourceManager _netResMan = default!;
+        [Dependency] DiscordChatLink _discordChatLink = default!;
+        [Dependency] DiscordLink _discordLink = default!;
+        [Dependency] EuiManager _euiManager = default!;
+        [Dependency] GhostKickManager _ghostKick = default!;
+        [Dependency] IAdminManager _admin = default!;
+        [Dependency] IAdminLogManager _adminLog = default!;
+        [Dependency] IAfkManager _afk = default!;
+        [Dependency] IBanManager _ban = default!;
+        [Dependency] IChatManager _chatSan = default!;
+        [Dependency] IChatSanitizationManager _chat = default!;
+        [Dependency] IComponentFactory _factory = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IConnectionManager _connection = default!;
+        [Dependency] IEntitySystemManager _entSys = default!;
+        [Dependency] IGameMapManager _gameMap = default!;
+        [Dependency] ILogManager _log = default!;
+        [Dependency] INodeGroupFactory _nodeFactory = default!;
+        [Dependency] IPrototypeManager _proto = default!;
+        [Dependency] IResourceManager _res = default!;
+        [Dependency] IServerDbManager _dbManager = default!;
+        [Dependency] IServerPreferencesManager _preferences = default!;
+        [Dependency] IStatusHost _host = default!;
+        [Dependency] IVoteManager _voteManager = default!;
+        [Dependency] IWatchlistWebhookManager _watchlistWebhookManager = default!;
+        [Dependency] JobWhitelistManager _job = default!;
+        [Dependency] MultiServerKickManager _multiServerKick = default!;
+        [Dependency] PlayTimeTrackingManager _playTimeTracking = default!;
+        [Dependency] PlayerRateLimitManager _rateLimit = default!;
+        [Dependency] RecipeManager _recipe = default!;
+        [Dependency] RulesManager _rules = default!;
+        [Dependency] ServerApi _serverApi = default!;
+        [Dependency] ServerInfoManager _serverInfo = default!;
+        [Dependency] ServerUpdateManager _updateManager = default!;
 
-        [Dependency] private readonly LastRolledAntagManager _lastAntagManager = default!; // Goobstation
+        [Dependency] LastRolledAntagManager _lastAntagManager = default!; // Goobstation
 
         public override void PreInit()
         {

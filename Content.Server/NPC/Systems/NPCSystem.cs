@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.NPC.Components;
@@ -25,9 +25,9 @@ namespace Content.Server.NPC.Systems
             "npc_active_count",
             "Amount of NPCs that are actively processing");
 
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-        [Dependency] private readonly HTNSystem _htn = default!;
-        [Dependency] private readonly MobStateSystem _mobState = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
+        [Dependency] HTNSystem _htn = default!;
+        [Dependency] MobStateSystem _mobState = default!;
 
         /// <summary>
         /// Whether any NPCs are allowed to run at all.

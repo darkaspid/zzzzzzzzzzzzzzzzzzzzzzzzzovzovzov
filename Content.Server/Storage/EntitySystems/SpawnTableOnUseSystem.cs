@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Storage.Components;
@@ -9,12 +9,12 @@ using Content.Shared.Interaction.Events;
 
 namespace Content.Server.Storage.EntitySystems;
 
-public sealed class SpawnTableOnUseSystem : EntitySystem
+public sealed partial class SpawnTableOnUseSystem : EntitySystem
 {
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] EntityTableSystem _entityTable = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

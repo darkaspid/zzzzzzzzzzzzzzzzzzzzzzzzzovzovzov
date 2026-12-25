@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.DeviceLinking.Components;
 
@@ -7,9 +7,9 @@ namespace Content.Server.DeviceLinking.Systems;
 /// <summary>
 /// This handles automatically linking autolinked entities at round-start.
 /// </summary>
-public sealed class AutoLinkSystem : EntitySystem
+public sealed partial class AutoLinkSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _deviceLinkSystem = default!;
+    [Dependency] DeviceLinkSystem _deviceLinkSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

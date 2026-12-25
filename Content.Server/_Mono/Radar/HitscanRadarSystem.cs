@@ -1,4 +1,4 @@
-using Robust.Shared.Map;
+﻿using Robust.Shared.Map;
 using Robust.Shared.Physics.Systems;
 using System.Numerics;
 using Content.Server._Mono.FireControl;
@@ -13,12 +13,12 @@ namespace Content.Server._Mono.Radar;
 /// </summary>
 public sealed partial class HitscanRadarSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly RadarBlipSystem _radarBlipSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] RadarBlipSystem _radarBlipSystem = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     // Dictionary to track entities that should be deleted after a specific time
     private readonly Dictionary<EntityUid, TimeSpan> _pendingDeletions = new();
@@ -26,7 +26,7 @@ public sealed partial class HitscanRadarSystem : EntitySystem
     /// <summary>
     /// Event raised before firing the effects for a hitscan projectile.
     /// </summary>
-    public sealed class HitscanFireEffectEvent : EntityEventArgs
+    public sealed partial class HitscanFireEffectEvent : EntityEventArgs
     {
         public EntityCoordinates FromCoordinates { get; }
         public float Distance { get; }

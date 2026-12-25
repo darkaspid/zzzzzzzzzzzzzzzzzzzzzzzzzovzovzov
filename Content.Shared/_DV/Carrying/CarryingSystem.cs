@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.Polymorph;
 using Content.Shared.ActionBlocker;
@@ -33,22 +33,22 @@ using Content.Shared.Mind.Components;
 
 namespace Content.Shared._DV.Carrying;
 
-public sealed class CarryingSystem : EntitySystem
+public sealed partial class CarryingSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly CarryingSlowdownSystem _slowdown = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPseudoItemSystem _pseudoItem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StandingStateSystem _standingState = default!;
-    [Dependency] private readonly SharedVirtualItemSystem  _virtualItem = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly ContestsSystem _contests = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] CarryingSlowdownSystem _slowdown = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedPseudoItemSystem _pseudoItem = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] StandingStateSystem _standingState = default!;
+    [Dependency] SharedVirtualItemSystem  _virtualItem = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] ContestsSystem _contests = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

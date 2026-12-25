@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage;
@@ -16,14 +16,14 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Shared._White.Grab;
 
-public sealed class GrabThrownSystem : EntitySystem
+public sealed partial class GrabThrownSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] SharedStunSystem _stun = default!;
 
     public override void Initialize()
     {

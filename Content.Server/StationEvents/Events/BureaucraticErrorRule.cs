@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Station.Components;
@@ -17,11 +17,11 @@ using Content.Shared.Database;
 namespace Content.Server.StationEvents.Events;
 
 [UsedImplicitly]
-public sealed class BureaucraticErrorRule : StationEventSystem<BureaucraticErrorRuleComponent>
+public sealed partial class BureaucraticErrorRule : StationEventSystem<BureaucraticErrorRuleComponent>
 {
-    [Dependency] private readonly StationJobsSystem _stationJobs = default!;
-    [Dependency] private readonly IAdminLogManager _adminLog = default!; // Goob
-    [Dependency] private readonly IChatManager _chat = default!; // Goob
+    [Dependency] StationJobsSystem _stationJobs = default!;
+    [Dependency] IAdminLogManager _adminLog = default!; // Goob
+    [Dependency] IChatManager _chat = default!; // Goob
 
     protected override void Started(EntityUid uid, BureaucraticErrorRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

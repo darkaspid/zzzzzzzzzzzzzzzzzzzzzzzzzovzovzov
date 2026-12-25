@@ -1,4 +1,5 @@
 using Content.Shared.Actions;
+using Content.Shared._Goobstation.BloodGroups;
 using Content.Shared.Actions.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Fluids.Components;
@@ -24,6 +25,9 @@ public abstract partial class SharedBloodCrawlSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private INetManager _netManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+
+    private readonly HashSet<string> _typedBloodReagents = new();
 
     private EntityQuery<ActionsComponent> _actionQuery;
     private EntityQuery<PuddleComponent> _puddleQuery;
@@ -32,6 +36,9 @@ public abstract partial class SharedBloodCrawlSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        foreach (var group in _prototypeManager.EnumeratePrototypes<BloodGroupPrototype>())
+            _typedBloodReagents.Add(group.Reagent.Id);
+
         _actionQuery = GetEntityQuery<ActionsComponent>();
         _puddleQuery = GetEntityQuery<PuddleComponent>();
 
@@ -94,7 +101,8 @@ public abstract partial class SharedBloodCrawlSystem : EntitySystem
 
             foreach (var reagent in solution.Contents)
             {
-                if (ent.Comp.Blood.Contains(reagent.Reagent.Prototype)
+                if ((ent.Comp.Blood.Contains(reagent.Reagent.Prototype)
+                     || _typedBloodReagents.Contains(reagent.Reagent.Prototype.Id))
                     && reagent.Quantity >= ent.Comp.RequiredReagentAmount)
                     return true;
             }

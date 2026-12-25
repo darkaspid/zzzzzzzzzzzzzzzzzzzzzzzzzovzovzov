@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Damage.Systems;
@@ -25,16 +25,16 @@ namespace Content.Shared.Storage.EntitySystems;
 /// <summary>
 ///     Secret Stash allows an item to be hidden within.
 /// </summary>
-public sealed class SecretStashSystem : EntitySystem
+public sealed partial class SecretStashSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ToolOpenableSystem _toolOpenableSystem = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SharedItemSystem _item = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ToolOpenableSystem _toolOpenableSystem = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
 
     public override void Initialize()
     {

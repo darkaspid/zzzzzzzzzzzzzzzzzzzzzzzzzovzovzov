@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Worldgen.Components.Debris;
@@ -12,12 +12,12 @@ namespace Content.Server.Worldgen.Systems.Debris;
 /// <summary>
 ///     This handles building the floor plans for "blobby" debris.
 /// </summary>
-public sealed class BlobFloorPlanBuilderSystem : BaseWorldSystem
+public sealed partial class BlobFloorPlanBuilderSystem : BaseWorldSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinition = default!;
-    [Dependency] private readonly TileSystem _tiles = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ITileDefinitionManager _tileDefinition = default!;
+    [Dependency] TileSystem _tiles = default!;
+    [Dependency] SharedMapSystem _map = default!;
 
     /// <inheritdoc />
     public override void Initialize()

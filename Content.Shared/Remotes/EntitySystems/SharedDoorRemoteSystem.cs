@@ -17,17 +17,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Remotes.EntitySystems;
 
-public abstract class SharedDoorRemoteSystem : EntitySystem
+public abstract partial class SharedDoorRemoteSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAirlockSystem _airlock = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoorSystem _doorSystem = default!;
-    [Dependency] private readonly SharedElectrocutionSystem _electrify = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
+    [Dependency] SharedAirlockSystem _airlock = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoorSystem _doorSystem = default!;
+    [Dependency] SharedElectrocutionSystem _electrify = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] SharedPowerReceiverSystem _powerReceiver = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] protected IGameTiming Timing = default!;
 
 
     public override void Initialize()
@@ -142,7 +142,7 @@ public abstract class SharedDoorRemoteSystem : EntitySystem
 }
 
 [Serializable, NetSerializable]
-public sealed class DoorRemoteModeChangeMessage : BoundUserInterfaceMessage
+public sealed partial class DoorRemoteModeChangeMessage : BoundUserInterfaceMessage
 {
     public OperatingMode Mode;
 }

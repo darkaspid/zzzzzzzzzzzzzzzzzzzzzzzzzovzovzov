@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Maps;
@@ -13,14 +13,14 @@ using Robust.Shared.Timing;
 namespace Content.Client.Maps;
 
 /// <inheritdoc />
-public sealed class GridDraggingSystem : SharedGridDraggingSystem
+public sealed partial class GridDraggingSystem : SharedGridDraggingSystem
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly InputSystem _inputSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] InputSystem _inputSystem = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
 
     public bool Enabled { get; set; }
 

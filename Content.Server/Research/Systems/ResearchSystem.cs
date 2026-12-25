@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -17,13 +17,13 @@ namespace Content.Server.Research.Systems
     [UsedImplicitly]
     public sealed partial class ResearchSystem : SharedResearchSystem
     {
-        [Dependency] private readonly IAdminLogManager _adminLog = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-        [Dependency] private readonly EntityLookupSystem _lookup = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly RadioSystem _radio = default!;
+        [Dependency] IAdminLogManager _adminLog = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] AccessReaderSystem _accessReader = default!;
+        [Dependency] EntityLookupSystem _lookup = default!;
+        [Dependency] UserInterfaceSystem _uiSystem = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] RadioSystem _radio = default!;
 
         public override void Initialize()
         {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Actions.UI;
@@ -12,9 +12,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.UserInterface.Systems.Alerts.Controls
 {
-    public sealed class AlertControl : BaseButton
+    public sealed partial class AlertControl : BaseButton
     {
-        [Dependency] private readonly IEntityManager _entityManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
 
         private readonly SpriteSystem _sprite;
 

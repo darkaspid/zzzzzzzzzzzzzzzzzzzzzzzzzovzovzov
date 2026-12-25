@@ -23,5 +23,6 @@ public enum ShipGunClass
 {
     Light,
     Medium,
-    Heavy
+    Heavy,
+    SuperHeavy
 }

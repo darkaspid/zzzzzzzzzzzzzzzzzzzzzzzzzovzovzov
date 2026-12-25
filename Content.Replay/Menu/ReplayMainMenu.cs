@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.IO.Compression;
 using System.Linq;
@@ -24,17 +24,17 @@ namespace Content.Replay.Menu;
 /// <summary>
 /// Main menu screen for selecting and loading replays.
 /// </summary>
-public sealed class ReplayMainScreen : State
+public sealed partial class ReplayMainScreen : State
 {
-    [Dependency] private readonly IResourceManager _resMan = default!;
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IReplayLoadManager _loadMan = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IGameController _controllerProxy = default!;
-    [Dependency] private readonly IClientRobustSerializer _serializer = default!;
-    [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-    [Dependency] private readonly ContentReplayPlaybackManager _replayMan = default!;
+    [Dependency] IResourceManager _resMan = default!;
+    [Dependency] IComponentFactory _factory = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IReplayLoadManager _loadMan = default!;
+    [Dependency] IResourceCache _resourceCache = default!;
+    [Dependency] IGameController _controllerProxy = default!;
+    [Dependency] IClientRobustSerializer _serializer = default!;
+    [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+    [Dependency] ContentReplayPlaybackManager _replayMan = default!;
 
     private ReplayMainMenuControl _mainMenuControl = default!;
     private SelectReplayWindow? _selectWindow;

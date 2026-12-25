@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
@@ -13,12 +13,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Goobstation.Wizard.ArcaneBarrage;
 
-public sealed class ArcaneBarrageSystem : EntitySystem
+public sealed partial class ArcaneBarrageSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Beam;
@@ -23,14 +23,14 @@ namespace Content.Server.Lightning;
 
 //I redesigned so that lightning branches can only be created from the point where the lightning struck, no more collide checks
 //and the number of these branches is explicitly controlled in the new function.
-public sealed class LightningSystem : SharedLightningSystem
+public sealed partial class LightningSystem : SharedLightningSystem
 {
-    [Dependency] private readonly BeamSystem _beam = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!; // Goobstation
-    [Dependency] private readonly TagSystem _tag = default!; // Goobstation
+    [Dependency] BeamSystem _beam = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] PhysicsSystem _physics = default!; // Goobstation
+    [Dependency] TagSystem _tag = default!; // Goobstation
 
     private static readonly ProtoId<TagPrototype> BlockLightningTag = "BlockLightning";
 

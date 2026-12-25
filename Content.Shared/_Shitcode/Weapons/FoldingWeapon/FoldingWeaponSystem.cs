@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Item;
@@ -9,11 +9,11 @@ using Content.Shared.Wieldable.Components;
 
 namespace Content.Shared._Goobstation.Weapons.FoldingWeapon;
 
-public sealed class FoldingWeaponSystem : EntitySystem
+public sealed partial class FoldingWeaponSystem : EntitySystem
 {
-    [Dependency] private readonly SharedWieldableSystem _wieldable = default!;
-    [Dependency] private readonly ClothingSystem _clothing = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
+    [Dependency] SharedWieldableSystem _wieldable = default!;
+    [Dependency] ClothingSystem _clothing = default!;
+    [Dependency] SharedItemSystem _item = default!;
 
     public override void Initialize()
     {

@@ -1,0 +1,12 @@
+advertisement-smite-1 = «СМАЙТ»! Разбей свою жажду!
+advertisement-smite-2 = Элдрический взрыв лимона и лайма!
+advertisement-smite-3 = Продано более миллиона напитков!
+advertisement-smite-4 = «СМАЙТ»! Брось 2d8 на ВКУС.
+advertisement-smite-5 = «СМАЙТ»! Пора закончить с бумажной работой!
+advertisement-smite-6 = Уборщик положил на вас глаз!
+advertisement-smite-7 = «СМАЙТ»! От него вы не опьянеете.
+advertisement-smite-8 = Время лимона и лайма!
+thankyou-smite-1 = «Смайт» наводит порядок!
+thankyou-smite-2 = Ты ТОЧНО хотел лимон и лайм!
+thankyou-smite-3 = В офисе не поймут, что на них нашло.
+thankyou-smite-4 = Прогони жажду.

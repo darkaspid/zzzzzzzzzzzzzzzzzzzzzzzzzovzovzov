@@ -1,4 +1,4 @@
-using Content.Server.Ghost;
+﻿using Content.Server.Ghost;
 using Content.Server.Xenoarchaeology.Artifact.XAE.Components;
 using Content.Shared.Light.Components;
 using Content.Shared.Xenoarchaeology.Artifact;
@@ -10,11 +10,11 @@ namespace Content.Server.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact activation effect that flickers light on and off.
 /// </summary>
-public sealed class XAELightFlickerSystem : BaseXAESystem<XAELightFlickerComponent>
+public sealed partial class XAELightFlickerSystem : BaseXAESystem<XAELightFlickerComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly GhostSystem _ghost = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] GhostSystem _ghost = default!;
 
     private EntityQuery<PoweredLightComponent> _lights;
 

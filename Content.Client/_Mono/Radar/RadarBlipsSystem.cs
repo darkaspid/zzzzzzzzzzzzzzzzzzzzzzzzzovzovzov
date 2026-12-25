@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared._Mono.Radar;
@@ -18,8 +18,8 @@ public sealed partial class RadarBlipsSystem : EntitySystem
     // Maximum distance for blips to be considered visible
     private const float MaxBlipRenderDistance = 1000f;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     private TimeSpan _lastUpdatedTime;
     private List<(NetEntity? Grid, Vector2 Position, float Scale, Color Color, RadarBlipShape Shape)> _blips = new();

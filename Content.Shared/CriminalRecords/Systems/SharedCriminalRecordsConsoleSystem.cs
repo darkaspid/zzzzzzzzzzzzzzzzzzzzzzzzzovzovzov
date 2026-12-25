@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.IdentityManagement;
 using Content.Shared.Security;
@@ -11,11 +11,11 @@ namespace Content.Shared.CriminalRecords.Systems;
 /// <summary>
 /// Station records aren't predicted, just exists for access.
 /// </summary>
-public abstract class SharedCriminalRecordsConsoleSystem : EntitySystem
+public abstract partial class SharedCriminalRecordsConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedCriminalRecordsSystem _criminalRecords = default!;
-    [Dependency] private readonly SharedStationRecordsSystem _records = default!;
-    [Dependency] private readonly SharedStationSystem _station = default!;
+    [Dependency] SharedCriminalRecordsSystem _criminalRecords = default!;
+    [Dependency] SharedStationRecordsSystem _records = default!;
+    [Dependency] SharedStationSystem _station = default!;
 
     /// <summary>
     /// Checks if the new identity's name has a criminal record attached to it, and gives the entity the icon that

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 /* Goobstation - I don't see this being used anywhere and it uses the old voicemasker system
 using Content.Server.Actions;
@@ -23,15 +23,15 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._DV.Implants;
 
-public sealed class SubdermalBionicSyrinxImplantSystem : EntitySystem
+public sealed partial class SubdermalBionicSyrinxImplantSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] ActionsSystem _actions = default!;
 
     public static readonly ProtoId<TagPrototype> BionicSyrinxImplant = "BionicSyrinxImplant";
 

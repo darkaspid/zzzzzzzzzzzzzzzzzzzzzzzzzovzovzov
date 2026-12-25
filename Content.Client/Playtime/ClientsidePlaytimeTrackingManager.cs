@@ -1,4 +1,4 @@
-using Content.Shared.CCVar;
+﻿using Content.Shared.CCVar;
 using Robust.Client.Player;
 using Robust.Shared.Network;
 using Robust.Shared.Configuration;
@@ -15,13 +15,13 @@ namespace Content.Client.Playtime;
 ///     This notably excludes scenarios like the lobby.
 /// </para>
 /// </remarks>
-public sealed class ClientsidePlaytimeTrackingManager
+public sealed partial class ClientsidePlaytimeTrackingManager
 {
-    [Dependency] private readonly IClientNetManager _clientNetManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] IClientNetManager _clientNetManager = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
 
     private ISawmill _sawmill = default!;
 

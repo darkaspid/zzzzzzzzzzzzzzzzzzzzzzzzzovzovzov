@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Clothing;
 using Content.Shared.Clothing.Components;
@@ -9,11 +9,11 @@ using Robust.Shared.Reflection;
 
 namespace Content.Client.Sprite;
 
-public sealed class RandomSpriteSystem : SharedRandomSpriteSystem
+public sealed partial class RandomSpriteSystem : SharedRandomSpriteSystem
 {
-    [Dependency] private readonly IReflectionManager _reflection = default!;
-    [Dependency] private readonly ClientClothingSystem _clothing = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IReflectionManager _reflection = default!;
+    [Dependency] ClientClothingSystem _clothing = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

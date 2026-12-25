@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.CharacterInfo;
 using Content.Client.Message;
@@ -9,9 +9,9 @@ using Robust.Client.UserInterface.Controls;
 namespace Content.Client.Points;
 
 /// <inheritdoc/>
-public sealed class PointSystem : SharedPointSystem
+public sealed partial class PointSystem : SharedPointSystem
 {
-    [Dependency] private readonly CharacterInfoSystem _characterInfo = default!;
+    [Dependency] CharacterInfoSystem _characterInfo = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

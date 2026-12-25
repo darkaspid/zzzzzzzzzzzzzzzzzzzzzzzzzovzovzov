@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
@@ -18,18 +18,18 @@ using Content.Shared.Hands.EntitySystems; // Shitmed Change
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class DamageOnInteractSystem : EntitySystem
+public sealed partial class DamageOnInteractSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly ThrowingSystem _throwingSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] ThrowingSystem _throwingSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {

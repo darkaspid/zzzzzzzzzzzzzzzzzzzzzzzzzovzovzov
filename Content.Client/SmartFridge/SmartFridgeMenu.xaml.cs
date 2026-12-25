@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.SmartFridge;
@@ -9,12 +9,12 @@ using Robust.Client.UserInterface;
 
 namespace Content.Client.SmartFridge;
 
-public record SmartFridgeListData(EntityUid Representative, SmartFridgeEntry Entry, int Amount) : ListData;
+public partial record SmartFridgeListData(EntityUid Representative, SmartFridgeEntry Entry, int Amount) : ListData;
 
 [GenerateTypedNameReferences]
 public sealed partial class SmartFridgeMenu : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
 
     public event Action<GUIBoundKeyEventArgs, ListData>? OnItemSelected;
     public event Action<SmartFridgeListData>? OnRemoveButtonPressed;

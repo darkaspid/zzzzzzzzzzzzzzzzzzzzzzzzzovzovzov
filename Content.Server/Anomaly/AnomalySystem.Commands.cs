@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -9,7 +9,7 @@ namespace Content.Server.Anomaly;
 
 public sealed partial class AnomalySystem
 {
-    [Dependency] private readonly IConsoleHost _consoleHost = default!;
+    [Dependency] IConsoleHost _consoleHost = default!;
 
     public void InitializeCommands()
     {

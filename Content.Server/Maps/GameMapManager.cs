@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -15,14 +15,14 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Maps;
 
-public sealed class GameMapManager : IGameMapManager
+public sealed partial class GameMapManager : IGameMapManager
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IResourceManager _resMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IResourceManager _resMan = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     [ViewVariables(VVAccess.ReadOnly)]
     private readonly Queue<string> _previousMaps = new();

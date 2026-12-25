@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Numerics;
 using Content.Shared.CombatMode;
@@ -13,11 +13,11 @@ using Robust.Shared.Random;
 
 namespace Content.Client.Stunnable;
 
-public sealed class StunSystem : SharedStunSystem
+public sealed partial class StunSystem : SharedStunSystem
 {
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SpriteSystem _spriteSystem = default!;
+    [Dependency] SharedCombatModeSystem _combat = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SpriteSystem _spriteSystem = default!;
 
     private readonly int[] _sign = [-1, 1];
 

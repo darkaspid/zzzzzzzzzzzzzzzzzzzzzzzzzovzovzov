@@ -1,4 +1,4 @@
-// Monolith - This file is licensed under AGPLv3
+﻿// Monolith - This file is licensed under AGPLv3
 // Copyright (c) 2025 Monolith
 // See AGPLv3.txt for details.
 
@@ -13,7 +13,7 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleConsoleSystem
 {
-    [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
+    [Dependency] DeviceLinkSystem _deviceLink = default!;
 
     private void InitializeNf()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Events;
@@ -12,10 +12,10 @@ using System.Linq; // Goobstation Change
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class DamageExamineSystem : EntitySystem
+public sealed partial class DamageExamineSystem : EntitySystem
 {
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
 
     public override void Initialize()
     {

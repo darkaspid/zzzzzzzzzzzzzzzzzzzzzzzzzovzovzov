@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -13,12 +13,12 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Objectives.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class AddObjectiveCommand : LocalizedEntityCommands
+public sealed partial class AddObjectiveCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly ObjectivesSystem _objectives = default!;
+    [Dependency] IPlayerManager _players = default!;
+    [Dependency] IPrototypeManager _prototypes = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] ObjectivesSystem _objectives = default!;
 
     public override string Command => "addobjective";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -25,11 +25,11 @@ namespace Content.Shared.Mobs.Systems;
 
 public sealed partial class MobThresholdSystem : EntitySystem
 {
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly WoundSystem _wound = default!; // Shitmed Change
-    [Dependency] private readonly SharedBodySystem _body = default!; // Shitmed Change
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] WoundSystem _wound = default!; // Shitmed Change
+    [Dependency] SharedBodySystem _body = default!; // Shitmed Change
+    [Dependency] INetManager _net = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<MobThresholdsComponent, ComponentGetState>(OnGetState);
@@ -549,7 +549,7 @@ public sealed partial class MobThresholdSystem : EntitySystem
 /// Shitmed Change: Event that triggers when an entity with a mob threshold is checked
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MobThresholdChecked : EntityEventArgs
+public sealed partial class MobThresholdChecked : EntityEventArgs
 {
     public NetEntity Uid { get; }
     public MobThresholdChecked(NetEntity uid)

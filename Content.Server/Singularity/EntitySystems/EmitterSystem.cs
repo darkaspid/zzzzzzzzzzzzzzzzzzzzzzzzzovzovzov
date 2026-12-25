@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using System.Threading;
@@ -27,14 +27,14 @@ using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server.Singularity.EntitySystems
 {
-    public sealed class EmitterSystem : SharedEmitterSystem
+    public sealed partial class EmitterSystem : SharedEmitterSystem
     {
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly ProjectileSystem _projectile = default!;
-        [Dependency] private readonly GunSystem _gun = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] ProjectileSystem _projectile = default!;
+        [Dependency] GunSystem _gun = default!;
 
         public override void Initialize()
         {

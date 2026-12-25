@@ -1,16 +1,19 @@
-﻿uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D SCREEN_TEXTURE;
 uniform highp float Strength;
-const highp int SampleCount = 10; // a higher number makes the shader look better, but has a big performance impact
+const highp int SampleCount = 16;
 
-// a simple radial blur
 void fragment() {
-    highp vec3 col = texture(SCREEN_TEXTURE, UV).xyz;
     highp vec4 color = zTexture(UV);
     highp vec2 direction = vec2(0.5, 0.5) - UV;
-    for (int i=1; i <= SampleCount; i++)
-    {
-        col += zTextureSpec(SCREEN_TEXTURE, UV + float(i) * Strength / float(SampleCount) * direction).xyz;
+    // Per-pixel jitter hides banding between samples.
+    highp float jitter = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+
+    highp vec3 col = vec3(0.0);
+    for (int i = 0; i < SampleCount; i++) {
+        highp float s = (float(i) + jitter) / float(SampleCount) * Strength;
+        col.r += zTextureSpec(SCREEN_TEXTURE, UV + direction * s * 1.06).r;
+        col.g += zTextureSpec(SCREEN_TEXTURE, UV + direction * s).g;
+        col.b += zTextureSpec(SCREEN_TEXTURE, UV + direction * s * 0.94).b;
     }
-    col = col / float(SampleCount);
-    COLOR = vec4(vec3(col), color.a);
+    COLOR = vec4(col / float(SampleCount), color.a);
 }

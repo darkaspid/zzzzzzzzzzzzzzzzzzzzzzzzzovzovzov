@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -9,9 +9,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Power
 {
     [AdminCommand(AdminFlags.Debug)]
-    public sealed class SetBatteryPercentCommand : LocalizedEntityCommands
+    public sealed partial class SetBatteryPercentCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly SharedBatterySystem _batterySystem = default!;
+        [Dependency] SharedBatterySystem _batterySystem = default!;
 
         public override string Command => "setbatterypercent";
 

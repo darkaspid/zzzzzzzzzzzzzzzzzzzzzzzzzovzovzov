@@ -1,4 +1,4 @@
-using Content.Server.Antag;
+﻿using Content.Server.Antag;
 using Content.Server.Audio;
 using Content.Server.Chat.Systems;
 using Content.Server.Pinpointer;
@@ -14,18 +14,18 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicChantrySystem : EntitySystem
+public sealed partial class CosmicChantrySystem : EntitySystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly ServerGlobalSoundSystem _sound = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] ServerGlobalSoundSystem _sound = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] NavMapSystem _navMap = default!;
 
     /// <summary>
     /// Mind role to add to colossi.

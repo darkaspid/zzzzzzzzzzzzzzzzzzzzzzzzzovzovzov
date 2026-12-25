@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -46,18 +46,18 @@ namespace Content.Server.Administration.Systems;
 
 public sealed partial class AdminVerbSystem
 {
-    [Dependency] private readonly DoorSystem _door = default!;
-    [Dependency] private readonly AirlockSystem _airlockSystem = default!;
-    [Dependency] private readonly StackSystem _stackSystem = default!;
-    [Dependency] private readonly SharedAccessSystem _accessSystem = default!;
-    [Dependency] private readonly HandsSystem _handsSystem = default!;
-    [Dependency] private readonly QuickDialogSystem _quickDialog = default!;
-    [Dependency] private readonly AdminTestArenaSystem _adminTestArenaSystem = default!;
-    [Dependency] private readonly StationJobsSystem _stationJobsSystem = default!;
-    [Dependency] private readonly JointSystem _jointSystem = default!;
-    [Dependency] private readonly SharedBatterySystem _batterySystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
+    [Dependency] DoorSystem _door = default!;
+    [Dependency] AirlockSystem _airlockSystem = default!;
+    [Dependency] StackSystem _stackSystem = default!;
+    [Dependency] SharedAccessSystem _accessSystem = default!;
+    [Dependency] HandsSystem _handsSystem = default!;
+    [Dependency] QuickDialogSystem _quickDialog = default!;
+    [Dependency] AdminTestArenaSystem _adminTestArenaSystem = default!;
+    [Dependency] StationJobsSystem _stationJobsSystem = default!;
+    [Dependency] JointSystem _jointSystem = default!;
+    [Dependency] SharedBatterySystem _batterySystem = default!;
+    [Dependency] MetaDataSystem _metaSystem = default!;
+    [Dependency] GunSystem _gun = default!;
 
     private void AddTricksVerbs(GetVerbsEvent<Verb> args)
     {

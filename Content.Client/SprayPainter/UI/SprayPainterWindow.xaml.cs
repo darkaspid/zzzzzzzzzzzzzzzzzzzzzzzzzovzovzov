@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Client.UserInterface.Controls;
@@ -19,8 +19,8 @@ namespace Content.Client.SprayPainter.UI;
 [GenerateTypedNameReferences]
 public sealed partial class SprayPainterWindow : DefaultWindow
 {
-    [Dependency] private readonly IEntitySystemManager _sysMan = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
+    [Dependency] IEntitySystemManager _sysMan = default!;
+    [Dependency] ILocalizationManager _loc = default!;
 
     private readonly SpriteSystem _spriteSystem;
 
@@ -303,4 +303,4 @@ public sealed partial class SprayPainterWindow : DefaultWindow
     # endregion
 }
 
-public record SpriteListData(string Group, string Style, EntProtoId Prototype, int SelectedIndex) : ListData;
+public partial record SpriteListData(string Group, string Style, EntProtoId Prototype, int SelectedIndex) : ListData;

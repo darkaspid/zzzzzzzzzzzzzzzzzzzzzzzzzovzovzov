@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "original pixel art for the Volkssturm carriage mod",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "faust"
+    },
+    {
+      "name": "faust_spent"
+    },
+    {
+      "name": "mag"
+    },
+    {
+      "name": "fuelcan"
+    },
+    {
+      "name": "key"
+    }
+  ]
+}

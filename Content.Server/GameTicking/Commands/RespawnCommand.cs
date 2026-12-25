@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -10,12 +10,12 @@ using Robust.Shared.Network;
 
 namespace Content.Server.GameTicking.Commands
 {
-    sealed class RespawnCommand : LocalizedEntityCommands
+    sealed partial class RespawnCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IPlayerManager _player = default!;
-        [Dependency] private readonly IPlayerLocator _locator = default!;
-        [Dependency] private readonly GameTicker _gameTicker = default!;
-        [Dependency] private readonly MindSystem _mind = default!;
+        [Dependency] IPlayerManager _player = default!;
+        [Dependency] IPlayerLocator _locator = default!;
+        [Dependency] GameTicker _gameTicker = default!;
+        [Dependency] MindSystem _mind = default!;
 
         public override string Command => "respawn";
 

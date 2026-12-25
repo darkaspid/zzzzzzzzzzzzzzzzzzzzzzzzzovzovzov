@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Silicons.Borgs;
@@ -15,7 +15,7 @@ public partial class SubtypeSelection : Control
 {
     public event Action? SubtypeSelected;
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
     public BorgSubtypePrototype? SelectedBorgSubtype;
 
     public SubtypeSelection()

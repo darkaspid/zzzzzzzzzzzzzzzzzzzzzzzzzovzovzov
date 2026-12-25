@@ -1,12 +1,12 @@
-using Content.Shared.Trigger.Components.Effects;
+﻿using Content.Shared.Trigger.Components.Effects;
 using Robust.Shared.Network;
 
 namespace Content.Shared.Trigger.Systems;
 
-public sealed class SwapLocationOnTriggerSystem : EntitySystem
+public sealed partial class SwapLocationOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

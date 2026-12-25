@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Inventory;
@@ -7,9 +7,9 @@ using Content.Shared.NameModifier.Components;
 namespace Content.Shared.NameModifier.EntitySystems;
 
 /// <inheritdoc cref="NameModifierComponent"/>
-public sealed class NameModifierSystem : EntitySystem
+public sealed partial class NameModifierSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
 
     public override void Initialize()
     {
@@ -98,7 +98,7 @@ public sealed class NameModifierSystem : EntitySystem
 /// Subscribe to this event and use its methods to add modifiers to the entity's name.
 /// </summary>
 [ByRefEvent]
-public sealed class RefreshNameModifiersEvent : IInventoryRelayEvent
+public sealed partial class RefreshNameModifiersEvent : IInventoryRelayEvent
 {
     /// <summary>
     /// The entity's name without any modifiers applied.

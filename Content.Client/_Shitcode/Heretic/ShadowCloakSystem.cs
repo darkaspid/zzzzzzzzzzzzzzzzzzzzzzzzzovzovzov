@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -11,10 +11,10 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class ShadowCloakSystem : SharedShadowCloakSystem
+public sealed partial class ShadowCloakSystem : SharedShadowCloakSystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
+    [Dependency] SpriteSystem _sprite = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

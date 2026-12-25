@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.NPC;
 using Content.Server.NPC.HTN.Preconditions;
@@ -9,7 +9,7 @@ namespace Content.Server._Goobstation.Wizard.NPC;
 
 public sealed partial class UnwieldedEntityInHandsPrecondition : HTNPrecondition
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
 
     [DataField]
     public bool Invert;

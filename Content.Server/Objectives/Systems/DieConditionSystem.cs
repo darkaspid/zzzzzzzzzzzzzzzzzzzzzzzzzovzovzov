@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Objectives.Components;
 using Content.Shared.Mind;
@@ -6,9 +6,9 @@ using Content.Shared.Objectives.Components;
 
 namespace Content.Server.Objectives.Systems;
 
-public sealed class DieConditionSystem : EntitySystem
+public sealed partial class DieConditionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {

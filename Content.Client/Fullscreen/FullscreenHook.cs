@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Input;
 using Robust.Client.Graphics;
@@ -9,11 +9,11 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 
 namespace Content.Client.Fullscreen;
-public sealed class FullscreenHook
+public sealed partial class FullscreenHook
 {
-    [Dependency] private readonly IInputManager _inputManager = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ILogManager _logManager = default!;
     private ISawmill _sawmill = default!;
 
     public void Initialize()

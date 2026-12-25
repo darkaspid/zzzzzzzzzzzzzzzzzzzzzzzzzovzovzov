@@ -1,4 +1,4 @@
-using Content.Shared.Fluids;
+﻿using Content.Shared.Fluids;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
@@ -8,13 +8,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Nutrition.EntitySystems;
 
-public sealed class MessyDrinkerSystem : EntitySystem
+public sealed partial class MessyDrinkerSystem : EntitySystem
 {
-    [Dependency] private readonly IngestionSystem _ingestion = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] IngestionSystem _ingestion = default!;
+    [Dependency] SharedPuddleSystem _puddle = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] TagSystem _tag = default!;
 
     public override void Initialize()
     {

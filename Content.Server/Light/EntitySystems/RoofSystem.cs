@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Light.Components;
 using Content.Shared.Light.EntitySystems;
@@ -7,9 +7,9 @@ using Robust.Shared.Map.Components;
 namespace Content.Server.Light.EntitySystems;
 
 /// <inheritdoc/>
-public sealed class RoofSystem : SharedRoofSystem
+public sealed partial class RoofSystem : SharedRoofSystem
 {
-    [Dependency] private readonly SharedMapSystem _maps = default!;
+    [Dependency] SharedMapSystem _maps = default!;
 
     private EntityQuery<MapGridComponent> _gridQuery;
 

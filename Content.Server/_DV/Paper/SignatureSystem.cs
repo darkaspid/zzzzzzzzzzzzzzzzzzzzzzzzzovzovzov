@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Paper;
 using Content.Goobstation.Shared.Devil;
@@ -14,13 +14,13 @@ using Robust.Shared.Player;
 
 namespace Content.Server._DV.Paper;
 
-public sealed class SignatureSystem : EntitySystem
+public sealed partial class SignatureSystem : EntitySystem
 {
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IdCardSystem _idCard = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] IdCardSystem _idCard = default!;
+    [Dependency] PaperSystem _paper = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] TagSystem _tags = default!;
 
     // The sprite used to visualize "signatures" on paper entities.
     private const string SignatureStampState = "paper_stamp-signature";

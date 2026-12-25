@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Identity;
+﻿using Content.Goobstation.Common.Identity;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Clothing;
@@ -20,17 +20,17 @@ namespace Content.Shared.IdentityManagement;
 /// <summary>
 /// Responsible for updating the identity of an entity on init or clothing equip/unequip.
 /// </summary>
-public sealed class IdentitySystem : EntitySystem
+public sealed partial class IdentitySystem : EntitySystem
 {
-    [Dependency] private readonly GrammarSystem _grammarSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedCriminalRecordsConsoleSystem _criminalRecordsConsole = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCard = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!; // Goobstation - Update component state on component toggle
+    [Dependency] GrammarSystem _grammarSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ISharedAdminLogManager _adminLog = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedCriminalRecordsConsoleSystem _criminalRecordsConsole = default!;
+    [Dependency] SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] SharedIdCardSystem _idCard = default!;
+    [Dependency] InventorySystem _inventorySystem = default!; // Goobstation - Update component state on component toggle
 
     // The name of the container holding the identity entity
     private const string SlotName = "identity";
@@ -285,4 +285,4 @@ public sealed class IdentitySystem : EntitySystem
 /// Gets called whenever an entity changes their identity.
 /// </summary>
 [ByRefEvent]
-public record struct IdentityChangedEvent(EntityUid CharacterEntity, EntityUid IdentityEntity);
+public partial record struct IdentityChangedEvent(EntityUid CharacterEntity, EntityUid IdentityEntity);

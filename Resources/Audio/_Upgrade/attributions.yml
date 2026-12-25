@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Плейсхолдеры звуков мода _Upgrade — временно переиспользуют ванильные файлы.
+# При появлении оригинальных звуков замените файлы здесь; UpgradeSounds сам подхватит их.
+
+- files:
+  - "Machines/machine_idle.ogg"
+  - "Machines/machine_work.ogg"
+  - "Machines/machine_done.ogg"
+  - "Machines/machine_remove.ogg"
+  - "Machines/machine_fail.ogg"
+  - "Machines/biovend.ogg"
+  - "Machines/sonic_charge.ogg"
+  - "Machines/sonic_fire.ogg"
+  - "Effects/water_spray.ogg"
+  - "Effects/water_splash.ogg"
+  - "Effects/skewer_throw.ogg"
+  - "Effects/tesla_zap.ogg"
+  - "Effects/ribs_sizzle.ogg"
+  license: "Same as the vanilla sounds they were copied from (see Machines/, Effects/ attributions.yml)."
+  copyright: "Placeholder copies of Space Station 14 vanilla audio."
+  source: "Local placeholder; replace with original _Upgrade sounds."

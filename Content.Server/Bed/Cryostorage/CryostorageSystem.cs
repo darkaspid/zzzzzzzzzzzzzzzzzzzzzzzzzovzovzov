@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Globalization;
 using Content.Server.Chat.Managers;
@@ -35,22 +35,22 @@ namespace Content.Server.Bed.Cryostorage;
 /// <inheritdoc/>
 public sealed partial class CryostorageSystem : SharedCryostorageSystem // Goob - partial
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly ClimbSystem _climb = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly GhostSystem _ghostSystem = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly ServerInventorySystem _inventory = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly StationJobsSystem _stationJobs = default!;
-    [Dependency] private readonly StationRecordsSystem _stationRecords = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] AccessReaderSystem _accessReader = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] ClimbSystem _climb = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] GhostSystem _ghostSystem = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] ServerInventorySystem _inventory = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] StationJobsSystem _stationJobs = default!;
+    [Dependency] StationRecordsSystem _stationRecords = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

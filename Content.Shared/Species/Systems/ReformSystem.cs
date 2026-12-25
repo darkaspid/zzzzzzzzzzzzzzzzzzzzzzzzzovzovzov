@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Species.Components;
 using Content.Shared.Actions;
@@ -17,15 +17,15 @@ namespace Content.Shared.Species.Systems;
 
 public sealed partial class ReformSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly SharedStunSystem _stunSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] SharedStunSystem _stunSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] SharedMindSystem _mindSystem = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

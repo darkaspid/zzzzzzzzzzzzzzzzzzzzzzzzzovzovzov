@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -45,26 +45,26 @@ namespace Content.Server.Shuttles.Systems;
 /// <summary>
 /// If enabled spawns players on a separate arrivals station before they can transfer to the main station.
 /// </summary>
-public sealed class ArrivalsSystem : EntitySystem
+public sealed partial class ArrivalsSystem : EntitySystem
 {
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly IConsoleHost _console = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ActorSystem _actor = default!;
-    [Dependency] private readonly BiomeSystem _biomes = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly MapLoaderSystem _loader = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ShuttleSystem _shuttles = default!;
-    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
+    [Dependency] IConsoleHost _console = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ActorSystem _actor = default!;
+    [Dependency] BiomeSystem _biomes = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] GameTicker _ticker = default!;
+    [Dependency] MapLoaderSystem _loader = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] ShuttleSystem _shuttles = default!;
+    [Dependency] StationSpawningSystem _stationSpawning = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
 
     private EntityQuery<PendingClockInComponent> _pendingQuery;
     private EntityQuery<ArrivalsBlacklistComponent> _blacklistQuery;

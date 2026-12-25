@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Server.GameTicking;
@@ -20,17 +20,17 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Sandbox
 {
-    public sealed class SandboxSystem : SharedSandboxSystem
+    public sealed partial class SandboxSystem : SharedSandboxSystem
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IPlacementManager _placementManager = default!;
-        [Dependency] private readonly IConGroupController _conGroupController = default!;
-        [Dependency] private readonly IServerConsoleHost _host = default!;
-        [Dependency] private readonly SharedAccessSystem _access = default!;
-        [Dependency] private readonly InventorySystem _inventory = default!;
-        [Dependency] private readonly ItemSlotsSystem _slots = default!;
-        [Dependency] private readonly GameTicker _ticker = default!;
-        [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IPlacementManager _placementManager = default!;
+        [Dependency] IConGroupController _conGroupController = default!;
+        [Dependency] IServerConsoleHost _host = default!;
+        [Dependency] SharedAccessSystem _access = default!;
+        [Dependency] InventorySystem _inventory = default!;
+        [Dependency] ItemSlotsSystem _slots = default!;
+        [Dependency] GameTicker _ticker = default!;
+        [Dependency] SharedHandsSystem _handsSystem = default!;
 
         private bool _isSandboxEnabled;
 

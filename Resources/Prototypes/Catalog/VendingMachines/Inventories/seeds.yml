@@ -3,6 +3,21 @@
 - type: vendingMachineInventory
   id: MegaSeedServitorInventory
   startingInventory:
+    HydroCoffeeSeeds: 3
+    HydroMintSeeds: 3
+    HydroHopsSeeds: 3
+    HydroBarleySeeds: 3
+    HydroOliveSeeds: 3
+    HydroHazelnutSeeds: 3
+    HydroBeansSeeds: 3
+    HydroVanillaSeeds: 3
+    HydroCinnamonSeeds: 3
+    HydroGingerSeeds: 3
+    HydroCucumberSeeds: 3
+    HydroBeetSeeds: 3
+    HydroFlaxSeeds: 3
+    HydroBambooSeeds: 3
+    HydroHeveaSeeds: 3
     AloeSeeds: 3
     AmbrosiaVulgarisSeeds: 3
     AppleSeeds: 5

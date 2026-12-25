@@ -1,0 +1,17 @@
+stack-black-wood-tile = чёрная плитка из дерева
+stack-dark-wood-tile = тёмная плитка из дерева
+stack-light-wood-tile = светлая плитка из дерева
+stack-red-wood-tile = красная плитка из дерева
+stack-black-large-wood-tile = крупная чёрная плитка из дерева
+stack-dark-large-wood-tile = крупная тёмная плитка из дерева
+stack-light-large-wood-tile = крупная светлая плитка из дерева
+stack-red-large-wood-tile = крупная красная плитка из дерева
+stack-black-parquet-wood-tile = чёрная деревянная паркетная плитка
+stack-dark-parquet-wood-tile = тёмная деревянная паркетная плитка
+stack-light-parquet-wood-tile = светлая деревянная паркетная плитка
+stack-red-parquet-wood-tile = красная деревянная паркетная плитка
+stack-chess-wood-tile = деревянная шахматная плитка
+stack-black-chess-wood-tile = чёрная деревянная шахматная плитка
+stack-dark-chess-wood-tile = тёмная деревянная шахматная плитка
+stack-light-chess-wood-tile = светлая деревянная шахматная плитка
+stack-red-chess-wood-tile = красная деревянная шахматная плитка

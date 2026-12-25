@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Linq;
@@ -31,15 +31,15 @@ using Robust.Shared.Timing;
 namespace Content.Server.Body.Systems;
 
 /// <inheritdoc/>
-public sealed class MetabolizerSystem : SharedMetabolizerSystem
+public sealed partial class MetabolizerSystem : SharedMetabolizerSystem
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedEntityConditionsSystem _entityConditions = default!;
-    [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] SharedEntityConditionsSystem _entityConditions = default!;
+    [Dependency] SharedEntityEffectsSystem _entityEffects = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
     private EntityQuery<OrganComponent> _organQuery;
     private EntityQuery<SolutionContainerManagerComponent> _solutionQuery;

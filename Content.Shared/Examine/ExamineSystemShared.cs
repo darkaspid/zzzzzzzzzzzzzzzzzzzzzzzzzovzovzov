@@ -18,11 +18,11 @@ namespace Content.Shared.Examine
 {
     public abstract partial class ExamineSystemShared : EntitySystem
     {
-        [Dependency] private readonly OccluderSystem _occluder = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-        [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-        [Dependency] protected readonly MobStateSystem MobStateSystem = default!;
+        [Dependency] OccluderSystem _occluder = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] SharedContainerSystem _containerSystem = default!;
+        [Dependency] SharedInteractionSystem _interactionSystem = default!;
+        [Dependency] protected MobStateSystem MobStateSystem = default!;
 
         public const float MaxRaycastRange = 100;
 
@@ -299,7 +299,7 @@ namespace Content.Shared.Examine
     ///     If you're pushing multiple messages that should be grouped together (or ordered in some way),
     ///     call <see cref="PushGroup"/> before pushing and <see cref="PopGroup"/> when finished.
     /// </summary>
-    public sealed class ExaminedEvent : EntityEventArgs
+    public sealed partial class ExaminedEvent : EntityEventArgs
     {
         /// <summary>
         ///     The message that will be displayed as the examine text.
@@ -519,7 +519,7 @@ namespace Content.Shared.Examine
             AddMessage(msg, priority);
         }
 
-        public struct ExamineGroupDisposable : IDisposable
+        public partial struct ExamineGroupDisposable : IDisposable
         {
             private ExaminedEvent _event;
 
@@ -534,14 +534,14 @@ namespace Content.Shared.Examine
             }
         }
 
-        private record ExamineMessagePart(FormattedMessage Message, int Priority, bool DoNewLine, string? Group);
+        private partial record ExamineMessagePart(FormattedMessage Message, int Priority, bool DoNewLine, string? Group);
     }
 
 
     /// <summary>
     ///     Event raised directed at an entity that someone is attempting to examine
     /// </summary>
-    public sealed class ExamineAttemptEvent : CancellableEntityEventArgs
+    public sealed partial class ExamineAttemptEvent : CancellableEntityEventArgs
     {
         public readonly EntityUid Examiner;
 

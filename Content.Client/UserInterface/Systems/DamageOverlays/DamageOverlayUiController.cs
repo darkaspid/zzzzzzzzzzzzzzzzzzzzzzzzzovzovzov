@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Damage.Components;
@@ -22,10 +22,10 @@ using Content.Shared.Body.Components;
 namespace Content.Client.UserInterface.Systems.DamageOverlays;
 
 [UsedImplicitly]
-public sealed class DamageOverlayUiController : UIController
+public sealed partial class DamageOverlayUiController : UIController
 {
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IOverlayManager _overlayManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     [UISystemDependency] private readonly ConsciousnessSystem _consciousness = default!; // Shitmed Change
     [UISystemDependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;

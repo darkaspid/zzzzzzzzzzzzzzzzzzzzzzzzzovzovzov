@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Speech.EntitySystems;
 using Content.Shared._DV.Storage.Components;
@@ -9,9 +9,9 @@ using Content.Shared.Storage;
 
 namespace Content.Server._DV.Storage.EntitySystems;
 
-public sealed class MouthStorageSystem : SharedMouthStorageSystem
+public sealed partial class MouthStorageSystem : SharedMouthStorageSystem
 {
-    [Dependency] private readonly ReplacementAccentSystem _replacement = default!;
+    [Dependency] ReplacementAccentSystem _replacement = default!;
     public override void Initialize()
     {
         base.Initialize();

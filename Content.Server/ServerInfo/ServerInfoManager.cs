@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text.Json.Nodes;
 using Content.Shared.CCVar;
@@ -10,7 +10,7 @@ namespace Content.Server.ServerInfo;
 /// <summary>
 /// Adds additional data like info links to the server info endpoint
 /// </summary>
-public sealed class ServerInfoManager
+public sealed partial class ServerInfoManager
 {
     private static readonly (CVarDef<string> cVar, string icon, string name)[] Vars =
     {
@@ -24,9 +24,9 @@ public sealed class ServerInfoManager
         // @formatter:on
     };
 
-    [Dependency] private readonly IStatusHost _statusHost = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
+    [Dependency] IStatusHost _statusHost = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ILocalizationManager _loc = default!;
 
     public void Initialize()
     {

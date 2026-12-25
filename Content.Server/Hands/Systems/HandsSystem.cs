@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Stack;
 using Content.Server.Stunnable;
@@ -33,9 +33,9 @@ using Content.Shared._White.Grab;
 
 namespace Content.Server.Hands.Systems
 {
-    public sealed class HandsSystem : SharedHandsSystem
+    public sealed partial class HandsSystem : SharedHandsSystem
     {
-        [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change
+        [Dependency] SharedBodySystem _bodySystem = default!; // Shitmed Change
 
         // Trauma - moved throwing dependencies, query and DropHeldItemsSpread to PredictedHandsSystem
 

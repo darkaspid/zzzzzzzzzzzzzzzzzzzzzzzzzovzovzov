@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.CCVar;
@@ -11,12 +11,12 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared._EinsteinEngines.HeightAdjust;
 
-public sealed class HeightAdjustSystem : EntitySystem
+public sealed partial class HeightAdjustSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedContentEyeSystem _eye = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedContentEyeSystem _eye = default!;
+    [Dependency] SharedHumanoidAppearanceSystem _appearance = default!;
+    [Dependency] IConfigurationManager _config = default!;
 
 
     /// <summary>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Wizard.Systems;
 using Content.Shared._Goobstation.Wizard;
@@ -20,14 +20,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class GlobalTileMovementSystem : EntitySystem
+public sealed partial class GlobalTileMovementSystem : EntitySystem
 {
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IAdminLogManager _log = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly WizardRuleSystem _wizardRuleSystem = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IAdminLogManager _log = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] WizardRuleSystem _wizardRuleSystem = default!;
     private static readonly EntProtoId GameRule = "GlobalTileMovement";
 
     public override void Initialize()

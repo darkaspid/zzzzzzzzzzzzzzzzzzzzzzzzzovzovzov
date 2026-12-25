@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Follower.Components;
@@ -10,12 +10,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Orbit;
 
-public sealed class OrbitVisualsSystem : EntitySystem
+public sealed partial class OrbitVisualsSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animations = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] AnimationPlayerSystem _animations = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     private readonly string _orbitStopKey = "orbiting_stop";
 

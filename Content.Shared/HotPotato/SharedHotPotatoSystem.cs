@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Audio;
 using Content.Shared.Damage.Systems;
@@ -13,13 +13,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.HotPotato;
 
-public abstract class SharedHotPotatoSystem : EntitySystem
+public abstract partial class SharedHotPotatoSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSound = default!;
-    [Dependency] private readonly DamageOnHoldingSystem _damageOnHolding = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedAmbientSoundSystem _ambientSound = default!;
+    [Dependency] DamageOnHoldingSystem _damageOnHolding = default!;
+    [Dependency] IGameTiming _timing = default!;
 
 
     public override void Initialize()

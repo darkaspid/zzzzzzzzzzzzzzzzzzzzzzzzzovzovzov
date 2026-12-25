@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Janet Blackquill <uhhadd@gmail.com>
+﻿// SPDX-FileCopyrightText: 2026 Janet Blackquill <uhhadd@gmail.com>
 //
 // SPDX-License-Identifier: LicenseRef-Wallening
 
@@ -324,7 +324,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         };
     }
 
-    private sealed class PendingParticle(EntityUid performer, EntityUid target, EntityUid? particle, TimeSpan deadline, TimeSpan expiry)
+    private sealed partial class PendingParticle(EntityUid performer, EntityUid target, EntityUid? particle, TimeSpan deadline, TimeSpan expiry)
     {
         public readonly EntityUid Performer = performer;
         public readonly EntityUid Target = target;

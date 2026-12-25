@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Bed.Sleep;
@@ -34,24 +34,24 @@ namespace Content.Shared.Medical.Cryogenics;
 
 public abstract partial class SharedCryoPodSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly StandingStateSystem _standingState = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ClimbSystem _climb = default!;
-    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedToolSystem _tool = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ReactiveSystem _reactive = default!;
-    [Dependency] private readonly SleepingSystem _sleep = default!; // Goob shitmed
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] StandingStateSystem _standingState = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedPointLightSystem _light = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] ClimbSystem _climb = default!;
+    [Dependency] SharedBloodstreamSystem _bloodstream = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
+    [Dependency] SharedToolSystem _tool = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ReactiveSystem _reactive = default!;
+    [Dependency] SleepingSystem _sleep = default!; // Goob shitmed
 
     private EntityQuery<BloodstreamComponent> _bloodstreamQuery;
     private EntityQuery<ItemSlotsComponent> _itemSlotsQuery;

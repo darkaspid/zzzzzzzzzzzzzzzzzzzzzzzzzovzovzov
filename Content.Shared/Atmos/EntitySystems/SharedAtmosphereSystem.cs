@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Prototypes;
@@ -11,9 +11,9 @@ namespace Content.Shared.Atmos.EntitySystems
 {
     public abstract partial class SharedAtmosphereSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly SharedInternalsSystem _internals = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] SharedInternalsSystem _internals = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
 
         private EntityQuery<InternalsComponent> _internalsQuery;
 

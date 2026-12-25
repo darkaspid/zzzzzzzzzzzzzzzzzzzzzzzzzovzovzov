@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 
 using System.Linq;
@@ -38,25 +38,25 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedHereticBladeSystem : EntitySystem
+public abstract partial class SharedHereticBladeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SharedHereticCombatMarkSystem _combatMark = default!;
-    [Dependency] private readonly SharedRottingSystem _rotting = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedSanguineStrikeSystem _sanguine = default!;
-    [Dependency] private readonly CosmosComboSystem _combo = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SharedVoidCurseSystem _voidCurse = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] SharedHereticCombatMarkSystem _combatMark = default!;
+    [Dependency] SharedRottingSystem _rotting = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedSanguineStrikeSystem _sanguine = default!;
+    [Dependency] CosmosComboSystem _combo = default!;
+    [Dependency] SharedStarMarkSystem _starMark = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] SharedCombatModeSystem _combat = default!;
+    [Dependency] SharedVoidCurseSystem _voidCurse = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedHereticSystem _heretic = default!;
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

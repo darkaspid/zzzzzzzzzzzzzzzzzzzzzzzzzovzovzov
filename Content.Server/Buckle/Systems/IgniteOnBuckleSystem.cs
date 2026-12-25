@@ -1,14 +1,14 @@
-using Content.Server.Atmos.EntitySystems;
+﻿using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Buckle.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Server.Buckle.Systems;
 
-public sealed class IgniteOnBuckleSystem : EntitySystem
+public sealed partial class IgniteOnBuckleSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] FlammableSystem _flammable = default!;
 
     public override void Initialize()
     {

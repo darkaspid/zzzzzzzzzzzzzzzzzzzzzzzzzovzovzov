@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Electrocution;
 using Robust.Client.GameObjects;
@@ -10,10 +10,10 @@ namespace Content.Client.Electrocution;
 /// <summary>
 /// Shows the Electrocution HUD to entities with the ShowElectrocutionHUDComponent.
 /// </summary>
-public sealed class ElectrocutionHUDVisualizerSystem : VisualizerSystem<ElectrocutionHUDVisualsComponent>
+public sealed partial class ElectrocutionHUDVisualizerSystem : VisualizerSystem<ElectrocutionHUDVisualsComponent>
 {
-    [Dependency] private readonly IPlayerManager _playerMan = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IPlayerManager _playerMan = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
@@ -22,7 +22,7 @@ namespace Content.Client.Shuttles.UI;
 [Virtual]
 public partial class BaseShuttleControl : MapGridControl
 {
-    [Dependency] private readonly IParallelManager _parallel = default!;
+    [Dependency] IParallelManager _parallel = default!;
     protected readonly SharedMapSystem Maps;
 
     protected readonly Font Font;
@@ -291,7 +291,7 @@ public partial class BaseShuttleControl : MapGridControl
         handle.DrawPrimitives(DrawPrimitiveTopology.LineList, new Span<Vector2>(_allVertices, gridData.EdgeIndex, edgeCount), color);
     }
 
-    private record struct GridDrawJob : IParallelRobustJob
+    private partial record struct GridDrawJob : IParallelRobustJob
     {
         public int BatchSize => 64;
 
@@ -307,7 +307,7 @@ public partial class BaseShuttleControl : MapGridControl
     }
 }
 
-public sealed class GridDrawData
+public sealed partial class GridDrawData
 {
     /*
      * List of lists because we use LineStrip and TriangleStrip respectively (less data to pass to the GPU).

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Gateway.Components;
 using Content.Server.Station.Systems;
@@ -16,18 +16,18 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Gateway.Systems;
 
-public sealed class GatewaySystem : EntitySystem
+public sealed partial class GatewaySystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly LinkedEntitySystem _linkedEntity = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly StationSystem _stations = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly TagSystem _tag = default!; // Goobstation
+    [Dependency] AccessReaderSystem _accessReader = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] LinkedEntitySystem _linkedEntity = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] StationSystem _stations = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] TagSystem _tag = default!; // Goobstation
 
     public override void Initialize()
     {
@@ -299,7 +299,7 @@ public sealed class GatewaySystem : EntitySystem
 /// Raised directed on the target map when a GatewayDestination is attempted to be opened.
 /// </summary>
 [ByRefEvent]
-public record struct AttemptGatewayOpenEvent(EntityUid MapUid, EntityUid GatewayDestinationUid)
+public partial record struct AttemptGatewayOpenEvent(EntityUid MapUid, EntityUid GatewayDestinationUid)
 {
     public readonly EntityUid MapUid = MapUid;
     public readonly EntityUid GatewayDestinationUid = GatewayDestinationUid;

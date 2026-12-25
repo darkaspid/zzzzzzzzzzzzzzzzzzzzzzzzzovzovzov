@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Worldgen.Components.Carvers;
 using Content.Server.Worldgen.Systems.Debris;
@@ -8,10 +8,10 @@ namespace Content.Server.Worldgen.Systems.Carvers;
 /// <summary>
 ///     This handles carving out holes in world generation according to a noise channel.
 /// </summary>
-public sealed class NoiseRangeCarverSystem : EntitySystem
+public sealed partial class NoiseRangeCarverSystem : EntitySystem
 {
-    [Dependency] private readonly NoiseIndexSystem _index = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] NoiseIndexSystem _index = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     /// <inheritdoc />
     public override void Initialize()

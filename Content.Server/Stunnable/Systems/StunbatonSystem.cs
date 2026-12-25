@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Emp;
 using Content.Server.Power.Components;
@@ -18,12 +18,12 @@ using Content.Shared.Stunnable;
 
 namespace Content.Server.Stunnable.Systems
 {
-    public sealed class StunbatonSystem : SharedStunbatonSystem
+    public sealed partial class StunbatonSystem : SharedStunbatonSystem
     {
-        [Dependency] private readonly RiggableSystem _riggableSystem = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly SharedBatterySystem _battery = default!;
-        [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
+        [Dependency] RiggableSystem _riggableSystem = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] SharedBatterySystem _battery = default!;
+        [Dependency] ItemToggleSystem _itemToggle = default!;
 
         public override void Initialize()
         {

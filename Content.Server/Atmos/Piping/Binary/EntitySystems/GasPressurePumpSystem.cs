@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Components;
@@ -15,12 +15,12 @@ using JetBrains.Annotations;
 namespace Content.Server.Atmos.Piping.Binary.EntitySystems;
 
 [UsedImplicitly]
-public sealed class GasPressurePumpSystem : SharedGasPressurePumpSystem
+public sealed partial class GasPressurePumpSystem : SharedGasPressurePumpSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSoundSystem = default!;
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
-    [Dependency] private readonly PowerReceiverSystem _power = default!;
+    [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] SharedAmbientSoundSystem _ambientSoundSystem = default!;
+    [Dependency] NodeContainerSystem _nodeContainer = default!;
+    [Dependency] PowerReceiverSystem _power = default!;
 
     public override void Initialize()
     {

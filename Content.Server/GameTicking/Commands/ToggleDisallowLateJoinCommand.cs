@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -9,9 +9,9 @@ using Robust.Shared.Console;
 namespace Content.Server.GameTicking.Commands
 {
     [AdminCommand(AdminFlags.Round)]
-    public sealed class ToggleDisallowLateJoinCommand : LocalizedCommands
+    public sealed partial class ToggleDisallowLateJoinCommand : LocalizedCommands
     {
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
+        [Dependency] IConfigurationManager _configManager = default!;
 
         public override string Command => "toggledisallowlatejoin";
 

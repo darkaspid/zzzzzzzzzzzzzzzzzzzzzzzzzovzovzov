@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -20,14 +20,14 @@ namespace Content.Shared.Fluids.EntitySystems;
 /// </remarks>
 /// <seealso cref="DumpableSolutionComponent" />
 /// <seealso cref="DrainableSolutionComponent" />
-public sealed class SolutionDumpingSystem : EntitySystem
+public sealed partial class SolutionDumpingSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly OpenableSystem _openable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solContainer = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] OpenableSystem _openable = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedSolutionContainerSystem _solContainer = default!;
 
     private EntityQuery<DumpableSolutionComponent> _dumpQuery;
 
@@ -153,7 +153,7 @@ public sealed class SolutionDumpingSystem : EntitySystem
 /// Raised directed on a target being drained into.
 /// </summary>
 [ByRefEvent]
-public record struct DrainedTargetEvent(EntityUid User, EntityUid Source, string SourceSolution)
+public partial record struct DrainedTargetEvent(EntityUid User, EntityUid Source, string SourceSolution)
 {
     public readonly EntityUid User = User;
     public readonly EntityUid Source = Source;

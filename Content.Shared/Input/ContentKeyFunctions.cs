@@ -157,5 +157,10 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction MappingRemoveDecal = "MappingRemoveDecal";
         public static readonly BoundKeyFunction MappingCancelEraseDecal = "MappingCancelEraseDecal";
         public static readonly BoundKeyFunction MappingOpenContextMenu = "MappingOpenContextMenu";
+
+        // OSOU negotiator
+        public static readonly BoundKeyFunction OsouZoom = "OsouZoom";
+        public static readonly BoundKeyFunction OsouMark = "OsouMark";
+        public static readonly BoundKeyFunction OsouMarkCycle = "OsouMarkCycle";
     }
 }

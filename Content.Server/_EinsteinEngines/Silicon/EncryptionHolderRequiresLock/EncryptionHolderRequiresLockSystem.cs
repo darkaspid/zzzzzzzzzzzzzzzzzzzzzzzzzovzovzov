@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Lock;
 using Content.Shared.Radio.Components;
@@ -6,10 +6,10 @@ using Content.Shared.Radio.EntitySystems;
 
 namespace Content.Server._EinsteinEngines.Silicon.EncryptionHolderRequiresLock;
 
-public sealed class EncryptionHolderRequiresLockSystem : EntitySystem
+public sealed partial class EncryptionHolderRequiresLockSystem : EntitySystem
 
 {
-    [Dependency] private readonly EncryptionKeySystem _encryptionKeySystem = default!;
+    [Dependency] EncryptionKeySystem _encryptionKeySystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

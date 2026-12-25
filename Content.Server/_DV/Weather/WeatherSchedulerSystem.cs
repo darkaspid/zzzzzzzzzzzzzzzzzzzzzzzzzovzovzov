@@ -1,4 +1,4 @@
-using Content.Server.Chat.Managers;
+﻿using Content.Server.Chat.Managers;
 using Content.Shared.Chat;
 using Content.Shared.Weather;
 using Robust.Shared.Map.Components;
@@ -9,13 +9,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.Weather;
 
-public sealed class WeatherSchedulerSystem : EntitySystem
+public sealed partial class WeatherSchedulerSystem : EntitySystem
 {
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedWeatherSystem _weather = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedWeatherSystem _weather = default!;
 
     public override void Update(float frameTime)
     {

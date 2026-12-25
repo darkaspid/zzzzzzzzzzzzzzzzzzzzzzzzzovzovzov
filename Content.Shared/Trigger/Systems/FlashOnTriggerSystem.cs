@@ -1,11 +1,11 @@
-using Content.Shared.Flash;
+﻿using Content.Shared.Flash;
 using Content.Shared.Trigger.Components.Effects;
 
 namespace Content.Shared.Trigger.Systems;
 
-public sealed class FlashOnTriggerSystem : XOnTriggerSystem<FlashOnTriggerComponent>
+public sealed partial class FlashOnTriggerSystem : XOnTriggerSystem<FlashOnTriggerComponent>
 {
-    [Dependency] private readonly SharedFlashSystem _flash = default!;
+    [Dependency] SharedFlashSystem _flash = default!;
 
     protected override void OnTrigger(Entity<FlashOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {

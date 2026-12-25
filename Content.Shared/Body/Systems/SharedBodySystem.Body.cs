@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -52,17 +52,17 @@ public partial class SharedBodySystem
      * - Each "connection" is a body part (e.g. arm, hand, etc.) and each part can also contain organs.
      */
 
-    //[Dependency] private readonly InventorySystem _inventory = default!; goob todo marty kill later prob.
-    [Dependency] private readonly GibbingSystem _gibbingSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
+    //[Dependency] InventorySystem _inventory = default!; goob todo marty kill later prob.
+    [Dependency] GibbingSystem _gibbingSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
 
     // Shitmed Change Start
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly WoundSystem _woundSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly TraumaSystem _trauma = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] ItemSlotsSystem _slots = default!;
+    [Dependency] WoundSystem _woundSystem = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] TraumaSystem _trauma = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
     // Shitmed Change End
 
     private const float GibletLaunchImpulse = 8;

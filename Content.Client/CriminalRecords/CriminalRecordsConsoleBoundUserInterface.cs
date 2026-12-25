@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Systems;
 using Content.Shared.CriminalRecords;
@@ -10,11 +10,11 @@ using Robust.Shared.Random;
 
 namespace Content.Client.CriminalRecords;
 
-public sealed class CriminalRecordsConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class CriminalRecordsConsoleBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
     private readonly AccessReaderSystem _accessReader;
 
     private CriminalRecordsConsoleWindow? _window;

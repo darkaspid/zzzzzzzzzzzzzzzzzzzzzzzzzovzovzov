@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Botany.Components;
 using Content.Server.Popups;
@@ -9,11 +9,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Botany.Systems;
 
-public sealed class SeedExtractorSystem : EntitySystem
+public sealed partial class SeedExtractorSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly BotanySystem _botanySystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] BotanySystem _botanySystem = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Afk.Events;
 using Content.Server.GameTicking;
@@ -15,13 +15,13 @@ namespace Content.Server.Afk;
 /// <summary>
 /// Actively checks for AFK players regularly and issues an event whenever they go afk.
 /// </summary>
-public sealed class AFKSystem : EntitySystem
+public sealed partial class AFKSystem : EntitySystem
 {
-    [Dependency] private readonly IAfkManager _afkManager = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
+    [Dependency] IAfkManager _afkManager = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] GameTicker _ticker = default!;
 
     private float _checkDelay;
     private TimeSpan _checkTime;

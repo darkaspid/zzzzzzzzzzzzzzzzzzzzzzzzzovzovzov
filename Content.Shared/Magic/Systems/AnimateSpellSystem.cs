@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Magic.Components;
 using Content.Shared.Physics;
@@ -10,11 +10,11 @@ using System.Linq;
 
 namespace Content.Shared.Magic.Systems;
 
-public sealed class AnimateSpellSystem : EntitySystem
+public sealed partial class AnimateSpellSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {

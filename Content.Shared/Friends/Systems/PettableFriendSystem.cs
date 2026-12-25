@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Friends.Components;
@@ -11,11 +11,11 @@ using Content.Shared._Shitmed.Spawners.EntitySystems; // Shitmed Change
 
 namespace Content.Shared.Friends.Systems;
 
-public sealed class PettableFriendSystem : EntitySystem
+public sealed partial class PettableFriendSystem : EntitySystem
 {
-    [Dependency] private readonly NpcFactionSystem _factionException = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] NpcFactionSystem _factionException = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     private EntityQuery<FactionExceptionComponent> _exceptionQuery;
     private EntityQuery<UseDelayComponent> _useDelayQuery;

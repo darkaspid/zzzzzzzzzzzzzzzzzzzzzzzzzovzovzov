@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -28,11 +28,11 @@ namespace Content.Client.Examine
     [UsedImplicitly]
     public sealed partial class ExamineSystem : ExamineSystemShared // Goob
     {
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IEyeManager _eyeManager = default!;
-        [Dependency] private readonly VerbSystem _verbSystem = default!;
-        [Dependency] private readonly SpriteSystem _sprite = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IEyeManager _eyeManager = default!;
+        [Dependency] VerbSystem _verbSystem = default!;
+        [Dependency] SpriteSystem _sprite = default!;
 
         private List<Verb> _verbList = new();
 
@@ -453,7 +453,7 @@ namespace Content.Client.Examine
     /// <summary>
     /// An entity was examined on the client.
     /// </summary>
-    public sealed class ClientExaminedEvent : EntityEventArgs
+    public sealed partial class ClientExaminedEvent : EntityEventArgs
     {
         /// <summary>
         ///     The entity performing the examining.

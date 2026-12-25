@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Pinpointer.UI;
 using Content.Shared.Power;
@@ -12,7 +12,7 @@ namespace Content.Client.Power;
 
 public sealed partial class PowerMonitoringConsoleNavMapControl : NavMapControl
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
 
     // Cable indexing
     // 0: CableType.HighVoltage
@@ -288,7 +288,7 @@ public sealed partial class PowerMonitoringConsoleNavMapControl : NavMapControl
     }
 }
 
-public struct PowerMonitoringConsoleLine
+public partial struct PowerMonitoringConsoleLine
 {
     public readonly Vector2 Origin;
     public readonly Vector2 Terminus;

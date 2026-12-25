@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Server._White.Blocking;
@@ -18,9 +18,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Power.EntitySystems;
 
-public sealed class BatterySystem : SharedBatterySystem
+public sealed partial class BatterySystem : SharedBatterySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containers = default!; // WD EDIT
+    [Dependency] SharedContainerSystem _containers = default!; // WD EDIT
 
     private EntityQuery<EmpDisabledComponent> _disabledQuery; // Goobstation
 

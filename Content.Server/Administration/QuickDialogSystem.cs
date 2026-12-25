@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Administration;
@@ -14,7 +14,7 @@ namespace Content.Server.Administration;
 /// </summary>
 public sealed partial class QuickDialogSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     /// <summary>
     /// Contains the success/cancel actions for a dialog.
@@ -173,7 +173,7 @@ public sealed partial class QuickDialogSystem : EntitySystem
 /// A type used with quick dialogs to indicate you want a large entry window for text and not a short one.
 /// </summary>
 /// <param name="String">The string retrieved.</param>
-public record struct LongString(string String)
+public partial record struct LongString(string String)
 {
     public static implicit operator string(LongString longString)
     {

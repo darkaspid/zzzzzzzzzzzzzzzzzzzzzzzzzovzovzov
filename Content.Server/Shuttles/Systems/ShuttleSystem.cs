@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Body.Systems;
@@ -38,33 +38,33 @@ namespace Content.Server.Shuttles.Systems;
 [UsedImplicitly]
 public sealed partial class ShuttleSystem : SharedShuttleSystem
 {
-    [Dependency] private readonly IAdminLogManager _logger = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly BiomeSystem _biomes = default!;
-    [Dependency] private readonly BodySystem _bobby = default!;
-    [Dependency] private readonly BuckleSystem _buckle = default!;
-    [Dependency] private readonly DamageableSystem _damageSys = default!;
-    [Dependency] private readonly DockingSystem _dockSystem = default!;
-    [Dependency] private readonly DungeonSystem _dungeon = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly MapLoaderSystem _loader = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvs = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedSalvageSystem _salvage = default!;
-    [Dependency] private readonly ShuttleConsoleSystem _console = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly StunSystem _stuns = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly ThrusterSystem _thruster = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] IAdminLogManager _logger = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] BiomeSystem _biomes = default!;
+    [Dependency] BodySystem _bobby = default!;
+    [Dependency] BuckleSystem _buckle = default!;
+    [Dependency] DamageableSystem _damageSys = default!;
+    [Dependency] DockingSystem _dockSystem = default!;
+    [Dependency] DungeonSystem _dungeon = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] MapLoaderSystem _loader = default!;
+    [Dependency] MapSystem _mapSystem = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] PvsOverrideSystem _pvs = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedSalvageSystem _salvage = default!;
+    [Dependency] ShuttleConsoleSystem _console = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] StunSystem _stuns = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] ThrusterSystem _thruster = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] TurfSystem _turf = default!;
 
     private EntityQuery<BuckleComponent> _buckleQuery;
     private EntityQuery<MapGridComponent> _gridQuery;

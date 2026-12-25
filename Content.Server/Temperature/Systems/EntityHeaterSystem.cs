@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.Components;
 using Content.Shared.Placeable;
@@ -11,9 +11,9 @@ namespace Content.Server.Temperature.Systems;
 /// <summary>
 /// Handles the server-only parts of <see cref="SharedEntityHeaterSystem"/>
 /// </summary>
-public sealed class EntityHeaterSystem : SharedEntityHeaterSystem
+public sealed partial class EntityHeaterSystem : SharedEntityHeaterSystem
 {
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
+    [Dependency] TemperatureSystem _temperature = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-using Content.Server._White.Xenomorphs.Evolution;
+﻿using Content.Server._White.Xenomorphs.Evolution;
 using Content.Server._White.Xenomorphs.Plasma;
 using Content.Server.Actions;
 using Content.Server.Mind;
@@ -12,14 +12,14 @@ using Content.Shared.Popups;
 
 namespace Content.Server._White.Xenomorphs.Queen;
 
-public sealed class XenomorphQueenSystem : EntitySystem
+public sealed partial class XenomorphQueenSystem : EntitySystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly PlasmaSystem _plasma = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly XenomorphEvolutionSystem _xenomorphEvolution = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] PlasmaSystem _plasma = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] XenomorphEvolutionSystem _xenomorphEvolution = default!;
+    [Dependency] IEntityManager _entityManager = default!;
 
     public override void Initialize()
     {

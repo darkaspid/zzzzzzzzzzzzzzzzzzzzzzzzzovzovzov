@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Net;
 using System.Net.Sockets;
@@ -13,14 +13,14 @@ using Robust.Shared.Network;
 
 namespace Content.Server.Administration;
 
-public sealed class BanPanelEui : BaseEui
+public sealed partial class BanPanelEui : BaseEui
 {
-    [Dependency] private readonly IBanManager _banManager = default!;
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly ILogManager _log = default!;
-    [Dependency] private readonly IPlayerLocator _playerLocator = default!;
-    [Dependency] private readonly IChatManager _chat = default!;
-    [Dependency] private readonly IAdminManager _admins = default!;
+    [Dependency] IBanManager _banManager = default!;
+    [Dependency] IEntityManager _entities = default!;
+    [Dependency] ILogManager _log = default!;
+    [Dependency] IPlayerLocator _playerLocator = default!;
+    [Dependency] IChatManager _chat = default!;
+    [Dependency] IAdminManager _admins = default!;
 
     private readonly ISawmill _sawmill;
 

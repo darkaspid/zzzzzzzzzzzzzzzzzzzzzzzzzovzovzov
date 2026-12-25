@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Systems;
@@ -10,12 +10,12 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class CosmosComboSystem : EntitySystem
+public sealed partial class CosmosComboSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] INetManager _net = default!;
 
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

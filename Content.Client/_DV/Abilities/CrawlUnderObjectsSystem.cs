@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.Abilities;
 using Robust.Client.GameObjects;
@@ -8,7 +8,7 @@ namespace Content.Client._DV.Abilities;
 
 public sealed partial class HideUnderTableAbilitySystem : SharedCrawlUnderObjectsSystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Robust.Shared.Containers;
 
@@ -9,11 +9,11 @@ using Content.Shared.Toggleable;
 
 namespace Content.Shared.ContainerHeld;
 
-public sealed class ContainerHeldSystem : EntitySystem
+public sealed partial class ContainerHeldSystem : EntitySystem
 {
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
+    [Dependency] SharedItemSystem _item = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Alert;
@@ -11,11 +11,11 @@ using Robust.Shared.Timing;
 namespace Content.Shared.StatusEffect
 {
     [Obsolete("Migration to Content.Shared.StatusEffectNew.StatusEffectsSystem is required")]
-    public sealed class StatusEffectsSystem : EntitySystem
+    public sealed partial class StatusEffectsSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly AlertsSystem _alertsSystem = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] AlertsSystem _alertsSystem = default!;
         private List<EntityUid> _toRemove = new();
 
         public override void Initialize()
@@ -515,7 +515,7 @@ namespace Content.Shared.StatusEffect
     /// Obsolete version of <see cref="BeforeStatusEffectAddedEvent" />
     /// </summary>
     [ByRefEvent, Obsolete("Migration to StatusEffectNew.StatusEffectsSystem is required")]
-    public record struct BeforeOldStatusEffectAddedEvent(string EffectKey, bool Cancelled = false);
+    public partial record struct BeforeOldStatusEffectAddedEvent(string EffectKey, bool Cancelled = false);
 
     public readonly struct StatusEffectAddedEvent
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.Changeling;
@@ -14,14 +14,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Goobstation.Weapons.AmmoSelector;
 
-public sealed class SelectableAmmoSystem : EntitySystem
+public sealed partial class SelectableAmmoSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly ActivatableUiUserWhitelistSystem _activatableUiWhitelist = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedGunSystem _gun = default!;
+    [Dependency] ActivatableUiUserWhitelistSystem _activatableUiWhitelist = default!;
 
     public override void Initialize()
     {

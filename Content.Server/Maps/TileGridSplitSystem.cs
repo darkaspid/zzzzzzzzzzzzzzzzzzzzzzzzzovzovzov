@@ -10,10 +10,10 @@ namespace Content.Server.Maps;
 /// <summary>
 /// This system handles transferring <see cref="TileHistoryComponent"/> data when a grid is split.
 /// </summary>
-public sealed class TileGridSplitSystem : EntitySystem
+public sealed partial class TileGridSplitSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedMapSystem _maps = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

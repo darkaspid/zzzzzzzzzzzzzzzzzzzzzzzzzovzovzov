@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -192,7 +192,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
     }
 }
 
-public record struct ThermalVisionRenderEntry(
+public partial record struct ThermalVisionRenderEntry(
     Entity<SpriteComponent, TransformComponent> Ent,
     MapId? Map,
     Angle EyeRot);

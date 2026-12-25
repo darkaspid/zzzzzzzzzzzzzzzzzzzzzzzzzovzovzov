@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Shared._DV.CosmicCult.Components.Examine;
@@ -17,17 +17,17 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.CosmicCult;
 
-public sealed class CosmicGlyphSystem : SharedCosmicGlyphSystem
+public sealed partial class CosmicGlyphSystem : SharedCosmicGlyphSystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedCosmicCultSystem _cosmicCult = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedCosmicCultSystem _cosmicCult = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private readonly HashSet<Entity<CosmicCultComponent>> _cultists = [];
     private readonly HashSet<Entity<HumanoidAppearanceComponent>> _humanoids = [];

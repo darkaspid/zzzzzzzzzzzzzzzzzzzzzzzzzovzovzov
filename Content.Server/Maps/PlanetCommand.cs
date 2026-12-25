@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -19,11 +19,11 @@ namespace Content.Server.Maps;
 /// Converts the supplied map into a "planet" with defaults.
 /// </summary>
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class PlanetCommand : IConsoleCommand
+public sealed partial class PlanetCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] IEntityManager _entManager = default!;
     private SharedMapSystem _mapSystem => _entManager.System<SharedMapSystem>();
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
 
 
 

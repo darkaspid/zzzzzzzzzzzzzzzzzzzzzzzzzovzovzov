@@ -1,0 +1,32 @@
+// Нижний этаж (отрендеренный вторым viewport'ом) — маскируется геометрией проёма, которую рисует оверлей.
+uniform sampler2D lowerTex;
+uniform highp float darkness;
+uniform highp float blur;
+uniform highp float alpha;
+uniform highp float flipY;
+uniform highp vec3 tint;
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    if (flipY > 0.5) { uv.y = 1.0 - uv.y; }
+    highp vec2 px = SCREEN_PIXEL_SIZE * blur;
+
+    // Глубина резкости: диск из 16 выборок по золотой спирали.
+    highp vec4 c = zTextureSpec(lowerTex, uv) * 2.0;
+    highp float total = 2.0;
+    for (int i = 0; i < 16; i++) {
+        highp float fi = float(i);
+        highp float a = fi * 2.3999632;
+        highp float rad = sqrt((fi + 0.5) / 16.0);
+        highp float w = 1.0 - rad * 0.5;
+        c += zTextureSpec(lowerTex, uv + vec2(cos(a), sin(a)) * rad * px * 1.6) * w;
+        total += w;
+    }
+    c /= total;
+
+    // Воздушная перспектива: внизу меньше насыщенности и чуть холоднее.
+    highp float luma = zGrayscale(c.rgb);
+    highp vec3 rgb = mix(c.rgb, vec3(luma) * vec3(0.92, 0.97, 1.08), darkness * 0.35);
+    rgb *= tint * (1.0 - darkness);
+    COLOR = vec4(rgb, alpha);
+}

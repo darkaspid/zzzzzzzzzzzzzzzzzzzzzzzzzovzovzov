@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Explosion.Components;
 using Content.Shared.Throwing;
@@ -14,13 +14,13 @@ using Content.Shared.Explosion.EntitySystems;
 
 namespace Content.Server.Explosion.EntitySystems;
 
-public sealed class ScatteringGrenadeSystem : SharedScatteringGrenadeSystem
+public sealed partial class ScatteringGrenadeSystem : SharedScatteringGrenadeSystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ThrowingSystem _throwingSystem = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly TriggerSystem _trigger = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ThrowingSystem _throwingSystem = default!;
+    [Dependency] TransformSystem _transformSystem = default!;
+    [Dependency] TriggerSystem _trigger = default!;
 
     public override void Initialize()
     {

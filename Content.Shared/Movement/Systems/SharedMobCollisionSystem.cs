@@ -12,13 +12,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Movement.Systems;
 
-public abstract class SharedMobCollisionSystem : EntitySystem
+public abstract partial class SharedMobCollisionSystem : EntitySystem
 {
-    [Dependency] protected readonly IConfigurationManager CfgManager = default!;
-    [Dependency] private   readonly IRobustRandom _random = default!;
-    [Dependency] private   readonly MovementSpeedModifierSystem _moveMod = default!;
-    [Dependency] protected readonly SharedPhysicsSystem Physics = default!;
-    [Dependency] private   readonly SharedTransformSystem _xformSystem = default!;
+    [Dependency] protected IConfigurationManager CfgManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] MovementSpeedModifierSystem _moveMod = default!;
+    [Dependency] protected SharedPhysicsSystem Physics = default!;
+    [Dependency] SharedTransformSystem _xformSystem = default!;
 
     protected EntityQuery<MobCollisionComponent> MobQuery;
     protected EntityQuery<PhysicsComponent> PhysicsQuery;
@@ -313,7 +313,7 @@ public abstract class SharedMobCollisionSystem : EntitySystem
     /// Raised from client -> server indicating mob push direction OR server -> server for NPC mob pushes.
     /// </summary>
     [Serializable, NetSerializable]
-    protected sealed class MobCollisionMessage : EntityEventArgs
+    protected sealed partial class MobCollisionMessage : EntityEventArgs
     {
         public Vector2 Direction;
         public float SpeedModifier;
@@ -324,7 +324,7 @@ public abstract class SharedMobCollisionSystem : EntitySystem
 /// Raised on the entity itself when attempting to handle mob collisions.
 /// </summary>
 [ByRefEvent]
-public record struct AttemptMobCollideEvent
+public partial record struct AttemptMobCollideEvent
 {
     public bool Cancelled;
 }
@@ -333,7 +333,7 @@ public record struct AttemptMobCollideEvent
 /// Raised on the other entity when attempting mob collisions.
 /// </summary>
 [ByRefEvent]
-public record struct AttemptMobTargetCollideEvent
+public partial record struct AttemptMobTargetCollideEvent
 {
     public bool Cancelled;
 }

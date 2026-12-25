@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.Replay;
 using Content.Replay.Menu;
@@ -11,12 +11,12 @@ using Robust.Shared.ContentPack;
 namespace Content.Replay;
 
 [UsedImplicitly]
-public sealed class EntryPoint : GameClient
+public sealed partial class EntryPoint : GameClient
 {
-    [Dependency] private readonly IBaseClient _client = default!;
-    [Dependency] private readonly IStateManager _stateMan = default!;
-    [Dependency] private readonly ContentReplayPlaybackManager _contentReplayPlaybackMan = default!;
-    [Dependency] private readonly IClientConGroupController _conGrp = default!;
+    [Dependency] IBaseClient _client = default!;
+    [Dependency] IStateManager _stateMan = default!;
+    [Dependency] ContentReplayPlaybackManager _contentReplayPlaybackMan = default!;
+    [Dependency] IClientConGroupController _conGrp = default!;
 
     public override void Init()
     {

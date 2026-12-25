@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.CosmicCult;
 using Content.Shared._DV.CosmicCult.Components;
@@ -10,11 +10,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicImpositionSystem : EntitySystem
+public sealed partial class CosmicImpositionSystem : EntitySystem
 {
-    [Dependency] private readonly CosmicCultSystem _cult = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] CosmicCultSystem _cult = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

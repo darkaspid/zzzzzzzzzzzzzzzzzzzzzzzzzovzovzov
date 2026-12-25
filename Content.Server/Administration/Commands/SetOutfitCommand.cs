@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.UI;
 using Content.Server.Clothing.Systems;
@@ -10,10 +10,10 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class SetOutfitCommand : LocalizedEntityCommands
+    public sealed partial class SetOutfitCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly EuiManager _euiManager = default!;
-        [Dependency] private readonly OutfitSystem _outfitSystem = default!;
+        [Dependency] EuiManager _euiManager = default!;
+        [Dependency] OutfitSystem _outfitSystem = default!;
 
         public override string Command => "setoutfit";
         public override string Description => Loc.GetString("cmd-setoutfit-desc", ("requiredComponent", nameof(InventoryComponent)));

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Storage.Components;
@@ -14,11 +14,11 @@ namespace Content.Shared.Storage.EntitySystems;
 /// if its tags/component, and overall quantity match <see cref="ItemMapperComponent.MapLayers"/>.
 /// </summary>
 [UsedImplicitly]
-public abstract class SharedItemMapperSystem : EntitySystem
+public abstract partial class SharedItemMapperSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     /// <inheritdoc />
     public override void Initialize()

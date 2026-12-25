@@ -1,4 +1,4 @@
-using Content.Shared.Administration.Logs;
+﻿using Content.Shared.Administration.Logs;
 using Content.Shared.Atmos.Piping.Binary.Components;
 using Content.Shared.Atmos.Visuals;
 using Content.Shared.Database;
@@ -8,11 +8,11 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Shared.Atmos.Piping.Binary.Systems;
 
-public abstract class SharedGasVolumePumpSystem : EntitySystem
+public abstract partial class SharedGasVolumePumpSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _receiver = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedPowerReceiverSystem _receiver = default!;
 
     public override void Initialize()
     {

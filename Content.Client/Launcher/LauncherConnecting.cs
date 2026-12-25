@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Client;
 using Robust.Client.UserInterface;
@@ -9,17 +9,17 @@ using Robust.Shared.Random;
 
 namespace Content.Client.Launcher
 {
-    public sealed class LauncherConnecting : Robust.Client.State.State
+    public sealed partial class LauncherConnecting : Robust.Client.State.State
     {
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IClientNetManager _clientNetManager = default!;
-        [Dependency] private readonly IGameController _gameController = default!;
-        [Dependency] private readonly IBaseClient _baseClient = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IClipboardManager _clipboard = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IClientNetManager _clientNetManager = default!;
+        [Dependency] IGameController _gameController = default!;
+        [Dependency] IBaseClient _baseClient = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IClipboardManager _clipboard = default!;
+        [Dependency] ILogManager _logManager = default!;
 
         private LauncherConnectingGui? _control;
         private ISawmill _sawmill = default!;

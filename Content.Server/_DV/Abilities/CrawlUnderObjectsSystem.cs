@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
 using Content.Shared.Climbing.Components;
@@ -15,11 +15,11 @@ namespace Content.Server._DV.Abilities;
 
 public sealed partial class CrawlUnderObjectsSystem : SharedCrawlUnderObjectsSystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movespeed = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] MovementSpeedModifierSystem _movespeed = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] TurfSystem _turf = default!;
 
     public override void Initialize()
     {

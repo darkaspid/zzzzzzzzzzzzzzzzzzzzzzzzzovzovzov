@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Explosion;
 using Content.Shared.Explosion.Components;
@@ -14,14 +14,14 @@ namespace Content.Client.Explosion;
 ///     This system is responsible for showing the client-side explosion effects (light source & fire-overlay). The
 ///     fire overlay code is just a bastardized version of the atmos plasma fire overlay and uses the same texture.
 /// </summary>
-public sealed class ExplosionOverlaySystem : EntitySystem
+public sealed partial class ExplosionOverlaySystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IResourceCache _resCache = default!;
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] IResourceCache _resCache = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
+    [Dependency] SharedPointLightSystem _lights = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Items;
@@ -11,10 +11,10 @@ namespace Content.Client.Stack
 {
     /// <inheritdoc />
     [UsedImplicitly]
-    public sealed class StackSystem : SharedStackSystem
+    public sealed partial class StackSystem : SharedStackSystem
     {
-        [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
-        [Dependency] private readonly ItemCounterSystem _counterSystem = default!;
+        [Dependency] AppearanceSystem _appearanceSystem = default!;
+        [Dependency] ItemCounterSystem _counterSystem = default!;
 
         public override void Initialize()
         {

@@ -1,29 +1,28 @@
-// Object position in screen space. Allows the noise to
-// have a constant screen-space size, without being
-// affected by the widget layout/position.
+// Object position in screen space: keeps the noise anchored to the stamp.
 uniform highp vec2 objCoord;
 
 void fragment() {
-    // Stamps have orientation, and the texture sampling is nearest
-    // pixel, so run a bilinear filter to smooth out the edges.
-    {
-        highp vec4 tl = texture2D(TEXTURE, UV);
-        highp vec4 tr = texture2D(TEXTURE, UV + vec2(TEXTURE_PIXEL_SIZE.x, 0.0));
-        highp vec4 bl = texture2D(TEXTURE, UV + vec2(0.0, TEXTURE_PIXEL_SIZE.y));
-        highp vec4 br = texture2D(TEXTURE, UV + TEXTURE_PIXEL_SIZE);
+    highp vec2 textureSize = 1.0 / TEXTURE_PIXEL_SIZE;
+    highp vec2 p = FRAGCOORD.xy - objCoord;
 
-        highp vec2 textureSize = 1.0 / TEXTURE_PIXEL_SIZE;
-        highp vec2 f = fract( UV * textureSize );
-        highp vec4 tA = mix( tl, tr, f.x );
-        highp vec4 tB = mix( bl, br, f.x );
-        COLOR = mix( tA, tB, f.y );
-    }
+    // Ink creeping along paper fibres.
+    highp vec2 wick = vec2(zNoise(p * 0.35), zNoise(p * 0.35 + 19.0)) - 0.5;
+    highp vec2 uv = UV + wick * TEXTURE_PIXEL_SIZE * 1.4;
 
-    // Add a bit of noise to mimic imperfect contact with the paper
-    {
-        highp float stampNoise = zNoise((FRAGCOORD.xy - objCoord) * vec2(0.03, 0.03)) *
-                           zNoise((FRAGCOORD.xy - objCoord) * vec2(0.08, 0.08));
-        COLOR.a *= min(0.9, 0.4 + smoothstep(0.05, 0.3, stampNoise));
-    }
+    highp vec4 tl = texture2D(TEXTURE, uv);
+    highp vec4 tr = texture2D(TEXTURE, uv + vec2(TEXTURE_PIXEL_SIZE.x, 0.0));
+    highp vec4 bl = texture2D(TEXTURE, uv + vec2(0.0, TEXTURE_PIXEL_SIZE.y));
+    highp vec4 br = texture2D(TEXTURE, uv + TEXTURE_PIXEL_SIZE);
+    highp vec2 f = fract(uv * textureSize);
+    COLOR = mix(mix(tl, tr, f.x), mix(bl, br, f.x), f.y);
+
+    // Uneven pressure, poor contact and paper grain.
+    highp float contact = zNoise(p * 0.03) * zNoise(p * 0.08);
+    highp float pressure = 0.72 + 0.36 * zNoise(p * 0.012 + 7.0);
+    highp float fibre = zNoise(vec2(p.x * 0.22, p.y * 0.9));
+    highp float ink = (0.4 + smoothstep(0.05, 0.3, contact)) * pressure;
+    ink *= 1.0 - smoothstep(0.62, 0.78, fibre) * 0.45;
+    COLOR.a *= clamp(ink, 0.0, 0.92);
+    // Pigment pools darker where more of it lands.
+    COLOR.rgb *= mix(1.12, 0.82, clamp(ink, 0.0, 1.0));
 }
-

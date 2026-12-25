@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.CCVar; // Goob Edit
 using Content.Shared.Damage;
@@ -11,8 +11,8 @@ namespace Content.Shared._EinsteinEngines.Contests // Goob Edit
 {
     public sealed partial class ContestsSystem : EntitySystem
     {
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] MobThresholdSystem _mobThreshold = default!;
 
         public override void Initialize()
         {

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+ent-LogicEmptyCircuit = пустая схема
+    .desc = Кажется, чего-то не хватает.
+ent-BaseLogicItem = { ent-LogicEmptyCircuit }
+    .desc = { ent-LogicEmptyCircuit.desc }
+ent-LogicGateOr = логический вентиль
+    .desc = Логический вентиль с двумя входами и одним выходом. Техники могут менять режим его работы с помощью отвёртки.
+    .suffix = ИЛИ
+ent-LogicGateAnd = { ent-LogicGateOr }
+    .desc = { ent-LogicGateOr.desc }
+    .suffix = И
+ent-LogicGateXor = { ent-LogicGateOr }
+    .desc = { ent-LogicGateOr.desc }
+    .suffix = Исключающее ИЛИ
+ent-LogicGateNor = { ent-LogicGateOr }
+    .desc = { ent-LogicGateOr.desc }
+    .suffix = ИЛИ-НЕ
+ent-LogicGateNand = { ent-LogicGateOr }
+    .desc = { ent-LogicGateOr.desc }
+    .suffix = И-НЕ
+ent-LogicGateXnor = { ent-LogicGateOr }
+    .desc = { ent-LogicGateOr.desc }
+    .suffix = Исключающее ИЛИ-НЕ
+ent-EdgeDetector = детектор фронтов
+    .desc = Разделяет нарастающие и спадающие фронты на отдельные импульсы и определяет, насколько вы дерзки.
+ent-PowerSensor = датчик питания
+    .desc = Генерирует сигналы в ответ на изменения в электросети. Можно переключать между напряжениями кабелей.
+ent-MemoryCell = ячейка памяти
+    .desc = Схема D-защёлки, хранящая сигнал, который можно изменять в зависимости от входных портов и порта разрешения.
+ent-RandomGate = случайный вентиль
+    .desc = Логический вентиль, выдающий случайный сигнал при изменении входа.

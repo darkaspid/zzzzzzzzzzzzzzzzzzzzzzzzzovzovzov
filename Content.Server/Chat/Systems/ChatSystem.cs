@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Loudspeaker.Events; // goob - loudspeakers
 using System.Collections.Immutable; // Goobstation - Starlight collective mind port
@@ -65,26 +65,26 @@ namespace Content.Server.Chat.Systems;
 /// </summary>
 public sealed partial class ChatSystem : SharedChatSystem
 {
-    [Dependency] private readonly IReplayRecordingManager _replay = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IChatSanitizationManager _sanitizer = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ReplacementAccentSystem _wordreplacement = default!;
-    [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
-    [Dependency] private readonly TelepathicChatSystem _telepath = default!; // Goobstation Change
-    [Dependency] private readonly GhostVisibilitySystem _ghostVisibility = default!; // Goobstation Change
-    [Dependency] private readonly ScryingOrbSystem _scrying = default!; // Goobstation Change
-    [Dependency] private readonly CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
-    [Dependency] private readonly LanguageSystem _language = default!; // Einstein Engines - Language
+    [Dependency] IReplayRecordingManager _replay = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IChatSanitizationManager _sanitizer = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] StationSystem _stationSystem = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ReplacementAccentSystem _wordreplacement = default!;
+    [Dependency] ExamineSystemShared _examineSystem = default!;
+    [Dependency] TelepathicChatSystem _telepath = default!; // Goobstation Change
+    [Dependency] GhostVisibilitySystem _ghostVisibility = default!; // Goobstation Change
+    [Dependency] ScryingOrbSystem _scrying = default!; // Goobstation Change
+    [Dependency] CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
+    [Dependency] LanguageSystem _language = default!; // Einstein Engines - Language
 
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
@@ -1291,6 +1291,6 @@ public sealed partial class ChatSystem : SharedChatSystem
 ///     This event is raised before chat messages are sent out to clients. This enables some systems to send the chat
 ///     messages to otherwise out-of view entities (e.g. for multiple viewports from cameras).
 /// </summary>
-public record ExpandICChatRecipientsEvent(EntityUid Source, float VoiceRange, Dictionary<ICommonSession, ChatSystem.ICChatRecipientData> Recipients)
+public partial record ExpandICChatRecipientsEvent(EntityUid Source, float VoiceRange, Dictionary<ICommonSession, ChatSystem.ICChatRecipientData> Recipients)
 {
 }

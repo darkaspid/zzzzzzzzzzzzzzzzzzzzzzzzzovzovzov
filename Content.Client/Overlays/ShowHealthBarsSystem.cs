@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Hands; // Goobstation
 using Content.Shared.Inventory.Events;
@@ -11,10 +11,10 @@ namespace Content.Client.Overlays;
 /// <summary>
 /// Adds a health bar overlay.
 /// </summary>
-public sealed class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComponent>
+public sealed partial class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComponent>
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
 
     private EntityHealthBarOverlay _overlay = default!;
 

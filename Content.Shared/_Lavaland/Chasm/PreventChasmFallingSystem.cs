@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Chasm;
 using Content.Shared.Interaction;
@@ -11,14 +11,14 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._Lavaland.Chasm;
 
-public sealed class PreventChasmFallingSystem : EntitySystem
+public sealed partial class PreventChasmFallingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] UseDelaySystem _delay = default!;
 
     public override void Initialize()
     {

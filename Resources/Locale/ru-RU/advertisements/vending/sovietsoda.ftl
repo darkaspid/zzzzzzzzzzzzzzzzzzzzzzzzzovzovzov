@@ -1,0 +1,9 @@
+advertisement-sovietsoda-1 = За товарища и Родину.
+advertisement-sovietsoda-2 = Выполнили сегодня норму питания?
+advertisement-sovietsoda-3 = Очень хорошо!
+advertisement-sovietsoda-4 = Мы простой народ, и это всё, что мы едим.
+advertisement-sovietsoda-5 = Есть человек — есть проблема. Нет человека — нет проблемы.
+advertisement-sovietsoda-6 = Если этого хватает на каждый день, значит, хватит и нам!
+thankyou-sovietsoda-1 = Наслаждайтесь, товарищ!
+thankyou-sovietsoda-2 = А теперь возвращайтесь к работе.
+thankyou-sovietsoda-3 = Больше вам ничего не достанется.

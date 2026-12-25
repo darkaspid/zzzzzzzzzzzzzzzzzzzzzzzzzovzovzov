@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Administration.Events;
@@ -9,10 +9,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Administration.Systems;
 
-public sealed class AdminInfoSystem : EntitySystem
+public sealed partial class AdminInfoSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _u = default!;
-    [Dependency] private readonly IResourceManager _k = default!;
+    [Dependency] IPlayerManager _u = default!;
+    [Dependency] IResourceManager _k = default!;
 
     public override void Initialize()
     {

@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.IconSmoothing;
 using Robust.Client.GameObjects;
 
 namespace Content.Client.IconSmoothing;
 
-public sealed class ClientRandomIconSmoothSystem : SharedRandomIconSmoothSystem
+public sealed partial class ClientRandomIconSmoothSystem : SharedRandomIconSmoothSystem
 {
-    [Dependency] private readonly IconSmoothSystem _iconSmooth = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
+    [Dependency] IconSmoothSystem _iconSmooth = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

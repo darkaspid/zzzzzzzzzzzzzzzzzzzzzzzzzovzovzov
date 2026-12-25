@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -20,6 +20,7 @@ using Content.Shared.Explosion.EntitySystems;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Projectiles;
+using Content.Shared._Goobstation.ZLevels;
 using Content.Shared.Throwing;
 using Robust.Server.GameStates;
 using Robust.Server.Player;
@@ -40,27 +41,28 @@ namespace Content.Server.Explosion.EntitySystems;
 
 public sealed partial class ExplosionSystem : SharedExplosionSystem
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
 
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly NodeGroupSystem _nodeGroupSystem = default!;
-    [Dependency] private readonly PathfindingSystem _pathfindingSystem = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoilSystem = default!;
-    [Dependency] private readonly ThrowingSystem _throwingSystem = default!;
-    [Dependency] private readonly PvsOverrideSystem _pvsSys = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly FlammableSystem _flammableSystem = default!;
-    [Dependency] private readonly DestructibleSystem _destructibleSystem = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!; // Shitmed Change
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] NodeGroupSystem _nodeGroupSystem = default!;
+    [Dependency] PathfindingSystem _pathfindingSystem = default!;
+    [Dependency] SharedCameraRecoilSystem _recoilSystem = default!;
+    [Dependency] ThrowingSystem _throwingSystem = default!;
+    [Dependency] PvsOverrideSystem _pvsSys = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] FlammableSystem _flammableSystem = default!;
+    [Dependency] DestructibleSystem _destructibleSystem = default!;
+    [Dependency] AtmosphereSystem _atmosphere = default!;
+    [Dependency] SharedBodySystem _body = default!; // Shitmed Change
+    [Dependency] ZLevelSystem _zLevels = default!;
 
     private EntityQuery<FlammableComponent> _flammableQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -298,7 +300,9 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         float tileBreakScale = 1f,
         int maxTileBreak = int.MaxValue,
         bool canCreateVacuum = true,
-        bool addLog = true)
+        bool addLog = true,
+        int zDepth = 0,
+        bool zBreachOnly = false)
     {
         if (totalIntensity <= 0 || slope <= 0)
             return;
@@ -338,7 +342,9 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             TileBreakScale = tileBreakScale,
             MaxTileBreak = maxTileBreak,
             CanCreateVacuum = canCreateVacuum,
-            Cause = cause
+            Cause = cause,
+            ZDepth = zDepth,
+            ZBreachOnly = zBreachOnly
         };
         _explosionQueue.Enqueue(boom);
         _queuedExplosions.Add(boom);
@@ -361,6 +367,9 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             return null;
 
         var (area, iterationIntensity, spaceData, gridData, spaceMatrix) = results.Value;
+
+        Log.Info($"[ZLevels] SpawnExplosion depth={queued.ZDepth} breachOnly={queued.ZBreachOnly} intensity={queued.TotalIntensity} grids={gridData.Count}");
+        PropagateZLevels(queued, pos, gridData.Values);
 
         var visualEnt = CreateExplosionVisualEntity(pos, queued.Proto.ID, spaceMatrix, spaceData, gridData.Values, iterationIntensity);
 
@@ -413,7 +422,55 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             visualEnt,
             queued.Cause,
             _map,
-            _damageableSystem);
+            _damageableSystem,
+            queued.ZBreachOnly);
+    }
+
+    /// <summary>
+    ///     ZLevels: если взрыв задел сетку-этаж, ставит в очередь такие же взрывы на соседних этажах
+    ///     (Above/Below) с интенсивностью ×<see cref="ZConfig.ExplosionLevelFalloff"/> за этаж.
+    ///     На этих «вертикальных» взрывах плитки не ломаются — вместо этого ставятся ZHoleAuto.
+    /// </summary>
+    private void PropagateZLevels(QueuedExplosion queued, MapCoordinates epicenter, IEnumerable<ExplosionGridTileFlood> grids)
+    {
+        if (queued.ZDepth >= ZConfig.MaxExplosionDepth)
+            return;
+
+        var intensity = queued.TotalIntensity * ZConfig.ExplosionLevelFalloff;
+        if (intensity < ZConfig.ExplosionMinPropagateIntensity)
+            return;
+
+        var depth = queued.ZDepth + 1;
+        foreach (var data in grids)
+        {
+            var grid = data.Grid.Owner;
+            if (!TryComp(grid, out ZLevelGridComponent? zc))
+                continue;
+
+            foreach (var next in new[] { zc.Below, zc.Above })
+            {
+                if (next is not { } neighbor)
+                    continue;
+
+                // эпицентр на соседнем этаже — та же локальная XY
+                var world = _zLevels.Project(grid, neighbor, epicenter.Position);
+                var epi = new MapCoordinates(world, epicenter.MapId);
+
+                Log.Info($"[ZLevels] propagate depth={depth} intensity={intensity} from={ToPrettyString(grid)} to={ToPrettyString(neighbor)} epi={epi.Position}");
+                QueueExplosion(epi,
+                    queued.Proto.ID,
+                    intensity,
+                    queued.Slope,
+                    queued.MaxTileIntensity,
+                    queued.Cause,
+                    queued.TileBreakScale,
+                    queued.MaxTileBreak,
+                    queued.CanCreateVacuum,
+                    addLog: false,
+                    zDepth: depth,
+                    zBreachOnly: true);
+            }
+        }
     }
 
     private void CameraShake(float range, MapCoordinates epicenter, float totalIntensity)

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Antags.Abductor;
 using Content.Shared._Shitmed.Medical.Surgery;
@@ -16,9 +16,9 @@ namespace Content.Server._Shitmed.Antags.Abductor;
 
 public sealed partial class AbductorSystem : SharedAbductorSystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-    [Dependency] private readonly IGameTiming _time = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ActionBlockerSystem _actionBlockerSystem = default!;
+    [Dependency] IGameTiming _time = default!;
     private static readonly ProtoId<TagPrototype> Abductor = "Abductor";
     public void InitializeGizmo()
     {

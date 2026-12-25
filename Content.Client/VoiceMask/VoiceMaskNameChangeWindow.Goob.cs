@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -13,7 +13,7 @@ namespace Content.Client.VoiceMask;
 
 public sealed partial class VoiceMaskNameChangeWindow
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
 
     public Action<ProtoId<JobIconPrototype>>? OnJobIconChanged;
 

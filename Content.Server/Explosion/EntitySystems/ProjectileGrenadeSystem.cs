@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Explosion.Components;
 using Content.Server.Weapons.Ranged.Systems;
@@ -10,12 +10,12 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Explosion.EntitySystems;
 
-public sealed class ProjectileGrenadeSystem : EntitySystem
+public sealed partial class ProjectileGrenadeSystem : EntitySystem
 {
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] TransformSystem _transformSystem = default!;
 
 
     public override void Initialize()

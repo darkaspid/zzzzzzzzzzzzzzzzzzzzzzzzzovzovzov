@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer;
@@ -19,12 +19,12 @@ namespace Content.Server.Power.Generator;
 /// <seealso cref="PowerSwitchableComponent"/>
 /// <seealso cref="PortableGeneratorSystem"/>
 /// <seealso cref="GeneratorSystem"/>
-public sealed class PowerSwitchableSystem : SharedPowerSwitchableSystem
+public sealed partial class PowerSwitchableSystem : SharedPowerSwitchableSystem
 {
-    [Dependency] private readonly NodeGroupSystem _nodeGroup = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] NodeGroupSystem _nodeGroup = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     // TODO: Prediction
     /// <inheritdoc/>

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Radio.EntitySystems;
 using Content.Shared._DV.Salvage.Systems; // DeltaV
@@ -29,28 +29,28 @@ namespace Content.Server.Salvage
 {
     public sealed partial class SalvageSystem : SharedSalvageSystem
     {
-        [Dependency] private readonly IChatManager _chat = default!;
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly AnchorableSystem _anchorable = default!;
-        [Dependency] private readonly BiomeSystem _biome = default!;
-        [Dependency] private readonly DungeonSystem _dungeon = default!;
-        [Dependency] private readonly GravitySystem _gravity = default!;
-        [Dependency] private readonly LabelSystem _labelSystem = default!;
-        [Dependency] private readonly MapLoaderSystem _loader = default!;
-        [Dependency] private readonly MetaDataSystem _metaData = default!;
-        [Dependency] private readonly MiningPointsSystem _points = default!; // DeltaV
-        [Dependency] private readonly RadioSystem _radioSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-        [Dependency] private readonly ShuttleSystem _shuttle = default!;
-        [Dependency] private readonly ShuttleConsoleSystem _shuttleConsoles = default!;
-        [Dependency] private readonly StationSystem _station = default!;
-        [Dependency] private readonly UserInterfaceSystem _ui = default!;
+        [Dependency] IChatManager _chat = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] ILogManager _logManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] AnchorableSystem _anchorable = default!;
+        [Dependency] BiomeSystem _biome = default!;
+        [Dependency] DungeonSystem _dungeon = default!;
+        [Dependency] GravitySystem _gravity = default!;
+        [Dependency] LabelSystem _labelSystem = default!;
+        [Dependency] MapLoaderSystem _loader = default!;
+        [Dependency] MetaDataSystem _metaData = default!;
+        [Dependency] MiningPointsSystem _points = default!; // DeltaV
+        [Dependency] RadioSystem _radioSystem = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] SharedMapSystem _mapSystem = default!;
+        [Dependency] ShuttleSystem _shuttle = default!;
+        [Dependency] ShuttleConsoleSystem _shuttleConsoles = default!;
+        [Dependency] StationSystem _station = default!;
+        [Dependency] UserInterfaceSystem _ui = default!;
 
         private EntityQuery<MapGridComponent> _gridQuery;
         private EntityQuery<TransformComponent> _xformQuery;

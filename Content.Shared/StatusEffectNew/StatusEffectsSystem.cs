@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Rejuvenate;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Whitelist;
@@ -14,11 +14,11 @@ namespace Content.Shared.StatusEffectNew;
 /// </summary>
 public sealed partial class StatusEffectsSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IComponentFactory _factory = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     private EntityQuery<StatusEffectContainerComponent> _containerQuery;
     private EntityQuery<StatusEffectComponent> _effectQuery;
@@ -350,7 +350,7 @@ public readonly record struct StatusEffectRemovedEvent(EntityUid Target);
 /// Raised on an entity before a status effect is added to determine if adding it should be cancelled.
 /// </summary>
 [ByRefEvent]
-public record struct BeforeStatusEffectAddedEvent(EntProtoId Effect, bool Cancelled = false);
+public partial record struct BeforeStatusEffectAddedEvent(EntProtoId Effect, bool Cancelled = false);
 
 /// <summary>
 /// Raised on an effect entity when its <see cref="StatusEffectComponent.EndEffectTime"/> is updated in any way.
@@ -358,7 +358,7 @@ public record struct BeforeStatusEffectAddedEvent(EntProtoId Effect, bool Cancel
 /// <param name="Target">The entity the effect is attached to.</param>
 /// <param name="EndTime">The new end time of the status effect, included for convenience.</param>
 [ByRefEvent]
-public record struct StatusEffectEndTimeUpdatedEvent(EntityUid Target, TimeSpan? EndTime);
+public partial record struct StatusEffectEndTimeUpdatedEvent(EntityUid Target, TimeSpan? EndTime);
 
 /// <summary>
 /// Raised on an effect entity when its <see cref="StatusEffectComponent.StartEffectTime"/> is updated in any way.
@@ -366,4 +366,4 @@ public record struct StatusEffectEndTimeUpdatedEvent(EntityUid Target, TimeSpan?
 /// <param name="Target">The entity the effect is attached to.</param>
 /// <param name="StartTime">The new start time of the status effect, included for convenience.</param>
 [ByRefEvent]
-public record struct StatusEffectStartTimeUpdatedEvent(EntityUid Target, TimeSpan? StartTime);
+public partial record struct StatusEffectStartTimeUpdatedEvent(EntityUid Target, TimeSpan? StartTime);

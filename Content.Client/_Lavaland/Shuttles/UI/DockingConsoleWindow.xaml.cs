@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Access.Systems;
@@ -17,9 +17,9 @@ namespace Content.Client._Lavaland.Shuttles.UI;
 [GenerateTypedNameReferences]
 public sealed partial class DockingConsoleWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IEntityManager _entMan = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _player = default!;
     private readonly AccessReaderSystem _access;
 
     public event Action<int>? OnFTL;

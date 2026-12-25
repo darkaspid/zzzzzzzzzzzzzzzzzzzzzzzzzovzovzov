@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Server._Mono.FireControl;
 using Content.Server._Mono.SpaceArtillery.Components;
 using Content.Server.DeviceLinking.Systems;
@@ -22,12 +22,12 @@ namespace Content.Server._Mono.SpaceArtillery;
 
 public sealed partial class SpaceArtillerySystem : EntitySystem
 {
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
-    [Dependency] private readonly BatterySystem _battery = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoilSystem = default!;
-    [Dependency] private readonly FireControlSystem _fireControl = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] DeviceLinkSystem _deviceLink = default!;
+    [Dependency] BatterySystem _battery = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] SharedCameraRecoilSystem _recoilSystem = default!;
+    [Dependency] FireControlSystem _fireControl = default!;
 
     private const float DISTANCE = 100;
     private const float BIG_DAMAGE = 1000;

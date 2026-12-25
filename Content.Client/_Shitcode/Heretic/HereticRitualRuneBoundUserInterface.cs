@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._Shitcode.Heretic.UI;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -10,10 +10,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class HereticRitualRuneBoundUserInterface : BoundUserInterface
+public sealed partial class HereticRitualRuneBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] IClyde _displayManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
 
     private HereticRitualRuneRadialMenu? _hereticRitualMenu;
 

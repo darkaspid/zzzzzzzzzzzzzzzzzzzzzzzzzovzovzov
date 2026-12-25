@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.MartialArts;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -21,21 +21,21 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Goobstation.Heretic.Systems;
 
-public sealed class RiposteeSystem : EntitySystem
+public sealed partial class RiposteeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedCombatModeSystem _combatMode = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -227,7 +227,7 @@ public sealed class RiposteeSystem : EntitySystem
 }
 
 [Serializable, NetSerializable]
-public sealed class RiposteUsedEvent(NetEntity user, NetEntity target, NetEntity weapon, RiposteData data)
+public sealed partial class RiposteUsedEvent(NetEntity user, NetEntity target, NetEntity weapon, RiposteData data)
     : EntityEventArgs
 {
     public NetEntity User = user;

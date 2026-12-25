@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Shared.Atmos.Events; // goob edit
@@ -22,14 +22,14 @@ using Content.Goobstation.Common.Atmos;
 
 namespace Content.Server.Atmos.EntitySystems
 {
-    public sealed class BarotraumaSystem : EntitySystem
+    public sealed partial class BarotraumaSystem : EntitySystem
     {
-        [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-        [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger= default!;
-        [Dependency] private readonly InventorySystem _inventorySystem = default!;
-        [Dependency] private readonly SpellbladeSystem _spellblade = default!; // Goobstation
+        [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+        [Dependency] DamageableSystem _damageableSystem = default!;
+        [Dependency] AlertsSystem _alertsSystem = default!;
+        [Dependency] IAdminLogManager _adminLogger= default!;
+        [Dependency] InventorySystem _inventorySystem = default!;
+        [Dependency] SpellbladeSystem _spellblade = default!; // Goobstation
         private const float UpdateTimer = 1f;
         private float _timer;
 

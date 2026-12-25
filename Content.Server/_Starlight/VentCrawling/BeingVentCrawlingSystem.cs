@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
@@ -15,9 +15,9 @@ using Content.Shared.Throwing;
 
 namespace Content.Server._Starlight.VentCrawling;
 
-public sealed class BeingVentCrawSystem : EntitySystem
+public sealed partial class BeingVentCrawSystem : EntitySystem
 {
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
+    [Dependency] NodeContainerSystem _nodeContainer = default!;
 
     public override void Initialize()
     {

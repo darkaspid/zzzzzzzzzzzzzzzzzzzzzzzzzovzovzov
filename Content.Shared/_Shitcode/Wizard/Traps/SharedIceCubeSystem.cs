@@ -22,14 +22,14 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Wizard.Traps;
 
-public abstract class SharedIceCubeSystem : EntitySystem
+public abstract partial class SharedIceCubeSystem : EntitySystem
 {
-    [Dependency] protected readonly SharedPhysicsSystem Physics = default!;
-    [Dependency] protected readonly SharedPopupSystem Popup = default!;
+    [Dependency] protected SharedPhysicsSystem Physics = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
 
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] INetManager _net = default!;
 
     public override void Initialize()
     {

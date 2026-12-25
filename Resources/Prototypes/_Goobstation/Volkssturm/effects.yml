@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: BulletVolkssturm20mm
+  parent: BaseBulletTrigger
+  name: 2 cm HE-T shell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/projectiles.rsi
+    layers:
+    - state: shell
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 32
+        Structural: 40
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 3
+    intensitySlope: 2
+    totalIntensity: 5
+    maxTileBreak: 0
+    canCreateVacuum: false
+  - type: PointLight
+    radius: 2
+    color: "#ffcc55"
+    energy: 1
+
+- type: entity
+  id: ProjectileVolkssturmFaust
+  parent: BaseBulletTrigger
+  name: Panzerfaust warhead
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/projectiles.rsi
+    layers:
+    - state: rocket
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 90
+        Structural: 450
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 30
+    intensitySlope: 8
+    totalIntensity: 100
+    maxTileBreak: 1
+  - type: PointLight
+    radius: 4
+    color: orange
+    energy: 2
+
+- type: entity
+  id: EffectVolkssturmMuzzle
+  parent: MuzzleFlashEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    offset: 0.6, 0
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: _Goobstation/Volkssturm/effects.rsi
+      state: muzzle
+  - type: PointLight
+    radius: 4
+    color: "#ffb040"
+    energy: 3
+
+- type: entity
+  id: EffectVolkssturmBackblast
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.72
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/effects.rsi
+    state: backblast
+    drawdepth: Effects
+    noRot: true

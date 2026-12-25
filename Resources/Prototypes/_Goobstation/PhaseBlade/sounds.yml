@@ -1,0 +1,11 @@
+- type: soundCollection
+  id: PhaseBladeHit
+  files:
+  - /Audio/_Goobstation/PhaseBlade/pswordhit1.ogg
+  - /Audio/_Goobstation/PhaseBlade/pswordhit2.ogg
+
+- type: soundCollection
+  id: PhaseBladeMiss
+  files:
+  - /Audio/_Goobstation/PhaseBlade/pswordmiss2.ogg
+  - /Audio/_Goobstation/PhaseBlade/pswordmiss3.ogg

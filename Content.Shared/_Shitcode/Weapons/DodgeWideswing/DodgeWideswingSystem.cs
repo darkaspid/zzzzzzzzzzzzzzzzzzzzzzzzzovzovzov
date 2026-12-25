@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -8,11 +8,11 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._Goobstation.Weapons.DodgeWideswing;
 
-public sealed class DodgeWideswingSystem : EntitySystem
+public sealed partial class DodgeWideswingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
 
     public override void Initialize()
     {

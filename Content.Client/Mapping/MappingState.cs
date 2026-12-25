@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -37,20 +37,20 @@ using static Robust.Shared.Input.Binding.PointerInputCmdHandler;
 
 namespace Content.Client.Mapping;
 
-public sealed class MappingState : GameplayStateBase
+public sealed partial class MappingState : GameplayStateBase
 {
-    [Dependency] private readonly IClientAdminManager _admin = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEntityNetworkManager _entityNetwork = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly ILogManager _log = default!;
+    [Dependency] IClientAdminManager _admin = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IEntityNetworkManager _entityNetwork = default!;
+    [Dependency] IInputManager _input = default!;
+    [Dependency] ILogManager _log = default!;
     private SharedMapSystem _mapSystem => _entityManager.System<SharedMapSystem>();
-    [Dependency] private readonly MappingManager _mapping = default!;
-    [Dependency] private readonly IOverlayManager _overlays = default!;
-    [Dependency] private readonly IPlacementManager _placement = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IResourceCache _resources = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] MappingManager _mapping = default!;
+    [Dependency] IOverlayManager _overlays = default!;
+    [Dependency] IPlacementManager _placement = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IResourceCache _resources = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private EntityMenuUIController _entityMenuController = default!;
 

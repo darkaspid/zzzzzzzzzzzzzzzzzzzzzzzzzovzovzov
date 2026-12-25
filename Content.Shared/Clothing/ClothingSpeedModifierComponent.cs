@@ -9,7 +9,7 @@ namespace Content.Shared.Clothing;
 /// Modifies speed when worn and activated.
 /// Supports <see cref="ItemToggleComponent"/>.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(ClothingSpeedModifierSystem))]
+[RegisterComponent, NetworkedComponent, Access(typeof(ClothingSpeedModifierSystem), Other = AccessPermissions.ReadWrite)]
 public sealed partial class ClothingSpeedModifierComponent : Component
 {
     [DataField]

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Chat;
@@ -12,11 +12,11 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Trigger.Systems;
 
-public sealed class SpeakOnTriggerSystem : EntitySystem
+public sealed partial class SpeakOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] ChatSystem _chat = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-using Content.Server.Atmos.Components;
+﻿using Content.Server.Atmos.Components;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Server.NodeContainer.Nodes;
@@ -15,10 +15,10 @@ namespace Content.Server.Atmos.EntitySystems;
 /// </summary>
 public sealed partial class AtmosPipeLayersSystem : SharedAtmosPipeLayersSystem
 {
-    [Dependency] private readonly NodeGroupSystem _nodeGroup = default!;
-    [Dependency] private readonly PipeRestrictOverlapSystem _pipeRestrictOverlap = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] NodeGroupSystem _nodeGroup = default!;
+    [Dependency] PipeRestrictOverlapSystem _pipeRestrictOverlap = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     public override void Initialize()
     {

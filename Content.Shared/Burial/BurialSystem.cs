@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Burial.Components;
@@ -13,13 +13,13 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Burial;
 
-public sealed class BurialSystem : EntitySystem
+public sealed partial class BurialSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedEntityStorageSystem _storageSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedEntityStorageSystem _storageSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
 
     public override void Initialize()
     {

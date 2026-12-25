@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Atmos.Components;
@@ -16,12 +16,12 @@ using Robust.Shared.Player;
 namespace Content.Server.Atmos.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class AtmosDebugOverlaySystem : SharedAtmosDebugOverlaySystem
+    public sealed partial class AtmosDebugOverlaySystem : SharedAtmosDebugOverlaySystem
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly MapSystem _mapSystem = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IConfigurationManager _configManager = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] MapSystem _mapSystem = default!;
 
         /// <summary>
         ///     Players allowed to see the atmos debug overlay.

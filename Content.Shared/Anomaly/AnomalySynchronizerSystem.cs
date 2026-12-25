@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Anomaly.Components;
@@ -19,14 +19,14 @@ namespace Content.Shared.Anomaly;
 /// </summary>
 public sealed partial class AnomalySynchronizerSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAnomalySystem _anomaly = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDeviceLinkSystem _deviceLink = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAnomalySystem _anomaly = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDeviceLinkSystem _deviceLink = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedPowerReceiverSystem _power = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

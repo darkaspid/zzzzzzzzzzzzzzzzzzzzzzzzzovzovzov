@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
@@ -9,10 +9,10 @@ namespace Content.Shared.PowerCell;
 /// <summary>
 /// Handles events to integrate PowerCellDraw with ItemToggle
 /// </summary>
-public sealed class ToggleCellDrawSystem : EntitySystem
+public sealed partial class ToggleCellDrawSystem : EntitySystem
 {
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly PowerCellSystem _cell = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
+    [Dependency] PowerCellSystem _cell = default!;
 
     public override void Initialize()
     {

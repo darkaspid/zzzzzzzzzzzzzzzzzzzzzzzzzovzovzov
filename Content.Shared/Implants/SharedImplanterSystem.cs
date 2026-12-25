@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -22,18 +22,18 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Implants;
 
-public abstract class SharedImplanterSystem : EntitySystem
+public abstract partial class SharedImplanterSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly INetManager _netMan = default!; // Goobstation - Labeled implants
-    [Dependency] private readonly LabelSystem _label = default!; // Goobstation - Labeled implants
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] INetManager _netMan = default!; // Goobstation - Labeled implants
+    [Dependency] LabelSystem _label = default!; // Goobstation - Labeled implants
 
     public override void Initialize()
     {
@@ -377,7 +377,7 @@ public sealed partial class DrawEvent : SimpleDoAfterEvent
 {
 }
 
-public sealed class AddImplantAttemptEvent : CancellableEntityEventArgs
+public sealed partial class AddImplantAttemptEvent : CancellableEntityEventArgs
 {
     public readonly EntityUid User;
     public readonly EntityUid Target;
@@ -397,7 +397,7 @@ public sealed class AddImplantAttemptEvent : CancellableEntityEventArgs
 /// Change the chosen implanter in the UI.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class DeimplantChangeVerbMessage : BoundUserInterfaceMessage
+public sealed partial class DeimplantChangeVerbMessage : BoundUserInterfaceMessage
 {
     public readonly string? Implant;
 

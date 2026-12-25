@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Hands.Systems;
 using Content.Server.Popups;
@@ -24,13 +24,13 @@ namespace Content.Server.Tabletop
     [UsedImplicitly]
     public sealed partial class TabletopSystem : SharedTabletopSystem
     {
-        [Dependency] private readonly SharedMapSystem _map = default!;
-        [Dependency] private readonly EyeSystem _eye = default!;
-        [Dependency] private readonly HandsSystem _hands = default!;
-        [Dependency] private readonly ViewSubscriberSystem _viewSubscriberSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly IChatManager _chat = default!;
-        [Dependency] private readonly INetConfigurationManager _cfg = default!;
+        [Dependency] SharedMapSystem _map = default!;
+        [Dependency] EyeSystem _eye = default!;
+        [Dependency] HandsSystem _hands = default!;
+        [Dependency] ViewSubscriberSystem _viewSubscriberSystem = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] IChatManager _chat = default!;
+        [Dependency] INetConfigurationManager _cfg = default!;
 
         public override void Initialize()
         {

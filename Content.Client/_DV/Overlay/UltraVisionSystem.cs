@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Abilities;
 using Content.Shared._DV.CCVars;
@@ -10,9 +10,9 @@ namespace Content.Client._DV.Overlays;
 
 public sealed partial class UltraVisionSystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerMan = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ISharedPlayerManager _playerMan = default!;
 
     private UltraVisionOverlay _overlay = default!;
 

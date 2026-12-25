@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.EntitySystems;
 using Content.Server.Shuttles.Components;
@@ -29,19 +29,19 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 {
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ShuttleSystem _shuttle = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedContentEyeSystem _eyeSystem = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
+    [Dependency] AlertsSystem _alertsSystem = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] ShuttleSystem _shuttle = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] TagSystem _tags = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] SharedContentEyeSystem _eyeSystem = default!;
 
-    [Dependency] private readonly _Lavaland.Shuttles.Systems.DockingConsoleSystem _dockingConsole = default!; // Lavaland Change: FTL
+    [Dependency] _Lavaland.Shuttles.Systems.DockingConsoleSystem _dockingConsole = default!; // Lavaland Change: FTL
 
     private EntityQuery<MetaDataComponent> _metaQuery;
     private EntityQuery<TransformComponent> _xformQuery;

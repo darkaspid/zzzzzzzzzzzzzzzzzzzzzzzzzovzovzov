@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.Conversion;
 using Content.Goobstation.Common.Heretic;
 using Content.Shared.Heretic;
@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedHereticSystem : EntitySystem
+public abstract partial class SharedHereticSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] SharedMindSystem _mind = default!;
 
     private EntityQuery<HereticComponent> _hereticQuery;
     private EntityQuery<GhoulComponent> _ghoulQuery;

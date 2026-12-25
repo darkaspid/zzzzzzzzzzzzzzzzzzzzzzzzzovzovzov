@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -16,13 +16,13 @@ namespace Content.Server.Anomaly.Effects;
 /// <summary>
 /// This handles <see cref="ProjectileAnomalyComponent"/> and the events from <seealso cref="AnomalySystem"/>
 /// </summary>
-public sealed class ProjectileAnomalySystem : EntitySystem
+public sealed partial class ProjectileAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly TransformSystem _xform = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly GunSystem _gunSystem = default!;
+    [Dependency] TransformSystem _xform = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] GunSystem _gunSystem = default!;
 
     private EntityQuery<TransformComponent> _xFormQuery;
     private EntityQuery<MobStateComponent> _mobQuery;

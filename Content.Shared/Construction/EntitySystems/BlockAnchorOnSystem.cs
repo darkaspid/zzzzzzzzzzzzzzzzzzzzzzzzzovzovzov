@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Construction.Components;
 using Content.Shared.Popups;
@@ -11,12 +11,12 @@ namespace Content.Shared.Construction.EntitySystems;
 /// Prevents anchoring an item in the same tile as an item matching the <see cref="EntityWhitelist"/>.
 /// <seealso cref="BlockAnchorOnComponent"/>
 /// </summary>
-public sealed class BlockAnchorOnSystem : EntitySystem
+public sealed partial class BlockAnchorOnSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

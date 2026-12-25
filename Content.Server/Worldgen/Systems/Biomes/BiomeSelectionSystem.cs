@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using Content.Server.Worldgen.Components;
@@ -11,11 +11,11 @@ namespace Content.Server.Worldgen.Systems.Biomes;
 /// <summary>
 ///     This handles biome selection, evaluating which biome to apply to a chunk based on noise channels.
 /// </summary>
-public sealed class BiomeSelectionSystem : BaseWorldSystem
+public sealed partial class BiomeSelectionSystem : BaseWorldSystem
 {
-    [Dependency] private readonly NoiseIndexSystem _noiseIdx = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ISerializationManager _ser = default!;
+    [Dependency] NoiseIndexSystem _noiseIdx = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ISerializationManager _ser = default!;
 
     /// <inheritdoc />
     public override void Initialize()

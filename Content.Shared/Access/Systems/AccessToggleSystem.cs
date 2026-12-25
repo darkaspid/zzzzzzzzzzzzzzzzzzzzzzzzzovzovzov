@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Components;
 using Content.Shared.Item.ItemToggle.Components;
 
 namespace Content.Shared.Access.Systems;
 
-public sealed class AccessToggleSystem : EntitySystem
+public sealed partial class AccessToggleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAccessSystem _access = default!;
+    [Dependency] SharedAccessSystem _access = default!;
 
     public override void Initialize()
     {

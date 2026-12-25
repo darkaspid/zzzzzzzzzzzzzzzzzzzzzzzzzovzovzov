@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -16,13 +16,13 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.Doors.Systems
 {
-    public sealed class FirelockSystem : SharedFirelockSystem
+    public sealed partial class FirelockSystem : SharedFirelockSystem
     {
-        [Dependency] private readonly SharedDoorSystem _doorSystem = default!;
-        [Dependency] private readonly AtmosphereSystem _atmosSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedMapSystem _mapping = default!;
-        [Dependency] private readonly PointLightSystem _pointLight = default!;
+        [Dependency] SharedDoorSystem _doorSystem = default!;
+        [Dependency] AtmosphereSystem _atmosSystem = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] SharedMapSystem _mapping = default!;
+        [Dependency] PointLightSystem _pointLight = default!;
 
         private EntityQuery<AtmosAlarmableComponent> _atmosAlarmQuery;
 

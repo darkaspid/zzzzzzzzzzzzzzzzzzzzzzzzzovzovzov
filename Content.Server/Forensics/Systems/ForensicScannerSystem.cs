@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Text;
@@ -22,18 +22,18 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Forensics
 {
-    public sealed class ForensicScannerSystem : EntitySystem
+    public sealed partial class ForensicScannerSystem : EntitySystem
     {
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly PaperSystem _paperSystem = default!;
-        [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-        [Dependency] private readonly MetaDataSystem _metaData = default!;
-        [Dependency] private readonly ForensicsSystem _forensicsSystem = default!;
-        [Dependency] private readonly TagSystem _tag = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+        [Dependency] UserInterfaceSystem _uiSystem = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] PaperSystem _paperSystem = default!;
+        [Dependency] SharedHandsSystem _handsSystem = default!;
+        [Dependency] SharedAudioSystem _audioSystem = default!;
+        [Dependency] MetaDataSystem _metaData = default!;
+        [Dependency] ForensicsSystem _forensicsSystem = default!;
+        [Dependency] TagSystem _tag = default!;
 
         private static readonly ProtoId<TagPrototype> DNASolutionScannableTag = "DNASolutionScannable";
 

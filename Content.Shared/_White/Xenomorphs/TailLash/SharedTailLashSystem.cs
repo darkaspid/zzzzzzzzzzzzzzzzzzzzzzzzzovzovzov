@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Shared._White.Xenomorphs.Xenomorph;
 using Content.Shared.ActionBlocker;
@@ -17,19 +17,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._White.Xenomorphs.TailLash;
 
-public sealed class SharedTailLashSystem : EntitySystem
+public sealed partial class SharedTailLashSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IGameTiming _timing = default!;
 
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _meleeWeapon = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] SharedMeleeWeaponSystem _meleeWeapon = default!;
 
     public override void Initialize()
     {

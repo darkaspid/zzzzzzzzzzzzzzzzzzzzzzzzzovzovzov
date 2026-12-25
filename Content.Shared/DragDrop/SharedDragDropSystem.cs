@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Interaction;
 
 namespace Content.Shared.DragDrop;
 
-public abstract class SharedDragDropSystem : EntitySystem
+public abstract partial class SharedDragDropSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
+    [Dependency] ActionBlockerSystem _actionBlockerSystem = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
 
     public override void Initialize()
     {

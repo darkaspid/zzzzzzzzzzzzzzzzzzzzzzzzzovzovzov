@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Shared.CCVar;
@@ -11,12 +11,12 @@ namespace Content.Client.DebugMon;
 /// <summary>
 /// This handles preventing certain debug monitors from being usable by non-admins.
 /// </summary>
-internal sealed class DebugMonitorManager
+internal sealed partial class DebugMonitorManager
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IClientAdminManager _admin = default!;
-    [Dependency] private readonly IUserInterfaceManager _userInterface = default!;
-    [Dependency] private readonly IBaseClient _baseClient = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IClientAdminManager _admin = default!;
+    [Dependency] IUserInterfaceManager _userInterface = default!;
+    [Dependency] IBaseClient _baseClient = default!;
 
     public void FrameUpdate()
     {

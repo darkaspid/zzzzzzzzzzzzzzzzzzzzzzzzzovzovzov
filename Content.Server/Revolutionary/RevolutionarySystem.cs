@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._EinsteinEngines.Language; // Goob Station - Revolutionary Language
 using Content.Server.Polymorph.Systems;
@@ -8,10 +8,10 @@ using Content.Shared.Revolutionary.Components;
 
 namespace Content.Server.Revolutionary;
 
-public sealed class RevolutionarySystem : SharedRevolutionarySystem  // Goob Station - Revolutionary Language (entire class body)
+public sealed partial class RevolutionarySystem : SharedRevolutionarySystem  // Goob Station - Revolutionary Language (entire class body)
 {
-    [Dependency] private readonly LanguageSystem _languageSystem = default!;
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
+    [Dependency] LanguageSystem _languageSystem = default!;
+    [Dependency] PolymorphSystem _polymorph = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
@@ -13,12 +13,12 @@ namespace Content.Shared.Weapons.Melee;
 /// <summary>
 /// This handles <see cref="MeleeThrowOnHitComponent"/>
 /// </summary>
-public sealed class MeleeThrowOnHitSystem : EntitySystem
+public sealed partial class MeleeThrowOnHitSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] UseDelaySystem _delay = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
     /// <inheritdoc/>
     public override void Initialize()
     {

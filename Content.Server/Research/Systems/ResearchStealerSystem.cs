@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Systems;
@@ -6,10 +6,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Research.Systems;
 
-public sealed class ResearchStealerSystem : SharedResearchStealerSystem
+public sealed partial class ResearchStealerSystem : SharedResearchStealerSystem
 {
-    [Dependency] private readonly SharedResearchSystem _research = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] SharedResearchSystem _research = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -50,4 +50,4 @@ public sealed class ResearchStealerSystem : SharedResearchStealerSystem
 /// Techs contains every technology id researched.
 /// </summary>
 [ByRefEvent]
-public record struct ResearchStolenEvent(EntityUid Used, EntityUid Target, List<string> Techs);
+public partial record struct ResearchStolenEvent(EntityUid Used, EntityUid Target, List<string> Techs);

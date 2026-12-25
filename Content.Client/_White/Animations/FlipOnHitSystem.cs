@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._White.Animations;
 using Robust.Client.Animations;
@@ -8,10 +8,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._White.Animations;
 
-public sealed class FlipOnHitSystem : SharedFlipOnHitSystem
+public sealed partial class FlipOnHitSystem : SharedFlipOnHitSystem
 {
-    [Dependency] private readonly AnimationPlayerSystem _animationSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] AnimationPlayerSystem _animationSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

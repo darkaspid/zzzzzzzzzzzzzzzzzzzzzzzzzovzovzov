@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -15,8 +15,8 @@ namespace Content.Client.Clothing.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ChameleonMenu : DefaultWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
     private readonly SpriteSystem _sprite;
     public event Action<string>? OnIdSelected;
 

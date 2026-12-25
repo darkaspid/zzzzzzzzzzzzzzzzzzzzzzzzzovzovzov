@@ -12,6 +12,8 @@
     sprite: Clothing/Mask/gas.rsi
   - type: BreathMask
   - type: IngestionBlocker
+  - type: TTSVoiceModifier
+    muffle: GasMask
   - type: IdentityBlocker
   - type: Tag
     tags:

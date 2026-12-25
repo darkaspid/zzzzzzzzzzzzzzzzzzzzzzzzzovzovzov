@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server._DV.Objectives.Events; // DeltaV
@@ -42,23 +42,23 @@ using Content.Shared.Tag;
 using Content.Shared._CorvaxNext.Silicons.Borgs.Components;
 namespace Content.Server.Silicons.Laws;
 
-public sealed class SiliconLawSystem : SharedSiliconLawSystem
+public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!; // goob logging
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!; // goob logging
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] UserInterfaceSystem _userInterface = default!;
+    [Dependency] EmagSystem _emag = default!;
 
     // Goobstation
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly IonStormSystem _ionStorm = default!;
-    [Dependency] private readonly ResearchSystem _research = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!; // Corvax-Next-AiRemoteControl
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] IonStormSystem _ionStorm = default!;
+    [Dependency] ResearchSystem _research = default!;
+    [Dependency] RadioSystem _radio = default!;
+    [Dependency] TagSystem _tagSystem = default!; // Corvax-Next-AiRemoteControl
 
 
 
@@ -541,7 +541,7 @@ public sealed class SiliconLawSystem : SharedSiliconLawSystem
 }
 
 [ToolshedCommand, AdminCommand(AdminFlags.Admin)]
-public sealed class LawsCommand : ToolshedCommand
+public sealed partial class LawsCommand : ToolshedCommand
 {
     private SiliconLawSystem? _law;
 

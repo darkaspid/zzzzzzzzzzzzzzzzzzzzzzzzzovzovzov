@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Graphics;
@@ -20,11 +20,11 @@ public sealed partial class StationAiOverlay : Overlay //goob edit
     private static readonly ProtoId<ShaderPrototype> StencilMaskShader = "StencilMask";
     private static readonly ProtoId<ShaderPrototype> StencilDrawShader = "StencilDraw";
 
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IClyde _clyde = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
@@ -172,7 +172,7 @@ public sealed partial class StationAiOverlay : Overlay //goob edit
         base.DisposeBehavior();
     }
 
-    private sealed class CachedResources : IDisposable
+    private sealed partial class CachedResources : IDisposable
     {
         public IRenderTexture? StaticTexture;
         public IRenderTexture? StencilTexture;

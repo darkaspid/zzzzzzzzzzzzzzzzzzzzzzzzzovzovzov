@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Systems;
@@ -9,11 +9,11 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class EraseCommand : LocalizedEntityCommands
+public sealed partial class EraseCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
-    [Dependency] private readonly AdminSystem _admin = default!;
+    [Dependency] IPlayerLocator _locator = default!;
+    [Dependency] IPlayerManager _players = default!;
+    [Dependency] AdminSystem _admin = default!;
 
     public override string Command => "erase";
 

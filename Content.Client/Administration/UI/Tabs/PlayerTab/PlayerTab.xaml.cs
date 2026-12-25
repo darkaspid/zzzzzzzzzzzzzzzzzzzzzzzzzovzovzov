@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Administration.Systems;
@@ -19,9 +19,9 @@ namespace Content.Client.Administration.UI.Tabs.PlayerTab;
 [GenerateTypedNameReferences]
 public sealed partial class PlayerTab : Control
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IPlayerManager _playerMan = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] IPlayerManager _playerMan = default!;
 
     private const string ArrowUp = "↑";
     private const string ArrowDown = "↓";
@@ -269,4 +269,4 @@ public sealed partial class PlayerTab : Control
     #endregion
 }
 
-public record PlayerListData(PlayerInfo Info, string FilteringString) : ListData;
+public partial record PlayerListData(PlayerInfo Info, string FilteringString) : ListData;

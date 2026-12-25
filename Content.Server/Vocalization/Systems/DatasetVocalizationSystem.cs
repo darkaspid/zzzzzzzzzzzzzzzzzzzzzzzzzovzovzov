@@ -1,4 +1,4 @@
-using Content.Server.Vocalization.Components;
+﻿using Content.Server.Vocalization.Components;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -6,10 +6,10 @@ using Robust.Shared.Random;
 namespace Content.Server.Vocalization.Systems;
 
 /// <inheritdoc cref="DatasetVocalizerComponent"/>
-public sealed class DatasetVocalizationSystem : EntitySystem
+public sealed partial class DatasetVocalizationSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

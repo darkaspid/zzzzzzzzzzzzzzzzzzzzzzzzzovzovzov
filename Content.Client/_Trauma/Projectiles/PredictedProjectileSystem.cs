@@ -1,4 +1,4 @@
-using Content.Shared._Trauma.Projectiles;
+﻿using Content.Shared._Trauma.Projectiles;
 using Content.Shared.Projectiles;
 using Robust.Client.Physics;
 using Robust.Client.Player;
@@ -9,10 +9,10 @@ namespace Content.Client._Trauma.Projectiles;
 /// <summary>
 /// Predicts physics for projectiles the player shot.
 /// </summary>
-public sealed class PredictedProjectileSystem : EntitySystem
+public sealed partial class PredictedProjectileSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
 
     private EntityQuery<PredictedShooterComponent> _shooterQuery;
 

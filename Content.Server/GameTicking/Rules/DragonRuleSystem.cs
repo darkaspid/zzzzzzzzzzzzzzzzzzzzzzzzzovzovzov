@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
@@ -11,13 +11,13 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.GameTicking.Rules;
 
-public sealed class DragonRuleSystem : GameRuleSystem<DragonRuleComponent>
+public sealed partial class DragonRuleSystem : GameRuleSystem<DragonRuleComponent>
 {
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly RoleSystem _roleSystem = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] RoleSystem _roleSystem = default!;
+    [Dependency] MindSystem _mind = default!;
 
     public override void Initialize()
     {

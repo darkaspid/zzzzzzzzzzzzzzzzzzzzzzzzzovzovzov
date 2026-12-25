@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.NPC.Prototypes;
 using Content.Server.Actions;
@@ -66,19 +66,19 @@ namespace Content.Server.Zombies
 {
     public sealed partial class ZombieSystem : SharedZombieSystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
-        [Dependency] private readonly DamageableSystem _damageable = default!;
-        [Dependency] private readonly ChatSystem _chat = default!;
-        [Dependency] private readonly ActionsSystem _actions = default!;
-        [Dependency] private readonly AutoEmoteSystem _autoEmote = default!;
-        [Dependency] private readonly EmoteOnDamageSystem _emoteOnDamage = default!;
-        [Dependency] private readonly MobStateSystem _mobState = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly SharedRoleSystem _role = default!;
-        [Dependency] private readonly LanguageSystem _language = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IPrototypeManager _protoManager = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] BloodstreamSystem _bloodstream = default!;
+        [Dependency] DamageableSystem _damageable = default!;
+        [Dependency] ChatSystem _chat = default!;
+        [Dependency] ActionsSystem _actions = default!;
+        [Dependency] AutoEmoteSystem _autoEmote = default!;
+        [Dependency] EmoteOnDamageSystem _emoteOnDamage = default!;
+        [Dependency] MobStateSystem _mobState = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] SharedRoleSystem _role = default!;
+        [Dependency] LanguageSystem _language = default!;
 
         public readonly ProtoId<NpcFactionPrototype> Faction = "Zombie";
 

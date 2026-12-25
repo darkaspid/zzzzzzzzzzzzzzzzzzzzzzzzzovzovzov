@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
 using Content.Shared.CombatMode;
@@ -15,11 +15,11 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Shared._DV.Storage.EntitySystems;
 
-public abstract class SharedMouthStorageSystem : EntitySystem
+public abstract partial class SharedMouthStorageSystem : EntitySystem
 {
-    [Dependency] private readonly DumpableSystem _dumpableSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
+    [Dependency] DumpableSystem _dumpableSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
 
     public override void Initialize()
     {

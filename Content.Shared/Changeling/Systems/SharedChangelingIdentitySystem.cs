@@ -12,16 +12,16 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Changeling.Systems;
 
-public abstract class SharedChangelingIdentitySystem : EntitySystem
+public abstract partial class SharedChangelingIdentitySystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly NameModifierSystem _nameMod = default!;
-    [Dependency] private readonly SharedCloningSystem _cloningSystem = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoidSystem = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedPvsOverrideSystem _pvsOverrideSystem = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] MetaDataSystem _metaSystem = default!;
+    [Dependency] NameModifierSystem _nameMod = default!;
+    [Dependency] SharedCloningSystem _cloningSystem = default!;
+    [Dependency] SharedHumanoidAppearanceSystem _humanoidSystem = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedPvsOverrideSystem _pvsOverrideSystem = default!;
 
     public MapId? PausedMapId;
 

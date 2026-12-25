@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
@@ -16,15 +16,15 @@ using System.Linq;
 
 namespace Content.Shared._DV.Holosign;
 
-public sealed class ChargeHolosignSystem : EntitySystem
+public sealed partial class ChargeHolosignSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedChargesSystem _charges = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     private HashSet<Entity<IComponent>> _signs = new();
 

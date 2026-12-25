@@ -1,0 +1,193 @@
+- type: reaction
+  id: HydroNitrogen
+  reactants:
+    Ammonia:
+      amount: 2
+    Oxygen:
+      amount: 1
+  products:
+    HydroNitrogen: 3
+
+- type: reaction
+  id: HydroPhosphorus
+  reactants:
+    Phosphorus:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+  products:
+    HydroPhosphorus: 2
+
+- type: reaction
+  id: HydroPotassium
+  reactants:
+    Potassium:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    HydroPotassium: 2
+
+- type: reaction
+  id: HydroMicro
+  reactants:
+    Iron:
+      amount: 1
+    Copper:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+  products:
+    HydroMicro: 3
+
+- type: reaction
+  id: HydroPhDown
+  reactants:
+    SulfuricAcid:
+      amount: 1
+    Water:
+      amount: 4
+  products:
+    HydroPhDown: 5
+
+- type: reaction
+  id: HydroPhUp
+  reactants:
+    Ammonia:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    HydroPhUp: 2
+
+- type: reaction
+  id: HydroPeroxide
+  reactants:
+    Water:
+      amount: 1
+    Oxygen:
+      amount: 2
+  products:
+    HydroPeroxide: 2
+
+- type: reaction
+  id: HydroFungicide
+  reactants:
+    Copper:
+      amount: 1
+    Sulfur:
+      amount: 1
+    Water:
+      amount: 2
+  products:
+    HydroFungicide: 4
+
+- type: reaction
+  id: HydroBactericide
+  reactants:
+    Copper:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    HydroBactericide: 2
+
+- type: reaction
+  id: HydroInsectSoap
+  reactants:
+    Cornoil:
+      amount: 2
+    Potassium:
+      amount: 1
+  products:
+    HydroInsectSoap: 3
+
+- type: reaction
+  id: HydroAcaricide
+  reactants:
+    Sulfur:
+      amount: 1
+    Cornoil:
+      amount: 1
+  products:
+    HydroAcaricide: 2
+
+- type: reaction
+  id: HydroRoastCoffee
+  minTemp: 450
+  reactants:
+    HydroGreenCoffee:
+      amount: 1
+  products:
+    HydroRoastedCoffee: 1
+
+- type: reaction
+  id: HydroBrewCoffee
+  minTemp: 340
+  reactants:
+    HydroRoastedCoffee:
+      amount: 1
+    Water:
+      amount: 3
+  products:
+    Coffee: 4
+
+- type: reaction
+  id: HydroMalting
+  minTemp: 320
+  maxTemp: 350
+  reactants:
+    HydroBarley:
+      amount: 1
+    Water:
+      amount: 2
+  products:
+    HydroMalt: 3
+
+- type: reaction
+  id: HydroBrewBeer
+  reactants:
+    HydroMalt:
+      amount: 3
+    HydroHop:
+      amount: 1
+    Water:
+      amount: 2
+    Enzyme:
+      amount: 1
+      catalyst: true
+  products:
+    Beer: 6
+
+- type: reaction
+  id: HydroBeetSugar
+  minTemp: 390
+  reactants:
+    HydroBeetJuice:
+      amount: 2
+  products:
+    Sugar: 1
+
+- type: reaction
+  id: HydroCureVanilla
+  minTemp: 320
+  reactants:
+    HydroRawVanilla:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    HydroVanilla: 2
+
+- type: reaction
+  id: HydroVulcanize
+  minTemp: 420
+  reactants:
+    HydroLatex:
+      amount: 10
+    Sulfur:
+      amount: 2
+  effects:
+  - !type:SpawnEntity
+    entity: SheetPlastic1
+

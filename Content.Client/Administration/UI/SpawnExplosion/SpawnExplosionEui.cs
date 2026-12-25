@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.Eui;
 using Content.Shared.Administration;
@@ -10,10 +10,10 @@ using Robust.Shared.Map;
 namespace Content.Client.Administration.UI.SpawnExplosion;
 
 [UsedImplicitly]
-public sealed class SpawnExplosionEui : BaseEui
+public sealed partial class SpawnExplosionEui : BaseEui
 {
-    [Dependency] private readonly EntityManager _entManager = default!;
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
+    [Dependency] EntityManager _entManager = default!;
+    [Dependency] IOverlayManager _overlayManager = default!;
 
     private readonly SpawnExplosionWindow _window;
     private ExplosionDebugOverlay? _debugOverlay;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Anomaly.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -28,19 +28,19 @@ namespace Content.Server.Anomaly;
 /// </summary>
 public sealed partial class AnomalySystem : SharedAnomalySystem
 {
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly AmbientSoundSystem _ambient = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly ExplosionSystem _explosion = default!;
-    [Dependency] private readonly MaterialStorageSystem _material = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly RadiationSystem _radiation = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] IConfigurationManager _configuration = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] AmbientSoundSystem _ambient = default!;
+    [Dependency] AtmosphereSystem _atmosphere = default!;
+    [Dependency] ExplosionSystem _explosion = default!;
+    [Dependency] MaterialStorageSystem _material = default!;
+    [Dependency] SharedPointLightSystem _pointLight = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] RadioSystem _radio = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] RadiationSystem _radiation = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     public const float MinParticleVariation = 0.8f;
     public const float MaxParticleVariation = 1.2f;

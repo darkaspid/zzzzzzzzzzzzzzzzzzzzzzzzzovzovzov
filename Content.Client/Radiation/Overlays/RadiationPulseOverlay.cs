@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Radiation.Components;
@@ -12,13 +12,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.Radiation.Overlays
 {
-    public sealed class RadiationPulseOverlay : Overlay
+    public sealed partial class RadiationPulseOverlay : Overlay
     {
         private static readonly ProtoId<ShaderPrototype> RadiationShader = "Radiation";
 
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
         private TransformSystem? _transform;
 
         private const float MaxDist = 15.0f;
@@ -137,7 +137,7 @@ namespace Content.Client.Radiation.Overlays
                 && transformSystem.InRange(transformComponent.Coordinates, transformSystem.ToCoordinates(transformComponent.ParentUid, currentEyeLoc), MaxDist);
         }
 
-        private sealed record RadiationShaderInstance(MapCoordinates CurrentMapCoords, float Range, TimeSpan Start, float Duration)
+        private sealed partial record RadiationShaderInstance(MapCoordinates CurrentMapCoords, float Range, TimeSpan Start, float Duration)
         {
             public MapCoordinates CurrentMapCoords = CurrentMapCoords;
             public float Range = Range;

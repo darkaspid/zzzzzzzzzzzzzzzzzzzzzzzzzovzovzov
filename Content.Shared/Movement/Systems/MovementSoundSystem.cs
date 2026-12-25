@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
@@ -11,10 +11,10 @@ namespace Content.Shared.Movement.Systems;
 /// <summary>
 /// Plays a sound on MoveInputEvent.
 /// </summary>
-public sealed class MovementSoundSystem : EntitySystem
+public sealed partial class MovementSoundSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

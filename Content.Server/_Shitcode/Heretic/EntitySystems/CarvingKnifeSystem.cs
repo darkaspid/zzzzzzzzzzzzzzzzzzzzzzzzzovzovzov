@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.Heretic;
@@ -32,27 +32,27 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class CarvingKnifeSystem : EntitySystem
+public sealed partial class CarvingKnifeSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly GravitySystem _gravity = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] MapSystem _map = default!;
+    [Dependency] GravitySystem _gravity = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] NavMapSystem _navMap = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] Shared.StatusEffectNew.StatusEffectsSystem _statusNew = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] HereticSystem _heretic = default!;
 
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IChatManager _chatManager = default!;
 
     private static readonly ProtoId<TagPrototype> CarvingTag = "HereticCarving";
     private static readonly EntProtoId AlertEffect = "CarvingAlertedStatusEffect";

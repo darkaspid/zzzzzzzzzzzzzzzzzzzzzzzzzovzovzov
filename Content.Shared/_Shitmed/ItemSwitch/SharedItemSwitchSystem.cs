@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Clothing.Components;
@@ -20,19 +20,19 @@ using Content.Shared.Weapons.Melee;
 using Robust.Shared.Containers;
 
 namespace Content.Shared._Shitmed.ItemSwitch;
-public abstract class SharedItemSwitchSystem : EntitySystem
+public abstract partial class SharedItemSwitchSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly ClothingSystem _clothing = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedItemSystem _item = default!;
+    [Dependency] ClothingSystem _clothing = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] InventorySystem _inventory = default!;
 
     private EntityQuery<ItemSwitchComponent> _query;
 

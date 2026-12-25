@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Crayon;
@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Crayon.UI
 {
-    public sealed class CrayonBoundUserInterface : BoundUserInterface
+    public sealed partial class CrayonBoundUserInterface : BoundUserInterface
     {
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
+        [Dependency] IPrototypeManager _protoManager = default!;
 
         [ViewVariables]
         private CrayonWindow? _menu;

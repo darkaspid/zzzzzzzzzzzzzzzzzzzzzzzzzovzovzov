@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking.Rules.Components;
@@ -14,11 +14,11 @@ namespace Content.Server.GameTicking.Rules;
 /// <summary>
 /// This handles calling out kills from <see cref="KillTrackingSystem"/>
 /// </summary>
-public sealed class KillCalloutRuleSystem : GameRuleSystem<KillCalloutRuleComponent>
+public sealed partial class KillCalloutRuleSystem : GameRuleSystem<KillCalloutRuleComponent>
 {
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

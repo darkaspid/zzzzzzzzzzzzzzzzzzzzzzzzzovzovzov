@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Shared._EinsteinEngines.Silicon.Charge;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.PowerCell.Components;
@@ -7,9 +7,9 @@ using Content.Shared.Weapons.Ranged;
 namespace Content.Shared._EinsteinEngines.Power.Systems;
 
 // Goobstation - Energycrit: BatteryDrinkerSystem verb prediction
-public abstract class SharedBatteryDrinkerSystem : EntitySystem
+public abstract partial class SharedBatteryDrinkerSystem : EntitySystem
 {
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
 
     /// <summary>
     ///     Find an item that a battery drinker can drink from without using BatterySystem

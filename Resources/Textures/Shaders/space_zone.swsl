@@ -1,0 +1,24 @@
+// Туман разгерма (обзор ~1 тайл) и красно-чёрная пелена G-LOC
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float fog;
+uniform highp float gloc;
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec4 col = texture2D(SCREEN_TEXTURE, uv);
+
+    highp vec2 d = uv - vec2(0.5);
+    d.x *= SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x; // аспект
+    highp float dist = length(d);
+
+    // туман: почти непрозрачный белый за пределами ~0.06 высоты экрана
+    highp float fogMask = smoothstep(0.03, 0.10, dist) * fog;
+    col.rgb = mix(col.rgb, vec3(0.88, 0.92, 0.96), clamp(fogMask * 0.97, 0.0, 1.0));
+
+    // G-LOC: красная пелена по краям, дальше чернота (тоннельное зрение)
+    highp float tunnel = smoothstep(0.55 - 0.5 * gloc, 0.75, dist) * gloc;
+    highp vec3 red = mix(col.rgb, vec3(0.45, 0.0, 0.0), clamp(tunnel * 1.2, 0.0, 1.0));
+    col.rgb = mix(red, vec3(0.0), clamp((gloc - 0.6) * 2.5, 0.0, 1.0) * tunnel);
+
+    COLOR = col;
+}

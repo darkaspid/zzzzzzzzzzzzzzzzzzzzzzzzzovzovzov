@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Examine;
@@ -7,9 +7,9 @@ using Content.Shared._EinsteinEngines.Language.Components.Translators;
 
 namespace Content.Shared._EinsteinEngines.Language.Systems;
 
-public abstract class SharedTranslatorSystem : EntitySystem
+public abstract partial class SharedTranslatorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

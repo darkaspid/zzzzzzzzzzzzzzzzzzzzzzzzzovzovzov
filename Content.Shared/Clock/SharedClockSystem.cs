@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Examine;
@@ -6,9 +6,9 @@ using Content.Shared.GameTicking;
 
 namespace Content.Shared.Clock;
 
-public abstract class SharedClockSystem : EntitySystem
+public abstract partial class SharedClockSystem : EntitySystem
 {
-    [Dependency] private readonly SharedGameTicker _ticker = default!;
+    [Dependency] SharedGameTicker _ticker = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

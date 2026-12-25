@@ -1,4 +1,4 @@
-using Content.Server.Polymorph.Systems;
+﻿using Content.Server.Polymorph.Systems;
 using Content.Shared.Polymorph;
 using Content.Shared.Trigger;
 using Content.Shared.Trigger.Components.Effects;
@@ -8,7 +8,7 @@ namespace Content.Server.Trigger.Systems;
 
 public sealed partial class PolymorphOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
+    [Dependency] PolymorphSystem _polymorph = default!;
 
     /// <summary>
     /// Need to do this so we don't get a collection enumeration error in physics by polymorphing

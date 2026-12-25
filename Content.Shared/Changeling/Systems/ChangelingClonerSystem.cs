@@ -1,4 +1,4 @@
-/* Goob no.
+﻿/* Goob no.
 using Content.Shared.Administration.Logs;
 using Content.Shared.Changeling.Components;
 using Content.Shared.Cloning;
@@ -17,19 +17,19 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.Changeling.Systems;
 
-public sealed class ChangelingClonerSystem : EntitySystem
+public sealed partial class ChangelingClonerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedCloningSystem _cloning = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedChangelingIdentitySystem _changelingIdentity = default!;
-    [Dependency] private readonly SharedForensicsSystem _forensics = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedCloningSystem _cloning = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedChangelingIdentitySystem _changelingIdentity = default!;
+    [Dependency] SharedForensicsSystem _forensics = default!;
 
     public override void Initialize()
     {

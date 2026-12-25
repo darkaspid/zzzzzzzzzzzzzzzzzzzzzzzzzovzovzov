@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.DeviceNetwork;
 using Content.Server.DeviceNetwork.Systems;
@@ -10,12 +10,12 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Server.SensorMonitoring;
 
-public sealed class BatterySensorSystem : EntitySystem
+public sealed partial class BatterySensorSystem : EntitySystem
 {
     public const string DeviceNetworkCommandSyncData = "bat_sync_data";
 
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
 
     public override void Initialize()
     {

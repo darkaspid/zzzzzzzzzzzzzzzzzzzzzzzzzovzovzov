@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.IO;
 using System.Threading.Tasks;
@@ -15,14 +15,14 @@ using SixLabors.ImageSharp.PixelFormats;
 
 namespace Content.Client.Screenshot
 {
-    internal sealed class ScreenshotHook : IScreenshotHook
+    internal sealed partial class ScreenshotHook : IScreenshotHook
     {
         private static readonly ResPath BaseScreenshotPath = new("/Screenshots");
 
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IClyde _clyde = default!;
-        [Dependency] private readonly IResourceManager _resourceManager = default!;
-        [Dependency] private readonly IStateManager _stateManager = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IClyde _clyde = default!;
+        [Dependency] IResourceManager _resourceManager = default!;
+        [Dependency] IStateManager _stateManager = default!;
 
         private ISawmill _sawmill = default!;
 

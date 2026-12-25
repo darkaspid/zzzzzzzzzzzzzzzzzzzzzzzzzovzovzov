@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Bloodstream;
 using Content.Shared.Body.Part;
@@ -13,10 +13,10 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Components;
 namespace Content.Shared.Heretic.EntitySystems.PathSpecific;
 
-public sealed class ChampionStanceSystem : EntitySystem
+public sealed partial class ChampionStanceSystem : EntitySystem
 {
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+    [Dependency] MobThresholdSystem _threshold = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
 
     public override void Initialize()
     {

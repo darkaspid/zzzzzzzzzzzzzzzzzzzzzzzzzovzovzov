@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Notes;
 using Content.Server.Database;
@@ -20,14 +20,14 @@ namespace Content.Server.Administration.Managers;
 ///     This manager sends a Discord webhook notification whenever a player with an active
 ///     watchlist joins the server.
 /// </summary>
-public sealed class WatchlistWebhookManager : IWatchlistWebhookManager
+public sealed partial class WatchlistWebhookManager : IWatchlistWebhookManager
 {
-    [Dependency] private readonly IAdminNotesManager _adminNotes = default!;
-    [Dependency] private readonly IBaseServer _baseServer = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly DiscordWebhook _discord = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IAdminNotesManager _adminNotes = default!;
+    [Dependency] IBaseServer _baseServer = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] DiscordWebhook _discord = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -131,7 +131,7 @@ public sealed class WatchlistWebhookManager : IWatchlistWebhookManager
         watchlistConnections.Clear();
     }
 
-    private sealed class WatchlistConnection
+    private sealed partial class WatchlistConnection
     {
         public string PlayerName;
         public List<AdminWatchlistRecord> Watchlists;

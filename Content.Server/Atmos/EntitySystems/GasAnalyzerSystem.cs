@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Atmos.Components;
@@ -17,13 +17,13 @@ using static Content.Shared.Atmos.Components.GasAnalyzerComponent;
 namespace Content.Server.Atmos.EntitySystems;
 
 [UsedImplicitly]
-public sealed class GasAnalyzerSystem : EntitySystem
+public sealed partial class GasAnalyzerSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly AtmosphereSystem _atmo = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] AtmosphereSystem _atmo = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] UserInterfaceSystem _userInterface = default!;
+    [Dependency] SharedInteractionSystem _interactionSystem = default!;
 
     /// <summary>
     /// Minimum moles of a gas to be sent to the client.
@@ -280,7 +280,7 @@ public sealed class GasAnalyzerSystem : EntitySystem
 /// should subscribe to this and return the GasMixtures as desired. A device that is flippable should subscribe
 /// to this event to report if it is flipped or not. See GasFilterSystem or GasMixerSystem for an example.
 /// </summary>
-public sealed class GasAnalyzerScanEvent : EntityEventArgs
+public sealed partial class GasAnalyzerScanEvent : EntityEventArgs
 {
     /// <summary>
     /// The string is for the name (ex "pipe", "inlet", "filter"), GasMixture for the corresponding gas mix. Add all mixes that should be reported when scanned.

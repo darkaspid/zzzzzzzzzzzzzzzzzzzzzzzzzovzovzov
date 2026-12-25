@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Hands;
@@ -10,9 +10,9 @@ using Content.Shared.Movement.Events;
 namespace Content.Shared.Puppet;
 
 // TODO deduplicate with BlockMovementComponent
-public abstract class SharedVentriloquistPuppetSystem : EntitySystem
+public abstract partial class SharedVentriloquistPuppetSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
+    [Dependency] ActionBlockerSystem _blocker = default!;
 
     public override void Initialize()
     {

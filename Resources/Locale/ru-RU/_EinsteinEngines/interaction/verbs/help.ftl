@@ -1,0 +1,40 @@
+interaction-HelpUp-name = Помочь встать
+interaction-HelpUp-description = Помогите человеку подняться.
+interaction-HelpUp-delayed-self-popup = Вы пытаетесь помочь {THE($target)} встать...
+interaction-HelpUp-delayed-target-popup = {THE($user)} пытается помочь вам встать...
+interaction-HelpUp-delayed-others-popup = {THE($user)} пытается помочь {THE($target)} встать...
+interaction-HelpUp-success-self-popup = Вы помогаете {THE($target)} подняться.
+interaction-HelpUp-success-target-popup = {THE($user)} помогает вам встать.
+interaction-HelpUp-success-others-popup = {THE($user)} помогает {THE($target)} подняться.
+interaction-HelpUp-fail-self-popup = Вам не удаётся помочь {THE($target)} встать.
+interaction-HelpUp-fail-target-popup = {THE($user)} не удаётся помочь вам встать.
+
+interaction-ForceDown-name = Уложить
+interaction-ForceDown-description = Заставьте человека лечь на пол.
+interaction-ForceDown-delayed-self-popup = Вы пытаетесь уложить {THE($target)}...
+interaction-ForceDown-delayed-target-popup = {THE($user)} пытается уложить вас...
+interaction-ForceDown-delayed-others-popup = {THE($user)} пытается уложить {THE($target)}...
+interaction-ForceDown-success-self-popup = Вы заставляете {THE($target)} лечь.
+interaction-ForceDown-success-target-popup = {THE($user)} заставляет вас лечь.
+interaction-ForceDown-success-others-popup = {THE($user)} заставляет {THE($target)} лечь.
+interaction-ForceDown-fail-self-popup = Вам не удаётся уложить {THE($target)}.
+interaction-ForceDown-fail-target-popup = {THE($user)} не удаётся уложить вас.
+
+interaction-MakeSleepOther-name = Усыпить
+interaction-MakeSleepOther-description = Усыпите цель.
+interaction-MakeSleepOther-delayed-self-popup = Вы пытаетесь усыпить {THE($target)}...
+interaction-MakeSleepOther-delayed-target-popup = {THE($user)} пытается усыпить вас...
+interaction-MakeSleepOther-delayed-others-popup = {THE($user)} пытается усыпить {THE($target)}...
+interaction-MakeSleepOther-fail-self-popup = Вам не удаётся усыпить {THE($target)}.
+interaction-MakeSleepOther-fail-target-popup = {THE($user)} не удаётся усыпить вас.
+interaction-MakeSleepOther-success-self-popup = Вы усыпляете {THE($target)}.
+interaction-MakeSleepOther-success-target-popup = {THE($user)} усыпляет вас.
+interaction-MakeSleepOther-success-others-popup = {THE($user)} усыпляет {THE($target)}.
+
+interaction-ShakeOther-name = Встряхнуть
+interaction-ShakeOther-description = Встряхните цель.
+interaction-ShakeOther-fail-self-popup = Вам каким-то образом не удаётся встряхнуть {THE($target)}.
+interaction-ShakeOther-fail-target-popup = {THE($user)} каким-то образом не удаётся встряхнуть вас.
+interaction-ShakeOther-success-self-popup = Вы хватаете и встряхиваете {THE($target)}.
+interaction-ShakeOther-success-target-popup = {THE($user)} хватает и встряхивает вас.
+interaction-ShakeOther-success-others-popup = {THE($user)} хватает и встряхивает {THE($target)}.

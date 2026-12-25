@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Shared.NTR;
@@ -28,15 +28,15 @@ namespace Content.Server.Store.Systems;
 
 public sealed partial class StoreSystem
 {
-    [Dependency] private readonly IAdminLogManager _admin = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly ActionUpgradeSystem _actionUpgrade = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] IAdminLogManager _admin = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] ActionUpgradeSystem _actionUpgrade = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] StackSystem _stack = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     private void InitializeUi()
     {

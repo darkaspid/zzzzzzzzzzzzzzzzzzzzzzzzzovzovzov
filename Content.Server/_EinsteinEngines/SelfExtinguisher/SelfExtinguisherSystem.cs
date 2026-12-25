@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._EinsteinEngines.Atmos.Components;
 using Content.Shared.Atmos.Components;
@@ -20,14 +20,14 @@ namespace Content.Server._EinsteinEngines.SelfExtinguisher;
 
 public sealed partial class SelfExtinguisherSystem : SharedSelfExtinguisherSystem
 {
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
+    [Dependency] FlammableSystem _flammable = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedChargesSystem _charges = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
 
     // Same color as the water reagent
     private readonly Color _extinguishColor = Color.FromHex("#75b1f0");

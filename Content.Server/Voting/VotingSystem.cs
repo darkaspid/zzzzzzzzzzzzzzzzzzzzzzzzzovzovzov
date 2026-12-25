@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
@@ -18,17 +18,17 @@ using Content.Shared.Players.PlayTimeTracking;
 
 namespace Content.Server.Voting;
 
-public sealed class VotingSystem : EntitySystem
+public sealed partial class VotingSystem : EntitySystem
 {
 
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!;
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly JobSystem _jobs = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly ISharedPlaytimeManager _playtimeManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IAdminManager _adminManager = default!;
+    [Dependency] IServerDbManager _dbManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] JobSystem _jobs = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] ISharedPlaytimeManager _playtimeManager = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
@@ -12,14 +12,14 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class DamageOnAttackedSystem : EntitySystem
+public sealed partial class DamageOnAttackedSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] DamageableSystem _damageableSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
 
     public override void Initialize()
     {

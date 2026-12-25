@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chemistry.Components.DeleteOnSolutionEmptyComponent;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -6,9 +6,9 @@ using Content.Shared.Chemistry.EntitySystems;
 
 namespace Content.Server.Chemistry.EntitySystems.DeleteOnSolutionEmptySystem
 {
-    public sealed class DeleteOnSolutionEmptySystem : EntitySystem
+    public sealed partial class DeleteOnSolutionEmptySystem : EntitySystem
     {
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
 
         public override void Initialize()
         {

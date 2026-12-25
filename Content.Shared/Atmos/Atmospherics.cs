@@ -327,7 +327,7 @@ namespace Content.Shared.Atmos
         /// <summary>
         ///     Determines at what pressure the ultra-high pressure red icon is displayed.
         /// </summary>
-        public const float HazardHighPressure = 550f;
+        public const float HazardHighPressure = 320f;
 
         /// <summary>
         ///     Determines when the orange pressure icon is displayed.
@@ -342,25 +342,25 @@ namespace Content.Shared.Atmos
         /// <summary>
         ///     Determines when the black ultra-low pressure icon is displayed.
         /// </summary>
-        public const float HazardLowPressure = 20f;
+        public const float HazardLowPressure = 30f;
 
         /// <summary>
         ///    The amount of pressure damage someone takes is equal to ((pressure / HAZARD_HIGH_PRESSURE) - 1)*PRESSURE_DAMAGE_COEFFICIENT,
         ///     with the maximum of MaxHighPressureDamage.
         /// </summary>
-        public const float PressureDamageCoefficient = 4;
+        public const float PressureDamageCoefficient = 8;
 
         /// <summary>
         ///     Maximum amount of damage that can be endured with high pressure.
         /// </summary>
-        public const int MaxHighPressureDamage = 4;
+        public const int MaxHighPressureDamage = 12;
 
         /// <summary>
         ///     The amount of damage someone takes when in a low pressure area
         ///     (The pressure threshold is so low that it doesn't make sense to do any calculations,
         ///     so it just applies this flat value).
         /// </summary>
-        public const int LowPressureDamage = 4;
+        public const int LowPressureDamage = 10;
 
         public const float WindowHeatTransferCoefficient = 0.1f;
 

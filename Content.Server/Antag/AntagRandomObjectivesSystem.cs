@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag.Components;
 using Content.Server.Objectives;
@@ -11,11 +11,11 @@ namespace Content.Server.Antag;
 /// <summary>
 /// Adds fixed objectives to an antag made with <c>AntagRandomObjectivesComponent</c>.
 /// </summary>
-public sealed class AntagRandomObjectivesSystem : EntitySystem
+public sealed partial class AntagRandomObjectivesSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly ObjectivesSystem _objectives = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] ObjectivesSystem _objectives = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Copyright Rane (elijahrane@gmail.com) 2025
 // All rights reserved. Relicensed under AGPL with permission
@@ -15,7 +15,7 @@ namespace Content.Client._Mono.FireControl.UI;
 [GenerateTypedNameReferences]
 public sealed partial class FireControlWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
 
     public FireControlNavControl Radar => NavRadar;
     public Action? OnServerRefresh;
@@ -208,7 +208,7 @@ public sealed partial class FireControlWindow : FancyWindow
         if (state.FireControllables == null)
         {
             WeaponsList.Clear();
-            ControllablesBox.DisposeAllChildren();
+            ControllablesBox.RemoveAllChildren();
             _weaponNameToEntity.Clear();
             _weaponTypes.Clear();
             return;

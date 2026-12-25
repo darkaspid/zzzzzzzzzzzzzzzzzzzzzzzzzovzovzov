@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Net;
@@ -47,19 +47,19 @@ public sealed partial class ServerApi : IPostInjectInit
         CCVars.PanicBunkerCustomReason.Name,
     ];
 
-    [Dependency] private readonly IStatusHost _statusHost = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!; // Frontier: ISharedAdminManager<IAdminManager>
-    [Dependency] private readonly IGameMapManager _gameMapManager = default!;
-    [Dependency] private readonly IServerNetManager _netManager = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly ITaskManager _taskManager = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
+    [Dependency] IStatusHost _statusHost = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] ISharedPlayerManager _playerManager = default!;
+    [Dependency] IAdminManager _adminManager = default!; // Frontier: ISharedAdminManager<IAdminManager>
+    [Dependency] IGameMapManager _gameMapManager = default!;
+    [Dependency] IServerNetManager _netManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IComponentFactory _componentFactory = default!;
+    [Dependency] ITaskManager _taskManager = default!;
+    [Dependency] EntityManager _entityManager = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] ILocalizationManager _loc = default!;
 
     private string _token = string.Empty;
     private ISawmill _sawmill = default!;
@@ -642,34 +642,34 @@ public sealed partial class ServerApi : IPostInjectInit
 
     #region From Client
 
-    private sealed class Actor
+    private sealed partial class Actor
     {
         public required Guid Guid { get; init; }
         public required string Name { get; init; }
     }
 
-    private sealed class KickActionBody
+    private sealed partial class KickActionBody
     {
         public required Guid Guid { get; init; }
         public string? Reason { get; init; }
     }
 
-    private sealed class GameRuleActionBody
+    private sealed partial class GameRuleActionBody
     {
         public required string GameRuleId { get; init; }
     }
 
-    private sealed class PresetActionBody
+    private sealed partial class PresetActionBody
     {
         public required string PresetId { get; init; }
     }
 
-    private sealed class MotdActionBody
+    private sealed partial class MotdActionBody
     {
         public required string Motd { get; init; }
     }
 
-    public sealed class BwoinkActionBody
+    public sealed partial class BwoinkActionBody
     {
         public required string Text { get; init; }
         public required string Username { get; init; }
@@ -684,12 +684,12 @@ public sealed partial class ServerApi : IPostInjectInit
 
     #region Responses
 
-    private record BaseResponse(
+    private partial record BaseResponse(
         string Message,
         ErrorCode ErrorCode = ErrorCode.None,
         ExceptionData? Exception = null);
 
-    private record ExceptionData(string Message, string? StackTrace = null)
+    private partial record ExceptionData(string Message, string? StackTrace = null)
     {
         public static ExceptionData FromException(Exception e)
         {
@@ -715,7 +715,7 @@ public sealed partial class ServerApi : IPostInjectInit
     /// <summary>
     /// Record used to send the response for the info endpoint.
     /// </summary>
-    private sealed class InfoResponse
+    private sealed partial class InfoResponse
     {
         public required int RoundId { get; init; }
         public required List<Player> Players { get; init; }
@@ -725,7 +725,7 @@ public sealed partial class ServerApi : IPostInjectInit
         public required string? MOTD { get; init; }
         public required Dictionary<string, object> PanicBunker { get; init; }
 
-        public sealed class Player
+        public sealed partial class Player
         {
             public required Guid UserId { get; init; }
             public required string Name { get; init; }
@@ -733,18 +733,18 @@ public sealed partial class ServerApi : IPostInjectInit
             public required bool IsDeadminned { get; init; }
         }
 
-        public sealed class MapInfo
+        public sealed partial class MapInfo
         {
             public required string Id { get; init; }
             public required string Name { get; init; }
         }
     }
 
-    private sealed class PresetResponse
+    private sealed partial class PresetResponse
     {
         public required List<Preset> Presets { get; init; }
 
-        public sealed class Preset
+        public sealed partial class Preset
         {
             public required string Id { get; init; }
             public required string Description { get; init; }
@@ -752,7 +752,7 @@ public sealed partial class ServerApi : IPostInjectInit
         }
     }
 
-    private sealed class GameruleResponse
+    private sealed partial class GameruleResponse
     {
         public required List<string> GameRules { get; init; }
     }

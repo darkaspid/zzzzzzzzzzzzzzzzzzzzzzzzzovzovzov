@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Chat.Systems;
 using Content.Shared.Radio.Components;
@@ -13,12 +13,12 @@ using Content.Shared.Whitelist;
 
 namespace Content.Server.Radio.EntitySystems;
 
-public sealed class HeadsetSystem : SharedHeadsetSystem
+public sealed partial class HeadsetSystem : SharedHeadsetSystem
 {
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly LanguageSystem _language = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!; // Goobstation
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] RadioSystem _radio = default!;
+    [Dependency] LanguageSystem _language = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!; // Goobstation
 
     public override void Initialize()
     {

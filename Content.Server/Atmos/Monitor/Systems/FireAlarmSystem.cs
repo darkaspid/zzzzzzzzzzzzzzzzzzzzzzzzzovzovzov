@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Monitor.Components;
 using Content.Server.DeviceNetwork.Components;
@@ -14,14 +14,14 @@ using Robust.Shared.Configuration;
 
 namespace Content.Server.Atmos.Monitor.Systems;
 
-public sealed class FireAlarmSystem : EntitySystem
+public sealed partial class FireAlarmSystem : EntitySystem
 {
-    [Dependency] private readonly AtmosDeviceNetworkSystem _atmosDevNet = default!;
-    [Dependency] private readonly AtmosAlarmableSystem _atmosAlarmable = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
+    [Dependency] AtmosDeviceNetworkSystem _atmosDevNet = default!;
+    [Dependency] AtmosAlarmableSystem _atmosAlarmable = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] AccessReaderSystem _access = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
 
     public override void Initialize()
     {

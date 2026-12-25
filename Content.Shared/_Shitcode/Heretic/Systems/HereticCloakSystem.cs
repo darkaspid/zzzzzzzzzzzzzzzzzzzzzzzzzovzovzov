@@ -1,4 +1,4 @@
-using Content.Shared._Shitcode.Heretic.Components;
+﻿using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Heretic;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
@@ -8,12 +8,12 @@ using Robust.Shared.Network;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class HereticCloakSystem : EntitySystem
+public sealed partial class HereticCloakSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

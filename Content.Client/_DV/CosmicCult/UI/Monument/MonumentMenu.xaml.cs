@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -22,10 +22,10 @@ namespace Content.Client._DV.CosmicCult.UI.Monument;
 [GenerateTypedNameReferences]
 public sealed partial class MonumentMenu : FancyWindow
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IEntityManager _ent = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IEntityManager _ent = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     private readonly SpriteSystem _sprite;
 

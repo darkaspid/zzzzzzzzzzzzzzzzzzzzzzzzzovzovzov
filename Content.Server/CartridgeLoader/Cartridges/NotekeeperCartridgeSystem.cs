@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Shared.CartridgeLoader;
@@ -7,10 +7,10 @@ using Content.Shared.Database;
 
 namespace Content.Server.CartridgeLoader.Cartridges;
 
-public sealed class NotekeeperCartridgeSystem : EntitySystem
+public sealed partial class NotekeeperCartridgeSystem : EntitySystem
 {
-    [Dependency] private readonly CartridgeLoaderSystem? _cartridgeLoaderSystem = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] CartridgeLoaderSystem? _cartridgeLoaderSystem = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
 
     public override void Initialize()
     {

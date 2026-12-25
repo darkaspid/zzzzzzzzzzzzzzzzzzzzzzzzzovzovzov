@@ -21,16 +21,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Weapons.Misc;
 
-public abstract class SharedGrapplingGunSystem : EntitySystem
+public abstract partial class SharedGrapplingGunSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedJointSystem _joints = default!;
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] INetManager _netManager = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedJointSystem _joints = default!;
+    [Dependency] SharedGunSystem _gun = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
 
     public const string GrapplingJoint = "grappling";
 
@@ -240,7 +240,7 @@ public abstract class SharedGrapplingGunSystem : EntitySystem
     }
 
     [Serializable, NetSerializable]
-    protected sealed class RequestGrapplingReelMessage : EntityEventArgs
+    protected sealed partial class RequestGrapplingReelMessage : EntityEventArgs
     {
         public bool Reeling;
 

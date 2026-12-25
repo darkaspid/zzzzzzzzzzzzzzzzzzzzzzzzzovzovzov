@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -21,16 +21,16 @@ namespace Content.Server.Preferences.Managers
     /// Sends <see cref="MsgPreferencesAndSettings"/> before the client joins the lobby.
     /// Receives <see cref="MsgSelectCharacter"/> and <see cref="MsgUpdateCharacter"/> at any time.
     /// </summary>
-    public sealed class ServerPreferencesManager : IServerPreferencesManager, IPostInjectInit
+    public sealed partial class ServerPreferencesManager : IServerPreferencesManager, IPostInjectInit
     {
-        [Dependency] private readonly IServerNetManager _netManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IServerDbManager _db = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IDependencyCollection _dependencies = default!;
-        [Dependency] private readonly ILogManager _log = default!;
-        [Dependency] private readonly UserDbDataManager _userDb = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] IServerNetManager _netManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IServerDbManager _db = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IDependencyCollection _dependencies = default!;
+        [Dependency] ILogManager _log = default!;
+        [Dependency] UserDbDataManager _userDb = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
 
         // Cache player prefs on the server so we don't need as much async hell related to them.
         private readonly Dictionary<NetUserId, PlayerPrefData> _cachedPlayerPrefs =
@@ -369,7 +369,7 @@ namespace Content.Server.Preferences.Managers
             return loginType.HasStaticUserId();
         }
 
-        private sealed class PlayerPrefData
+        private sealed partial class PlayerPrefData
         {
             public bool PrefsLoaded;
             public PlayerPreferences? Prefs;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Common.Pirates;
@@ -28,9 +28,9 @@ namespace Content.Server.Cargo.Systems
 {
     public sealed partial class CargoSystem
     {
-        [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-        [Dependency] private readonly EmagSystem _emag = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] SharedTransformSystem _transformSystem = default!;
+        [Dependency] EmagSystem _emag = default!;
+        [Dependency] IGameTiming _timing = default!;
 
         private void InitializeConsole()
         {

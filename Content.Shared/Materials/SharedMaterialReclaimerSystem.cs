@@ -25,16 +25,16 @@ namespace Content.Shared.Materials;
 /// Handles interactions and logic related to <see cref="MaterialReclaimerComponent"/>,
 /// <see cref="CollideMaterialReclaimerComponent"/>, and <see cref="ActiveMaterialReclaimerComponent"/>.
 /// </summary>
-public abstract class SharedMaterialReclaimerSystem : EntitySystem
+public abstract partial class SharedMaterialReclaimerSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly SharedAmbientSoundSystem AmbientSound = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] protected readonly SharedContainerSystem Container = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly LockSystem _lockSystem = default!; // Goobstation - Recycle Update
+    [Dependency] ISharedAdminLogManager _adminLog = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected SharedAmbientSoundSystem AmbientSound = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] protected SharedContainerSystem Container = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] LockSystem _lockSystem = default!; // Goobstation - Recycle Update
 
     public const string ActiveReclaimerContainerId = "active-material-reclaimer-container";
 
@@ -272,4 +272,4 @@ public abstract class SharedMaterialReclaimerSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct GotReclaimedEvent(EntityCoordinates ReclaimerCoordinates);
+public partial record struct GotReclaimedEvent(EntityCoordinates ReclaimerCoordinates);

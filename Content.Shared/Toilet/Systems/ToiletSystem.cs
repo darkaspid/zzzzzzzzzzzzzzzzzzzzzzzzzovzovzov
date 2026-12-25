@@ -1,4 +1,4 @@
-using Content.Shared.Buckle.Components;
+﻿using Content.Shared.Buckle.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Verbs;
 using Content.Shared.Plunger.Components;
@@ -13,11 +13,11 @@ namespace Content.Shared.Toilet.Systems;
 /// Handles sprite changes for both toilet seat up and down as well as for lid
 /// open and closed.
 /// </summary>
-public sealed class ToiletSystem : EntitySystem
+public sealed partial class ToiletSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     public override void Initialize()
     {

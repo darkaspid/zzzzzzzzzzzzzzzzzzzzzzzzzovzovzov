@@ -1,11 +1,11 @@
-using Content.Shared.DeviceLinking.Components;
+﻿using Content.Shared.DeviceLinking.Components;
 using Content.Shared.UserInterface;
 
 namespace Content.Shared.DeviceLinking.Systems;
 
-public abstract class SharedRandomGateSystem : EntitySystem
+public abstract partial class SharedRandomGateSystem : EntitySystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

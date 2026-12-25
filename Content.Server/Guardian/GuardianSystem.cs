@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Systems;
 using Content.Server.Popups;
@@ -31,16 +31,16 @@ namespace Content.Server.Guardian
     /// </summary>
     public sealed partial class GuardianSystem : EntitySystem // Goob - partial
     {
-        [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageSystem = default!;
-        [Dependency] private readonly SharedActionsSystem _actionSystem = default!;
-        [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly BodySystem _bodySystem = default!;
-        [Dependency] private readonly SharedContainerSystem _container = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly NpcFactionSystem _faction = default!; // Goobstation
+        [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
+        [Dependency] DamageableSystem _damageSystem = default!;
+        [Dependency] SharedActionsSystem _actionSystem = default!;
+        [Dependency] SharedHandsSystem _handsSystem = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] BodySystem _bodySystem = default!;
+        [Dependency] SharedContainerSystem _container = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] NpcFactionSystem _faction = default!; // Goobstation
 
         public override void Initialize()
         {

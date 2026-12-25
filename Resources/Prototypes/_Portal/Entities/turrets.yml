@@ -1,0 +1,338 @@
+# Сгенерировано Install-PortalTurrets.ps1
+- type: entity
+  abstract: true
+  id: PortalTurretBase
+  name: турель
+  description: Автоматическая турель Aperture Science.
+  components:
+  - type: PortalTurret
+  - type: Speech
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    noRot: false
+    drawdepth: Mobs
+    sprite: _Portal/Turrets/normal.rsi
+    layers:
+    - state: idle
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PortalTurretVisuals.State:
+        base:
+          Idle: { state: idle }
+          Deploying: { state: deploy }
+          Active: { state: active }
+          Searching: { state: search }
+          Tipped: { state: tipped }
+          Disabled: { state: off }
+          Dead: { state: dead }
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 60
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+
+# Обычная турель
+- type: entity
+  id: PortalTurretNormal
+  parent: PortalTurretBase
+  name: турель
+  description: Небольшой трёхногий робот с красным глазом. Не может ходить, но отлично стреляет.
+  components:
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: _Portal/Turrets/normal.rsi
+  - type: PortalTurret
+    kind: Normal
+    linePrefix: n
+    health: 60
+    range: 9
+    deployTime: 0.7
+    fireDelay: 0.12
+    lockTime: 0.25
+    hitChance: 0.55
+    searchTime: 8
+    damage:
+      types:
+        Piercing: 3
+    tracer: PortalTurretTracer
+    activateSound:
+      path: /Audio/_Portal/Turrets/activate.ogg
+    alarmSound:
+      path: /Audio/_Portal/Turrets/alarm.ogg
+    alertSound:
+      path: /Audio/_Portal/Turrets/alert.ogg
+    deploySound:
+      path: /Audio/_Portal/Turrets/deploy.ogg
+    deathSound:
+      path: /Audio/_Portal/Turrets/death.ogg
+    pingSound:
+      path: /Audio/_Portal/Turrets/ping.ogg
+    retractSound:
+      path: /Audio/_Portal/Turrets/retract.ogg
+    fireSound:
+      path: /Audio/_Portal/Turrets/fire.ogg
+    lines:
+      active: 8
+      searching: 6
+      startup: 6
+      disabled: 8
+      pickup: 10
+      death: 7
+      lost: 4
+      dissolve: 1
+      shot: 3
+      knocked: 6
+      launched: 10
+      blocked: 4
+      heat: 10
+      crushed: 6
+      otherdeath: 15
+
+# Дефектная турель
+- type: entity
+  id: PortalTurretDefective
+  parent: PortalTurretBase
+  name: дефектная турель
+  description: Недоработанная турель без боеприпасов. Совершенно безвредна и очень разговорчива.
+  components:
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: _Portal/Turrets/defective.rsi
+  - type: PortalTurret
+    kind: Defective
+    linePrefix: d
+    blank: true
+    health: 50
+    range: 8
+    deployTime: 2.8
+    fireDelay: 1.5
+    lockTime: 0.6
+    searchTime: 6
+    activateSound:
+      path: /Audio/_Portal/Turrets/activate.ogg
+    alarmSound:
+      path: /Audio/_Portal/Turrets/alarm.ogg
+    alertSound:
+      path: /Audio/_Portal/Turrets/alert.ogg
+    deploySound:
+      path: /Audio/_Portal/Turrets/deploy.ogg
+    deathSound:
+      path: /Audio/_Portal/Turrets/death.ogg
+    pingSound:
+      path: /Audio/_Portal/Turrets/ping.ogg
+    retractSound:
+      path: /Audio/_Portal/Turrets/retract.ogg
+    fireSound:
+      path: /Audio/_Portal/Turrets/click.ogg
+    lines:
+      carried: 5
+      click: 1
+      failed: 23
+      laugh: 5
+      passed: 10
+      beforefail: 6
+      afterfail: 23
+      response: 15
+      glados: 19
+      wheatley: 50
+    lineMap:
+      startup: response
+      disabled: afterfail
+      death: failed
+      knocked: failed
+      launched: failed
+      dissolve: failed
+      shot: failed
+      heat: failed
+      crushed: failed
+      blocked: response
+      pickup: carried
+      searching: laugh
+      lost: laugh
+
+# Ракетная турель
+- type: entity
+  id: PortalTurretRocket
+  parent: PortalTurretBase
+  name: ракетная турель
+  description: Парящее ядро с ракетницей. Долго целится, но попадает.
+  components:
+  - type: Sprite
+    sprite: _Portal/Turrets/rocket.rsi
+  - type: PortalTurret
+    kind: Rocket
+    canTip: false
+    canSpeak: false
+    health: 45
+    range: 12
+    deployTime: 1.0
+    fireDelay: 4
+    lockTime: 1.8
+    searchTime: 8
+    projectile: PortalTurretRocketProjectile
+    projectileSpeed: 11
+    activateSound:
+      path: /Audio/_Portal/Turrets/activate.ogg
+    alarmSound:
+      path: /Audio/_Portal/Turrets/alarm.ogg
+    alertSound:
+      path: /Audio/_Portal/Turrets/alert.ogg
+    deploySound:
+      path: /Audio/_Portal/Turrets/deploy.ogg
+    deathSound:
+      path: /Audio/_Portal/Turrets/death.ogg
+    pingSound:
+      path: /Audio/_Portal/Turrets/ping.ogg
+    retractSound:
+      path: /Audio/_Portal/Turrets/retract.ogg
+    fireSound:
+      path: /Audio/_Portal/Turrets/rocket.ogg
+
+# Франкен-турель
+- type: entity
+  id: PortalTurretFranken
+  parent: PortalTurretBase
+  name: франкен-турель
+  description: Причудливый гибрид турели и утяжелённого грузового куба. Бесцельно бродит.
+  components:
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: _Portal/Turrets/franken.rsi
+  - type: PortalTurret
+    kind: Franken
+    canSpeak: false
+    health: 90
+    tipTime: 3
+    activateSound:
+      path: /Audio/_Portal/Turrets/activate.ogg
+    alarmSound:
+      path: /Audio/_Portal/Turrets/alarm.ogg
+    alertSound:
+      path: /Audio/_Portal/Turrets/alert.ogg
+    deploySound:
+      path: /Audio/_Portal/Turrets/deploy.ogg
+    deathSound:
+      path: /Audio/_Portal/Turrets/death.ogg
+    pingSound:
+      path: /Audio/_Portal/Turrets/ping.ogg
+    retractSound:
+      path: /Audio/_Portal/Turrets/retract.ogg
+
+# Парящая турель
+- type: entity
+  id: PortalTurretHover
+  parent: PortalTurretBase
+  name: парящая турель
+  description: Неиспользованная турель. Жжёт синим лучом, но не мешает ходить.
+  components:
+  - type: Sprite
+    sprite: _Portal/Turrets/hover.rsi
+  - type: PortalTurret
+    kind: Hover
+    canTip: false
+    canSpeak: false
+    health: 50
+    range: 10
+    deployTime: 0.5
+    fireDelay: 0.25
+    lockTime: 0.5
+    searchTime: 6
+    damage:
+      types:
+        Heat: 2
+    tracer: PortalHoverBeam
+    activateSound:
+      path: /Audio/_Portal/Turrets/activate.ogg
+    alarmSound:
+      path: /Audio/_Portal/Turrets/alarm.ogg
+    alertSound:
+      path: /Audio/_Portal/Turrets/alert.ogg
+    deploySound:
+      path: /Audio/_Portal/Turrets/deploy.ogg
+    deathSound:
+      path: /Audio/_Portal/Turrets/death.ogg
+    pingSound:
+      path: /Audio/_Portal/Turrets/ping.ogg
+    retractSound:
+      path: /Audio/_Portal/Turrets/retract.ogg
+    fireSound:
+      path: /Audio/_Portal/Turrets/beam.ogg
+
+# Эффекты
+- type: entity
+  id: PortalTurretTracer
+  name: трассер
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Portal/Turrets/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: tracer
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 0.1
+
+- type: entity
+  id: PortalHoverBeam
+  name: луч
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Portal/Turrets/effects.rsi
+    drawdepth: Effects
+    layers:
+    - state: beam-blue
+      shader: unshaded
+  - type: PointLight
+    radius: 2
+    energy: 1.5
+    color: "#4aa8ff"
+  - type: TimedDespawn
+    lifetime: 0.3
+
+- type: entity
+  id: PortalTurretRocketProjectile
+  parent: BaseBullet
+  name: ракета турели
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Portal/Turrets/effects.rsi
+    layers:
+    - state: rocket
+      shader: unshaded
+  - type: Projectile
+    deleteOnCollide: false
+    onlyCollideWhenShot: true
+    damage:
+      types:
+        Blunt: 10
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 45
+    intensitySlope: 3
+    maxIntensity: 8
+  - type: ExplodeOnTrigger
+  - type: TriggerOnCollide
+    fixtureID: projectile
+  - type: TimedDespawn
+    lifetime: 6

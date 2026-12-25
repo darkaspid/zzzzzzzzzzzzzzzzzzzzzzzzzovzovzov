@@ -1,0 +1,10 @@
+names-tider-last-1 = Тайд
+names-tider-last-2 = Ползун
+names-tider-last-3 = Король
+names-tider-last-4 = Ящик
+names-tider-last-5 = Ломатель
+names-tider-last-6 = Вор
+names-tider-last-7 = Гаечный ключ
+names-tider-last-8 = Фомка
+names-tider-last-9 = Говнюк
+names-tider-last-10 = Ремень

@@ -1,12 +1,12 @@
-using Content.Client.Atmos.UI;
+﻿using Content.Client.Atmos.UI;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.Atmos.Piping.Unary.Systems;
 
 namespace Content.Client.Atmos.Piping.Unary.Systems;
 
-public sealed class GasThermoMachineSystem : SharedGasThermoMachineSystem
+public sealed partial class GasThermoMachineSystem : SharedGasThermoMachineSystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

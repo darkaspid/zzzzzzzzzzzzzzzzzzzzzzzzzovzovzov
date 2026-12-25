@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Actions;
@@ -14,13 +14,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.CombatMode.Pacification;
 
-public sealed class PacificationSystem : EntitySystem
+public sealed partial class PacificationSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combatSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] AlertsSystem _alertsSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] SharedCombatModeSystem _combatSystem = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -173,7 +173,7 @@ public sealed class PacificationSystem : EntitySystem
 /// The throw is only permitted if this event is not cancelled.
 /// </summary>
 [ByRefEvent]
-public struct AttemptPacifiedThrowEvent
+public partial struct AttemptPacifiedThrowEvent
 {
     public EntityUid ItemUid;
     public EntityUid PlayerUid;
@@ -206,4 +206,4 @@ public struct AttemptPacifiedThrowEvent
 ///     <see cref="Reason"/> should be a loc string, if there needs to be special text for why the user isn't able to attack this.
 /// </summary>
 [ByRefEvent]
-public record struct AttemptPacifiedAttackEvent(EntityUid User, bool Cancelled = false, string Reason = "pacified-cannot-harm-directly");
+public partial record struct AttemptPacifiedAttackEvent(EntityUid User, bool Cancelled = false, string Reason = "pacified-cannot-harm-directly");

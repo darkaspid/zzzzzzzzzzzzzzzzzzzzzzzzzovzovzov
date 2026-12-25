@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Popups;
@@ -10,9 +10,9 @@ using Content.Shared.Speech.Muting;
 
 namespace Content.Server.Puppet
 {
-    public sealed class VentriloquistPuppetSystem : SharedVentriloquistPuppetSystem
+    public sealed partial class VentriloquistPuppetSystem : SharedVentriloquistPuppetSystem
     {
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
+        [Dependency] PopupSystem _popupSystem = default!;
 
         public override void Initialize()
         {

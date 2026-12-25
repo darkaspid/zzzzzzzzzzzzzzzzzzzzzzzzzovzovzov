@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Botany.Components;
 using Content.Shared.EntityEffects;
@@ -9,7 +9,7 @@ namespace Content.Server.Botany.Systems;
 
 public sealed partial class BotanySystem
 {
-    [Dependency] private readonly SharedEntityEffectsSystem _entityEffects = default!;
+    [Dependency] SharedEntityEffectsSystem _entityEffects = default!;
 
     public void ProduceGrown(EntityUid uid, ProduceComponent produce)
     {

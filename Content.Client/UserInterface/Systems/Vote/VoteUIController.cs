@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.UserInterface.Screens;
 using Content.Client.UserInterface.Systems.Gameplay;
@@ -9,9 +9,9 @@ using Robust.Client.UserInterface.Controllers;
 namespace Content.Client.UserInterface.Systems.Vote;
 
 [UsedImplicitly]
-public sealed class VoteUIController : UIController
+public sealed partial class VoteUIController : UIController
 {
-    [Dependency] private readonly IVoteManager _votes = default!;
+    [Dependency] IVoteManager _votes = default!;
 
     public override void Initialize()
     {

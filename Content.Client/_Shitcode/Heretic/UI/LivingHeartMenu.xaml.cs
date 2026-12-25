@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Lobby;
@@ -11,11 +11,11 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic.UI;
 
-public sealed class LivingHeartMenu : RadialMenu
+public sealed partial class LivingHeartMenu : RadialMenu
 {
-    [Dependency] private readonly EntityManager _ent = default!;
-    [Dependency] private readonly IPrototypeManager _prot = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] EntityManager _ent = default!;
+    [Dependency] IPrototypeManager _prot = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     private readonly LobbyUIController _controller;
 
@@ -96,7 +96,7 @@ public sealed class LivingHeartMenu : RadialMenu
         }
     }
 
-    public sealed class EmbeddedEntityMenuButton : RadialMenuButtonWithSector
+    public sealed partial class EmbeddedEntityMenuButton : RadialMenuButtonWithSector
     {
         public NetEntity NetEntity;
     }

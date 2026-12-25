@@ -1,4 +1,4 @@
-using Content.Shared.Popups;
+﻿using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Prototypes;
 
@@ -6,7 +6,7 @@ namespace Content.Shared.SelectableComponentAdder;
 
 public sealed partial class SelectableComponentAdderSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

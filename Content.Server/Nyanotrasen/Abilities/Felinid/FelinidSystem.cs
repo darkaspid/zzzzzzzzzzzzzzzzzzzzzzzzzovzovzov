@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
@@ -28,16 +28,16 @@ namespace Content.Server.Nyanotrasen.Abilities.Felinid;
 public sealed partial class FelinidSystem : EntitySystem
 {
 
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly HungerSystem _hungerSystem = default!;
-    [Dependency] private readonly VomitSystem _vomitSystem = default!;
-    [Dependency] private readonly SolutionContainerSystem _solutionSystem = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedChargesSystem _sharedChargesSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] HungerSystem _hungerSystem = default!;
+    [Dependency] VomitSystem _vomitSystem = default!;
+    [Dependency] SolutionContainerSystem _solutionSystem = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedChargesSystem _sharedChargesSystem = default!;
 
     public override void Initialize()
     {

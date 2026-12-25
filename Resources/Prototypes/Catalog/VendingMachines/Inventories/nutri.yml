@@ -3,6 +3,26 @@
 - type: vendingMachineInventory
   id: NutriMaxInventory
   startingInventory:
+    HydroAnalyzer: 2
+    HydroBrush: 2
+    HydroSecateurs: 2
+    HydroAerator: 2
+    HydroStickyTrap: 2
+    HydroLadybugs: 2
+    HydroPredatoryMites: 2
+    HydroGrowLamp: 2
+    HydroTrellis: 10
+    HydroBottleNitrogen: 3
+    HydroBottlePhosphorus: 3
+    HydroBottlePotassium: 3
+    HydroBottleMicro: 3
+    HydroBottlePhUp: 3
+    HydroBottlePhDown: 3
+    HydroBottlePeroxide: 3
+    HydroBottleFungicide: 3
+    HydroBottleBactericide: 3
+    HydroBottleInsectSoap: 3
+    HydroBottleAcaricide: 3
     HydroponicsToolSpade: 4
     HydroponicsToolMiniHoe: 4
     HydroponicsToolClippers: 4

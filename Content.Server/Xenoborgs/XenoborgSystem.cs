@@ -1,4 +1,4 @@
-using Content.Server.Antag;
+﻿using Content.Server.Antag;
 using Content.Server.GameTicking.Rules;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Silicons.Borgs;
@@ -16,10 +16,10 @@ namespace Content.Server.Xenoborgs;
 
 public sealed partial class XenoborgSystem : EntitySystem
 {
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly BorgSystem _borg = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly XenoborgsRuleSystem _xenoborgsRule = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] BorgSystem _borg = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
+    [Dependency] XenoborgsRuleSystem _xenoborgsRule = default!;
 
     private static readonly Color XenoborgBriefingColor = Color.BlueViolet;
 

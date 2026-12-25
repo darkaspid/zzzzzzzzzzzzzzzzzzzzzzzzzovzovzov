@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Rotting;
 using Content.Server.Body.Components;
@@ -26,18 +26,18 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Server.Medical.CPR;
 
-public sealed class CPRSystem : EntitySystem
+public sealed partial class CPRSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly DoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly IngestionSystem _ingestionSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly RottingSystem _rottingSystem = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] DoAfterSystem _doAfterSystem = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] IngestionSystem _ingestionSystem = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] MobThresholdSystem _mobThreshold = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] RottingSystem _rottingSystem = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] AudioSystem _audio = default!;
 
     public override void Initialize()
     {

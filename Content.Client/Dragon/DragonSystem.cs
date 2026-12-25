@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Dragon;
 using Robust.Client.GameObjects;
@@ -6,10 +6,10 @@ using Robust.Shared.GameStates;
 
 namespace Content.Client.Dragon;
 
-public sealed class DragonSystem : EntitySystem
+public sealed partial class DragonSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SharedPointLightSystem _lights = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

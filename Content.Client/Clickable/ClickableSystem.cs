@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Sprite;
@@ -12,11 +12,11 @@ namespace Content.Client.Clickable;
 /// <summary>
 /// Handles click detection for sprites.
 /// </summary>
-public sealed class ClickableSystem : EntitySystem
+public sealed partial class ClickableSystem : EntitySystem
 {
-    [Dependency] private readonly IClickMapManager _clickMapManager = default!;
-    [Dependency] private readonly SharedTransformSystem _transforms = default!;
-    [Dependency] private readonly SpriteSystem _sprites = default!;
+    [Dependency] IClickMapManager _clickMapManager = default!;
+    [Dependency] SharedTransformSystem _transforms = default!;
+    [Dependency] SpriteSystem _sprites = default!;
 
     private EntityQuery<ClickableComponent> _clickableQuery;
     private EntityQuery<TransformComponent> _xformQuery;

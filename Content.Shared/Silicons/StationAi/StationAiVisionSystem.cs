@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.StationAi;
@@ -8,7 +8,7 @@ using Robust.Shared.Threading;
 
 namespace Content.Shared.Silicons.StationAi;
 
-public sealed class StationAiVisionSystem : EntitySystem
+public sealed partial class StationAiVisionSystem : EntitySystem
 {
     /*
      * This class handles 2 things:
@@ -16,11 +16,11 @@ public sealed class StationAiVisionSystem : EntitySystem
      * 2. It does single-tile lookups to tell if they're visible or not with support for a faster range-only path.
      */
 
-    [Dependency] private readonly IParallelManager _parallel = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly SharedTransformSystem _xforms = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
+    [Dependency] IParallelManager _parallel = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedMapSystem _maps = default!;
+    [Dependency] SharedTransformSystem _xforms = default!;
+    [Dependency] SharedPowerReceiverSystem _power = default!;
 
     private SeedJob _seedJob;
     private ViewJob _job;
@@ -309,7 +309,7 @@ public sealed class StationAiVisionSystem : EntitySystem
     /// <summary>
     /// Gets the relevant vision seeds for later.
     /// </summary>
-    private record struct SeedJob() : IRobustJob
+    private partial record struct SeedJob() : IRobustJob
     {
         public required StationAiVisionSystem System;
 
@@ -322,7 +322,7 @@ public sealed class StationAiVisionSystem : EntitySystem
         }
     }
 
-    private record struct ViewJob() : IParallelRobustJob
+    private partial record struct ViewJob() : IParallelRobustJob
     {
         public int BatchSize => 1;
 

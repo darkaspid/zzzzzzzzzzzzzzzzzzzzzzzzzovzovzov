@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Objectives.Components;
 using Content.Shared.Mind;
@@ -9,10 +9,10 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles keep alive condition logic.
 /// </summary>
-public sealed class KeepAliveConditionSystem : EntitySystem
+public sealed partial class KeepAliveConditionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly TargetObjectiveSystem _target = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] TargetObjectiveSystem _target = default!;
 
     public override void Initialize()
     {

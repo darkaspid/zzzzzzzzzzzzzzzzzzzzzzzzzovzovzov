@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Paper;
 using Content.Shared.StoryGen;
 
 namespace Content.Server.Paper;
 
-public sealed class PaperRandomStorySystem : EntitySystem
+public sealed partial class PaperRandomStorySystem : EntitySystem
 {
-    [Dependency] private readonly StoryGeneratorSystem _storyGen = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
+    [Dependency] StoryGeneratorSystem _storyGen = default!;
+    [Dependency] PaperSystem _paper = default!;
 
     public override void Initialize()
     {

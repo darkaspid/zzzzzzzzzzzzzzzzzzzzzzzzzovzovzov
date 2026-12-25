@@ -1,0 +1,190 @@
+- type: entity
+  id: InfernoEmber
+  name: ember
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/ember.rsi
+    layers:
+    - state: ember
+      shader: unshaded
+  - type: PointLight
+    radius: 1.5
+    energy: 1.2
+    color: "#ff8a2a"
+    castShadows: false
+  - type: TimedDespawn
+    lifetime: 0.8
+
+- type: entity
+  id: InfernoSmoke
+  name: smoke
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/smoke.rsi
+    layers:
+    - state: smoke
+  - type: TimedDespawn
+    lifetime: 1.6
+
+- type: entity
+  id: InfernoFlame
+  name: flames
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/flame.rsi
+    layers:
+    - state: flame
+      shader: unshaded
+  - type: PointLight
+    radius: 3
+    energy: 2.2
+    color: "#ff8a2a"
+    castShadows: false
+  - type: TimedDespawn
+    lifetime: 1.2
+
+- type: entity
+  id: InfernoFireball
+  name: fireball
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/fireball.rsi
+    layers:
+    - state: fireball
+      shader: unshaded
+  - type: PointLight
+    radius: 7
+    energy: 6
+    color: "#ff8a2a"
+    castShadows: false
+  - type: TimedDespawn
+    lifetime: 0.64
+
+- type: entity
+  id: InfernoShockwave
+  name: shockwave
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/shockwave.rsi
+    layers:
+    - state: shockwave
+      shader: unshaded
+  - type: PointLight
+    radius: 5
+    energy: 3
+    color: "#ff8a2a"
+    castShadows: false
+  - type: TimedDespawn
+    lifetime: 0.56
+
+- type: entity
+  id: InfernoShockwaveBig
+  name: shockwave
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/shockwave_big.rsi
+    layers:
+    - state: shockwave_big
+      shader: unshaded
+  - type: PointLight
+    radius: 9
+    energy: 5
+    color: "#ff8a2a"
+    castShadows: false
+  - type: TimedDespawn
+    lifetime: 0.56
+
+- type: entity
+  id: InfernoScorch1
+  name: scorch mark
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: FloorObjects
+    sprite: _Inferno/Effects/scorch.rsi
+    layers:
+    - state: scorch1
+  - type: TimedDespawn
+    lifetime: 900
+
+- type: entity
+  id: InfernoScorch2
+  name: scorch mark
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: FloorObjects
+    sprite: _Inferno/Effects/scorch.rsi
+    layers:
+    - state: scorch2
+  - type: TimedDespawn
+    lifetime: 900
+
+- type: entity
+  id: InfernoScorch3
+  name: scorch mark
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: FloorObjects
+    sprite: _Inferno/Effects/scorch.rsi
+    layers:
+    - state: scorch3
+  - type: TimedDespawn
+    lifetime: 900
+
+- type: entity
+  id: InfernoSoot1
+  name: soot
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/soot.rsi
+    layers:
+    - state: soot1
+
+- type: entity
+  id: InfernoSoot2
+  name: soot
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _Inferno/Effects/soot.rsi
+    layers:
+    - state: soot2

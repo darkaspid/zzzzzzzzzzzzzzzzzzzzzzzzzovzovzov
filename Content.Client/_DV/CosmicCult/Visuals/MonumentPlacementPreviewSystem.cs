@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using System.Threading;
@@ -23,17 +23,17 @@ namespace Content.Client._DV.CosmicCult.Visuals;
 /// <summary>
 /// This handles rendering a preview of where the monument will be placed
 /// </summary>
-public sealed class MonumentPlacementPreviewSystem : EntitySystem
+public sealed partial class MonumentPlacementPreviewSystem : EntitySystem
 {
     //most of these aren't used by this system, see MonumentPlacementPreviewOverlay for a note on why they're here
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IOverlayManager _overlay = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] TurfSystem _turf = default!;
 
     private MonumentPlacementPreviewOverlay? _cachedOverlay;
     private CancellationTokenSource? _cancellationTokenSource;

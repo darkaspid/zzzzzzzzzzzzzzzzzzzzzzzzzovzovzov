@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server._Goobstation.Wizard.Components;
@@ -21,16 +21,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class HulkSystem : SharedHulkSystem
+public sealed partial class HulkSystem : SharedHulkSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearance = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] PhysicsSystem _physics = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] ChatSystem _chat = default!;
 
     public override void Initialize()
     {

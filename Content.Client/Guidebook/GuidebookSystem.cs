@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Guidebook.Components;
@@ -23,14 +23,14 @@ namespace Content.Client.Guidebook;
 /// <summary>
 ///     This system handles the help-verb and interactions with various client-side entities that are embedded into guidebooks.
 /// </summary>
-public sealed class GuidebookSystem : EntitySystem
+public sealed partial class GuidebookSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly VerbSystem _verbSystem = default!;
-    [Dependency] private readonly RgbLightControllerSystem _rgbLightControllerSystem = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLightSystem = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] VerbSystem _verbSystem = default!;
+    [Dependency] RgbLightControllerSystem _rgbLightControllerSystem = default!;
+    [Dependency] SharedPointLightSystem _pointLightSystem = default!;
+    [Dependency] TagSystem _tags = default!;
 
     public event Action<List<ProtoId<GuideEntryPrototype>>,
         List<ProtoId<GuideEntryPrototype>>?,

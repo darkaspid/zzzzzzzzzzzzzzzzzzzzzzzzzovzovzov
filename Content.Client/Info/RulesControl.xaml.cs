@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Guidebook;
 using Content.Client.Guidebook.RichText;
@@ -14,7 +14,7 @@ namespace Content.Client.Info;
 [GenerateTypedNameReferences]
 public sealed partial class RulesControl : BoxContainer, ILinkClickHandler
 {
-    [Dependency] private readonly DocumentParsingManager _parsingMan = default!;
+    [Dependency] DocumentParsingManager _parsingMan = default!;
 
     private string? _currentEntry;
     private readonly Stack<string> _priorEntries = new();

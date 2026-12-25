@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Components;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -7,9 +7,9 @@ using Content.Shared.Inventory;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class VoidCloakSystem : SharedVoidCloakSystem
+public sealed partial class VoidCloakSystem : SharedVoidCloakSystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] InventorySystem _inventory = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Worldgen.Components.Debris;
 using Robust.Server.GameObjects;
@@ -10,12 +10,12 @@ namespace Content.Server.Worldgen.Systems.Debris;
 /// <summary>
 ///     This handles selecting debris with probability decided by a noise channel.
 /// </summary>
-public sealed class NoiseDrivenDebrisSelectorSystem : BaseWorldSystem
+public sealed partial class NoiseDrivenDebrisSelectorSystem : BaseWorldSystem
 {
-    [Dependency] private readonly NoiseIndexSystem _index = default!;
-    [Dependency] private readonly TransformSystem _xformSys = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] NoiseIndexSystem _index = default!;
+    [Dependency] TransformSystem _xformSys = default!;
+    [Dependency] ILogManager _logManager = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     private ISawmill _sawmill = default!;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Message;
@@ -23,10 +23,10 @@ namespace Content.Client.ParticleAccelerator.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
 {
-    [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] IResourceCache _cache = default!;
 
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     private readonly AccessReaderSystem _accessReader;
 
@@ -262,7 +262,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
     }
 }
 
-public sealed class PASegmentControl : Control
+public sealed partial class PASegmentControl : Control
 {
     private static readonly ProtoId<ShaderPrototype> GreyscaleShaderId = "Greyscale";
     private readonly ShaderInstance _greyScaleShader;

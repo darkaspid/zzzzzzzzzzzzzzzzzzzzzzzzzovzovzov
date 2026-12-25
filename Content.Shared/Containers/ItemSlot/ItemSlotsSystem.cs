@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq; // Goobstation edit
@@ -30,13 +30,13 @@ namespace Content.Shared.Containers.ItemSlots
     /// </remarks>
     public sealed partial class ItemSlotsSystem : EntitySystem
     {
-        [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-        [Dependency] private readonly SharedContainerSystem _containers = default!;
-        [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-        [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-        [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+        [Dependency] ISharedAdminLogManager _adminLogger = default!;
+        [Dependency] ActionBlockerSystem _actionBlockerSystem = default!;
+        [Dependency] SharedContainerSystem _containers = default!;
+        [Dependency] SharedPopupSystem _popupSystem = default!;
+        [Dependency] SharedHandsSystem _handsSystem = default!;
+        [Dependency] SharedAudioSystem _audioSystem = default!;
+        [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
         public override void Initialize()
         {

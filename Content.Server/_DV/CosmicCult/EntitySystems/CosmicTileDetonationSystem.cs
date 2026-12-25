@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Shared._DV.CosmicCult.Components;
 using Robust.Shared.Map.Components;
@@ -6,11 +6,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._DV.CosmicCult.EntitySystems;
 
-public sealed class CosmicTileDetonationSystem : EntitySystem
+public sealed partial class CosmicTileDetonationSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Update(float frameTime)
     {

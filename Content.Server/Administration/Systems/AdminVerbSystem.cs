@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -46,28 +46,28 @@ namespace Content.Server.Administration.Systems
     /// </summary>
     public sealed partial class AdminVerbSystem : EntitySystem
     {
-        [Dependency] private readonly IConGroupController _groupController = default!;
-        [Dependency] private readonly IConsoleHost _console = default!;
-        [Dependency] private readonly IAdminManager _adminManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly SharedMapSystem _map = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly AdminSystem _adminSystem = default!;
-        [Dependency] private readonly DisposalTubeSystem _disposalTubes = default!;
-        [Dependency] private readonly EuiManager _euiManager = default!;
-        [Dependency] private readonly GhostRoleSystem _ghostRoleSystem = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private readonly PrayerSystem _prayerSystem = default!;
-        [Dependency] private readonly MindSystem _mindSystem = default!;
-        [Dependency] private readonly ToolshedManager _toolshed = default!;
-        [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly StationSystem _stations = default!;
-        [Dependency] private readonly StationSpawningSystem _spawning = default!;
-        [Dependency] private readonly ExamineSystemShared _examine = default!;
-        [Dependency] private readonly AdminFrozenSystem _freeze = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly SiliconLawSystem _siliconLawSystem = default!;
+        [Dependency] IConGroupController _groupController = default!;
+        [Dependency] IConsoleHost _console = default!;
+        [Dependency] IAdminManager _adminManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] SharedMapSystem _map = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] AdminSystem _adminSystem = default!;
+        [Dependency] DisposalTubeSystem _disposalTubes = default!;
+        [Dependency] EuiManager _euiManager = default!;
+        [Dependency] GhostRoleSystem _ghostRoleSystem = default!;
+        [Dependency] UserInterfaceSystem _uiSystem = default!;
+        [Dependency] PrayerSystem _prayerSystem = default!;
+        [Dependency] MindSystem _mindSystem = default!;
+        [Dependency] ToolshedManager _toolshed = default!;
+        [Dependency] RejuvenateSystem _rejuvenate = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] StationSystem _stations = default!;
+        [Dependency] StationSpawningSystem _spawning = default!;
+        [Dependency] ExamineSystemShared _examine = default!;
+        [Dependency] AdminFrozenSystem _freeze = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] SiliconLawSystem _siliconLawSystem = default!;
 
         private readonly Dictionary<ICommonSession, List<EditSolutionsEui>> _openSolutionUis = new();
 

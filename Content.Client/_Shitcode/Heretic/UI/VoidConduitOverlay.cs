@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Shared._Shitcode.Heretic.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -8,13 +8,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._Shitcode.Heretic.UI;
 
-public sealed class VoidConduitOverlay : Overlay
+public sealed partial class VoidConduitOverlay : Overlay
 {
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IEntityManager _entMan = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private readonly TransformSystem _xform;
     private readonly SpriteSystem _sprite;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Client.Ghost;
@@ -10,11 +10,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Client.Chat.Managers;
 
-internal sealed class ChatManager : IChatManager
+internal sealed partial class ChatManager : IChatManager
 {
-    [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-    [Dependency] private readonly IClientAdminManager _adminMgr = default!;
-    [Dependency] private readonly IEntitySystemManager _systems = default!;
+    [Dependency] IClientConsoleHost _consoleHost = default!;
+    [Dependency] IClientAdminManager _adminMgr = default!;
+    [Dependency] IEntitySystemManager _systems = default!;
 
     private ISawmill _sawmill = default!;
     public event Action? PermissionsUpdated; //Nyano - Summary: need to be able to update perms for new psionics.

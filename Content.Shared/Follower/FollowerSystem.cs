@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -26,15 +26,15 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Follower;
 
-public sealed class FollowerSystem : EntitySystem
+public sealed partial class FollowerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly SharedJointSystem _jointSystem = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physicsSystem = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly ISharedAdminManager _adminManager = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] TagSystem _tagSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] SharedJointSystem _jointSystem = default!;
+    [Dependency] SharedPhysicsSystem _physicsSystem = default!;
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] ISharedAdminManager _adminManager = default!;
 
     private static readonly ProtoId<TagPrototype> ForceableFollowTag = "ForceableFollow";
     private static readonly ProtoId<TagPrototype> PreventGhostnadoWarpTag = "NotGhostnadoWarpable";
@@ -351,7 +351,7 @@ public sealed class FollowerSystem : EntitySystem
     }
 }
 
-public abstract class FollowEvent : EntityEventArgs
+public abstract partial class FollowEvent : EntityEventArgs
 {
     public EntityUid Following;
     public EntityUid Follower;
@@ -366,7 +366,7 @@ public abstract class FollowEvent : EntityEventArgs
 /// <summary>
 ///     Raised on an entity when it start following another entity.
 /// </summary>
-public sealed class StartedFollowingEntityEvent : FollowEvent
+public sealed partial class StartedFollowingEntityEvent : FollowEvent
 {
     public StartedFollowingEntityEvent(EntityUid following, EntityUid follower) : base(following, follower)
     {
@@ -376,7 +376,7 @@ public sealed class StartedFollowingEntityEvent : FollowEvent
 /// <summary>
 ///     Raised on an entity when it stops following another entity.
 /// </summary>
-public sealed class StoppedFollowingEntityEvent : FollowEvent
+public sealed partial class StoppedFollowingEntityEvent : FollowEvent
 {
     public StoppedFollowingEntityEvent(EntityUid following, EntityUid follower) : base(following, follower)
     {
@@ -386,7 +386,7 @@ public sealed class StoppedFollowingEntityEvent : FollowEvent
 /// <summary>
 ///     Raised on an entity when it start following another entity.
 /// </summary>
-public sealed class EntityStartedFollowingEvent : FollowEvent
+public sealed partial class EntityStartedFollowingEvent : FollowEvent
 {
     public EntityStartedFollowingEvent(EntityUid following, EntityUid follower) : base(following, follower)
     {
@@ -396,7 +396,7 @@ public sealed class EntityStartedFollowingEvent : FollowEvent
 /// <summary>
 ///     Raised on an entity when it starts being followed by another entity.
 /// </summary>
-public sealed class EntityStoppedFollowingEvent : FollowEvent
+public sealed partial class EntityStoppedFollowingEvent : FollowEvent
 {
     public EntityStoppedFollowingEvent(EntityUid following, EntityUid follower) : base(following, follower)
     {

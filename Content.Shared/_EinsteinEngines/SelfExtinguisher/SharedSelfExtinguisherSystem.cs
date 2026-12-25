@@ -1,4 +1,4 @@
-using Content.Shared.Actions;
+﻿using Content.Shared.Actions;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
 using Content.Shared.Examine;
@@ -14,13 +14,13 @@ namespace Content.Shared._EinsteinEngines.SelfExtinguisher;
 
 public abstract partial class SharedSelfExtinguisherSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedChargesSystem _charges = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedChargesSystem _charges = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

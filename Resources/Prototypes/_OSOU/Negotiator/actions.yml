@@ -1,0 +1,185 @@
+# Способности (action bar) экипировки ОСУ «Переговоры».
+# Выдаются предметам через ActionGrant + ItemActionGrant (activeIfWorn).
+
+# ─────────────── СКАФАНДР КС-6П ───────────────
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionCloak
+  name: 'маскировка'
+  description: 'Включить/выключить оптическую маскировку скафандра. Эмитирует скромное свечение, жрёт заряд.'
+  components:
+  - type: Action
+    useDelay: 3
+    icon: Interface/Actions/eyeclose.png
+  - type: InstantAction
+    event: !type:OsouCloakActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionTeleportShuttle
+  name: 'телепорт на шаттл'
+  description: 'Экстренный прыжок к шаттлу ОСОУ. Удерживайте позицию.'
+  components:
+  - type: Action
+    useDelay: 65
+    icon:
+      sprite: Objects/Devices/hand_teleporter.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:OsouTeleportShuttleActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionTeleportFar
+  name: 'аварийный телепорт'
+  description: 'Прыжок в случайную дальнюю точку. Удерживайте позицию.'
+  components:
+  - type: Action
+    useDelay: 65
+    icon:
+      sprite: Actions/Implants/implants.rsi
+      state: freedom
+  - type: InstantAction
+    event: !type:OsouTeleportFarActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionFlashlight
+  name: 'налобный фонарь'
+  description: 'Включить/выключить яркий налобный свет.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon: Interface/Actions/overloadlight.png
+  - type: InstantAction
+    event: !type:OsouFlashlightActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionFlash
+  name: 'вспышка фонаря'
+  description: 'Мощная вспышка, ослепляющая врагов поблизости.'
+  components:
+  - type: Action
+    useDelay: 20
+    icon: Interface/Actions/firestarter.png
+  - type: InstantAction
+    event: !type:OsouFlashActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionSuitStatus
+  name: 'статус скафандра'
+  description: 'Показать заряд, щит, автоинъекторы и профиль адаптации.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon:
+      sprite: Objects/Devices/pda.rsi
+      state: pda-clear
+  - type: InstantAction
+    event: !type:OsouSuitStatusActionEvent
+
+# ─────────────── МАГНИТНЫЕ БОТИНКИ ───────────────
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionJetpack
+  name: 'джетпак'
+  description: 'Включить/выключить реактивный ранец. Расходует заряд скафандра.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon:
+      sprite: Interface/Actions/jump.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:OsouJetpackActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionWallGrip
+  name: 'прилипание к стенам'
+  description: 'Включить/выключить магнитное сцепление с поверхностями в невесомости.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon:
+      sprite: Objects/Devices/gps.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:OsouWallGripActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionAutoMagnet
+  name: 'авто-магнит'
+  description: 'Включить/выключить автоматическое включение магнитного поля при потере гравитации.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon:
+      sprite: Objects/Devices/gps.rsi
+      state: active
+  - type: InstantAction
+    event: !type:OsouAutoMagnetActionEvent
+
+# ─────────────── ВИЗОР ───────────────
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionVisionCycle
+  name: 'режим визора'
+  description: 'Цикл режимов: обычный → ночное видение → тепловизор.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon: Interface/Actions/eyeopen.png
+    iconOn: Interface/Actions/eyeclose.png
+  - type: InstantAction
+    event: !type:OsouVisionCycleActionEvent
+
+# ─────────────── ГАРНИТУРА ───────────────
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionReadLog
+  name: 'запись переговоров'
+  description: 'Показать последние строки записи гарнитуры.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon:
+      sprite: Objects/Misc/clipboard.rsi
+      state: clipboard
+  - type: InstantAction
+    event: !type:OsouReadLogActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionToggleRecording
+  name: 'запись вкл/выкл'
+  description: 'Включить или остановить запись переговоров.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon:
+      sprite: Objects/Devices/communication.rsi
+      state: radio
+  - type: InstantAction
+    event: !type:OsouToggleRecordingActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: OsouActionToggleStress
+  name: 'анализатор стресса'
+  description: 'Включить или выключить анализатор стресса собеседников.'
+  components:
+  - type: Action
+    useDelay: 1
+    icon:
+      sprite: Objects/Devices/voicesensor.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:OsouToggleStressActionEvent

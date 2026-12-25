@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Components;
 using Content.Shared.Climbing.Components;
@@ -10,12 +10,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Administration.Systems;
 
-public sealed class SuperBonkSystem : EntitySystem
+public sealed partial class SuperBonkSystem : EntitySystem
 {
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly ClumsySystem _clumsySystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] ClumsySystem _clumsySystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

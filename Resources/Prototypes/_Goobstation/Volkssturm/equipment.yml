@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: VolkssturmFaust
+  parent: BaseItem
+  name: Panzerfaust 60 (carriage mount)
+  description: A single-use HEAT warhead on a steel tube. Slot it into the carriage.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/items.rsi
+    state: faust
+  - type: Item
+    size: Large
+  - type: Tag
+    tags:
+    - VolkssturmFaust
+
+- type: entity
+  id: VolkssturmFaustSpent
+  parent: BaseItem
+  name: spent Panzerfaust tube
+  description: Still warm. Good only as a pipe.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/items.rsi
+    state: faust_spent
+  - type: Item
+    size: Large
+
+- type: entity
+  id: MagazineVolkssturm20mm
+  parent: BaseItem
+  name: 2 cm box magazine
+  description: Twenty rounds of 20x138mm B, high-explosive tracer.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/items.rsi
+    state: mag
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - VolkssturmMagazine
+  - type: BallisticAmmoProvider
+    proto: CartridgeVolkssturm20mm
+    capacity: 20
+    mayTransfer: true
+    whitelist:
+      tags:
+      - CartridgeVolkssturm20mm
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+
+- type: entity
+  id: CartridgeVolkssturm20mm
+  parent: BaseCartridge
+  name: cartridge (20x138mm B HE-T)
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/casing.rsi
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Tag
+    tags:
+    - CartridgeVolkssturm20mm
+  - type: CartridgeAmmo
+    proto: BulletVolkssturm20mm
+    muzzleFlash: EffectVolkssturmMuzzle
+  - type: Appearance
+  - type: SpentAmmoVisuals
+
+- type: entity
+  id: FuelCanVolkssturm
+  parent: BaseItem
+  name: two-stroke fuel jerrycan
+  description: Use on the carriage to refuel. Smells of ersatz.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/items.rsi
+    state: fuelcan
+  - type: Item
+    size: Large
+  - type: VolkssturmFuelCan
+
+- type: entity
+  id: VehicleKeyVolkssturm
+  parent: BaseKey
+  name: carriage starter key
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Volkssturm/items.rsi
+    state: key

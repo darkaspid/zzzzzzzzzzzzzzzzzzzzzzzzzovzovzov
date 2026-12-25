@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 namespace Content.Server.Nuke;
 
 /// <summary>
 ///     This handles labelling an entity with a nuclear bomb label.
 /// </summary>
-public sealed class NukeLabelSystem : EntitySystem
+public sealed partial class NukeLabelSystem : EntitySystem
 {
-    [Dependency] private readonly NukeSystem _nuke = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] NukeSystem _nuke = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

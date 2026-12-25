@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Lightning;
@@ -12,11 +12,11 @@ namespace Content.Server.Tesla.EntitySystems;
 /// <summary>
 /// The component allows lightning to strike this target. And determining the behavior of the target when struck by lightning.
 /// </summary>
-public sealed class LightningTargetSystem : EntitySystem
+public sealed partial class LightningTargetSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] ExplosionSystem _explosionSystem = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     public override void Initialize()
     {

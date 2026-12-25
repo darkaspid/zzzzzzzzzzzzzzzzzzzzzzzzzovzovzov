@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Server.Explosion.EntitySystems;
@@ -15,7 +15,7 @@ using Content.Server.Power.EntitySystems;
 
 namespace Content.Server.PowerSink
 {
-    public sealed class PowerSinkSystem : EntitySystem
+    public sealed partial class PowerSinkSystem : EntitySystem
     {
         /// <summary>
         /// Percentage of battery full to trigger the announcement warning at.
@@ -31,12 +31,12 @@ namespace Content.Server.PowerSink
         /// <returns></returns>
         private readonly TimeSpan _explosionDelayTime = TimeSpan.FromSeconds(1.465);
 
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly ChatSystem _chat = default!;
-        [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly StationSystem _station = default!;
-        [Dependency] private readonly BatterySystem _battery = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] ChatSystem _chat = default!;
+        [Dependency] ExplosionSystem _explosionSystem = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] StationSystem _station = default!;
+        [Dependency] BatterySystem _battery = default!;
 
         public override void Initialize()
         {

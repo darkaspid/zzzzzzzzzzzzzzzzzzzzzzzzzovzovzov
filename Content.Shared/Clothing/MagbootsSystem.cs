@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Alert;
 using Content.Shared.Atmos.Components;
@@ -12,12 +12,12 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared.Clothing;
 
-public sealed class SharedMagbootsSystem : EntitySystem
+public sealed partial class SharedMagbootsSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedGravitySystem _gravity = default!;
 
     public override void Initialize()
     {

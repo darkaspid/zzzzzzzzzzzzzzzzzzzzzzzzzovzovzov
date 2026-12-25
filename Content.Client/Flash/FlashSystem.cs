@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Flash;
 using Content.Shared.Flash.Components;
@@ -8,10 +8,10 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Flash;
 
-public sealed class FlashSystem : SharedFlashSystem
+public sealed partial class FlashSystem : SharedFlashSystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
 
     private FlashOverlay _overlay = default!;
 

@@ -1,4 +1,4 @@
-// <Goob>
+﻿// <Goob>
 using Content.Goobstation.Common.Traitor;
 using Robust.Shared.Prototypes;
 // </Goob>
@@ -11,10 +11,10 @@ using Robust.Shared.Player;
 namespace Content.Server.Traitor.Uplink.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class AddUplinkCommand : LocalizedEntityCommands
+public sealed partial class AddUplinkCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly UplinkSystem _uplinkSystem = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] UplinkSystem _uplinkSystem = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     private static readonly ProtoId<UplinkPreferencePrototype> PdaPreference = "UplinkPda"; // Goob
 

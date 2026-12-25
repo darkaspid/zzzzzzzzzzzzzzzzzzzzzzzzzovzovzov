@@ -1,0 +1,73 @@
+# Ящики с комплектами (можно заказать в карго)
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateUSSPSoldier
+  name: USSP soldier kit crate
+  description: Full USSP soldier kit.
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingUniformUSSPSoldier
+    - id: ClothingOuterUSSPCoatSoldier
+    - id: ClothingHeadHatUSSPPilotka
+    - id: ClothingHeadHelmetUSSP
+    - id: ClothingShoesBootsUSSP
+
+- type: cargoProduct
+  id: USSPSoldierKit
+  icon:
+    sprite: _Goobstation/Ussp/Uniforms/soldier.rsi
+    state: icon
+  product: CrateUSSPSoldier
+  cost: 2000
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateUSSPOfficer
+  name: USSP officer kit crate
+  description: Full USSP officer kit.
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingUniformUSSPOfficer
+    - id: ClothingOuterUSSPCoatOfficer
+    - id: ClothingHeadHatUSSPOfficerCap
+    - id: ClothingShoesBootsUSSP
+    - id: FlagUSSP
+
+- type: cargoProduct
+  id: USSPOfficerKit
+  icon:
+    sprite: _Goobstation/Ussp/Uniforms/officer.rsi
+    state: icon
+  product: CrateUSSPOfficer
+  cost: 3500
+  category: cargoproduct-category-name-fun
+  group: market
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateUSSPMarshal
+  name: USSP marshal kit crate
+  description: Full USSP marshal kit.
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingUniformUSSPMarshal
+    - id: ClothingOuterUSSPCoatMarshal
+    - id: ClothingHeadHatUSSPMarshalCap
+    - id: ClothingHeadHatUSSPPapakha
+    - id: ClothingShoesBootsUSSP
+    - id: FlagUSSP
+
+- type: cargoProduct
+  id: USSPMarshalKit
+  icon:
+    sprite: _Goobstation/Ussp/Uniforms/marshal.rsi
+    state: icon
+  product: CrateUSSPMarshal
+  cost: 6000
+  category: cargoproduct-category-name-fun
+  group: market

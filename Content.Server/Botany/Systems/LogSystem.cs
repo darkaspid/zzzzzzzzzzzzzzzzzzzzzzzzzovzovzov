@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Botany.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -9,11 +9,11 @@ using Robust.Shared.Containers;
 
 namespace Content.Server.Botany.Systems;
 
-public sealed class LogSystem : EntitySystem
+public sealed partial class LogSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly RandomHelperSystem _randomHelper = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] SharedContainerSystem _containerSystem = default!;
+    [Dependency] RandomHelperSystem _randomHelper = default!;
 
     public override void Initialize()
     {

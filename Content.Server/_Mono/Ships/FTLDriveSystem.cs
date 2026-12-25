@@ -1,13 +1,13 @@
-using Content.Server.Power.Components;
+﻿using Content.Server.Power.Components;
 using Content.Shared._Mono.Ships;
 using Content.Shared._NF.Shuttles;
 using Content.Shared.Power;
 
 namespace Content.Server._Mono.Ships;
 
-public sealed class FTLDriveSystem : EntitySystem
+public sealed partial class FTLDriveSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
 
     private readonly HashSet<Entity<FTLDriveGeneratorComponent>> _drives = new();
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
@@ -17,14 +17,14 @@ using Robust.Shared.Containers;
 
 namespace Content.Server.PneumaticCannon;
 
-public sealed class PneumaticCannonSystem : SharedPneumaticCannonSystem
+public sealed partial class PneumaticCannonSystem : SharedPneumaticCannonSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmos = default!;
-    [Dependency] private readonly GasTankSystem _gasTank = default!;
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly SharedToolSystem _toolSystem = default!;
+    [Dependency] AtmosphereSystem _atmos = default!;
+    [Dependency] GasTankSystem _gasTank = default!;
+    [Dependency] GunSystem _gun = default!;
+    [Dependency] StunSystem _stun = default!;
+    [Dependency] ItemSlotsSystem _slots = default!;
+    [Dependency] SharedToolSystem _toolSystem = default!;
 
     public override void Initialize()
     {

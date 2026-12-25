@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Server.Lightning;
@@ -26,23 +26,23 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Server._EinsteinEngines.Silicon.DeadStartupButton;
 
-public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
+public sealed partial class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly LightningSystem _lightning = default!;
-    [Dependency] private readonly SiliconChargeSystem _siliconChargeSystem = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly BatterySystem _battery = default!; // Goobstation - Energycrit
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] MobThresholdSystem _mobThreshold = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] LightningSystem _lightning = default!;
+    [Dependency] SiliconChargeSystem _siliconChargeSystem = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] BatterySystem _battery = default!; // Goobstation - Energycrit
 
      // Goobstation - Revive notification
-    [Dependency] private readonly EuiManager _euiManager = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] EuiManager _euiManager = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] ISharedPlayerManager _player = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

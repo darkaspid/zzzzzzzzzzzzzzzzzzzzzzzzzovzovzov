@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Doors.Systems;
 using Content.Server.NPC.Pathfinding;
@@ -20,14 +20,14 @@ namespace Content.Server.Shuttles.Systems
 {
     public sealed partial class DockingSystem : SharedDockingSystem
     {
-        [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-        [Dependency] private readonly DoorSystem _doorSystem = default!;
-        [Dependency] private readonly EntityLookupSystem _lookup = default!;
-        [Dependency] private readonly PathfindingSystem _pathfinding = default!;
-        [Dependency] private readonly ShuttleConsoleSystem _console = default!;
-        [Dependency] private readonly SharedJointSystem _jointSystem = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
+        [Dependency] SharedMapSystem _mapSystem = default!;
+        [Dependency] DoorSystem _doorSystem = default!;
+        [Dependency] EntityLookupSystem _lookup = default!;
+        [Dependency] PathfindingSystem _pathfinding = default!;
+        [Dependency] ShuttleConsoleSystem _console = default!;
+        [Dependency] SharedJointSystem _jointSystem = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
 
         private const string DockingJoint = "docking";
 

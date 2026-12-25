@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Beeper.Components;
 using Content.Goobstation.Maths.FixedPoint;
@@ -12,12 +12,12 @@ namespace Content.Shared.Beeper.Systems;
 
 
 //This handles generic proximity beeper logic
-public sealed class BeeperSystem : EntitySystem
+public sealed partial class BeeperSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     public override void Update(float frameTime)
     {

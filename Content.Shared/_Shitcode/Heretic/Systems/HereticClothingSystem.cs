@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Goobstation.Wizard;
@@ -7,9 +7,9 @@ using Content.Shared.Inventory.Events;
 
 namespace Content.Shared.Heretic.Systems;
 
-public sealed class HereticClothingSystem : EntitySystem
+public sealed partial class HereticClothingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] SharedHereticSystem _heretic = default!;
 
     public override void Initialize()
     {

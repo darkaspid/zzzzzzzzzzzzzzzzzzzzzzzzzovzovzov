@@ -13,9 +13,9 @@ namespace Content.Shared.Lock.BypassLock.Systems;
 
 public sealed partial class BypassLockSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] private readonly SharedToolSystem _tool = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] LockSystem _lock = default!;
+    [Dependency] SharedToolSystem _tool = default!;
 
     public override void Initialize()
     {
@@ -119,7 +119,7 @@ public sealed partial class ForceOpenLockDoAfterEvent : SimpleDoAfterEvent;
 /// <param name="User">Entity attempting to open this.</param>
 /// <param name="CanForceOpen">Whether the lock can be forced open.</param>
 [ByRefEvent]
-public record struct ForceOpenLockAttemptEvent(EntityUid User, bool CanForceOpen = true);
+public partial record struct ForceOpenLockAttemptEvent(EntityUid User, bool CanForceOpen = true);
 
 /// <summary>
 /// This gets raised on the target that is being right-clicked to check for verb requirements.
@@ -129,4 +129,4 @@ public record struct ForceOpenLockAttemptEvent(EntityUid User, bool CanForceOpen
 /// <param name="ShowVerb">Whether the verb should be shown.</param>
 /// <param name="ToolQuality">The required tool quality to force the lock open.</param>
 [ByRefEvent]
-public record struct CheckBypassLockVerbRequirements(InteractionVerb Verb, bool RightTool, bool ShowVerb, ProtoId<ToolQualityPrototype> ToolQuality);
+public partial record struct CheckBypassLockVerbRequirements(InteractionVerb Verb, bool RightTool, bool ShowVerb, ProtoId<ToolQualityPrototype> ToolQuality);

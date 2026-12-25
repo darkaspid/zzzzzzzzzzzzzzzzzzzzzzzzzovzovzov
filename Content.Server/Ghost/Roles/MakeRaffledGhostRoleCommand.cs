@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -13,10 +13,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.Ghost.Roles
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class MakeRaffledGhostRoleCommand : IConsoleCommand
+    public sealed partial class MakeRaffledGhostRoleCommand : IConsoleCommand
     {
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
-        [Dependency] private readonly IEntityManager _entManager = default!;
+        [Dependency] IPrototypeManager _protoManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
 
         public string Command => "makeghostroleraffled";
         public string Description => "Turns an entity into a raffled ghost role.";

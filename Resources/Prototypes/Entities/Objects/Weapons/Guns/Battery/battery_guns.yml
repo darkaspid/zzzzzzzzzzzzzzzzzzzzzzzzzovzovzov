@@ -741,6 +741,15 @@
     guides:
     - Security
     - Antagonists
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 1.5
+    paralyzeBonus: 1
+    damageBonus: 20
+    damageType: Ion
+    slowTo: 0.6
+    slowDuration: 4
+    chainRange: 3
+    chainDamage: 10
   - type: PacifismAllowedGun
   # Goobstation start
   - type: Tag
@@ -782,6 +791,15 @@
   - type: BatteryAmmoProvider
     proto: BulletDisablerSmg
     fireCost: 25
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 1
+    paralyzeBonus: 0.5
+    damageBonus: 12
+    damageType: Ion
+    slowTo: 0.7
+    slowDuration: 3
+    chainRange: 2
+    chainDamage: 8
   - type: MagazineVisuals
     magState: mag
     steps: 5
@@ -824,6 +842,15 @@
   - type: BatteryAmmoProvider
     proto: BulletTaser
     fireCost: 200
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 2
+    knockdownBonus: 2
+    damageBonus: 15
+    damageType: Shock
+    slowTo: 0.5
+    slowDuration: 5
+    chainRange: 3
+    chainDamage: 12
   - type: MagazineVisuals
     magState: mag
     steps: 5
@@ -848,6 +875,16 @@
   - type: BatteryAmmoProvider
     proto: BulletTaserSuper
     fireCost: 200
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 3
+    paralyzeBonus: 2
+    knockdownBonus: 4
+    damageBonus: 25
+    damageType: Shock
+    slowTo: 0.4
+    slowDuration: 6
+    chainRange: 4
+    chainDamage: 20
 
 - type: entity
   name: antique laser pistol

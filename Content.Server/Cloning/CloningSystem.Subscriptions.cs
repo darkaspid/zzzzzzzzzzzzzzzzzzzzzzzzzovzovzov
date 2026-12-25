@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Forensics;
 using Content.Shared.Cloning.Events;
@@ -28,10 +28,10 @@ namespace Content.Server.Cloning;
 /// </remarks>
 public sealed partial class CloningSystem
 {
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly LabelSystem _label = default!;
-    [Dependency] private readonly ForensicsSystem _forensics = default!;
-    [Dependency] private readonly PaperSystem _paper = default!;
+    [Dependency] SharedStackSystem _stack = default!;
+    [Dependency] LabelSystem _label = default!;
+    [Dependency] ForensicsSystem _forensics = default!;
+    [Dependency] PaperSystem _paper = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Audio;
 using Content.Server.Fluids.EntitySystems;
@@ -18,14 +18,14 @@ namespace Content.Server.Power.Generator;
 /// <seealso cref="FuelGeneratorComponent"/>
 /// <seealso cref="ChemicalFuelGeneratorAdapterComponent"/>
 /// <seealso cref="SolidFuelGeneratorAdapterComponent"/>
-public sealed class GeneratorSystem : SharedGeneratorSystem
+public sealed partial class GeneratorSystem : SharedGeneratorSystem
 {
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AmbientSoundSystem _ambientSound = default!;
-    [Dependency] private readonly MaterialStorageSystem _materialStorage = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] AmbientSoundSystem _ambientSound = default!;
+    [Dependency] MaterialStorageSystem _materialStorage = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] PuddleSystem _puddle = default!;
 
     public override void Initialize()
     {
@@ -267,14 +267,14 @@ public sealed class GeneratorSystem : SharedGeneratorSystem
 /// Raised by <see cref="GeneratorSystem"/> to calculate the amount of remaining fuel in the generator.
 /// </summary>
 [ByRefEvent]
-public record struct GeneratorGetFuelEvent(float Fuel);
+public partial record struct GeneratorGetFuelEvent(float Fuel);
 
 /// <summary>
 /// Raised by <see cref="GeneratorSystem"/> to check if a generator is "clogged".
 /// For example there's bad chemicals in the fuel tank that prevent starting it.
 /// </summary>
 [ByRefEvent]
-public record struct GeneratorGetCloggedEvent(bool Clogged);
+public partial record struct GeneratorGetCloggedEvent(bool Clogged);
 
 /// <summary>
 /// Raised by <see cref="GeneratorSystem"/> to draw fuel from its adapters.
@@ -282,12 +282,12 @@ public record struct GeneratorGetCloggedEvent(bool Clogged);
 /// <remarks>
 /// Implementations are expected to round fuel consumption up if the used fuel value is too small (e.g. reagent units).
 /// </remarks>
-public record struct GeneratorUseFuel(float FuelUsed);
+public partial record struct GeneratorUseFuel(float FuelUsed);
 
 /// <summary>
 /// Raised by <see cref="GeneratorSystem"/> to empty a generator of its fuel contents.
 /// </summary>
-public sealed class GeneratorEmpty
+public sealed partial class GeneratorEmpty
 {
     public static readonly GeneratorEmpty Instance = new();
 }

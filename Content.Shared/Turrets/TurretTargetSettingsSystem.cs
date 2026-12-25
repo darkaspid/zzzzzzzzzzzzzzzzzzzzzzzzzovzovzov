@@ -1,4 +1,4 @@
-using Content.Shared.Access;
+﻿using Content.Shared.Access;
 using Content.Shared.Access.Systems;
 using Content.Shared.Item.ItemToggle;
 using JetBrains.Annotations;
@@ -13,8 +13,8 @@ namespace Content.Shared.Turrets;
 /// </summary>
 public sealed partial class TurretTargetSettingsSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!; // goob edit dont target disabled borgs
+    [Dependency] AccessReaderSystem _accessReader = default!;
+    [Dependency] ItemToggleSystem _toggle = default!; // goob edit dont target disabled borgs
     
     private ProtoId<AccessLevelPrototype> _accessLevelBorg = "Borg";
     private ProtoId<AccessLevelPrototype> _accessLevelBasicSilicon = "BasicSilicon";

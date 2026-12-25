@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Damage.Components;
 using Content.Server.Popups;
@@ -10,10 +10,10 @@ namespace Content.Server.Damage.Systems;
 /// <summary>
 /// Outputs a random pop-up from the strings list when an object receives damage
 /// </summary>
-public sealed class DamageRandomPopupSystem : EntitySystem
+public sealed partial class DamageRandomPopupSystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

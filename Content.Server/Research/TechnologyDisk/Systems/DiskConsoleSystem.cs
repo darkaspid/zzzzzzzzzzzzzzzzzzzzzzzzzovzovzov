@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Research.Systems;
 using Content.Server.Research.TechnologyDisk.Components;
@@ -11,12 +11,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Research.TechnologyDisk.Systems;
 
-public sealed class DiskConsoleSystem : EntitySystem
+public sealed partial class DiskConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly ResearchSystem _research = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] ResearchSystem _research = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

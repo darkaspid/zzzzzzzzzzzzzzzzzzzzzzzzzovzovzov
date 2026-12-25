@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Server.Salvage.JobBoard;
@@ -10,14 +10,14 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Cargo.Systems;
 
-public sealed class PriceGunSystem : SharedPriceGunSystem
+public sealed partial class PriceGunSystem : SharedPriceGunSystem
 {
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly PricingSystem _pricingSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly CargoSystem _bountySystem = default!;
-    [Dependency] private readonly SalvageJobBoardSystem _salvageJobBoard = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
+    [Dependency] PricingSystem _pricingSystem = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] CargoSystem _bountySystem = default!;
+    [Dependency] SalvageJobBoardSystem _salvageJobBoard = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     protected override bool GetPriceOrBounty(Entity<PriceGunComponent> entity, EntityUid target, EntityUid user)
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Systems;
 using Content.Shared._Lavaland.Megafauna.Components;
@@ -7,9 +7,9 @@ using Content.Shared.Administration.Systems;
 
 namespace Content.Server._Lavaland.Megafauna.Systems;
 
-public sealed class MegafaunaRejuvenateSystem : EntitySystem
+public sealed partial class MegafaunaRejuvenateSystem : EntitySystem
 {
-    [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
+    [Dependency] RejuvenateSystem _rejuvenate = default!;
 
     public override void Initialize()
     {

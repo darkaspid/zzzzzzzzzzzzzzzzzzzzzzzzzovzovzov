@@ -1,4 +1,4 @@
-using Content.Client._Funkystation.Radio;
+﻿using Content.Client._Funkystation.Radio;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.RichText;
 using Robust.Shared.Utility;
@@ -9,7 +9,7 @@ namespace Content.Client._Funkystation.UserInterface.RichText;
 /// Colors text with a radio channel's color, using the player's custom channel color if they set one.
 /// <c>[radiochannel="Common"]</c>, or <c>[radiochannel="Common" lang="#hex"]</c> where a valid lang color wins.
 /// </summary>
-public sealed class RadioChannelColorTag : IMarkupTagHandler
+public sealed partial class RadioChannelColorTag : IMarkupTagHandler
 {
     [Dependency] private IEntitySystemManager _systems = default!;
 

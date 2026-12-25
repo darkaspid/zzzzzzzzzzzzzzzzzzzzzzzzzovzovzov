@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -6,9 +6,9 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Physics;
 
-public sealed class FrictionRemoverSystem : EntitySystem
+public sealed partial class FrictionRemoverSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
 
 
     public override void Initialize()

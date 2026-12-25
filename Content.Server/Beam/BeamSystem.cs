@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Beam.Components;
@@ -16,13 +16,13 @@ using Robust.Shared.Physics.Systems;
 
 namespace Content.Server.Beam;
 
-public sealed class BeamSystem : SharedBeamSystem
+public sealed partial class BeamSystem : SharedBeamSystem
 {
-    [Dependency] private readonly FixtureSystem _fixture = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedBroadphaseSystem _broadphase = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] FixtureSystem _fixture = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedBroadphaseSystem _broadphase = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
 
     public uint NextIndex { get; private set; } // Goobstation
 

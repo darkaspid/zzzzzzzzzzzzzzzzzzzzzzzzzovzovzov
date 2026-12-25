@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Database;
 using Robust.Server.Player;
@@ -10,11 +10,11 @@ using System.Threading.Tasks;
 // has to be in Content.Server to exist
 namespace Content.Server._Goobstation.Antag
 {
-    public sealed class LastRolledAntagManager
+    public sealed partial class LastRolledAntagManager
     {
-        [Dependency] private readonly IServerDbManager _db = default!;
-        [Dependency] private readonly ITaskManager _task = default!;
-        [Dependency] private readonly IPlayerManager _player = default!;
+        [Dependency] IServerDbManager _db = default!;
+        [Dependency] ITaskManager _task = default!;
+        [Dependency] IPlayerManager _player = default!;
         private readonly List<Task> _pendingSaveTasks = new();
         private ISawmill _sawmill = default!;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._EinsteinEngines.Flight.Events;
 using Content.Shared.Actions;
@@ -26,19 +26,19 @@ using Robust.Shared.Physics.Systems;
 
 
 namespace Content.Shared._EinsteinEngines.Flight;
-public abstract class SharedFlightSystem : EntitySystem
+public abstract partial class SharedFlightSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
-    [Dependency] private readonly SharedStaminaSystem _staminaSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly Content.Shared.Gravity.SharedGravitySystem _gravity = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] SharedVirtualItemSystem _virtualItem = default!;
+    [Dependency] SharedStaminaSystem _staminaSystem = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] StandingStateSystem _standing = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] Content.Shared.Gravity.SharedGravitySystem _gravity = default!;
 
     public override void Initialize()
     {

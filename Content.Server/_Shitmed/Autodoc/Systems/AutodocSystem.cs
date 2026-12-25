@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
@@ -12,11 +12,11 @@ using Content.Shared.Chat;
 
 namespace Content.Server._Shitmed.Autodoc.Systems;
 
-public sealed class AutodocSystem : SharedAutodocSystem
+public sealed partial class AutodocSystem : SharedAutodocSystem
 {
-    [Dependency] private readonly InternalsSystem _internals = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
+    [Dependency] InternalsSystem _internals = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] SharedPowerReceiverSystem _power = default!;
 
     public override void Update(float frameTime)
     {

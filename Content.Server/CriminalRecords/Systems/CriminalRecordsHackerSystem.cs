@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Server.Power.EntitySystems; // Goobstation - Check power
@@ -15,15 +15,15 @@ using Robust.Shared.Random;
 
 namespace Content.Server.CriminalRecords.Systems;
 
-public sealed class CriminalRecordsHackerSystem : SharedCriminalRecordsHackerSystem
+public sealed partial class CriminalRecordsHackerSystem : SharedCriminalRecordsHackerSystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly CriminalRecordsSystem _criminalRecords = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly StationRecordsSystem _records = default!;
-    [Dependency] private readonly PowerReceiverSystem _powerReceiverSystem = default!; // Goobstation - check power
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] CriminalRecordsSystem _criminalRecords = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] StationRecordsSystem _records = default!;
+    [Dependency] PowerReceiverSystem _powerReceiverSystem = default!; // Goobstation - check power
     public override void Initialize()
     {
         base.Initialize();
@@ -63,4 +63,4 @@ public sealed class CriminalRecordsHackerSystem : SharedCriminalRecordsHackerSys
 /// Raised on the user after hacking a criminal records console.
 /// </summary>
 [ByRefEvent]
-public record struct CriminalRecordsHackedEvent(EntityUid User, EntityUid Target);
+public partial record struct CriminalRecordsHackedEvent(EntityUid User, EntityUid Target);

@@ -19,6 +19,7 @@ using Robust.Shared.Physics.Dynamics;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
+using Content.Shared._Goobstation.ZLevels;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Systems;
@@ -61,6 +62,8 @@ public sealed partial class ExplosionSystem
     /// This list is used when raising <see cref="BeforeExplodeEvent"/> to avoid allocating a new list per event.
     /// </summary>
     private readonly List<EntityUid> _containedEntities = new();
+
+    private int _zBreachDebugCount;
 
     private readonly List<(EntityUid, DamageSpecifier)> _toDamage = new();
 
@@ -572,6 +575,34 @@ public sealed partial class ExplosionSystem
 
         damagedTiles.Add((tileRef.GridIndices, new Tile(tileDef.TileId)));
     }
+
+    /// <summary>
+    ///     ZLevels: «мягкий» вариант <see cref="DamageFloorTile"/> для взрывов на соседних этажах.
+    ///     Плитку не меняет — с тем же шансом просто ставит на неё ZHoleAuto (авто-пробоину).
+    /// </summary>
+    internal void BreachFloorTile(TileRef tileRef, float effectiveIntensity, int maxTileBreak, ExplosionPrototype type)
+    {
+        if (maxTileBreak <= 0)
+            return;
+
+        if (_tileDefinitionManager[tileRef.Tile.TypeId] is not ContentTileDefinition tileDef
+            || tileDef.Indestructible)
+            return;
+
+        // не дублируем проёмы
+        if (_zLevels.TryOpening(tileRef.GridUid, tileRef.GridIndices, out _))
+            return;
+
+        if (!_robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
+            return;
+
+        var grid = Comp<MapGridComponent>(tileRef.GridUid);
+        var coords = _map.GridTileToLocal(tileRef.GridUid, grid, tileRef.GridIndices);
+        var hole = Spawn("ZHoleAuto", coords);
+        _zLevels.MarkDirty();
+        if (_zBreachDebugCount++ < 20)
+            Log.Info($"[ZLevels] breach hole {ToPrettyString(hole)} at {coords} grid={ToPrettyString(tileRef.GridUid)} tile={tileRef.GridIndices}");
+    }
 }
 
 /// <summary>
@@ -657,6 +688,8 @@ sealed class Explosion
 #endif
     private BroadphaseComponent _currentLookup = default!;
     private MapGridComponent? _currentGrid;
+    /// <summary>ZLevels: текущий грид — часть стека этажей (над/под ним есть ещё уровень).</summary>
+    private bool _currentIsZLevel;
     private float _currentIntensity;
     private float _currentThrowForce;
     private List<Vector2i>.Enumerator _currentEnumerator;
@@ -695,6 +728,9 @@ sealed class Explosion
     /// </summary>
     private readonly bool _canCreateVacuum;
 
+    /// <summary>ZLevels: вместо разрушения плиток ставить ZHoleAuto.</summary>
+    private readonly bool _zBreachOnly;
+
     private readonly IEntityManager _entMan;
     private readonly ExplosionSystem _system;
     private readonly SharedMapSystem _mapSystem;
@@ -722,7 +758,8 @@ sealed class Explosion
         EntityUid visualEnt,
         EntityUid? cause,
         SharedMapSystem mapSystem,
-        DamageableSystem damageable)
+        DamageableSystem damageable,
+        bool zBreachOnly = false)
     {
         VisualEnt = visualEnt;
         Cause = cause;
@@ -736,6 +773,7 @@ sealed class Explosion
         _tileBreakScale = tileBreakScale;
         _maxTileBreak = maxTileBreak;
         _canCreateVacuum = canCreateVacuum;
+        _zBreachOnly = zBreachOnly;
         _entMan = entMan;
         _damageable = damageable;
 
@@ -821,6 +859,10 @@ sealed class Explosion
                 if (_currentLookup.Deleted || _currentGrid != null && !_entMan.EntityExists(_currentGrid.Owner))
                     continue;
 
+                _currentIsZLevel = _currentGrid != null
+                    && _entMan.TryGetComponent(_currentGrid.Owner, out ZLevelGridComponent? zc)
+                    && (zc.Below != null || zc.Above != null);
+
                 return true;
             }
 
@@ -900,7 +942,12 @@ sealed class Explosion
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
                 if (canDamageFloor)
-                    _system.DamageFloorTile(tileRef, _currentIntensity * _tileBreakScale, _maxTileBreak, _canCreateVacuum, tileUpdateList, ExplosionType);
+                {
+                    if (_zBreachOnly || _currentIsZLevel)
+                        _system.BreachFloorTile(tileRef, _currentIntensity * _tileBreakScale, _maxTileBreak, ExplosionType);
+                    else
+                        _system.DamageFloorTile(tileRef, _currentIntensity * _tileBreakScale, _maxTileBreak, _canCreateVacuum, tileUpdateList, ExplosionType);
+                }
             }
             else
             {
@@ -957,4 +1004,8 @@ public sealed class QueuedExplosion(ExplosionPrototype proto)
     public int MaxTileBreak;
     public bool CanCreateVacuum;
     public EntityUid? Cause; // The entity that exploded, for logging purposes.
+    /// <summary>ZLevels: глубина этажа (0 = исходный, 1 = соседний и т.д.).</summary>
+    public int ZDepth;
+    /// <summary>ZLevels: взрыв на соседнем этаже — плитки не ломаются, ставятся ZHoleAuto.</summary>
+    public bool ZBreachOnly;
 }

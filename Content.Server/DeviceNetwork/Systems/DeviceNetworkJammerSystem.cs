@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared.DeviceNetwork.Components;
@@ -9,10 +9,10 @@ using Robust.Server.GameObjects;
 namespace Content.Server.DeviceNetwork.Systems;
 
 /// <inheritdoc/>
-public sealed class DeviceNetworkJammerSystem : SharedDeviceNetworkJammerSystem
+public sealed partial class DeviceNetworkJammerSystem : SharedDeviceNetworkJammerSystem
 {
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SharedDeviceNetworkJammerSystem _jammer = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] SharedDeviceNetworkJammerSystem _jammer = default!;
 
     public override void Initialize()
     {

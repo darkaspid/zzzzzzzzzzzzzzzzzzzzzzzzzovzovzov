@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.Religion;
@@ -20,18 +20,18 @@ using Robust.Shared.Player;
 
 namespace Content.Server._DV.CosmicCult.Abilities;
 
-public sealed class CosmicGlareSystem : EntitySystem
+public sealed partial class CosmicGlareSystem : EntitySystem
 {
-    [Dependency] private readonly CosmicCultSystem _cult = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly FlashSystem _flash = default!;
-    [Dependency] private readonly PoweredLightSystem _poweredLight = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly SharedCosmicCultSystem _cosmicCult = default!;
-    [Dependency] private readonly SharedInteractionSystem _interact = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly DivineInterventionSystem _divineIntervention = default!;
+    [Dependency] CosmicCultSystem _cult = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] FlashSystem _flash = default!;
+    [Dependency] PoweredLightSystem _poweredLight = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] SharedCosmicCultSystem _cosmicCult = default!;
+    [Dependency] SharedInteractionSystem _interact = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] DivineInterventionSystem _divineIntervention = default!;
 
     private HashSet<Entity<PoweredLightComponent>> _lights = [];
 

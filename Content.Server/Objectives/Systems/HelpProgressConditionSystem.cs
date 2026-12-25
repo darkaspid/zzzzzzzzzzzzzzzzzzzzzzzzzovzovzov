@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.GameTicking.Rules;
 using Content.Server.Objectives.Components;
@@ -11,10 +11,10 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles help progress condition logic.
 /// </summary>
-public sealed class HelpProgressConditionSystem : EntitySystem
+public sealed partial class HelpProgressConditionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedObjectivesSystem _objectives = default!;
-    [Dependency] private readonly TargetObjectiveSystem _target = default!;
+    [Dependency] SharedObjectivesSystem _objectives = default!;
+    [Dependency] TargetObjectiveSystem _target = default!;
 
     public override void Initialize()
     {

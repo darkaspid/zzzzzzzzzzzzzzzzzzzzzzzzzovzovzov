@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Eye;
 using Content.Shared.Hands;
@@ -12,9 +12,9 @@ namespace Content.Shared.SubFloor;
 
 public abstract partial class SharedTrayScannerSystem : EntitySystem // Goob
 {
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
 
     public const float SubfloorRevealAlpha = 0.8f;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.IntrinsicVoiceModulator.VoiceMask; // Goobstation
 using Content.Server.Speech;
@@ -26,15 +26,15 @@ namespace Content.Server.VoiceMask;
 
 public sealed partial class VoiceMaskSystem : EntitySystem
 {
-    [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] SharedUserInterfaceSystem _uiSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] LockSystem _lock = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] IdentitySystem _identity = default!;
 
     // CCVar.
     private int _maxNameLength;

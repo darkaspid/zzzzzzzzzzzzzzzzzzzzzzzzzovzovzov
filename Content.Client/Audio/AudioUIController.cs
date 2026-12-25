@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.CCVar;
 using Robust.Client.Audio;
@@ -9,11 +9,11 @@ using Robust.Shared.Configuration;
 
 namespace Content.Client.Audio;
 
-public sealed class AudioUIController : UIController
+public sealed partial class AudioUIController : UIController
 {
-    [Dependency] private readonly IAudioManager _audioManager = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] IAudioManager _audioManager = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
+    [Dependency] IResourceCache _cache = default!;
 
     private float _interfaceGain;
     private IAudioSource? _clickSource;

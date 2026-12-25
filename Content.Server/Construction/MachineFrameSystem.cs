@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Construction.Components;
 using Content.Server.Stack;
@@ -13,13 +13,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Construction;
 
-public sealed class MachineFrameSystem : EntitySystem
+public sealed partial class MachineFrameSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly ConstructionSystem _construction = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] StackSystem _stack = default!;
+    [Dependency] ConstructionSystem _construction = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {

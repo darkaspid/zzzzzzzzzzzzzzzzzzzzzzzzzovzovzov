@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Actions;
 using Content.Client.Items;
@@ -18,12 +18,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.NetworkConfigurator.Systems;
 
-public sealed class NetworkConfiguratorSystem : SharedNetworkConfiguratorSystem
+public sealed partial class NetworkConfiguratorSystem : SharedNetworkConfiguratorSystem
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IOverlayManager _overlay = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] IInputManager _inputManager = default!;
 
     private static readonly EntProtoId Action = "ActionClearNetworkLinkOverlays";
 
@@ -102,7 +102,7 @@ public sealed class NetworkConfiguratorSystem : SharedNetworkConfiguratorSystem
         _overlay.RemoveOverlay(overlay);
     }
 
-    private sealed class StatusControl : Control
+    private sealed partial class StatusControl : Control
     {
         private readonly RichTextLabel _label;
         private readonly NetworkConfiguratorComponent _configurator;
@@ -142,9 +142,9 @@ public sealed class NetworkConfiguratorSystem : SharedNetworkConfiguratorSystem
     }
 }
 
-public sealed class ClearAllNetworkLinkOverlays : LocalizedEntityCommands
+public sealed partial class ClearAllNetworkLinkOverlays : LocalizedEntityCommands
 {
-    [Dependency] private readonly NetworkConfiguratorSystem _network = default!;
+    [Dependency] NetworkConfiguratorSystem _network = default!;
 
     public override string Command => "clearnetworklinkoverlays";
 

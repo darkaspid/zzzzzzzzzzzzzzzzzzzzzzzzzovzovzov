@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Gravity;
@@ -11,9 +11,9 @@ namespace Content.Client.Anomaly;
 
 public sealed partial class AnomalySystem : SharedAnomalySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly FloatingVisualizerSystem _floating = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] FloatingVisualizerSystem _floating = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

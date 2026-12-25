@@ -1,6 +1,15 @@
 void fragment() {
-    highp vec2 coords = FRAGCOORD.xy;
-    highp vec2 value = zRandom(coords * SCREEN_PIXEL_SIZE * sin(TIME * 0.01));
-    highp vec3 color = vec3(value.x);
-    COLOR = vec4(0.1 * color,1.0);
+    highp vec2 px = FRAGCOORD.xy;
+    highp float frame = mod(floor(TIME * 30.0), 512.0);
+
+    highp float fine = fract(zRandom(floor(px / 1.5) * 0.013 + frame * 0.071).x * 13.7);
+    highp float coarse = zNoise(vec2(px.x * 0.02, px.y * 0.45 + frame * 7.0));
+    highp float uvy = px.y * SCREEN_PIXEL_SIZE.y;
+    highp float roll = smoothstep(0.10, 0.0, abs(fract(uvy - TIME * 0.11) - 0.5));
+    highp float scan = 0.82 + 0.18 * sin(px.y * 2.0);
+
+    highp float v = (fine * 0.75 + coarse * 0.35) * scan * (1.0 + roll * 0.9);
+    highp float tear = step(0.975, zNoise(vec2(uvy * 60.0, frame)));
+    v += tear * 0.5;
+    COLOR = vec4(vec3(v * v * 0.075) * vec3(0.95, 1.0, 1.05), 1.0);
 }

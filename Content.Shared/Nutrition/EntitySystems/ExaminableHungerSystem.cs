@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
@@ -7,9 +7,9 @@ using Content.Shared.Nutrition.Components;
 namespace Content.Shared.Nutrition.EntitySystems;
 
 /// <inheritdoc cref="ExaminableHungerComponent"/>
-public sealed class ExaminableHungerSystem : EntitySystem
+public sealed partial class ExaminableHungerSystem : EntitySystem
 {
-    [Dependency] private readonly HungerSystem _hunger = default!;
+    [Dependency] HungerSystem _hunger = default!;
     private EntityQuery<HungerComponent> _hungerQuery;
 
     public override void Initialize()

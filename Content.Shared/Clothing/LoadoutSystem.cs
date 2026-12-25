@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Body.Systems;
@@ -17,14 +17,14 @@ namespace Content.Shared.Clothing;
 /// <summary>
 /// Assigns a loadout to an entity based on the RoleLoadout prototype
 /// </summary>
-public sealed class LoadoutSystem : EntitySystem
+public sealed partial class LoadoutSystem : EntitySystem
 {
     // Shared so we can predict it for placement manager.
 
-    [Dependency] private readonly ActorSystem _actors = default!;
-    [Dependency] private readonly SharedStationSpawningSystem _station = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] ActorSystem _actors = default!;
+    [Dependency] SharedStationSpawningSystem _station = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -10,9 +10,9 @@ using Robust.Shared.Configuration;
 namespace Content.Client.NukeOps;
 
 [UsedImplicitly]
-public sealed class WarDeclaratorBoundUserInterface : BoundUserInterface
+public sealed partial class WarDeclaratorBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     [ViewVariables]
     private WarDeclaratorWindow? _window;

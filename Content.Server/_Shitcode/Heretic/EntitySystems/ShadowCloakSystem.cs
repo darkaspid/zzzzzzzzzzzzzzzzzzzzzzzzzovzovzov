@@ -1,4 +1,4 @@
-using Content.Server.Buckle.Systems;
+﻿using Content.Server.Buckle.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems;
@@ -7,10 +7,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class ShadowCloakSystem : SharedShadowCloakSystem
+public sealed partial class ShadowCloakSystem : SharedShadowCloakSystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IdentitySystem _identity = default!;
 
     private static readonly TimeSpan SustainedDamageReductionInterval = TimeSpan.FromSeconds(1);
     private TimeSpan _nextUpdate = TimeSpan.Zero;

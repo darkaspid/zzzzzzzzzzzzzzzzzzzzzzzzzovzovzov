@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Server.Actions;
 using Content.Server.Administration.Logs;
 using Content.Server.DoAfter;
@@ -20,21 +20,21 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._White.Xenomorphs.Evolution;
 
-public sealed class XenomorphEvolutionSystem : EntitySystem
+public sealed partial class XenomorphEvolutionSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IComponentFactory _componentFactory = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] IAdminLogManager _adminLog = default!;
+    [Dependency] IComponentFactory _componentFactory = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
 
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly JitteringSystem _jitter = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] JitteringSystem _jitter = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

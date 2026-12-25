@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Goobstation.Wizard.Spellblade;
 using JetBrains.Annotations;
@@ -10,10 +10,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Client._Shitcode.Wizard.Spellblade;
 
 [UsedImplicitly]
-public sealed class SpellbladeBoundUserInterface : BoundUserInterface
+public sealed partial class SpellbladeBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] IClyde _displayManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
 
     private SpellbladeMenu? _menu;
 

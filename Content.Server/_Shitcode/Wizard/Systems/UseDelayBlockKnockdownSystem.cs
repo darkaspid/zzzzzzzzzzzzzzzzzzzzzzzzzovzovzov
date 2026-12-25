@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.Effects;
@@ -9,11 +9,11 @@ using Robust.Server.Audio;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class UseDelayBlockKnockdownSystem : EntitySystem
+public sealed partial class UseDelayBlockKnockdownSystem : EntitySystem
 {
-    [Dependency] private readonly UseDelaySystem _delay = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly SparksSystem _sparks = default!;
+    [Dependency] UseDelaySystem _delay = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] SparksSystem _sparks = default!;
 
     public override void Initialize()
     {

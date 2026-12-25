@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
@@ -15,11 +15,11 @@ namespace Content.Server.Motd;
 /// A console command usable by any user which prints or sets the Message of the Day.
 /// </summary>
 [AdminCommand(AdminFlags.Moderator)]
-public sealed class SetMotdCommand : LocalizedCommands
+public sealed partial class SetMotdCommand : LocalizedCommands
 {
-    [Dependency] private readonly IAdminLogManager _adminLogManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] IAdminLogManager _adminLogManager = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
 
     public override string Command => "set-motd";
 

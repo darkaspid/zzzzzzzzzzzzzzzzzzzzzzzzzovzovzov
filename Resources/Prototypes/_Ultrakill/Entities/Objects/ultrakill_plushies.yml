@@ -1,0 +1,9 @@
+- type: entity
+  parent: BasePlushie
+  id: PlushieUltrakillLizard
+  name: Красная плюшевая ящерица
+  description: Красная ящерица, теперь мягкая и почти не страшная.
+  components:
+  - type: Sprite
+    sprite: _Ultrakill/Objects/Plushies/red_lizard.rsi
+    state: icon

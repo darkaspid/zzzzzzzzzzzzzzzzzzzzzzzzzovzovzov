@@ -1,4 +1,4 @@
-using Content.Server._White.Xenomorphs.FaceHugger;
+﻿using Content.Server._White.Xenomorphs.FaceHugger;
 using Content.Server.Popups;
 using Content.Shared._White.Xenomorphs.Egg;
 using Content.Shared._White.Xenomorphs.Xenomorph;
@@ -15,16 +15,16 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._White.Xenomorphs.Egg;
 
-public sealed class XenomorphEggSystem : EntitySystem
+public sealed partial class XenomorphEggSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
 
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly FaceHuggerSystem _faceHugger = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] FaceHuggerSystem _faceHugger = default!;
+    [Dependency] PopupSystem _popup = default!;
 
     public override void Initialize()
     {

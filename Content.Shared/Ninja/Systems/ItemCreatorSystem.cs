@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
 using Content.Shared.Ninja.Components;
@@ -8,9 +8,9 @@ namespace Content.Shared.Ninja.Systems;
 /// <summary>
 /// Handles predicting that the action exists, creating items is done serverside.
 /// </summary>
-public abstract class SharedItemCreatorSystem : EntitySystem
+public abstract partial class SharedItemCreatorSystem : EntitySystem
 {
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
 
     public override void Initialize()
     {
@@ -49,10 +49,10 @@ public abstract class SharedItemCreatorSystem : EntitySystem
 /// Raised on the item creator before adding the action.
 /// </summary>
 [ByRefEvent]
-public record struct CheckItemCreatorEvent(EntityUid User, bool Cancelled = false);
+public partial record struct CheckItemCreatorEvent(EntityUid User, bool Cancelled = false);
 
 /// <summary>
 /// Raised on the item creator before creating an item.
 /// </summary>
 [ByRefEvent]
-public record struct CreateItemAttemptEvent(EntityUid User, bool Cancelled = false);
+public partial record struct CreateItemAttemptEvent(EntityUid User, bool Cancelled = false);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._DV.CosmicCult.EntitySystems;
 using Content.Server._DV.CosmicCult.Components;
@@ -47,32 +47,32 @@ namespace Content.Server._DV.CosmicCult;
 
 public sealed partial class CosmicCultSystem
 {
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly AlertLevelSystem _alert = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly AppearanceSystem _appearance = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly CosmicCorruptingSystem _corrupting = default!;
-    [Dependency] private readonly CosmicCultRuleSystem _cultRule = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly MonumentSystem _monument = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
-    [Dependency] private readonly NavMapSystem _navMap = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly ServerGlobalSoundSystem _sound = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly AmbientSoundSystem _ambient = default!;
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] AlertLevelSystem _alert = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] AppearanceSystem _appearance = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] CosmicCorruptingSystem _corrupting = default!;
+    [Dependency] CosmicCultRuleSystem _cultRule = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] MapLoaderSystem _mapLoader = default!;
+    [Dependency] MonumentSystem _monument = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] NavMapSystem _navMap = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] ServerGlobalSoundSystem _sound = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] StatusEffectsSystem _statusEffects = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] AmbientSoundSystem _ambient = default!;
+    [Dependency] SharedPointLightSystem _lights = default!;
 
     private readonly ResPath _mapPath = new("Maps/_DV/Nonstations/cosmicvoid.yml");
     private static readonly EntProtoId CosmicEchoVfx = "CosmicEchoVfx";

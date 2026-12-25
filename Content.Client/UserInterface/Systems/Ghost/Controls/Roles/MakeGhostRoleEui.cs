@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Eui;
 using Content.Shared.Eui;
@@ -12,11 +12,11 @@ using Robust.Shared.Utility;
 namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles;
 
 [UsedImplicitly]
-public sealed class MakeGhostRoleEui : BaseEui
+public sealed partial class MakeGhostRoleEui : BaseEui
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IClientConsoleHost _consoleHost = default!;
 
     private readonly MakeGhostRoleWindow _window;
 

@@ -1,15 +1,15 @@
-using Content.Shared.Random.Helpers;
+﻿using Content.Shared.Random.Helpers;
 using Content.Shared.Trigger.Components.Effects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Trigger.Systems;
 
-public sealed class RandomTriggerOnTriggerSystem : XOnTriggerSystem<RandomTriggerOnTriggerComponent>
+public sealed partial class RandomTriggerOnTriggerSystem : XOnTriggerSystem<RandomTriggerOnTriggerComponent>
 {
-    [Dependency] private readonly TriggerSystem _trigger = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] TriggerSystem _trigger = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     protected override void OnTrigger(Entity<RandomTriggerOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {

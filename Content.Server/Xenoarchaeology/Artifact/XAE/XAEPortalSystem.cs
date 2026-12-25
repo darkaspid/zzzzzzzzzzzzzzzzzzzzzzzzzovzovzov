@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Xenoarchaeology.Artifact.XAE.Components;
 using Content.Shared.Mind.Components;
@@ -16,12 +16,12 @@ namespace Content.Server.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact effect that creates temporary portal between places on station.
 /// </summary>
-public sealed class XAEPortalSystem : BaseXAESystem<XAEPortalComponent>
+public sealed partial class XAEPortalSystem : BaseXAESystem<XAEPortalComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly LinkedEntitySystem _link = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] LinkedEntitySystem _link = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     /// <inheritdoc />
     protected override void OnActivated(Entity<XAEPortalComponent> ent, ref XenoArtifactNodeActivatedEvent args)

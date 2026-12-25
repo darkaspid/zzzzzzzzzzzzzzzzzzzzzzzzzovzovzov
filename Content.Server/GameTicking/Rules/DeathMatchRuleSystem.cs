@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Clothing.Systems;
@@ -21,16 +21,16 @@ namespace Content.Server.GameTicking.Rules;
 /// <summary>
 /// Manages <see cref="DeathMatchRuleComponent"/>
 /// </summary>
-public sealed class DeathMatchRuleSystem : GameRuleSystem<DeathMatchRuleComponent>
+public sealed partial class DeathMatchRuleSystem : GameRuleSystem<DeathMatchRuleComponent>
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly OutfitSystem _outfitSystem = default!;
-    [Dependency] private readonly PointSystem _point = default!;
-    [Dependency] private readonly RespawnRuleSystem _respawn = default!;
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
-    [Dependency] private readonly StationSpawningSystem _stationSpawning = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] OutfitSystem _outfitSystem = default!;
+    [Dependency] PointSystem _point = default!;
+    [Dependency] RespawnRuleSystem _respawn = default!;
+    [Dependency] RoundEndSystem _roundEnd = default!;
+    [Dependency] StationSpawningSystem _stationSpawning = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     public override void Initialize()
     {

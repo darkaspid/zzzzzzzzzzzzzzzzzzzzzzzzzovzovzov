@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Shitmed.Autodoc;
@@ -15,8 +15,8 @@ namespace Content.Client._Shitmed.Autodoc;
 [GenerateTypedNameReferences]
 public sealed partial class PickSurgeryWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entMan = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] IEntityManager _entMan = default!;
+    [Dependency] IPrototypeManager _proto = default!;
     private readonly SharedSurgerySystem _surgery;
 
     public event Action<IAutodocStep>? OnAddStep;

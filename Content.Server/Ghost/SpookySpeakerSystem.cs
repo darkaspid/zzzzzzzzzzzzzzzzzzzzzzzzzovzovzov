@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Server.Ghost.Components;
@@ -10,12 +10,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.Ghost;
 
-public sealed class SpookySpeakerSystem : EntitySystem
+public sealed partial class SpookySpeakerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ChatSystem _chat = default!;
 
     public override void Initialize()
     {

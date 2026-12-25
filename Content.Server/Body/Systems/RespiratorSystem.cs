@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Body;
 using Content.Server.Administration.Logs;
@@ -37,19 +37,19 @@ namespace Content.Server.Body.Systems;
 [UsedImplicitly]
 public sealed partial class RespiratorSystem : EntitySystem // Goob - made partial
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosSys = default!;
-    [Dependency] private readonly BodySystem _bodySystem = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly DamageableSystem _damageableSys = default!;
-    [Dependency] private readonly LungSystem _lungSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedEntityConditionsSystem _entityConditions = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!; // Shitmed Change
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] AlertsSystem _alertsSystem = default!;
+    [Dependency] AtmosphereSystem _atmosSys = default!;
+    [Dependency] BodySystem _bodySystem = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] DamageableSystem _damageableSys = default!;
+    [Dependency] LungSystem _lungSystem = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedEntityConditionsSystem _entityConditions = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!; // Shitmed Change
 
     private static readonly ProtoId<MetabolismGroupPrototype> GasId = new("Gas");
 
@@ -473,14 +473,14 @@ public sealed partial class RespiratorSystem : EntitySystem // Goob - made parti
 /// <param name="Gas">The gas that gets returned, null if there is none.</param>
 /// <param name="Respirator">The Respirator component of the entity attempting to inhale</param>
 [ByRefEvent]
-public record struct InhaleLocationEvent(GasMixture? Gas, RespiratorComponent Respirator);
+public partial record struct InhaleLocationEvent(GasMixture? Gas, RespiratorComponent Respirator);
 
 /// <summary>
 /// Event raised when an entity first tries to exhale a gas, determines where the gas they're exhaling will be sent.
 /// </summary>
 /// <param name="Gas">The gas mixture that the exhaled gas will be merged into.</param>
 [ByRefEvent]
-public record struct ExhaleLocationEvent(GasMixture? Gas);
+public partial record struct ExhaleLocationEvent(GasMixture? Gas);
 
 /// <summary>
 /// Event raised when an entity successfully inhales a gas, attempts to find a place to put the gas.
@@ -489,7 +489,7 @@ public record struct ExhaleLocationEvent(GasMixture? Gas);
 /// <param name="Handled">Whether a system has responded appropriately.</param>
 /// <param name="Succeeded">Whether we successfully managed to inhale the gas</param>
 [ByRefEvent]
-public record struct InhaledGasEvent(GasMixture Gas, bool Handled = false, bool Succeeded = false);
+public partial record struct InhaledGasEvent(GasMixture Gas, bool Handled = false, bool Succeeded = false);
 
 /// <summary>
 /// Event raised when an entity is exhaling
@@ -497,19 +497,19 @@ public record struct InhaledGasEvent(GasMixture Gas, bool Handled = false, bool 
 /// <param name="Gas">The gas mixture we're exhaling into.</param>
 /// <param name="Handled">Whether we have successfully exhaled or not.</param>
 [ByRefEvent]
-public record struct ExhaledGasEvent(GasMixture Gas, bool Handled = false);
+public partial record struct ExhaledGasEvent(GasMixture Gas, bool Handled = false);
 
 /// <summary>
 /// Raised when an entity starts suffocating and when suffocation progresses.
 /// </summary>
 [ByRefEvent]
-public record struct SuffocationEvent;
+public partial record struct SuffocationEvent;
 
 /// <summary>
 /// Raised when an entity that was suffocating stops suffocating.
 /// </summary>
 [ByRefEvent]
-public record struct StopSuffocatingEvent;
+public partial record struct StopSuffocatingEvent;
 
 /// <summary>
 /// An event raised to inhalation handlers that asks them nicely to simulate what it would be like to metabolize
@@ -519,4 +519,4 @@ public record struct StopSuffocatingEvent;
 /// <param name="Toxic">Whether the gas returns as toxic to any respirator.</param>
 /// <param name="Saturation">The amount of saturation we got from the gas.</param>
 [ByRefEvent]
-public record struct CanMetabolizeGasEvent(GasMixture Gas, bool Toxic = false, float Saturation = 0f, bool Handled = false);
+public partial record struct CanMetabolizeGasEvent(GasMixture Gas, bool Toxic = false, float Saturation = 0f, bool Handled = false);

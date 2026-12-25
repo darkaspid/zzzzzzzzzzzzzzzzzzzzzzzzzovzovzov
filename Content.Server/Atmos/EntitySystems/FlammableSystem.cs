@@ -1,4 +1,4 @@
-using Content.Server.Administration.Logs;
+﻿using Content.Server.Administration.Logs;
 using Content.Server.Atmos.Components;
 using Content.Server.Stunnable;
 using Content.Server.Temperature.Systems;
@@ -41,21 +41,21 @@ namespace Content.Server.Atmos.EntitySystems
 {
     public sealed partial class FlammableSystem : EntitySystem // Goob - made partial
     {
-        [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
-        [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-        [Dependency] private readonly StunSystem _stunSystem = default!;
-        [Dependency] private readonly TemperatureSystem _temperatureSystem = default!;
-        [Dependency] private readonly SharedIgnitionSourceSystem _ignitionSourceSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-        [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-        [Dependency] private readonly FixtureSystem _fixture = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly InventorySystem _inventory = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly UseDelaySystem _useDelay = default!;
-        [Dependency] private readonly AudioSystem _audio = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
+        [Dependency] ActionBlockerSystem _actionBlockerSystem = default!;
+        [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+        [Dependency] StunSystem _stunSystem = default!;
+        [Dependency] TemperatureSystem _temperatureSystem = default!;
+        [Dependency] SharedIgnitionSourceSystem _ignitionSourceSystem = default!;
+        [Dependency] DamageableSystem _damageableSystem = default!;
+        [Dependency] AlertsSystem _alertsSystem = default!;
+        [Dependency] FixtureSystem _fixture = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] InventorySystem _inventory = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] UseDelaySystem _useDelay = default!;
+        [Dependency] AudioSystem _audio = default!;
+        [Dependency] IRobustRandom _random = default!;
 
         private EntityQuery<InventoryComponent> _inventoryQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -524,7 +524,7 @@ namespace Content.Server.Atmos.EntitySystems
                     // </Goob>
 
                     if (multiplier > 0f && !_spellblade.IsHoldingItemWithComponent<FireSpellbladeEnchantmentComponent>(uid)) // Goob check
-                        _damageableSystem.TryChangeDamage(uid, flammable.Damage * flammable.FireStacks * multiplier, interruptsDoAfters: false, targetPart: TargetBodyPart.All, partMultiplier: 2f); // Goob - shitmed targeting, nerf fire delimbing cuz Lavaland
+                        _damageableSystem.TryChangeDamage(uid, flammable.Damage * flammable.FireStacks * multiplier * _fireDamageMul, interruptsDoAfters: false, targetPart: TargetBodyPart.All, partMultiplier: 2f); // Goob - shitmed targeting, nerf fire delimbing cuz Lavaland
 
                     AdjustFireStacks(uid, flammable.FirestackFade * (flammable.Resisting ? 10f : 1f), flammable, flammable.OnFire);
                 }

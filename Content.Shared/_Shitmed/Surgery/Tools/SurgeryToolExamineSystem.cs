@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -11,9 +11,9 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Tools;
 /// <summary>
 ///     Examining a surgical or ghetto tool shows everything it can be used for.
 /// </summary>
-public sealed class SurgeryToolExamineSystem : EntitySystem
+public sealed partial class SurgeryToolExamineSystem : EntitySystem
 {
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
 
     public override void Initialize()
     {
@@ -65,4 +65,4 @@ public sealed class SurgeryToolExamineSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct SurgeryToolExaminedEvent(FormattedMessage Message);
+public partial record struct SurgeryToolExaminedEvent(FormattedMessage Message);

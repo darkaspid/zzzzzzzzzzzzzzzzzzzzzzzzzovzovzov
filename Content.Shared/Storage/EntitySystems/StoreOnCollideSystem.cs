@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Lock;
 using Content.Shared.Projectiles;
@@ -12,13 +12,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Storage.EntitySystems;
 
-internal sealed class StoreOnCollideSystem : EntitySystem
+internal sealed partial class StoreOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly SharedEntityStorageSystem _storage = default!;
-    [Dependency] private readonly LockSystem _lock = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly INetManager _netMan = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] SharedEntityStorageSystem _storage = default!;
+    [Dependency] LockSystem _lock = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] INetManager _netMan = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
 
     public override void Initialize()
     {

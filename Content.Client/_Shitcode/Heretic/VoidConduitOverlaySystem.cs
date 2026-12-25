@@ -1,11 +1,11 @@
-using Content.Client._Shitcode.Heretic.UI;
+﻿using Content.Client._Shitcode.Heretic.UI;
 using Robust.Client.Graphics;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class VoidConduitOverlaySystem : EntitySystem
+public sealed partial class VoidConduitOverlaySystem : EntitySystem
 {
-    [Dependency] private readonly IOverlayManager _overlay = default!;
+    [Dependency] IOverlayManager _overlay = default!;
 
     public override void Initialize()
     {

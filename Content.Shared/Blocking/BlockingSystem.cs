@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Actions;
@@ -27,17 +27,17 @@ namespace Content.Shared.Blocking;
 
 public sealed partial class BlockingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly FixtureSystem _fixtureSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!; // Goobstation
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] FixtureSystem _fixtureSystem = default!;
+    [Dependency] SharedHandsSystem _handsSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] ItemToggleSystem _toggle = default!; // Goobstation
+    [Dependency] TurfSystem _turf = default!;
 
     public override void Initialize()
     {

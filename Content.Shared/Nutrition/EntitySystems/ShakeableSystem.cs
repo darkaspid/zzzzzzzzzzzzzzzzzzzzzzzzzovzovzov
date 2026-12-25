@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
@@ -13,10 +13,10 @@ namespace Content.Shared.Nutrition.EntitySystems;
 
 public sealed partial class ShakeableSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
 
     public override void Initialize()
     {
@@ -140,14 +140,14 @@ public sealed partial class ShakeableSystem : EntitySystem
 /// Raised when a ShakeableComponent is shaken, after the doAfter completes.
 /// </summary>
 [ByRefEvent]
-public record struct ShakeEvent(EntityUid? Shaker);
+public partial record struct ShakeEvent(EntityUid? Shaker);
 
 /// <summary>
 /// Raised when trying to shake a ShakeableComponent. If cancelled, the
 /// entity will not be shaken.
 /// </summary>
 [ByRefEvent]
-public record struct AttemptShakeEvent()
+public partial record struct AttemptShakeEvent()
 {
     public bool Cancelled;
 }

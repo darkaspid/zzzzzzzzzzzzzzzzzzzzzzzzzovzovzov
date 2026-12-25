@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Heretic;
 using Content.Shared.Mobs;
@@ -17,8 +17,8 @@ namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem
 {
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly TransformSystem _xform = default!;
+    [Dependency] MapSystem _map = default!;
+    [Dependency] TransformSystem _xform = default!;
 
     protected override void SubscribeAsh()
     {

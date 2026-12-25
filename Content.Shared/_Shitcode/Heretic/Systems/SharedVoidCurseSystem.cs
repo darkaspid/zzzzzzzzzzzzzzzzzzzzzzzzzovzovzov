@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Religion;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -11,10 +11,10 @@ using Content.Shared.Temperature.Components;
 
 namespace Content.Shared._Goobstation.Heretic.Systems;
 
-public abstract class SharedVoidCurseSystem : EntitySystem
+public abstract partial class SharedVoidCurseSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _modifier = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] MovementSpeedModifierSystem _modifier = default!;
+    [Dependency] SharedHereticSystem _heretic = default!;
 
     public override void Initialize()
     {

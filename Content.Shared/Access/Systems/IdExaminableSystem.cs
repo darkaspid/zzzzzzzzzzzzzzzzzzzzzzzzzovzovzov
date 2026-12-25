@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Components;
 using Content.Shared.Examine;
@@ -13,13 +13,13 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Access.Systems;
 
-public sealed class IdExaminableSystem : EntitySystem
+public sealed partial class IdExaminableSystem : EntitySystem
 {
-    [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
+    [Dependency] ExamineSystemShared _examineSystem = default!;
+    [Dependency] InventorySystem _inventorySystem = default!;
 
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!; // Goobstation-WantedMenu
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!; // Goobstation-WantedMenu
+    [Dependency] SharedUserInterfaceSystem _ui = default!; // Goobstation-WantedMenu
+    [Dependency] AccessReaderSystem _accessReader = default!; // Goobstation-WantedMenu
     public override void Initialize()
     {
         base.Initialize();

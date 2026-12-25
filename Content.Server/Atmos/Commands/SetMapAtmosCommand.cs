@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Server.Atmos.Components;
@@ -11,9 +11,9 @@ using Robust.Shared.Map;
 namespace Content.Server.Atmos.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class AddMapAtmosCommand : LocalizedCommands
+public sealed partial class AddMapAtmosCommand : LocalizedCommands
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
+    [Dependency] IEntityManager _entities = default!;
     private SharedMapSystem _mapSystem => _entities.System<SharedMapSystem>();
 
     private const string _cmd = "cmd-set-map-atmos";

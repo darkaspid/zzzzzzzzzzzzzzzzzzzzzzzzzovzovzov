@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
 
 namespace Content.Shared._DV.Harpy
 {
-    public class HarpySingerSystem : EntitySystem
+    public partial class HarpySingerSystem : EntitySystem
     {
-        [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
+        [Dependency] SharedActionsSystem _actionsSystem = default!;
 
         public override void Initialize()
         {

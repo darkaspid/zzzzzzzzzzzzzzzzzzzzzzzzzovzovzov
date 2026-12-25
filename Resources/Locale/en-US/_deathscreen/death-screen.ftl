@@ -1,0 +1,9 @@
+death-screen-title = YOU DIED A HORRIBLE DEATH
+death-screen-message-1 = Blah, blah, blah. The station carries on without you.
+death-screen-message-2 = Medbay said they were coming. Medbay lied.
+death-screen-message-3 = Your contribution to the shift was rated posthumously. Poorly.
+death-screen-message-4 = Somewhere, the clown has not even noticed.
+death-screen-message-5 = Engineering insists it was not their fault.
+death-screen-ghost = Become a ghost
+death-screen-lobby = Return to lobby
+death-screen-quit = Quit the game

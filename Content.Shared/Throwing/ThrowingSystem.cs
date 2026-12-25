@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // <Trauma>
 using Content.Shared._Trauma.Throwing;
@@ -23,7 +23,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Throwing;
 
-public sealed class ThrowingSystem : EntitySystem
+public sealed partial class ThrowingSystem : EntitySystem
 {
     public const float ThrowAngularImpulse = 5f;
 
@@ -37,15 +37,15 @@ public sealed class ThrowingSystem : EntitySystem
     private float _airDamping;
 
     // <Trauma>
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] INetManager _net = default!;
     // </Trauma>
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ThrownItemSystem _thrownSystem = default!;
-    [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] ThrownItemSystem _thrownSystem = default!;
+    [Dependency] SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
 
     private EntityQuery<AnchorableComponent> _anchorableQuery;
 

@@ -1,15 +1,15 @@
-using Content.Server.Atmos.EntitySystems;
+﻿using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Trigger.Components.Effects;
 using Content.Shared.Trigger.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Server.Trigger.Systems;
 
-public sealed class ReleaseGasOnTriggerSystem : SharedReleaseGasOnTriggerSystem
+public sealed partial class ReleaseGasOnTriggerSystem : SharedReleaseGasOnTriggerSystem
 {
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] IGameTiming _timing = default!;
 
 
     public override void Update(float frameTime)

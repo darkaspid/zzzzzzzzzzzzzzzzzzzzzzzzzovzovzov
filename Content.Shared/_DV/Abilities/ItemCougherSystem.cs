@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._DV.Actions.Events;
 using Content.Shared.Actions;
@@ -12,14 +12,14 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._DV.Abilities;
 
-public sealed class ItemCougherSystem : EntitySystem
+public sealed partial class ItemCougherSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     private EntityQuery<ItemCougherComponent> _query;
 
@@ -103,4 +103,4 @@ public sealed class ItemCougherSystem : EntitySystem
 /// Raised on the mob after it coughs up an item.
 /// </summary>
 [ByRefEvent]
-public record struct ItemCoughedUpEvent(EntityUid Item);
+public partial record struct ItemCoughedUpEvent(EntityUid Item);

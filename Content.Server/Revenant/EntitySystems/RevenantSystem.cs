@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Actions;
@@ -28,23 +28,23 @@ namespace Content.Server.Revenant.EntitySystems;
 
 public sealed partial class RevenantSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly SharedInteractionSystem _interact = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly StoreSystem _store = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly VisibilitySystem _visibility = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] DamageableSystem _damage = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] GameTicker _ticker = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] PhysicsSystem _physics = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] StatusEffectsSystem _statusEffects = default!;
+    [Dependency] SharedInteractionSystem _interact = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] StoreSystem _store = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] VisibilitySystem _visibility = default!;
+    [Dependency] TurfSystem _turf = default!;
     public override void Initialize()
     {
         base.Initialize();

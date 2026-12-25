@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Atmos.Rotting;
@@ -23,15 +23,15 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._Shitmed.Medical.Surgery;
 
-public sealed class SurgerySystem : SharedSurgerySystem
+public sealed partial class SurgerySystem : SharedSurgerySystem
 {
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly WoundSystem _wounds = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] BodySystem _body = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] WoundSystem _wounds = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
 
     private static readonly TimeSpan UiRefreshInterval = TimeSpan.FromSeconds(1);
     private TimeSpan _nextUiRefresh;

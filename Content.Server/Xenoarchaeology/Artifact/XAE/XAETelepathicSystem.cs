@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Xenoarchaeology.Artifact.XAE.Components;
 using Content.Shared.Popups;
@@ -12,11 +12,11 @@ namespace Content.Server.Xenoarchaeology.Artifact.XAE;
 /// <summary>
 /// System for xeno artifact activation effect that sends sublime telepathic messages.
 /// </summary>
-public sealed class XAETelepathicSystem : BaseXAESystem<XAETelepathicComponent>
+public sealed partial class XAETelepathicSystem : BaseXAESystem<XAETelepathicComponent>
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
 
     /// <summary> Pre-allocated and re-used collection.</summary>
     private readonly HashSet<EntityUid> _entities = new();

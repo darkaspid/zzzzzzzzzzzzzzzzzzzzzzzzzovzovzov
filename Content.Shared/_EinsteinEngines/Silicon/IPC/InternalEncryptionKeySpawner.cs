@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Containers;
 using Content.Shared.Radio.Components;
@@ -7,9 +7,9 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._EinsteinEngines.Silicon.IPC;
 
-public sealed class InternalEncryptionKeySpawner : EntitySystem
+public sealed partial class InternalEncryptionKeySpawner : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     /// <summary>
     /// Inserts an IPC's encryption key from starting gear headset.

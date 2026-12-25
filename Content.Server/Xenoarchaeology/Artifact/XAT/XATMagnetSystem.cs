@@ -1,4 +1,4 @@
-using Content.Server.Salvage;
+﻿using Content.Server.Salvage;
 using Content.Server.Xenoarchaeology.Artifact.XAT.Components;
 using Content.Shared.Clothing;
 using Content.Shared.Item.ItemToggle.Components;
@@ -11,10 +11,10 @@ namespace Content.Server.Xenoarchaeology.Artifact.XAT;
 /// System for checking if magnets-related xeno artifact node should be triggered.
 /// Works with magboots and salvage magnet, salvage magnet triggers only upon pulsing on activation.
 /// </summary>
-public sealed class XATMagnetSystem : BaseQueryUpdateXATSystem<XATMagnetComponent>
+public sealed partial class XATMagnetSystem : BaseQueryUpdateXATSystem<XATMagnetComponent>
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
 
     /// <summary> Pre-allocated and re-used collection.</summary>
     private HashSet<Entity<MagbootsComponent>> _magbootEntities = new();

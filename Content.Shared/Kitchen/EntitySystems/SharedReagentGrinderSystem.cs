@@ -1,4 +1,4 @@
-using Content.Shared.Chemistry.EntitySystems;
+﻿using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Kitchen.Components;
 using JetBrains.Annotations;
@@ -6,9 +6,9 @@ using JetBrains.Annotations;
 namespace Content.Shared.Kitchen.EntitySystems;
 
 [UsedImplicitly]
-public abstract class SharedReagentGrinderSystem : EntitySystem
+public abstract partial class SharedReagentGrinderSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainersSystem = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainersSystem = default!;
 
     /// <summary>
     /// Gets the solutions from an entity using the specified Grinder program.

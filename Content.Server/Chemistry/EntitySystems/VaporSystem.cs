@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chemistry.Components;
 using Content.Shared._Funkystation.WallStains; // Goob
@@ -24,15 +24,15 @@ using Content.Goobstation.Shared.Chemistry;
 namespace Content.Server.Chemistry.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class VaporSystem : EntitySystem // Goobstation: Made this public instead of internal. Cry about it.
+    public sealed partial class VaporSystem : EntitySystem // Goobstation: Made this public instead of internal. Cry about it.
     {
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
-        [Dependency] private readonly SharedMapSystem _map = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly ThrowingSystem _throwing = default!;
-        [Dependency] private readonly ReactiveSystem _reactive = default!;
-        [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+        [Dependency] IPrototypeManager _protoManager = default!;
+        [Dependency] SharedMapSystem _map = default!;
+        [Dependency] SharedPhysicsSystem _physics = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] ThrowingSystem _throwing = default!;
+        [Dependency] ReactiveSystem _reactive = default!;
+        [Dependency] SharedTransformSystem _transformSystem = default!;
 
         public override void Initialize()
         {

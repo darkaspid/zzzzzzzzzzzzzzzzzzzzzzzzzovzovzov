@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.MapText;
 using Robust.Client.Graphics;
@@ -13,14 +13,14 @@ using Robust.Shared.Utility;
 namespace Content.Client.MapText;
 
 /// <inheritdoc/>
-public sealed class MapTextSystem : SharedMapTextSystem
+public sealed partial class MapTextSystem : SharedMapTextSystem
 {
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IOverlayManager _overlayManager = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
+    [Dependency] IUserInterfaceManager _uiManager = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] IResourceCache _resourceCache = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IOverlayManager _overlayManager = default!;
 
     private MapTextOverlay _overlay = default!;
 

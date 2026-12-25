@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text;
 using Content.Server.Administration;
@@ -11,11 +11,11 @@ using Robust.Shared.Console;
 namespace Content.Server.Mind.Commands
 {
     [AdminCommand(AdminFlags.Admin)]
-    public sealed class MindInfoCommand : LocalizedEntityCommands
+    public sealed partial class MindInfoCommand : LocalizedEntityCommands
     {
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly SharedRoleSystem _roles = default!;
-        [Dependency] private readonly SharedMindSystem _minds = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] SharedRoleSystem _roles = default!;
+        [Dependency] SharedMindSystem _minds = default!;
 
         public override string Command => "mindinfo";
 

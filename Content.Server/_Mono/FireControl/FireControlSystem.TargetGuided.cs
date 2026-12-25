@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Server._Mono.Projectiles.TargetGuided;
 using Content.Shared._Mono.FireControl;
 using Content.Shared.Projectiles;
@@ -11,7 +11,7 @@ namespace Content.Server._Mono.FireControl;
 
 public sealed partial class FireControlSystem
 {
-    [Dependency] private readonly TargetGuidedSystem _targetGuided = null!;
+    [Dependency] TargetGuidedSystem _targetGuided = null!;
 
     /// <summary>
     /// List of active guided missiles that need cursor position updates

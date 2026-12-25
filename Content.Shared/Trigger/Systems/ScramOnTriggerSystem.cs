@@ -1,4 +1,4 @@
-using Content.Shared.Maps;
+﻿using Content.Shared.Maps;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Physics;
@@ -12,15 +12,15 @@ using Robust.Shared.Containers; // Goobstation
 
 namespace Content.Shared.Trigger.Systems;
 
-public sealed class ScramOnTriggerSystem : XOnTriggerSystem<ScramOnTriggerComponent>
+public sealed partial class ScramOnTriggerSystem : XOnTriggerSystem<ScramOnTriggerComponent>
 {
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly TurfSystem _turfSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!; // Goobstation
+    [Dependency] PullingSystem _pulling = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] TurfSystem _turfSystem = default!;
+    [Dependency] SharedContainerSystem _container = default!; // Goobstation
 
     protected override void OnTrigger(Entity<ScramOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {

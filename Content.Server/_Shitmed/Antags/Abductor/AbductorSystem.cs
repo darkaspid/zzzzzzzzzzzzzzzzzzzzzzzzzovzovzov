@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Actions;
 using Content.Server.DoAfter;
@@ -24,19 +24,19 @@ namespace Content.Server._Shitmed.Antags.Abductor;
 
 public sealed partial class AbductorSystem : SharedAbductorSystem
 {
-    [Dependency] private readonly StationSystem _stationSystem = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
-    [Dependency] private readonly TransformSystem _xformSys = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItem = default!;
+    [Dependency] StationSystem _stationSystem = default!;
+    [Dependency] EntityManager _entityManager = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] ActionsSystem _actions = default!;
+    [Dependency] DoAfterSystem _doAfter = default!;
+    [Dependency] TransformSystem _xformSys = default!;
+    [Dependency] TagSystem _tags = default!;
+    [Dependency] EntityLookupSystem _entityLookup = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] SharedVirtualItemSystem _virtualItem = default!;
 
     public override void Initialize()
     {

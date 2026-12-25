@@ -1,4 +1,4 @@
-using Content.Client.Popups;
+﻿using Content.Client.Popups;
 using Content.Shared._Imp.Drone;
 using Content.Shared.Alert;
 using Content.Shared.Popups;
@@ -16,14 +16,14 @@ namespace Content.Client._Imp.Drone;
 /// Mainly handles updating the battery alert.
 /// Heavily based on <see cref="Content.Client.Silicons.Borgs.BorgSystem">BorgSystem.Battery.cs</see>.
 /// </summary>
-public sealed class ClientDroneSystem : SharedDroneSystem
+public sealed partial class ClientDroneSystem : SharedDroneSystem
 {
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
     
     // How often to update the battery alert.
     // Also gets updated instantly when switching bodies or a battery is inserted or removed.

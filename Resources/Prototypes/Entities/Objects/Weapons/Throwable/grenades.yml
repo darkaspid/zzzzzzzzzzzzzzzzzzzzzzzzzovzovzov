@@ -34,7 +34,7 @@
   - type: FlashOnTrigger
     keysIn:
     - timer
-    range: 7
+    range: 10
   - type: EmitSoundOnTrigger
     keysIn:
     - timer
@@ -58,6 +58,16 @@
     - Security
     - Antagonists
   - type: Flashbang # Goobstation
+    stunTime: 5
+    knockdownTime: 15
+  - type: EmagSuppression # _Upgrade
+    stunBonus: 4
+    paralyzeBonus: 2
+    knockdownBonus: 5
+    damageBonus: 20
+    damageType: Blunt
+    slowTo: 0.3
+    slowDuration: 8
   - type: Tag
     tags:
     - HandGrenade

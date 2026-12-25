@@ -1,4 +1,4 @@
-using Content.Shared.DoAfter;
+﻿using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Robust.Shared.Network;
 using Content.Shared._DV.Construction;
@@ -6,10 +6,10 @@ using Content.Shared.Singularity.Components;
 
 namespace Content.Shared._Omu.DiodeDisc;
 
-public sealed class DiodeDiscSystem : EntitySystem
+public sealed partial class DiodeDiscSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {

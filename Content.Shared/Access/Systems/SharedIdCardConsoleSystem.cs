@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Components;
 using Content.Shared.Containers.ItemSlots;
@@ -8,10 +8,10 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Access.Systems
 {
     [UsedImplicitly]
-    public abstract class SharedIdCardConsoleSystem : EntitySystem
+    public abstract partial class SharedIdCardConsoleSystem : EntitySystem
     {
-        [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
-        [Dependency] private readonly ILogManager _log = default!;
+        [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
+        [Dependency] ILogManager _log = default!;
 
         public const string Sawmill = "idconsole";
         protected ISawmill _sawmill = default!;
@@ -38,7 +38,7 @@ namespace Content.Shared.Access.Systems
         }
 
         [Serializable, NetSerializable]
-        private sealed class IdCardConsoleComponentState : ComponentState
+        private sealed partial class IdCardConsoleComponentState : ComponentState
         {
             public List<string> AccessLevels;
 

@@ -1,4 +1,4 @@
-using Content.Shared.DetailExaminable;
+﻿using Content.Shared.DetailExaminable;
 using Content.Shared.Forensics.Systems;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
@@ -9,14 +9,14 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.Trigger.Systems;
 
-public sealed class DnaScrambleOnTriggerSystem : XOnTriggerSystem<DnaScrambleOnTriggerComponent>
+public sealed partial class DnaScrambleOnTriggerSystem : XOnTriggerSystem<DnaScrambleOnTriggerComponent>
 {
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
-    [Dependency] private readonly SharedForensicsSystem _forensics = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] IdentitySystem _identity = default!;
+    [Dependency] SharedForensicsSystem _forensics = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] INetManager _net = default!;
 
     protected override void OnTrigger(Entity<DnaScrambleOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {
@@ -69,4 +69,4 @@ public sealed class DnaScrambleOnTriggerSystem : XOnTriggerSystem<DnaScrambleOnT
 /// <param name="flag">The entity that had its DNA scrambled.</param>
 
 [ByRefEvent]
-public record struct DnaScrambledEvent(EntityUid Target);
+public partial record struct DnaScrambledEvent(EntityUid Target);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Goobstation.Common.Projectiles;
@@ -35,14 +35,14 @@ namespace Content.Server.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem : SharedGunSystem
 {
-    [Dependency] private readonly PricingSystem _pricing = default!;
-    [Dependency] private readonly SharedColorFlashEffectSystem _color = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+    [Dependency] PricingSystem _pricing = default!;
+    [Dependency] SharedColorFlashEffectSystem _color = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
 
     // Goobstation
-    [Dependency] private readonly FlammableSystem _flammable = default!;
+    [Dependency] FlammableSystem _flammable = default!;
 
     public override void Initialize()
     {

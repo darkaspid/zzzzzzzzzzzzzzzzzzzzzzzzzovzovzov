@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Destructible;
 using Content.Server.Gatherable.Components;
@@ -15,13 +15,13 @@ namespace Content.Server.Gatherable;
 
 public sealed partial class GatherableSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly DestructibleSystem _destructible = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly TagSystem _tagSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] DestructibleSystem _destructible = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] TagSystem _tagSystem = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] EntityTableSystem _entityTable = default!;
 
     public override void Initialize()
     {

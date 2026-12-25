@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Anomaly.Components;
@@ -11,12 +11,12 @@ using Robust.Shared.Physics.Components;
 
 namespace Content.Shared.Anomaly.Effects;
 
-public abstract class SharedGravityAnomalySystem : EntitySystem
+public abstract partial class SharedGravityAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] ThrowingSystem _throwing = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.DoAfter;
 using Content.Shared.Containers.ItemSlots;
@@ -8,11 +8,11 @@ using Content.Shared.Examine;
 
 namespace Content.Shared.Paper;
 
-public sealed class EnvelopeSystem : EntitySystem
+public sealed partial class EnvelopeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlotsSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] ItemSlotsSystem _itemSlotsSystem = default!;
 
     public override void Initialize()
     {

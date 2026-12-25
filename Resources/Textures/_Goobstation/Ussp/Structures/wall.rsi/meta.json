@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel art for USSP content; stalinium wall derived from vanilla SS14 solid.rsi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "stalinium0",
+      "directions": 4
+    },
+    {
+      "name": "stalinium1",
+      "directions": 4
+    },
+    {
+      "name": "stalinium2",
+      "directions": 4
+    },
+    {
+      "name": "stalinium3",
+      "directions": 4
+    },
+    {
+      "name": "stalinium4",
+      "directions": 4
+    },
+    {
+      "name": "stalinium5",
+      "directions": 4
+    },
+    {
+      "name": "stalinium6",
+      "directions": 4
+    },
+    {
+      "name": "stalinium7",
+      "directions": 4
+    },
+    {
+      "name": "full"
+    }
+  ]
+}

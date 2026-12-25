@@ -1,4 +1,4 @@
-// <Trauma>
+﻿// <Trauma>
 using Content.Shared._Trauma.Projectiles;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
@@ -19,16 +19,16 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Weapons.Hitscan.Systems;
 
-public sealed class HitscanBasicRaycastSystem : EntitySystem
+public sealed partial class HitscanBasicRaycastSystem : EntitySystem
 {
     // <Trauma>
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
     // </Trauma>
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ISharedAdminLogManager _log = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] ISharedAdminLogManager _log = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     private EntityQuery<HitscanBasicVisualsComponent> _visualsQuery;
 

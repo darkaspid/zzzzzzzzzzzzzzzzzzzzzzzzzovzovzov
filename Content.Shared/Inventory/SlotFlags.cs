@@ -28,6 +28,8 @@ public enum SlotFlags
     LEGS = 1 << 13,
     FEET = 1 << 14,
     SUITSTORAGE = 1 << 15,
+    PLUG = 1 << 16,
+    PANTS = 1 << 17,
     All = ~NONE,
 
     WITHOUT_POCKET = All & ~POCKET

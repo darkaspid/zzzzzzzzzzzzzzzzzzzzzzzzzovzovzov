@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration.Logs;
 using Content.Server.Explosion.EntitySystems;
@@ -16,11 +16,11 @@ namespace Content.Server.Power.EntitySystems;
 /// <summary>
 ///  Handles sabotaged/rigged objects
 /// </summary>
-public sealed class RiggableSystem : EntitySystem
+public sealed partial class RiggableSystem : EntitySystem
 {
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
+    [Dependency] ExplosionSystem _explosionSystem = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
 
     public override void Initialize()
     {

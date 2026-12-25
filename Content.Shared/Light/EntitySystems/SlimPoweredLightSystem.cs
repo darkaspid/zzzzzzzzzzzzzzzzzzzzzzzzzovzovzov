@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Light.Components;
 using Content.Shared.Power;
@@ -6,10 +6,10 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Shared.Light.EntitySystems;
 
-public sealed class SlimPoweredLightSystem : EntitySystem
+public sealed partial class SlimPoweredLightSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPowerReceiverSystem _receiver = default!;
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
+    [Dependency] SharedPowerReceiverSystem _receiver = default!;
+    [Dependency] SharedPointLightSystem _lights = default!;
 
     private bool _setting;
 

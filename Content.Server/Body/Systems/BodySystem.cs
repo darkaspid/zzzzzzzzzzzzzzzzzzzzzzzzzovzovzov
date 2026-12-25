@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Body.Components;
@@ -28,13 +28,13 @@ namespace Content.Server.Body.Systems;
 
 public sealed partial class BodySystem : SharedBodySystem // Shitmed change: made partial
 {
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!; // Shitmed Change
-    [Dependency] private readonly GhostSystem _ghostSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!; // Shitmed Change
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
+    [Dependency] BloodstreamSystem _bloodstream = default!; // Shitmed Change
+    [Dependency] GhostSystem _ghostSystem = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoidSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!; // Shitmed Change
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedMindSystem _mindSystem = default!;
 
     public override void Initialize()
     {

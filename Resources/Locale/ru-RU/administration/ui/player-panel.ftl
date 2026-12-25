@@ -1,0 +1,26 @@
+player-panel-title = Информация об игроке {$player}
+player-panel-username = Имя пользователя: {$player}
+player-panel-whitelisted = В белом списке:
+player-panel-bans = Всего банов: {$totalBans}
+player-panel-rolebans = Всего банов ролей: {$totalRoleBans}
+player-panel-notes = Всего заметок: {$totalNotes}
+player-panel-playtime = Общее время игры: {$days} дн. {$hours} ч. {$minutes} мин.
+player-panel-shared-connections = Общие подключения: {$sharedConnections}
+player-panel-trust-score = Уровень доверия: {TOSTRING($trustScore, "P0")}
+
+player-panel-copy-username = Копировать
+player-panel-show-notes = Заметки
+player-panel-show-bans = Показать баны
+player-panel-help = Помощь администрации
+player-panel-freeze-and-mute = Заморозить и заглушить
+player-panel-freeze = Заморозить
+player-panel-unfreeze = Разморозить
+player-panel-kick = Кикнуть
+player-panel-ban = Забанить
+player-panel-logs = Логи
+player-panel-delete = Удалить
+player-panel-rejuvenate = Восстановить
+player-panel-false = Нет
+player-panel-true = Да
+player-panel-follow = Следовать
+player-panel-camera = Камера

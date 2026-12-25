@@ -21,11 +21,11 @@ namespace Content.Shared.DoAfter;
 
 public abstract partial class SharedDoAfterSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming GameTiming = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly ESForcedFacingSystem _forcedFacing = default!; // Goob
+    [Dependency] protected IGameTiming GameTiming = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] ESForcedFacingSystem _forcedFacing = default!; // Goob
 
     /// <summary>
     ///     We'll use an excess time so stuff like finishing effects can show.

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Procedurally drawn fan content inspired by ULTRAKILL (Hakita / New Blood Interactive).",
+  "size": { "x": 16, "y": 16 },
+  "states": [ { "name": "energy_ball" } ]
+}

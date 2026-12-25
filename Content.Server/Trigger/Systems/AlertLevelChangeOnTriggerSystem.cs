@@ -1,14 +1,14 @@
-using Content.Server.AlertLevel;
+﻿using Content.Server.AlertLevel;
 using Content.Shared.Trigger;
 using Content.Shared.Trigger.Components.Effects;
 using Content.Server.Station.Systems;
 
 namespace Content.Server.Trigger.Systems;
 
-public sealed class AlertLevelChangeOnTriggerSystem : EntitySystem
+public sealed partial class AlertLevelChangeOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly AlertLevelSystem _alertLevelSystem = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] AlertLevelSystem _alertLevelSystem = default!;
+    [Dependency] StationSystem _station = default!;
 
     public override void Initialize()
     {

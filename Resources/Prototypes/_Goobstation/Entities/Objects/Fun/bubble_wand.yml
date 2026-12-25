@@ -1,0 +1,61 @@
+- type: entity
+  parent: BaseItem
+  id: BubbleWand
+  name: bubble wand
+  description: A slender wand with a wide loop. Blow gently and the air fills with shimmering bubbles. Alt-click to change how you blow.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Fun/bubble_wand.rsi
+    layers:
+    - state: wand-wet
+      map: [ "base" ]
+  - type: Item
+    size: Small
+  - type: BubbleWand
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BubbleWandVisuals.Film:
+        base:
+          True: { state: wand-wet }
+          False: { state: wand }
+
+- type: entity
+  parent: BaseItem
+  id: BubbleSolutionBottle
+  name: bubble solution
+  description: A bottle of soapy liquid for blowing bubbles. Dip a wand in it, or pour it into a bubble machine.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Fun/bubble_wand.rsi
+    state: bottle
+  - type: Item
+    size: Small
+  - type: BubbleSolutionBottle
+
+- type: entity
+  parent: BaseItem
+  id: BubbleMachine
+  name: bubble machine
+  description: A party staple. Flip it on and it exhales endless streams of bubbles until it runs dry. Refill it with bubble solution.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Fun/bubble_wand.rsi
+    layers:
+    - state: machine-off
+      map: [ "base" ]
+  - type: Item
+    size: Large
+  - type: BubbleMachine
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BubbleMachineVisuals.On:
+        base:
+          True: { state: machine-on }
+          False: { state: machine-off }
+  - type: PointLight
+    enabled: false
+    radius: 2.6
+    energy: 0.7
+    color: "#b9ecff"

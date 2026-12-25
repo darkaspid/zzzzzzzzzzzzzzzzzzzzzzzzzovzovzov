@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration.Logs;
 using Content.Shared.Actions;
@@ -10,11 +10,11 @@ using Robust.Shared.Player;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed class MeleeSpeechSystem : SharedMeleeSpeechSystem
+public sealed partial class MeleeSpeechSystem : SharedMeleeSpeechSystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedActionsSystem _actionSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] SharedActionsSystem _actionSystem = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Slippery;
 using Robust.Shared.Physics.Events;
 
 namespace Content.Shared._Goobstation.Wizard.SlipOnCollide;
 
-public sealed class SlipOnCollideSystem : EntitySystem
+public sealed partial class SlipOnCollideSystem : EntitySystem
 {
-    [Dependency] private readonly SlipperySystem _slippery = default!;
+    [Dependency] SlipperySystem _slippery = default!;
 
     public override void Initialize()
     {

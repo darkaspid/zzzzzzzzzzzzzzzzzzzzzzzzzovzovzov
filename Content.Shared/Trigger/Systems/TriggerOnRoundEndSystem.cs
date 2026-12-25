@@ -23,7 +23,7 @@ public sealed class TriggerOnRoundEndSystem : TriggerOnXSystem
         // trigger everything with the component
         while (triggerQuery.MoveNext(out var uid, out var comp))
         {
-            Trigger.Trigger(uid, null, comp.KeyOut);
+            _trigger.Trigger(uid, null, comp.KeyOut);
         }
     }
 }

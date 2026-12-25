@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using Content.Goobstation.Common.Traitor;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.Popups;
@@ -8,9 +8,9 @@ namespace Content.Server.GameTicking.Rules;
 
 public sealed partial class TraitorRuleSystem
 {
-    [Dependency] private readonly GoobCommonUplinkSystem _goobUplink = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] GoobCommonUplinkSystem _goobUplink = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
 
     // RequestUplink method but with preference and pen spin code output
     private bool RequestUplink(EntityUid traitor,

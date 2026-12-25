@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._RMC14.LinkAccount;
 using Robust.Shared.Network;
 
 namespace Content.Client._RMC14.LinkAccount;
 
-public sealed class LinkAccountManager : IPostInjectInit
+public sealed partial class LinkAccountManager : IPostInjectInit
 {
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] INetManager _net = default!;
 
     private readonly List<SharedRMCPatron> _allPatrons = [];
 

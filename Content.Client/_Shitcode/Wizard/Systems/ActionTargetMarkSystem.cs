@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.GameTicking;
 using Robust.Client.GameObjects;
@@ -6,9 +6,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Wizard.Systems;
 
-public sealed class ActionTargetMarkSystem : EntitySystem
+public sealed partial class ActionTargetMarkSystem : EntitySystem
 {
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     private static readonly EntProtoId MarkProto = "ActionTargetMark";
 

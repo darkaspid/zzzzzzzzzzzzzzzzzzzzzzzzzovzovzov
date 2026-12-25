@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -57,31 +57,31 @@ namespace Content.Server.Ghost
 {
     public sealed partial class GhostSystem : SharedGhostSystem // Goob - made partial
     {
-        [Dependency] private readonly SharedActionsSystem _actions = default!;
-        [Dependency] private readonly IAdminLogManager _adminLog = default!;
-        [Dependency] private readonly SharedEyeSystem _eye = default!;
-        [Dependency] private readonly FollowerSystem _followerSystem = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly JobSystem _jobs = default!;
-        [Dependency] private readonly EntityLookupSystem _lookup = default!;
-        [Dependency] private readonly MindSystem _minds = default!;
-        [Dependency] private readonly MobStateSystem _mobState = default!;
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-        [Dependency] private readonly ISharedPlayerManager _player = default!;
-        [Dependency] private readonly TransformSystem _transformSystem = default!;
-        [Dependency] private readonly VisibilitySystem _visibilitySystem = default!;
-        [Dependency] private readonly MetaDataSystem _metaData = default!;
-        [Dependency] private readonly MobThresholdSystem _mobThresholdSystem = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly SharedMindSystem _mind = default!;
-        [Dependency] private readonly GameTicker _gameTicker = default!;
-        [Dependency] private readonly DamageableSystem _damageable = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly TagSystem _tag = default!;
-        [Dependency] private readonly NameModifierSystem _nameMod = default!;
+        [Dependency] SharedActionsSystem _actions = default!;
+        [Dependency] IAdminLogManager _adminLog = default!;
+        [Dependency] SharedEyeSystem _eye = default!;
+        [Dependency] FollowerSystem _followerSystem = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] JobSystem _jobs = default!;
+        [Dependency] EntityLookupSystem _lookup = default!;
+        [Dependency] MindSystem _minds = default!;
+        [Dependency] MobStateSystem _mobState = default!;
+        [Dependency] SharedPhysicsSystem _physics = default!;
+        [Dependency] ISharedPlayerManager _player = default!;
+        [Dependency] TransformSystem _transformSystem = default!;
+        [Dependency] VisibilitySystem _visibilitySystem = default!;
+        [Dependency] MetaDataSystem _metaData = default!;
+        [Dependency] MobThresholdSystem _mobThresholdSystem = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
+        [Dependency] IChatManager _chatManager = default!;
+        [Dependency] SharedMindSystem _mind = default!;
+        [Dependency] GameTicker _gameTicker = default!;
+        [Dependency] DamageableSystem _damageable = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] TagSystem _tag = default!;
+        [Dependency] NameModifierSystem _nameMod = default!;
 
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -627,7 +627,7 @@ namespace Content.Server.Ghost
         }
     }
 
-    public sealed class GhostAttemptHandleEvent(MindComponent mind, bool canReturnGlobal) : HandledEntityEventArgs
+    public sealed partial class GhostAttemptHandleEvent(MindComponent mind, bool canReturnGlobal) : HandledEntityEventArgs
     {
         public MindComponent Mind { get; } = mind;
         public bool CanReturnGlobal { get; set; } = canReturnGlobal; // Goob - allow set

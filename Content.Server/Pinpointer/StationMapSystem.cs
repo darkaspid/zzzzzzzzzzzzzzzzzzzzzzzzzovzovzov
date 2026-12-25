@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
@@ -10,13 +10,13 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Pinpointer;
 
-public sealed class StationMapSystem : EntitySystem
+public sealed partial class StationMapSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly PowerCellSystem _cell = default!;
-    [Dependency] private readonly SharedStationSystem _station = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
+    [Dependency] PowerCellSystem _cell = default!;
+    [Dependency] SharedStationSystem _station = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
+    [Dependency] GameTicker _gameTicker = default!;
 
     public override void Initialize()
     {

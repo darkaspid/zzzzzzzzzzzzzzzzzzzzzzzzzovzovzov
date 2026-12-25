@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Cloning; // Goobstation
 using Content.Server.Atmos.EntitySystems;
@@ -37,28 +37,28 @@ using Content.Shared.Chemistry.Reagent;
 
 namespace Content.Server.Cloning;
 
-public sealed class CloningPodSystem : EntitySystem
+public sealed partial class CloningPodSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceLinkSystem _signalSystem = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = null!;
-    [Dependency] private readonly EuiManager _euiManager = null!;
-    [Dependency] private readonly CloningConsoleSystem _cloningConsoleSystem = default!;
-    [Dependency] private readonly ContainerSystem _containerSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
-    [Dependency] private readonly PowerReceiverSystem _powerReceiverSystem = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly PuddleSystem _puddleSystem = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IConfigurationManager _configManager = default!;
-    [Dependency] private readonly MaterialStorageSystem _material = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedMindSystem _mindSystem = default!;
-    [Dependency] private readonly CloningSystem _cloning = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
+    [Dependency] DeviceLinkSystem _signalSystem = default!;
+    [Dependency] IPlayerManager _playerManager = null!;
+    [Dependency] EuiManager _euiManager = null!;
+    [Dependency] CloningConsoleSystem _cloningConsoleSystem = default!;
+    [Dependency] ContainerSystem _containerSystem = default!;
+    [Dependency] MobStateSystem _mobStateSystem = default!;
+    [Dependency] PowerReceiverSystem _powerReceiverSystem = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
+    [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] PuddleSystem _puddleSystem = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IConfigurationManager _configManager = default!;
+    [Dependency] MaterialStorageSystem _material = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedMindSystem _mindSystem = default!;
+    [Dependency] CloningSystem _cloning = default!;
+    [Dependency] EmagSystem _emag = default!;
 
     // Goobstation - killed
     //public readonly Dictionary<MindComponent, EntityUid> ClonesWaitingForMind = new();

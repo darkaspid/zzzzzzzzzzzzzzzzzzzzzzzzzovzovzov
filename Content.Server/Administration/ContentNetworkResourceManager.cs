@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Database;
 using Content.Shared.CCVar;
@@ -9,11 +9,11 @@ using Robust.Shared.Upload;
 
 namespace Content.Server.Administration;
 
-public sealed class ContentNetworkResourceManager
+public sealed partial class ContentNetworkResourceManager
 {
-    [Dependency] private readonly IServerDbManager _serverDb = default!;
-    [Dependency] private readonly NetworkResourceManager _netRes = default!;
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
+    [Dependency] IServerDbManager _serverDb = default!;
+    [Dependency] NetworkResourceManager _netRes = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
 
     [ViewVariables] public bool StoreUploaded { get; set; } = true;
 

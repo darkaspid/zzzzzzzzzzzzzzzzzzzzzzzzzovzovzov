@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Light.Components;
 using Content.Shared.Light.Components;
@@ -7,12 +7,12 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Client.Light.EntitySystems;
 
-public sealed class ExpendableLightSystem : VisualizerSystem<ExpendableLightComponent>
+public sealed partial class ExpendableLightSystem : VisualizerSystem<ExpendableLightComponent>
 {
-    [Dependency] private readonly PointLightSystem _pointLightSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly LightBehaviorSystem _lightBehavior = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] PointLightSystem _pointLightSystem = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] LightBehaviorSystem _lightBehavior = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

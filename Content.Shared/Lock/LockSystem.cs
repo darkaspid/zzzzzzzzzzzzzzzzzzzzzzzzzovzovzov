@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -28,15 +28,15 @@ namespace Content.Shared.Lock;
 /// Handles (un)locking and examining of Lock components
 /// </summary>
 [UsedImplicitly]
-public sealed class LockSystem : EntitySystem
+public sealed partial class LockSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _sharedPopupSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] EmagSystem _emag = default!;
+    [Dependency] SharedAppearanceSystem _appearanceSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedPopupSystem _sharedPopupSystem = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedUserInterfaceSystem _ui = default!;
 
     private readonly LocId _defaultDenyReason = "lock-comp-has-user-access-fail";
 
@@ -536,7 +536,7 @@ public sealed class LockSystem : EntitySystem
 /// <param name="User">The person attempting to open the entity.</param>
 /// <param name="FoundReaders">What readers were found. This should not be set when raising the event.</param>
 [ByRefEvent]
-public record struct FindAvailableLocksEvent(EntityUid User, LockTypes FoundReaders = LockTypes.None);
+public partial record struct FindAvailableLocksEvent(EntityUid User, LockTypes FoundReaders = LockTypes.None);
 
 /// <summary>
 /// Raised on an entity to check if the user has access (ID, Fingerprint, etc) to said entity.
@@ -545,7 +545,7 @@ public record struct FindAvailableLocksEvent(EntityUid User, LockTypes FoundRead
 /// <param name="FoundReaders">What readers we are attempting to verify access for.</param>
 /// <param name="HasAccess">Which readers the user has access to. This should not be set when raising the event.</param>
 [ByRefEvent]
-public record struct CheckUserHasLockAccessEvent(EntityUid User, LockTypes FoundReaders = LockTypes.None, LockTypes HasAccess = LockTypes.None, string? DenyReason = null);
+public partial record struct CheckUserHasLockAccessEvent(EntityUid User, LockTypes FoundReaders = LockTypes.None, LockTypes HasAccess = LockTypes.None, string? DenyReason = null);
 
 /// <summary>
 /// Enum of all readers a lock can be "locked" by.

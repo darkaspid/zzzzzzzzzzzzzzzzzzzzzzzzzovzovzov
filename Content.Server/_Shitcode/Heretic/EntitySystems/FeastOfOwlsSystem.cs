@@ -1,4 +1,4 @@
-using Content.Server.Chat.Systems;
+﻿using Content.Server.Chat.Systems;
 using Content.Server.Jittering;
 using Content.Server.Popups;
 using Content.Server.Speech.EntitySystems;
@@ -12,16 +12,16 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class FeastOfOwlsSystem : EntitySystem
+public sealed partial class FeastOfOwlsSystem : EntitySystem
 {
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly JitteringSystem _jitter = default!;
-    [Dependency] private readonly StutteringSystem _stutter = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] StatusEffectsSystem _status = default!;
+    [Dependency] JitteringSystem _jitter = default!;
+    [Dependency] StutteringSystem _stutter = default!;
+    [Dependency] StunSystem _stun = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] HereticSystem _heretic = default!;
+    [Dependency] PopupSystem _popup = default!;
 
     public override void Update(float frameTime)
     {

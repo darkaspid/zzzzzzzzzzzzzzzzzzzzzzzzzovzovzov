@@ -1,4 +1,4 @@
-using Content.Server.GameTicking;
+﻿using Content.Server.GameTicking;
 using Content.Server.Polymorph.Systems;
 using Content.Shared.Polymorph;
 using Content.Shared.Store;
@@ -8,8 +8,8 @@ namespace Content.Server.Store.Systems;
 
 public sealed partial class StoreSystem
 {
-    [Dependency] private readonly GameTicker _ticker = default!;
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
+    [Dependency] GameTicker _ticker = default!;
+    [Dependency] PolymorphSystem _polymorph = default!;
 
     private void InitializeGoob()
     {

@@ -1,4 +1,4 @@
-using Content.Shared._Trauma.Throwing;
+﻿using Content.Shared._Trauma.Throwing;
 using Robust.Client.Physics;
 using Robust.Client.Player;
 using Robust.Shared.Physics.Systems;
@@ -9,11 +9,11 @@ namespace Content.Client._Trauma.Throwing;
 /// <summary>
 /// Lets thrown items' physics be predicted by whoever threw them.
 /// </summary>
-public sealed class PredictedThrowingSystem : EntitySystem
+public sealed partial class PredictedThrowingSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
 
     public override void Initialize()
     {

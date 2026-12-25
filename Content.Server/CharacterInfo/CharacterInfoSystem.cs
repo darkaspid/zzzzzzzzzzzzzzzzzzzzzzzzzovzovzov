@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Mind;
 using Content.Server.Roles;
@@ -10,12 +10,12 @@ using Content.Shared.Objectives.Systems;
 
 namespace Content.Server.CharacterInfo;
 
-public sealed class CharacterInfoSystem : EntitySystem
+public sealed partial class CharacterInfoSystem : EntitySystem
 {
-    [Dependency] private readonly JobSystem _jobs = default!;
-    [Dependency] private readonly MindSystem _minds = default!;
-    [Dependency] private readonly RoleSystem _roles = default!;
-    [Dependency] private readonly SharedObjectivesSystem _objectives = default!;
+    [Dependency] JobSystem _jobs = default!;
+    [Dependency] MindSystem _minds = default!;
+    [Dependency] RoleSystem _roles = default!;
+    [Dependency] SharedObjectivesSystem _objectives = default!;
 
     public override void Initialize()
     {

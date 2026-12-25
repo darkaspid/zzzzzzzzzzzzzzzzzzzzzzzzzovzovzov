@@ -1,4 +1,4 @@
-using Content.Shared.Examine;
+﻿using Content.Shared.Examine;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
@@ -13,10 +13,10 @@ namespace Content.Shared.Temperature.Systems;
 /// </summary>
 public abstract partial class SharedEntityHeaterSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedPowerReceiverSystem _receiver = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedPowerReceiverSystem _receiver = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
 
     private readonly int _settingCount = Enum.GetValues<EntityHeaterSetting>().Length;
 

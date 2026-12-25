@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Movement.Systems;
 using Content.Shared.Movement.Components;
@@ -11,11 +11,11 @@ using System.Numerics;
 namespace Content.Client.Commands;
 
 [UsedImplicitly]
-public sealed class ZoomCommand : LocalizedCommands
+public sealed partial class ZoomCommand : LocalizedCommands
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
 
     public override string Command => "zoom";
 

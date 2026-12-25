@@ -1,0 +1,7 @@
+1. Папку Shaders положить вместо своей (обычно Resources/Textures/Shaders или Resources/Shaders — туда, откуда был взят архив).
+2. Папки Content.Client, Content.Server, Content.Shared, Resources — скопировать в корень репозитория.
+3. Собрать проект (dotnet build). Нужна сборка и клиента, и сервера.
+
+Если сборка ругается на ServerGameTicker — замени на GameTicker в Content.Server/_DeathScreen/DeathScreenSystem.cs.
+
+Тайминги экрана смерти — константы вверху DeathScreenControl.cs.

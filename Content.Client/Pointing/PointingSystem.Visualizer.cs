@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.Pointing.Components;
 using Content.Shared.Pointing;
@@ -12,9 +12,9 @@ namespace Content.Client.Pointing;
 
 public sealed partial class PointingSystem : SharedPointingSystem
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly AnimationPlayerSystem _animationPlayer = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] AnimationPlayerSystem _animationPlayer = default!;
+    [Dependency] TransformSystem _transformSystem = default!;
 
     public void InitializeVisualizer()
     {

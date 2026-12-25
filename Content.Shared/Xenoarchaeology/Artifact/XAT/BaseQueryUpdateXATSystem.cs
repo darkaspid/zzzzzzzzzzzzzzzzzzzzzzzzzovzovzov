@@ -1,3 +1,4 @@
+using Robust.Shared.Timing;
 using Content.Shared.Xenoarchaeology.Artifact.Components;
 
 namespace Content.Shared.Xenoarchaeology.Artifact.XAT;
@@ -8,6 +9,7 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAT;
 /// <typeparam name="T">Type of XAT component that system will work with.</typeparam>
 public abstract class BaseQueryUpdateXATSystem<T> : BaseXATSystem<T> where T : Component
 {
+    [Dependency] protected readonly IGameTiming _timing = default!;
     protected EntityQuery<XenoArtifactComponent> _xenoArtifactQuery;
 
     /// <inheritdoc />

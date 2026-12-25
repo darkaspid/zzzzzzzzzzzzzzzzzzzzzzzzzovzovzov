@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
@@ -44,41 +44,41 @@ using Content.Client._White.ItemSlotRenderer;
 
 namespace Content.Client.Entry
 {
-    public sealed class EntryPoint : GameClient
+    public sealed partial class EntryPoint : GameClient
     {
-        [Dependency] private readonly IBaseClient _baseClient = default!;
-        [Dependency] private readonly IGameController _gameController = default!;
-        [Dependency] private readonly IStateManager _stateManager = default!;
-        [Dependency] private readonly IComponentFactory _componentFactory = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IClientAdminManager _adminManager = default!;
-        [Dependency] private readonly IParallaxManager _parallaxManager = default!;
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
-        [Dependency] private readonly IStylesheetManager _stylesheetManager = default!;
-        [Dependency] private readonly IScreenshotHook _screenshotHook = default!;
-        [Dependency] private readonly FullscreenHook _fullscreenHook = default!;
-        [Dependency] private readonly ChangelogManager _changelogManager = default!;
-        [Dependency] private readonly ViewportManager _viewportManager = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IOverlayManager _overlayManager = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly IClientPreferencesManager _clientPreferencesManager = default!;
-        [Dependency] private readonly EuiManager _euiManager = default!;
-        [Dependency] private readonly IVoteManager _voteManager = default!;
-        [Dependency] private readonly DocumentParsingManager _documentParsingManager = default!;
-        [Dependency] private readonly GhostKickManager _ghostKick = default!;
-        [Dependency] private readonly ExtendedDisconnectInformationManager _extendedDisconnectInformation = default!;
-        [Dependency] private readonly JobRequirementsManager _jobRequirements = default!;
-        [Dependency] private readonly ContentLocalizationManager _contentLoc = default!;
-        [Dependency] private readonly ContentReplayPlaybackManager _playbackMan = default!;
-        [Dependency] private readonly IResourceManager _resourceManager = default!;
-        [Dependency] private readonly IReplayLoadManager _replayLoad = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
-        [Dependency] private readonly DebugMonitorManager _debugMonitorManager = default!;
-        [Dependency] private readonly TitleWindowManager _titleWindowManager = default!;
-        [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-        [Dependency] private readonly ClientsidePlaytimeTrackingManager _clientsidePlaytimeManager = default!;
+        [Dependency] IBaseClient _baseClient = default!;
+        [Dependency] IGameController _gameController = default!;
+        [Dependency] IStateManager _stateManager = default!;
+        [Dependency] IComponentFactory _componentFactory = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IClientAdminManager _adminManager = default!;
+        [Dependency] IParallaxManager _parallaxManager = default!;
+        [Dependency] IConfigurationManager _configManager = default!;
+        [Dependency] IStylesheetManager _stylesheetManager = default!;
+        [Dependency] IScreenshotHook _screenshotHook = default!;
+        [Dependency] FullscreenHook _fullscreenHook = default!;
+        [Dependency] ChangelogManager _changelogManager = default!;
+        [Dependency] ViewportManager _viewportManager = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IOverlayManager _overlayManager = default!;
+        [Dependency] IChatManager _chatManager = default!;
+        [Dependency] IClientPreferencesManager _clientPreferencesManager = default!;
+        [Dependency] EuiManager _euiManager = default!;
+        [Dependency] IVoteManager _voteManager = default!;
+        [Dependency] DocumentParsingManager _documentParsingManager = default!;
+        [Dependency] GhostKickManager _ghostKick = default!;
+        [Dependency] ExtendedDisconnectInformationManager _extendedDisconnectInformation = default!;
+        [Dependency] JobRequirementsManager _jobRequirements = default!;
+        [Dependency] ContentLocalizationManager _contentLoc = default!;
+        [Dependency] ContentReplayPlaybackManager _playbackMan = default!;
+        [Dependency] IResourceManager _resourceManager = default!;
+        [Dependency] IReplayLoadManager _replayLoad = default!;
+        [Dependency] ILogManager _logManager = default!;
+        [Dependency] DebugMonitorManager _debugMonitorManager = default!;
+        [Dependency] TitleWindowManager _titleWindowManager = default!;
+        [Dependency] IEntitySystemManager _entitySystemManager = default!;
+        [Dependency] ClientsidePlaytimeTrackingManager _clientsidePlaytimeManager = default!;
 
         public override void PreInit()
         {

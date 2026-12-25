@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Alerts;
 using Content.Client.Gameplay;
@@ -13,9 +13,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.UserInterface.Systems.Alerts;
 
-public sealed class AlertsUIController : UIController, IOnStateEntered<GameplayState>, IOnSystemChanged<ClientAlertsSystem>
+public sealed partial class AlertsUIController : UIController, IOnStateEntered<GameplayState>, IOnSystemChanged<ClientAlertsSystem>
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     [UISystemDependency] private readonly ClientAlertsSystem? _alertsSystem = default;
 

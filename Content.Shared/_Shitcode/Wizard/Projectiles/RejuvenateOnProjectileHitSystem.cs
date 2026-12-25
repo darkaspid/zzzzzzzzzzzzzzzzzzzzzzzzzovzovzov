@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage;
@@ -11,12 +11,12 @@ using Content.Shared.Whitelist;
 
 namespace Content.Shared._Goobstation.Wizard.Projectiles;
 
-public sealed class RejuvenateOnProjectileHitSystem : EntitySystem
+public sealed partial class RejuvenateOnProjectileHitSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] DamageableSystem _damageable = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] TagSystem _tag = default!;
 
     public override void Initialize()
     {

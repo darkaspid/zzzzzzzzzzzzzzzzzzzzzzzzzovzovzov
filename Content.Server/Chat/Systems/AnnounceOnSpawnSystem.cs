@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 namespace Content.Server.Chat.Systems;
 
-public sealed class AnnounceOnSpawnSystem : EntitySystem
+public sealed partial class AnnounceOnSpawnSystem : EntitySystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] ChatSystem _chat = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Server.Commands;
@@ -9,9 +9,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Alert.Commands
 {
     [AdminCommand(AdminFlags.Debug)]
-    public sealed class ShowAlert : IConsoleCommand
+    public sealed partial class ShowAlert : IConsoleCommand
     {
-        [Dependency] private readonly IEntityManager _e = default!;
+        [Dependency] IEntityManager _e = default!;
 
         public string Command => "showalert";
         public string Description => "Shows an alert for a player, defaulting to current player";

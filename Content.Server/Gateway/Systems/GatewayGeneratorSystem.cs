@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Gateway.Components;
@@ -23,20 +23,20 @@ namespace Content.Server.Gateway.Systems;
 /// <summary>
 /// Generates gateway destinations regularly and indefinitely that can be chosen from.
 /// </summary>
-public sealed class GatewayGeneratorSystem : EntitySystem
+public sealed partial class GatewayGeneratorSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefManager = default!;
-    [Dependency] private readonly BiomeSystem _biome = default!;
-    [Dependency] private readonly DungeonSystem _dungeon = default!;
-    [Dependency] private readonly GatewaySystem _gateway = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly SharedMapSystem _maps = default!;
-    [Dependency] private readonly SharedSalvageSystem _salvage = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
+    [Dependency] IConfigurationManager _cfgManager = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ITileDefinitionManager _tileDefManager = default!;
+    [Dependency] BiomeSystem _biome = default!;
+    [Dependency] DungeonSystem _dungeon = default!;
+    [Dependency] GatewaySystem _gateway = default!;
+    [Dependency] MetaDataSystem _metadata = default!;
+    [Dependency] SharedMapSystem _maps = default!;
+    [Dependency] SharedSalvageSystem _salvage = default!;
+    [Dependency] TileSystem _tile = default!;
 
     private static readonly ProtoId<LocalizedDatasetPrototype> PlanetNames = "NamesBorer";
     private static readonly ProtoId<BiomeTemplatePrototype> BiomeTemplate = "Continental";

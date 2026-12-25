@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Body.Components;
@@ -22,8 +22,8 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 /// </summary>
 public sealed partial class WoundSystem
 {
-    [Dependency] private readonly PainSystem _pain = default!;
-    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
+    [Dependency] PainSystem _pain = default!;
+    [Dependency] ConsciousnessSystem _consciousness = default!;
 
     // Updates pain state after wounds are healed and starts pain decay
     /// <param name="woundable">The entity on which to update the pain state</param>

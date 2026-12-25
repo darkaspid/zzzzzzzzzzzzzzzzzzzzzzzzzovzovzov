@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.SlaughterDemon;
 using Content.Server.Guardian;
@@ -20,16 +20,16 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class WizardMirrorSystem : SharedWizardMirrorSystem
+public sealed partial class WizardMirrorSystem : SharedWizardMirrorSystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly MarkingManager _markingManager = default!;
-    [Dependency] private readonly GrammarSystem _grammar = default!;
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] MarkingManager _markingManager = default!;
+    [Dependency] GrammarSystem _grammar = default!;
+    [Dependency] PolymorphSystem _polymorph = default!;
+    [Dependency] MetaDataSystem _meta = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] MindSystem _mind = default!;
 
     public override void Initialize()
     {

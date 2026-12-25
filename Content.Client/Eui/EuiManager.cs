@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Eui;
 using Robust.Shared.Network;
@@ -6,11 +6,11 @@ using Robust.Shared.Reflection;
 
 namespace Content.Client.Eui
 {
-    public sealed class EuiManager
+    public sealed partial class EuiManager
     {
-        [Dependency] private readonly IClientNetManager _net = default!;
-        [Dependency] private readonly IReflectionManager _refl = default!;
-        [Dependency] private readonly IDynamicTypeFactory _dtf = default!;
+        [Dependency] IClientNetManager _net = default!;
+        [Dependency] IReflectionManager _refl = default!;
+        [Dependency] IDynamicTypeFactory _dtf = default!;
 
         private readonly Dictionary<uint, EuiData> _openUis = new();
 
@@ -63,7 +63,7 @@ namespace Content.Client.Eui
             _openUis.Add(message.Id, new EuiData(instance));
         }
 
-        private sealed class EuiData
+        private sealed partial class EuiData
         {
             public readonly BaseEui Eui;
 

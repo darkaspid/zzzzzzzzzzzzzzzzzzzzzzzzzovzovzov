@@ -1,0 +1,207 @@
+- type: reagent
+  id: HydroNitrogen
+  parent: BaseDrink
+  name: reagent-name-HydroNitrogen
+  desc: reagent-desc-HydroNitrogen
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#7fbf5f"
+
+- type: reagent
+  id: HydroPhosphorus
+  parent: BaseDrink
+  name: reagent-name-HydroPhosphorus
+  desc: reagent-desc-HydroPhosphorus
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#c98f4a"
+
+- type: reagent
+  id: HydroPotassium
+  parent: BaseDrink
+  name: reagent-name-HydroPotassium
+  desc: reagent-desc-HydroPotassium
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#b06fc0"
+
+- type: reagent
+  id: HydroMicro
+  parent: BaseDrink
+  name: reagent-name-HydroMicro
+  desc: reagent-desc-HydroMicro
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#4a8f8a"
+
+- type: reagent
+  id: HydroPhUp
+  parent: BaseDrink
+  name: reagent-name-HydroPhUp
+  desc: reagent-desc-HydroPhUp
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#5f7fe0"
+
+- type: reagent
+  id: HydroPhDown
+  parent: BaseDrink
+  name: reagent-name-HydroPhDown
+  desc: reagent-desc-HydroPhDown
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#e05f5f"
+
+- type: reagent
+  id: HydroPeroxide
+  parent: BaseDrink
+  name: reagent-name-HydroPeroxide
+  desc: reagent-desc-HydroPeroxide
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#dff4ff"
+
+- type: reagent
+  id: HydroFungicide
+  parent: BaseDrink
+  name: reagent-name-HydroFungicide
+  desc: reagent-desc-HydroFungicide
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#3fa9c9"
+
+- type: reagent
+  id: HydroBactericide
+  parent: BaseDrink
+  name: reagent-name-HydroBactericide
+  desc: reagent-desc-HydroBactericide
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#c9e05f"
+
+- type: reagent
+  id: HydroInsectSoap
+  parent: BaseDrink
+  name: reagent-name-HydroInsectSoap
+  desc: reagent-desc-HydroInsectSoap
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#f0e6a0"
+
+- type: reagent
+  id: HydroAcaricide
+  parent: BaseDrink
+  name: reagent-name-HydroAcaricide
+  desc: reagent-desc-HydroAcaricide
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#e0c020"
+
+- type: reagent
+  id: HydroGreenCoffee
+  parent: BaseDrink
+  name: reagent-name-HydroGreenCoffee
+  desc: reagent-desc-HydroGreenCoffee
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#7a8f3a"
+
+- type: reagent
+  id: HydroRoastedCoffee
+  parent: BaseDrink
+  name: reagent-name-HydroRoastedCoffee
+  desc: reagent-desc-HydroRoastedCoffee
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#4a2c17"
+
+- type: reagent
+  id: HydroMintOil
+  parent: BaseDrink
+  name: reagent-name-HydroMintOil
+  desc: reagent-desc-HydroMintOil
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#9fe8c0"
+
+- type: reagent
+  id: HydroHop
+  parent: BaseDrink
+  name: reagent-name-HydroHop
+  desc: reagent-desc-HydroHop
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#a8c040"
+
+- type: reagent
+  id: HydroBarley
+  parent: BaseDrink
+  name: reagent-name-HydroBarley
+  desc: reagent-desc-HydroBarley
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#d8b860"
+
+- type: reagent
+  id: HydroMalt
+  parent: BaseDrink
+  name: reagent-name-HydroMalt
+  desc: reagent-desc-HydroMalt
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#b07828"
+
+- type: reagent
+  id: HydroRawVanilla
+  parent: BaseDrink
+  name: reagent-name-HydroRawVanilla
+  desc: reagent-desc-HydroRawVanilla
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#6a4a30"
+
+- type: reagent
+  id: HydroVanilla
+  parent: BaseDrink
+  name: reagent-name-HydroVanilla
+  desc: reagent-desc-HydroVanilla
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#f0dca0"
+
+- type: reagent
+  id: HydroCinnamon
+  parent: BaseDrink
+  name: reagent-name-HydroCinnamon
+  desc: reagent-desc-HydroCinnamon
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#a4522a"
+
+- type: reagent
+  id: HydroGinger
+  parent: BaseDrink
+  name: reagent-name-HydroGinger
+  desc: reagent-desc-HydroGinger
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#e0b860"
+
+- type: reagent
+  id: HydroBeetJuice
+  parent: BaseDrink
+  name: reagent-name-HydroBeetJuice
+  desc: reagent-desc-HydroBeetJuice
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#8e1f4a"
+
+- type: reagent
+  id: HydroLatex
+  parent: BaseDrink
+  name: reagent-name-HydroLatex
+  desc: reagent-desc-HydroLatex
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: bitter
+  color: "#f4f4ec"
+

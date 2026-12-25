@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Timing;
@@ -6,9 +6,9 @@ using Content.Shared.Weapons.Melee.Events;
 
 namespace Content.Shared._Goobstation.Weapons.UseDelay;
 
-public sealed class UseDelayBlockMeleeSystem : EntitySystem
+public sealed partial class UseDelayBlockMeleeSystem : EntitySystem
 {
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     public override void Initialize()
     {

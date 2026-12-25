@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Systems.Info;
 using Content.Shared.Input;
@@ -10,12 +10,12 @@ using Robust.Shared.Input.Binding;
 namespace Content.Client.UserInterface.Systems.EscapeMenu;
 
 [UsedImplicitly]
-public sealed class EscapeContextUIController : UIController
+public sealed partial class EscapeContextUIController : UIController
 {
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
 
-    [Dependency] private readonly CloseRecentWindowUIController _closeRecentWindowUIController = default!;
-    [Dependency] private readonly EscapeUIController _escapeUIController = default!;
+    [Dependency] CloseRecentWindowUIController _closeRecentWindowUIController = default!;
+    [Dependency] EscapeUIController _escapeUIController = default!;
 
     public override void Initialize()
     {

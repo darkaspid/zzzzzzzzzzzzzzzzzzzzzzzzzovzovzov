@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.CCVar; // Goob
 using Content.Shared.CCVar;
@@ -9,12 +9,12 @@ using Robust.Shared.Configuration;
 
 namespace Content.Client.GameTicking.Managers;
 
-public sealed class TitleWindowManager
+public sealed partial class TitleWindowManager
 {
-    [Dependency] private readonly IBaseClient _client = default!;
-    [Dependency] private readonly IClyde _clyde = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameController _gameController = default!;
+    [Dependency] IBaseClient _client = default!;
+    [Dependency] IClyde _clyde = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IGameController _gameController = default!;
 
     public void Initialize()
     {

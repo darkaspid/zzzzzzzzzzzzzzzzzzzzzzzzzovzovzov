@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Content.Server.Connection;
 using Content.Server.GameTicking;
 using Content.Server.Maps;
@@ -332,5 +332,5 @@ public sealed partial class JoinQueueManager : IJoinQueueManager
         Timer.Spawn(0, () => _player.JoinGame(session));
     }
 
-    private sealed record QueueReservation(DateTime DisconnectTime, bool WasPatron);
+    private sealed partial record QueueReservation(DateTime DisconnectTime, bool WasPatron);
 }

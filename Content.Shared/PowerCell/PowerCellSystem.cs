@@ -1,4 +1,4 @@
-using Content.Shared.Containers.ItemSlots;
+﻿using Content.Shared.Containers.ItemSlots;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Examine;
 using Content.Shared.Popups;
@@ -12,11 +12,11 @@ namespace Content.Shared.PowerCell;
 
 public sealed partial class PowerCellSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ItemSlotsSystem _itemSlots = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

@@ -33,18 +33,18 @@ using Content.Shared.Popups;
 
 public abstract partial class SharedActionsSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming GameTiming = default!;
-    [Dependency] private   readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private   readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private   readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private   readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private   readonly RotateToFaceSystem _rotateToFace = default!;
-    [Dependency] private   readonly SharedAudioSystem _audio = default!;
-    [Dependency] private   readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private   readonly SharedTransformSystem _transform = default!;
-    [Dependency] private   readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly INetManager _net = default!; // Goobstation
-    [Dependency] private readonly SharedPopupSystem _popup = default!; // Shitmed Change
+    [Dependency] protected IGameTiming GameTiming = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] RotateToFaceSystem _rotateToFace = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] INetManager _net = default!; // Goobstation
+    [Dependency] SharedPopupSystem _popup = default!; // Shitmed Change
 
     private EntityQuery<ActionComponent> _actionQuery;
     private EntityQuery<ActionsComponent> _actionsQuery;

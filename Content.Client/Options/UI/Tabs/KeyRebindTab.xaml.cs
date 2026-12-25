@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Stylesheets;
@@ -29,8 +29,8 @@ namespace Content.Client.Options.UI.Tabs
             EngineKeyFunctions.HideUI,
         };
 
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
 
         private BindButton? _currentlyRebinding;
 
@@ -179,6 +179,9 @@ namespace Content.Client.Options.UI.Tabs
             AddCheckBox("ui-options-hotkey-toggle-walk", _cfg.GetCVar(CCVars.ToggleWalk), HandleToggleWalk);
             AddCheckBox("ui-options-hotkey-default-walk", _cfg.GetCVar(CCVars.DefaultWalk), HandleDefaultWalk);
             AddButton(ContentKeyFunctions.Sprint);
+            AddButton(ContentKeyFunctions.OsouZoom);
+            AddButton(ContentKeyFunctions.OsouMark);
+            AddButton(ContentKeyFunctions.OsouMarkCycle);
             InitToggleWalk();
             AddButton(ContentKeyFunctions.ToggleKnockdown);
 
@@ -506,7 +509,7 @@ namespace Content.Client.Options.UI.Tabs
             _deferCommands.Clear();
         }
 
-        private sealed class KeyControl : Control
+        private sealed partial class KeyControl : Control
         {
             public readonly BoundKeyFunction Function;
             public readonly BindButton BindButton1;
@@ -555,7 +558,7 @@ namespace Content.Client.Options.UI.Tabs
             }
         }
 
-        private sealed class BindButton : Control
+        private sealed partial class BindButton : Control
         {
             private readonly KeyRebindTab _tab;
             public readonly KeyControl KeyControl;

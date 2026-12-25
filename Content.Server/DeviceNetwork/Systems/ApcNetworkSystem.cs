@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.DeviceNetwork.Components;
 using Content.Server.NodeContainer;
@@ -12,9 +12,9 @@ using Content.Shared.NodeContainer;
 namespace Content.Server.DeviceNetwork.Systems
 {
     [UsedImplicitly]
-    public sealed class ApcNetworkSystem : EntitySystem
+    public sealed partial class ApcNetworkSystem : EntitySystem
     {
-        [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
+        [Dependency] NodeContainerSystem _nodeContainer = default!;
 
         public override void Initialize()
         {

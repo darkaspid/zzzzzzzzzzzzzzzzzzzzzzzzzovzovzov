@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Movement;
 
 [AdminCommand(AdminFlags.Fun)]
-public sealed class LockEyesCommand : LocalizedEntityCommands
+public sealed partial class LockEyesCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly SharedMoverController _controller = default!;
+    [Dependency] SharedMoverController _controller = default!;
 
     public override string Command => $"lockeyes";
 

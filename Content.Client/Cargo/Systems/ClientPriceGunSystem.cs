@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Cargo.Components;
 using Content.Shared.Timing;
@@ -9,9 +9,9 @@ namespace Content.Client.Cargo.Systems;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class ClientPriceGunSystem : SharedPriceGunSystem
+public sealed partial class ClientPriceGunSystem : SharedPriceGunSystem
 {
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
 
     protected override bool GetPriceOrBounty(Entity<PriceGunComponent> entity, EntityUid target, EntityUid user)
     {

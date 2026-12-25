@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration;
@@ -22,10 +22,10 @@ namespace Content.Server.StationEvents
     ///     game presets use.
     /// </summary>
     [UsedImplicitly]
-    public sealed class BasicStationEventSchedulerSystem : GameRuleSystem<BasicStationEventSchedulerComponent>
+    public sealed partial class BasicStationEventSchedulerSystem : GameRuleSystem<BasicStationEventSchedulerComponent>
     {
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly EventManagerSystem _event = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] EventManagerSystem _event = default!;
 
         protected override void Started(EntityUid uid, BasicStationEventSchedulerComponent component, GameRuleComponent gameRule,
             GameRuleStartedEvent args)
@@ -75,7 +75,7 @@ namespace Content.Server.StationEvents
     }
 
     [ToolshedCommand, AdminCommand(AdminFlags.Debug)]
-    public sealed class StationEventCommand : ToolshedCommand
+    public sealed partial class StationEventCommand : ToolshedCommand
     {
         private EventManagerSystem? _stationEvent;
         private EntityTableSystem? _entityTable;

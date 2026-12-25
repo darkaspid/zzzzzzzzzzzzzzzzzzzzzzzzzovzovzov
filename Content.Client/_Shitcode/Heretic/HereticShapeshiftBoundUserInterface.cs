@@ -1,4 +1,4 @@
-using Content.Client._Shitcode.Heretic.UI;
+﻿using Content.Client._Shitcode.Heretic.UI;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Polymorph;
@@ -9,10 +9,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class HereticShapeshiftBoundUserInterface : BoundUserInterface
+public sealed partial class HereticShapeshiftBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] IClyde _displayManager = default!;
+    [Dependency] IInputManager _inputManager = default!;
 
     private HereticShapeshiftRadialMenu? _hereticRitualMenu;
 

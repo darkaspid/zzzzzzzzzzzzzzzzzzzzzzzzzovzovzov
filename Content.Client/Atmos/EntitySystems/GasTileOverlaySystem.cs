@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Atmos.Overlays;
 using Content.Shared.Atmos;
@@ -13,12 +13,12 @@ using Robust.Shared.GameStates;
 namespace Content.Client.Atmos.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class GasTileOverlaySystem : SharedGasTileOverlaySystem
+    public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
     {
-        [Dependency] private readonly IResourceCache _resourceCache = default!;
-        [Dependency] private readonly IOverlayManager _overlayMan = default!;
-        [Dependency] private readonly SpriteSystem _spriteSys = default!;
-        [Dependency] private readonly SharedTransformSystem _xformSys = default!;
+        [Dependency] IResourceCache _resourceCache = default!;
+        [Dependency] IOverlayManager _overlayMan = default!;
+        [Dependency] SpriteSystem _spriteSys = default!;
+        [Dependency] SharedTransformSystem _xformSys = default!;
 
         private GasTileOverlay _overlay = default!;
 

@@ -1267,15 +1267,30 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("age");
 
+                    b.Property<string>("AnalVirginity")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("anal_virginity");
+
                     b.Property<string>("BarkVoice")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("bark_voice");
 
+                    b.Property<string>("TTSVoice")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("tts_voice");
+
                     b.Property<string>("CharacterName")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("char_name");
+
+                    b.Property<string>("Erp")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("erp");
 
                     b.Property<string>("EyeColor")
                         .IsRequired()
@@ -1350,6 +1365,11 @@ namespace Content.Server.Database.Migrations.Postgres
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("species");
+
+                    b.Property<string>("Virginity")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("virginity");
 
                     b.Property<float>("Width")
                         .HasColumnType("real")

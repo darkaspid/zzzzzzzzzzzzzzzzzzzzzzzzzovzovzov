@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Chat.Managers;
@@ -20,15 +20,15 @@ namespace Content.Server.ServerUpdates;
 /// This was originally only designed for restarting on *update*,
 /// but now also handles periodic restarting to keep server uptime via <see cref="CCVars.ServerUptimeRestartMinutes"/>.
 /// </remarks>
-public sealed class ServerUpdateManager : IPostInjectInit
+public sealed partial class ServerUpdateManager : IPostInjectInit
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IWatchdogApi _watchdog = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IChatManager _chatManager = default!;
-    [Dependency] private readonly IBaseServer _server = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ILogManager _logManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IWatchdogApi _watchdog = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IChatManager _chatManager = default!;
+    [Dependency] IBaseServer _server = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ILogManager _logManager = default!;
 
     private ISawmill _sawmill = default!;
 

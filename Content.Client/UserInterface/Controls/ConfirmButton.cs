@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
@@ -16,9 +16,9 @@ namespace Content.Client.UserInterface.Controls;
 /// <remarks>
 /// Colors for the different states need to be set in the stylesheet
 /// </remarks>
-public sealed class ConfirmButton : Button
+public sealed partial class ConfirmButton : Button
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
 
     public const string ConfirmPrefix = "confirm-";
 

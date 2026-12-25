@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Lavaland.Damage.Components;
 using Content.Shared._Shitmed.Targeting;
@@ -15,15 +15,15 @@ namespace Content.Shared._Lavaland.Damage;
 /// <summary>
 ///     We have to use our own system even for the damage field because WIZDEN SYSTEMS FUCKING SUUUUUUUUUUUCKKKKKKKKKKKKKKK
 /// </summary>
-public sealed class DamageSquareSystem : EntitySystem
+public sealed partial class DamageSquareSystem : EntitySystem
 {
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] DamageableSystem _damage = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
 
     private EntityQuery<DamageableComponent> _damageQuery;
     private EntityQuery<DamageSquareImmunityComponent> _immuneQuery;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
@@ -7,9 +7,9 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed class RoleUnbanCommand : LocalizedCommands
+public sealed partial class RoleUnbanCommand : LocalizedCommands
 {
-    [Dependency] private readonly IBanManager _banManager = default!;
+    [Dependency] IBanManager _banManager = default!;
 
     public override string Command => "roleunban";
 

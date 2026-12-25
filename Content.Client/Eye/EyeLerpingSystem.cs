@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Shared.Movement.Components;
@@ -14,11 +14,11 @@ namespace Content.Client.Eye;
 
 public sealed partial class EyeLerpingSystem : EntitySystem // Goob
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedEyeSystem _eye = default!;
-    [Dependency] private readonly SharedMoverController _mover = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] SharedEyeSystem _eye = default!;
+    [Dependency] SharedMoverController _mover = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     // Convenience variable for for VV.
     [ViewVariables, UsedImplicitly]

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Systems;
 using Content.Server.Antag;
@@ -58,26 +58,26 @@ using Content.Shared.Temperature.Components;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class GhoulSystem : EntitySystem
+public sealed partial class GhoulSystem : EntitySystem
 {
     private static readonly ProtoId<HTNCompoundPrototype> Compound = "HereticSummonCompound";
     private static readonly EntProtoId<MindRoleComponent> GhoulRole = "MindRoleGhoul";
 
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly AntagSelectionSystem _antag = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly StorageSystem _storage = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly HTNSystem _htn = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] AntagSelectionSystem _antag = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] RejuvenateSystem _rejuvenate = default!;
+    [Dependency] NpcFactionSystem _faction = default!;
+    [Dependency] MobThresholdSystem _threshold = default!;
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] StorageSystem _storage = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] NPCSystem _npc = default!;
+    [Dependency] HTNSystem _htn = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] HereticSystem _heretic = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.BanList;
 using Content.Server.EUI;
@@ -10,13 +10,13 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Ban)]
-public sealed class RoleBanListCommand : IConsoleCommand
+public sealed partial class RoleBanListCommand : IConsoleCommand
 {
-    [Dependency] private readonly IServerDbManager _dbManager = default!;
+    [Dependency] IServerDbManager _dbManager = default!;
 
-    [Dependency] private readonly EuiManager _eui = default!;
+    [Dependency] EuiManager _eui = default!;
 
-    [Dependency] private readonly IPlayerLocator _locator = default!;
+    [Dependency] IPlayerLocator _locator = default!;
 
     public string Command => "rolebanlist";
     public string Description => Loc.GetString("cmd-rolebanlist-desc");

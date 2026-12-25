@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Interaction;
 using Content.Shared.Weapons.Ranged.Components;
@@ -8,9 +8,9 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 /// <summary>
 /// Recharges ammo whenever the gun is cycled.
 /// </summary>
-public sealed class RechargeCycleAmmoSystem : EntitySystem
+public sealed partial class RechargeCycleAmmoSystem : EntitySystem
 {
-    [Dependency] private readonly SharedGunSystem _gun = default!;
+    [Dependency] SharedGunSystem _gun = default!;
 
     public override void Initialize()
     {

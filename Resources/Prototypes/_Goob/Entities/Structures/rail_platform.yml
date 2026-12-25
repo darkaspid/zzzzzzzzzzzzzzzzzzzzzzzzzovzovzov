@@ -1,0 +1,300 @@
+# ---------- броня платформы ----------
+- type: damageModifierSet
+  id: GoobRailArmor
+  coefficients:
+    Blunt: 0.03
+    Slash: 0.03
+    Piercing: 0.03
+    Heat: 0.05
+    Cold: 0.05
+    Shock: 0.05
+    Structural: 0.02
+
+# ---------- рельсы ----------
+- type: entity
+  id: GoobRailStraight
+  name: направляющая балка
+  description: Рельсовая балка для грузовой платформы. Крутите на 90°.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/rail.rsi
+    state: straight
+    drawdepth: FloorObjects
+  - type: GoobRail
+    axisDegrees: 0
+
+- type: entity
+  parent: GoobRailStraight
+  id: GoobRailDiagonal
+  name: диагональная направляющая балка
+  description: Диагональный рельс (нарисован как NE, крутите на 90°). Диагонали стройте непрерывной цепочкой.
+  components:
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/diag.rsi
+    state: diagonal
+  - type: GoobRail
+    axisDegrees: 45
+
+- type: entity
+  parent: GoobRailStraight
+  id: GoobRailStop
+  name: станция рельсовой платформы
+  description: Платформа плавно остановится центром на этом тайле.
+  components:
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/rail.rsi
+    state: stop
+  - type: GoobRailStop
+
+# ---------- спавнер платформы ----------
+- type: entity
+  id: GoobRailPlatformSpawner
+  name: спавнер рельсовой платформы
+  description: Ставится на тайл рельса. При запуске раунда строит платформу 27x9 (грид на гриде).
+  placement:
+    mode: AlignTileAny
+  components:
+  - type: Transform
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/rail.rsi
+    state: spawner
+    drawdepth: Overdoors
+  - type: GoobRailPlatformSpawner
+
+# ---------- консоли ----------
+- type: entity
+  parent: BaseComputer
+  id: GoobRailControlConsole
+  name: консоль управления платформой
+  description: "Ход платформы: вперёд, назад, стоп и аварийный тормоз. Тормозит сама перед концом рельсов и у станций."
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: shuttle
+    - map: ["computerLayerKeys"]
+      state: tech_key
+  - type: GoobRailConsole
+    mode: Drive
+  - type: ActivatableUI
+    key: enum.GoobRailUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GoobRailUiKey.Key:
+        type: GoobRailConsoleBui
+
+- type: entity
+  parent: ComputerRadar
+  id: GoobMassScannerConsole
+  name: консоль сканера масс
+  description: Дальний радар масс и объектов вокруг платформы.
+  components:
+  - type: RadarConsole
+    maxRange: 2048
+
+- type: entity
+  parent: BaseComputer
+  id: GoobResourceScannerConsole
+  name: консоль сканера ресурсов
+  description: "Дальний сканер полезных ископаемых: группирует жилы в залежи и показывает их на радаре."
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: radar
+    - map: ["computerLayerKeys"]
+      state: tech_key
+  - type: GoobRailConsole
+    mode: Resource
+    range: 400
+    target: OreVein
+  - type: ActivatableUI
+    key: enum.GoobRailUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GoobRailUiKey.Key:
+        type: GoobRailConsoleBui
+
+- type: entity
+  parent: BaseComputer
+  id: GoobRailWeaponConsole
+  name: консоль управления вооружением
+  description: Наведение турели платформы, огонь очередью или на удержание. Следите за перегревом ствола.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: shuttle
+    - map: ["computerLayerKeys"]
+      state: tech_key
+  - type: GoobRailConsole
+    mode: Weapon
+  - type: ActivatableUI
+    key: enum.GoobRailUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.GoobRailUiKey.Key:
+        type: GoobRailConsoleBui
+
+# ---------- декор и оборудование ----------
+- type: entity
+  id: GoobRailBumper
+  name: таранный отбойник
+  description: Клиновидный стальной бампер с зубьями на гидравлических демпферах.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/bumper.rsi
+    state: mid
+    drawdepth: Objects
+
+- type: entity
+  parent: GoobRailBumper
+  id: GoobRailBumperLeft
+  components:
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/bumper.rsi
+    state: left
+
+- type: entity
+  parent: GoobRailBumper
+  id: GoobRailBumperRight
+  components:
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/bumper.rsi
+    state: right
+
+- type: entity
+  id: GoobRailSearchlight
+  name: настенный прожектор платформы
+  description: Включается с консоли управления платформой.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/decor.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - state: searchlight
+      map: ["enum.GoobRailLampLayers.Base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.GoobRailLampVisuals.On:
+        enum.GoobRailLampLayers.Base:
+          True: { state: searchlight-on }
+          False: { state: searchlight }
+  - type: GoobRailSearchlight
+  - type: PointLight
+    enabled: false
+    offset: "0, -0.7"
+    radius: 14
+    energy: 2.2
+    softness: 1
+    color: "#fff2cc"
+    mask: /Textures/Effects/LightMasks/cone.png
+    autoRot: true
+
+- type: entity
+  id: GoobRailBeacon
+  name: настенный сигнальный маяк
+  description: Вращается, пока платформа в движении.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/decor.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - state: beacon
+      map: ["enum.GoobRailLampLayers.Base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.GoobRailLampVisuals.On:
+        enum.GoobRailLampLayers.Base:
+          True: { state: beacon-on }
+          False: { state: beacon }
+  - type: GoobRailBeacon
+  - type: PointLight
+    enabled: false
+    offset: "0, -0.7"
+    radius: 5
+    energy: 1.8
+    color: "#ff9a1f"
+
+# ---------- турель ----------
+- type: entity
+  id: GoobRailTurretBase
+  name: основание турели
+  description: Бронированный погон с опорными лапами.
+  components:
+  - type: Transform
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/turret.rsi
+    state: base
+    drawdepth: FloorObjects
+
+- type: entity
+  id: GoobRailTurretMG
+  name: поворотная пулемётная установка
+  description: Сдвоенная пулемётная турель платформы. Управляется с консоли вооружения, склонна к перегреву.
+  components:
+  - type: Clickable
+  - type: Transform
+  - type: Sprite
+    sprite: _Goob/Structures/RailPlatform/turret.rsi
+    drawdepth: Mobs
+    layers:
+    - state: turret
+      map: ["enum.GoobRailTurretLayers.Base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.GoobRailTurretVisuals.State:
+        enum.GoobRailTurretLayers.Base:
+          Idle: { state: turret }
+          Fire: { state: turret-fire }
+          Hot: { state: turret-hot }
+  - type: Gun
+    fireRate: 45
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+  - type: BallisticAmmoProvider
+    proto: CartridgeLightRifle
+    capacity: 30000
+  - type: GoobRailTurret

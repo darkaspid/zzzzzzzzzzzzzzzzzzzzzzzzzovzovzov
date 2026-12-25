@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Threading;
 using System.Threading.Tasks;
@@ -9,8 +9,8 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators.Test;
 
 public sealed partial class PickPathfindPointOperator : HTNOperator
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)

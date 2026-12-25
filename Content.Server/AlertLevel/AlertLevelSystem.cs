@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Chat.Systems;
@@ -10,13 +10,13 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.AlertLevel;
 
-public sealed class AlertLevelSystem : EntitySystem
+public sealed partial class AlertLevelSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] ChatSystem _chatSystem = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] StationSystem _stationSystem = default!;
 
     // Until stations are a prototype, this is how it's going to have to be.
     public const string DefaultAlertLevelSet = "stationAlerts";
@@ -212,13 +212,13 @@ public sealed class AlertLevelSystem : EntitySystem
     }
 }
 
-public sealed class AlertLevelDelayFinishedEvent : EntityEventArgs
+public sealed partial class AlertLevelDelayFinishedEvent : EntityEventArgs
 {}
 
-public sealed class AlertLevelPrototypeReloadedEvent : EntityEventArgs
+public sealed partial class AlertLevelPrototypeReloadedEvent : EntityEventArgs
 {}
 
-public sealed class AlertLevelChangedEvent : EntityEventArgs
+public sealed partial class AlertLevelChangedEvent : EntityEventArgs
 {
     public EntityUid Station { get; }
     public string AlertLevel { get; }

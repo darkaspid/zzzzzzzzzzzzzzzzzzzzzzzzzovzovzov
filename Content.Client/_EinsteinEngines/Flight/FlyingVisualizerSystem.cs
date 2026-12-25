@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._EinsteinEngines.Flight.Components;
 using Robust.Client.GameObjects;
@@ -10,10 +10,10 @@ namespace Content.Client._EinsteinEngines.Flight;
 /// <summary>
 /// Handles offsetting an entity while flying
 /// </summary>
-public sealed class FlyingVisualizerSystem : EntitySystem
+public sealed partial class FlyingVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly SpriteSystem _spriteSystem = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] SpriteSystem _spriteSystem = default!;
     public override void Initialize()
     {
         base.Initialize();

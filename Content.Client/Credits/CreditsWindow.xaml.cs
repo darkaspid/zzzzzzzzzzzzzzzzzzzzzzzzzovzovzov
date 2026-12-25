@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -29,12 +29,12 @@ namespace Content.Client.Credits;
 [GenerateTypedNameReferences]
 public sealed partial class CreditsWindow : DefaultWindow
 {
-    [Dependency] private readonly IResourceManager _resourceManager = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
-    [Dependency] private readonly LinkAccountManager _linkAccount = default!;
+    [Dependency] IResourceManager _resourceManager = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ISerializationManager _serialization = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
+    [Dependency] ILocalizationManager _loc = default!;
+    [Dependency] LinkAccountManager _linkAccount = default!;
 
 
     private readonly List<FormattedMessage> _attributions = [];
@@ -386,7 +386,7 @@ public sealed partial class CreditsWindow : DefaultWindow
             contributeButton.Visible = false;
     }
 
-    private sealed class PatronEntry
+    private sealed partial class PatronEntry
     {
         public string Name { get; }
         public string Tier { get; }

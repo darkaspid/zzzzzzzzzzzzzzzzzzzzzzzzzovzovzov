@@ -1,0 +1,16 @@
+descriptions-atv-dataset-1 = Вездеход.
+descriptions-atv-dataset-2 = Антимуравьиный транспорт.
+descriptions-atv-dataset-3 = Овощ на любой случай.
+descriptions-atv-dataset-4 = На самом деле два транспорта.
+descriptions-atv-dataset-5 = Переменная любого типа.
+descriptions-atv-dataset-6 = Транспорт для помощи при травмах.
+descriptions-atv-dataset-7 = Вирус, передаваемый алгоритмом.
+descriptions-atv-dataset-8 = Вакансия для малыша-алкоголика.
+descriptions-atv-dataset-9 = Вулкан, разрывающий задницы.
+descriptions-atv-dataset-10 = А-телевидение.
+descriptions-atv-dataset-11 = Неловкий странник, который всё подкручивает.
+descriptions-atv-dataset-12 = Волонтёр трагедии искусств.
+descriptions-atv-dataset-13 = Вакансия автоматического тако.
+descriptions-atv-dataset-14 = Ещё один прекрасный вид.
+descriptions-atv-dataset-15 = Все девственники.
+descriptions-atv-dataset-16 = Ужасный транспорт.

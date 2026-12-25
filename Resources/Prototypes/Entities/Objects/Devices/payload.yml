@@ -115,8 +115,18 @@
       state: payload-flash-armed
     - type: DeleteOnTrigger
     - type: FlashOnTrigger
-      range: 6
+      range: 9
     - type: Flashbang # Goobstation
+      stunTime: 4
+      knockdownTime: 12
+    - type: EmagSuppression # _Upgrade
+      stunBonus: 3
+      paralyzeBonus: 1.5
+      knockdownBonus: 4
+      damageBonus: 15
+      damageType: Blunt
+      slowTo: 0.35
+      slowDuration: 6
     - type: EmitSoundOnTrigger
       sound:
         path: "/Audio/Effects/flash_bang.ogg"

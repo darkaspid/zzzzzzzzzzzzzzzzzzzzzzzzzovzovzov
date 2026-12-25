@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Cargo;
 using Content.Shared.Emp;
 using Content.Shared.Examine;
@@ -14,10 +14,10 @@ namespace Content.Shared.Power.EntitySystems;
 /// </summary>
 public abstract partial class SharedBatterySystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containers = default!; // WD EDIT
+    [Dependency] SharedContainerSystem _containers = default!; // WD EDIT
 
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
 
     private EntityQuery<EmpDisabledComponent> _disabledQuery; // Goobstation
 

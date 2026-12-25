@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Popups;
 using Content.Client.UserInterface.Controls;
@@ -19,9 +19,9 @@ namespace Content.Client.Holopad;
 [GenerateTypedNameReferences]
 public sealed partial class HolopadWindow : FancyWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     private readonly SharedHolopadSystem _holopadSystem = default!;
     private readonly SharedTelephoneSystem _telephoneSystem = default!;
@@ -314,7 +314,7 @@ public sealed partial class HolopadWindow : FancyWindow
         }
     }
 
-    private sealed class HolopadContactButton : Button
+    private sealed partial class HolopadContactButton : Button
     {
         public NetEntity NetEntity;
 

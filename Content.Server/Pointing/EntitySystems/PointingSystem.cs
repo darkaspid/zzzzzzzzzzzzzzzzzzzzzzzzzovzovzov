@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -35,20 +35,20 @@ namespace Content.Server.Pointing.EntitySystems
     [UsedImplicitly]
     internal sealed partial class PointingSystem : SharedPointingSystem // Goobstation: Partial Class
     {
-        [Dependency] private readonly IConfigurationManager _config = default!;
-        [Dependency] private readonly IReplayRecordingManager _replay = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly RotateToFaceSystem _rotateToFaceSystem = default!;
-        [Dependency] private readonly SharedContainerSystem _container = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly VisibilitySystem _visibilitySystem = default!;
-        [Dependency] private readonly SharedMindSystem _minds = default!;
-        [Dependency] private readonly SharedTransformSystem _transform = default!;
-        [Dependency] private readonly SharedMapSystem _map = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly ExamineSystemShared _examine = default!;
+        [Dependency] IConfigurationManager _config = default!;
+        [Dependency] IReplayRecordingManager _replay = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] ITileDefinitionManager _tileDefinitionManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] RotateToFaceSystem _rotateToFaceSystem = default!;
+        [Dependency] SharedContainerSystem _container = default!;
+        [Dependency] SharedPopupSystem _popup = default!;
+        [Dependency] VisibilitySystem _visibilitySystem = default!;
+        [Dependency] SharedMindSystem _minds = default!;
+        [Dependency] SharedTransformSystem _transform = default!;
+        [Dependency] SharedMapSystem _map = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] ExamineSystemShared _examine = default!;
 
         private TimeSpan _pointDelay = TimeSpan.FromSeconds(0.5f);
 

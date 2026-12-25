@@ -1,6 +1,7 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Medical.Components;
+using Content.Server._Goobstation.BloodGroups;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
@@ -44,23 +45,24 @@ using Content.Shared.Chat;
 
 namespace Content.Server.Medical;
 
-public sealed class HealthAnalyzerSystem : EntitySystem
+public sealed partial class HealthAnalyzerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly PowerCellSystem _cell = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
-    [Dependency] private readonly WoundSystem _woundSystem = default!; // Shitmed Change
-    [Dependency] private readonly TraumaSystem _trauma = default!; // Shitmed Change
-    [Dependency] private readonly MobThresholdSystem _threshold = default!; // Goobstation
-    [Dependency] private readonly ChatSystem _chat = default!; // Goobstation
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] PowerCellSystem _cell = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] SharedBodySystem _bodySystem = default!; // Shitmed Change
+    [Dependency] ItemToggleSystem _toggle = default!;
+    [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] TransformSystem _transformSystem = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] BloodstreamSystem _bloodstreamSystem = default!;
+    [Dependency] BloodGroupSystem _bloodGroupSystem = default!;
+    [Dependency] WoundSystem _woundSystem = default!; // Shitmed Change
+    [Dependency] TraumaSystem _trauma = default!; // Shitmed Change
+    [Dependency] MobThresholdSystem _threshold = default!; // Goobstation
+    [Dependency] ChatSystem _chat = default!; // Goobstation
 
     public override void Initialize()
     {
@@ -285,6 +287,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
             bodyTemperature = temp.CurrentTemperature;
 
         var bloodAmount = float.NaN; // Goobstation
+        var bloodGroup = _bloodGroupSystem.GetDisplayName(target);
         var unrevivable = false;
         var bloodLow = false; // Goobstation
 
@@ -338,7 +341,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     traumas,
                     pain,
                     bloodLow, // Goobstation
-                    part != null ? GetNetEntity(part) : null
+                    part != null ? GetNetEntity(part) : null,
+                    bloodGroup
                 ));
                 break;
 
@@ -353,7 +357,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     bleeding,
                     vitalDamage, // Goobstation
                     bodyStatus,
-                    organs
+                    organs,
+                    bloodGroup
                 ));
                 break;
 
@@ -368,7 +373,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     bleeding,
                     vitalDamage, // Goobstation
                     bodyStatus,
-                    chemicals
+                    chemicals,
+                    bloodGroup
                 ));
                 break;
         }

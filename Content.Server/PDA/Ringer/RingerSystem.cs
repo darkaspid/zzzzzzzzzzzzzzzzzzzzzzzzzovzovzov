@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -13,9 +13,9 @@ namespace Content.Server.PDA.Ringer;
 /// <summary>
 /// Handles the server-side logic for <see cref="SharedRingerSystem"/>.
 /// </summary>
-public sealed class RingerSystem : SharedRingerSystem
+public sealed partial class RingerSystem : SharedRingerSystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -129,7 +129,7 @@ public sealed class RingerSystem : SharedRingerSystem
 /// The type parameter determines the code format (e.g. Note[] for PDA ringer, int[] for pen spin).
 /// </summary>
 [ByRefEvent]
-public record struct GenerateUplinkCodeEvent<T> // Goob - genericised ooplink event
+public partial record struct GenerateUplinkCodeEvent<T> // Goob - genericised ooplink event
 {
     /// <summary>
     /// The generated uplink code (filled in by the event handler).

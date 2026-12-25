@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Administration.Managers;
 using Content.Client.Gameplay;
@@ -20,10 +20,10 @@ namespace Content.Client.GameTicking.Managers
     [UsedImplicitly]
     public sealed partial class ClientGameTicker : SharedGameTicker // Goob
     {
-        [Dependency] private readonly IStateManager _stateManager = default!;
-        [Dependency] private readonly IClientAdminManager _admin = default!;
-        [Dependency] private readonly IClyde _clyde = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IStateManager _stateManager = default!;
+        [Dependency] IClientAdminManager _admin = default!;
+        [Dependency] IClyde _clyde = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
 
         private Dictionary<NetEntity, Dictionary<ProtoId<JobPrototype>, int?>>  _jobsAvailable = new();
         private Dictionary<NetEntity, string> _stationNames = new();

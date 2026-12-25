@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Lavaland.Aggression;
 using Content.Shared._Lavaland.Anger.Components;
@@ -15,11 +15,11 @@ using Content.Shared.Weapons.Melee.Events;
 // ReSharper disable EnforceForStatementBraces
 namespace Content.Shared._Lavaland.Anger.Systems;
 
-public sealed class AngerSystem : EntitySystem
+public sealed partial class AngerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
-    [Dependency] private readonly MobPhasesSystem _phases = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] MobThresholdSystem _threshold = default!;
+    [Dependency] MobPhasesSystem _phases = default!;
 
     private EntityQuery<AngerPlayerScalingComponent> _scalingQuery;
 

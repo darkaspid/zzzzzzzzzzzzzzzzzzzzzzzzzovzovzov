@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Goobstation.Maths.FixedPoint;
@@ -9,11 +9,11 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.Fluids;
 
-public sealed class PuddleOverlay : Overlay
+public sealed partial class PuddleOverlay : Overlay
 {
-    [Dependency] private readonly IEyeManager _eyeManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
+    [Dependency] IEyeManager _eyeManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IEntitySystemManager _entitySystemManager = default!;
     private readonly PuddleDebugOverlaySystem _debugOverlaySystem;
     private readonly SharedTransformSystem _transformSystem;
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -14,11 +14,11 @@ namespace Content.Shared.Containers;
 
 public sealed partial class DragInsertContainerSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly ClimbSystem _climb = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] ISharedAdminLogManager _adminLog = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] ClimbSystem _climb = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {

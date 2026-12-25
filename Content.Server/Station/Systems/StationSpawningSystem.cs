@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Access.Systems;
 using Content.Server.Humanoid;
@@ -33,18 +33,18 @@ namespace Content.Server.Station.Systems;
 /// Also provides helpers for spawning in the player's mob.
 /// </summary>
 [PublicAPI]
-public sealed class StationSpawningSystem : SharedStationSpawningSystem
+public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 {
-    [Dependency] private readonly SharedAccessSystem _accessSystem = default!;
-    [Dependency] private readonly ActorSystem _actors = default!;
-    [Dependency] private readonly IdCardSystem _cardSystem = default!;
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidSystem = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly PdaSystem _pdaSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly MindSystem _mindSystem = default!;
+    [Dependency] SharedAccessSystem _accessSystem = default!;
+    [Dependency] ActorSystem _actors = default!;
+    [Dependency] IdCardSystem _cardSystem = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoidSystem = default!;
+    [Dependency] IdentitySystem _identity = default!;
+    [Dependency] MetaDataSystem _metaSystem = default!;
+    [Dependency] PdaSystem _pdaSystem = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] MindSystem _mindSystem = default!;
 
     /// <summary>
     /// Attempts to spawn a player character onto the given station.
@@ -229,7 +229,7 @@ public sealed class StationSpawningSystem : SharedStationSpawningSystem
 /// This event is designed to use ordered handling. You probably want SpawnPointSystem to be the last handler.
 /// </summary>
 [PublicAPI]
-public sealed class PlayerSpawningEvent : EntityEventArgs
+public sealed partial class PlayerSpawningEvent : EntityEventArgs
 {
     /// <summary>
     /// The entity spawned, if any. You should set this if you succeed at spawning the character, and leave it alone if it's not null.

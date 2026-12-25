@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Atmos;
+﻿using Content.Goobstation.Common.Atmos;
 using Content.Goobstation.Common.CCVar;
 using Content.Server._Goobstation.Wizard.Systems;
 using Content.Server.Atmos.Components;
@@ -12,13 +12,14 @@ namespace Content.Server.Atmos.EntitySystems;
 
 public sealed partial class FlammableSystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IGameTiming _timing = default!;
 
-    [Dependency] private readonly SpellbladeSystem _spellblade = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] SpellbladeSystem _spellblade = default!;
+    [Dependency] SharedBodySystem _body = default!;
 
     private int _addHeatFirestack = 1500;
+    private float _fireDamageMul = 1.75f;
     private void InitializeGoob()
     {
 
@@ -26,6 +27,7 @@ public sealed partial class FlammableSystem
         SubscribeLocalEvent<IgniteOnCollideComponent, ProjectileHitEvent>(OnProjectileHit);
 
         Subs.CVar(_cfg, GoobCVars.FireStackHeat, value => _addHeatFirestack = value, true);
+        Subs.CVar(_cfg, GoobCVars.FireDamageMul, value => _fireDamageMul = value, true);
     }
 
     private void OnProjectileHit(Entity<IgniteOnCollideComponent> ent, ref ProjectileHitEvent args) // Goobstation

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Info;
 using Content.Client.Info.PlaytimeStats;
@@ -22,11 +22,11 @@ namespace Content.Client.Lobby.UI
     [GenerateTypedNameReferences]
     public sealed partial class CharacterSetupGui : Control
     {
-        [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly IPrototypeManager _protomanager = default!;
-        [Dependency] private readonly IResourceCache _resourceCache = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] IClientPreferencesManager _preferencesManager = default!;
+        [Dependency] IEntityManager _entManager = default!;
+        [Dependency] IPrototypeManager _protomanager = default!;
+        [Dependency] IResourceCache _resourceCache = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
 
         private readonly Button _createNewCharacterButton;
 

@@ -1,4 +1,4 @@
-using Content.Server.Objectives.Components;
+﻿using Content.Server.Objectives.Components;
 using Content.Server.Objectives.Systems;
 using Content.Shared._DV.Roles;
 using Content.Shared.Ninja.Components;
@@ -10,13 +10,13 @@ using Robust.Shared.Random;
 
 namespace Content.Server._DV.Objectives.Systems;
 
-public sealed class CosmicCultObjectiveSystem : EntitySystem
+public sealed partial class CosmicCultObjectiveSystem : EntitySystem
 {
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly NumberObjectiveSystem _number = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] NumberObjectiveSystem _number = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedRoleSystem _roles = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Cargo.Components;
 using Content.Server.DeviceLinking.Systems;
@@ -27,24 +27,24 @@ namespace Content.Server.Cargo.Systems;
 
 public sealed partial class CargoSystem : SharedCargoSystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private readonly DeviceLinkSystem _linker = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ItemSlotsSystem _slots = default!;
-    [Dependency] private readonly PaperSystem _paperSystem = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly PricingSystem _pricing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] DeviceLinkSystem _linker = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] ItemSlotsSystem _slots = default!;
+    [Dependency] PaperSystem _paperSystem = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] PricingSystem _pricing = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] StackSystem _stack = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] MetaDataSystem _metaSystem = default!;
+    [Dependency] RadioSystem _radio = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<CargoSellBlacklistComponent> _blacklistQuery;

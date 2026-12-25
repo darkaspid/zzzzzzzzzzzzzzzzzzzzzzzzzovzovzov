@@ -11,10 +11,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Wizard.MagicMirror;
 
-public abstract class SharedWizardMirrorSystem : EntitySystem
+public abstract partial class SharedWizardMirrorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] protected readonly SharedUserInterfaceSystem UISystem = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] protected SharedUserInterfaceSystem UISystem = default!;
 
     public override void Initialize()
     {
@@ -117,13 +117,13 @@ public enum WizardMirrorUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class WizardMirrorUiState(HumanoidCharacterProfile profile) : BoundUserInterfaceState
+public sealed partial class WizardMirrorUiState(HumanoidCharacterProfile profile) : BoundUserInterfaceState
 {
     public HumanoidCharacterProfile Profile = profile;
 }
 
 [Serializable, NetSerializable]
-public sealed class WizardMirrorMessage(HumanoidCharacterProfile profile) : BoundUserInterfaceMessage
+public sealed partial class WizardMirrorMessage(HumanoidCharacterProfile profile) : BoundUserInterfaceMessage
 {
     public HumanoidCharacterProfile Profile = profile;
 }

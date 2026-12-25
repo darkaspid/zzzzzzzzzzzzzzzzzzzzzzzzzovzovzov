@@ -1,0 +1,330 @@
+# Дроны-демонтажники (Murder Drones). Сгенерировано Add-DisassemblyDrones.ps1
+
+- type: damageModifierSet
+  id: DisassemblyDrone
+  # Тяжёлая броня: физический урон режется до 15-20% и ещё вычитается плоская защита
+  coefficients:
+    Blunt: 0.15
+    Slash: 0.15
+    Piercing: 0.2
+    Heat: 1.0        # перегрев - их ахиллесова пята, резистов к жару нет
+    Cold: 0.0        # родом с ледяной Copper 9
+    Shock: 0.4
+    Caustic: 0.3
+    Poison: 0.1
+    Radiation: 0.05
+    Asphyxiation: 0.0
+    Bloodloss: 0.0
+    Cellular: 0.0
+  flatReductions:
+    Blunt: 3
+    Slash: 3
+    Piercing: 3
+
+- type: entity
+  parent: MobHumanDummy
+  id: MobDisassemblyDroneDummy
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: MobHuman
+  id: MobDisassemblyDrone
+  name: Disassembly Drone
+  description: A JCJenson killing machine built to dismantle worker drones.
+  components:
+  - type: DisassemblyDrone
+  - type: Icon
+    sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+    state: drone
+  - type: HumanoidAppearance
+    species: DisassemblyDrone
+  - type: Body
+    prototype: DisassemblyDrone
+    requiredLegs: 2
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: DisassemblyDrone
+  # Почти бессмертны: крит только после 600 урона, смерть после 1000
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      600: Critical
+      1000: Dead
+  # Сверхскорость; "не касаются пола" - свободно двигаются в невесомости
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 6.5
+  - type: MovementAlwaysTouching
+  # Выносливость: почти не оглушить
+  - type: Stamina
+    baseCritThreshold: 400
+  # В базовом виде есть гиб при ~400 урона - для дронов он отключён: гибель только от перегрузки ядра
+  - type: Destructible
+    thresholds: []
+  # Сменные руки: стартовая форма - когти. Режимы меняет система (действие "Сменить руку").
+  # В оружейных формах система добавляет мобу Gun + BasicEntityAmmoProvider (см. disassembly_drone_arms.yml).
+  - type: MeleeWeapon
+    hidden: true
+    damage:
+      types:
+        Slash: 14
+        Piercing: 6
+  # Стандартный урон от температуры отключён: перегрев считает DisassemblyDroneSystem
+  - type: TemperatureDamage
+    heatDamageThreshold: 99999
+    coldDamageThreshold: 0
+
+# --- Действия ---
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyTailAcid
+  name: Nanite acid tail
+  description: Strike a target with your tail and inject corrosive nanite acid.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: chest_m
+    useDelay: 4
+  - type: TargetAction
+    range: 2
+  - type: EntityTargetAction
+    event: !type:DisassemblyTailAcidEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyCharge
+  name: Recharge
+  description: Draw power from a nearby SMES, APC, substation or any battery.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: l_hand
+    useDelay: 0.5
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    event: !type:DisassemblyChargeEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyArmClaws
+  name: "Arm: Claws"
+  description: Switch arms to claws.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: r_arm
+    useDelay: 1
+  - type: InstantAction
+    event: !type:DisassemblySetArmModeEvent
+      mode: Claws
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyArmBlade
+  name: "Arm: Blade"
+  description: Switch arms to blade.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: r_arm
+    useDelay: 1
+  - type: InstantAction
+    event: !type:DisassemblySetArmModeEvent
+      mode: Blade
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyArmMaul
+  name: "Arm: Maul"
+  description: Switch arms to maul.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: r_arm
+    useDelay: 1
+  - type: InstantAction
+    event: !type:DisassemblySetArmModeEvent
+      mode: Maul
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyArmRocket
+  name: "Arm: Rocket"
+  description: Switch arms to rocket launcher.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: r_arm
+    useDelay: 1
+  - type: InstantAction
+    event: !type:DisassemblySetArmModeEvent
+      mode: Rocket
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyArmSmg
+  name: "Arm: SMG"
+  description: Switch arms to SMG.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: r_arm
+    useDelay: 1
+  - type: InstantAction
+    event: !type:DisassemblySetArmModeEvent
+      mode: Smg
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyArmEmp
+  name: "Arm: EMP"
+  description: Switch arms to EMP.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: r_arm
+    useDelay: 1
+  - type: InstantAction
+    event: !type:DisassemblySetArmModeEvent
+      mode: Emp
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyArmShuriken
+  name: "Arm: Shuriken"
+  description: Switch arms to shurikens.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: r_arm
+    useDelay: 1
+  - type: InstantAction
+    event: !type:DisassemblySetArmModeEvent
+      mode: Shuriken
+
+- type: entity
+  parent: BaseAction
+  id: ActionDisassemblyDash
+  name: Hypersonic dash
+  description: Teleport forward in the direction you are facing, smashing everything in your path.
+  components:
+  - type: Action
+    icon:
+      sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: l_leg
+    useDelay: 6
+  - type: InstantAction
+    event: !type:DisassemblyDashEvent
+
+# --- Снаряды рук-оружия ---
+# Снаряды - обычные пули (BaseBullet): столкновения и урон ведёт штатная ProjectileSystem.
+- type: entity
+  parent: BaseBullet
+  id: BulletDroneRocket
+  name: nanite rocket
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+    layers:
+    - state: bullet
+      shader: unshaded
+      scale: 2, 2
+      color: "#ff6a2a"
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 40
+  - type: DroneBlastProjectile
+    kind: Rocket
+
+- type: entity
+  parent: BaseBullet
+  id: BulletDroneEmp
+  name: EMP charge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+    layers:
+    - state: bullet
+      shader: unshaded
+      scale: 1.6, 1.6
+      color: "#33aaff"
+  - type: Projectile
+    damage:
+      types:
+        Shock: 10
+  - type: DroneBlastProjectile
+    kind: Emp
+
+- type: entity
+  parent: BaseBullet
+  id: BulletDroneSmg
+  name: heavy slug
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+    layers:
+    - state: bullet
+      shader: unshaded
+      color: "#ffd84a"
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 12
+
+- type: entity
+  parent: BaseBullet
+  id: BulletDroneShuriken
+  name: nanite shuriken
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+    layers:
+    - state: bullet
+      shader: unshaded
+      scale: 1.8, 1.8
+      color: "#d8e4f0"
+  - type: Projectile
+    damage:
+      types:
+        Slash: 20
+        Piercing: 8
+
+- type: species
+  id: DisassemblyDrone
+  name: species-name-disassembly-drone
+  roundStart: true
+  prototype: MobDisassemblyDrone
+  sprites: MobDisassemblyDroneSprites
+  defaultSkinTone: "#ffffff"
+  markingLimits: MobHumanMarkingLimits
+  dollPrototype: MobDisassemblyDroneDummy
+  skinColoration: TintedHues
+
+- type: entity
+  name: Disassembly Drone Spawner
+  id: SpawnMobDisassemblyDrone
+  parent: MarkerBase
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _MurderDrones/DisassemblyDrone/disassembly_drone.rsi
+      state: drone
+  - type: ConditionalSpawner
+    prototypes:
+    - MobDisassemblyDrone

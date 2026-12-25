@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.GridPreloader;
@@ -11,14 +11,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Lavaland.DeployableGrid;
 
-public sealed class DeployableGridSystem : SharedDeployableGridSystem
+public sealed partial class DeployableGridSystem : SharedDeployableGridSystem
 {
-    [Dependency] private readonly GridPreloaderSystem _preloader = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly SmokeSystem _smoke = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
+    [Dependency] GridPreloaderSystem _preloader = default!;
+    [Dependency] MapLoaderSystem _mapLoader = default!;
+    [Dependency] MapSystem _mapSystem = default!;
+    [Dependency] SmokeSystem _smoke = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
 
     public override void Initialize()
     {

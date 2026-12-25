@@ -1,0 +1,11 @@
+advertisement-magivend-1 = Колдуйте как надо с «МагиВенд»!
+advertisement-magivend-2 = Стань новым Гудини! Используй «МагиВенд»!
+advertisement-magivend-3 = ФЖКЛФЖСД
+advertisement-magivend-4 = АЖКФЛБЖАКЛ
+advertisement-magivend-5 = >МФВ
+advertisement-magivend-6 = ХОНК!
+advertisement-magivend-7 = ЭЙ НАТ
+advertisement-magivend-8 = Уничтожь станцию!
+advertisement-magivend-9 = Оборудование для искривления пространства-времени!
+advertisement-magivend-10 = 1234 ЧУДАКА, ЛОЛ!
+advertisement-magivend-11 = НАР-СИ, ВОССТАНЬ!!!

@@ -1,13 +1,13 @@
-using Content.Shared.Item.ItemToggle.Components;
+﻿using Content.Shared.Item.ItemToggle.Components;
 
 namespace Content.Shared.Item.ItemToggle;
 
 /// <summary>
 /// On toggle handles the changes to ItemComponent.HeldPrefix. <see cref="ItemTogglePrefixComponent"/>.
 /// </summary>
-public sealed class ItemTogglePrefixSystem : EntitySystem
+public sealed partial class ItemTogglePrefixSystem : EntitySystem
 {
-    [Dependency] private readonly SharedItemSystem _item = default!;
+    [Dependency] SharedItemSystem _item = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

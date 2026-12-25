@@ -1,0 +1,88 @@
+# Прошивки рук дрона-демонтажника (отдельный файл). Сгенерировано Add-DisassemblyDrones.ps1
+
+# --- "Прошивки" рук-оружия ---
+# Эти прототипы НЕ спавнятся: при смене руки система копирует их компоненты на дрона.
+# Параметры стрельбы (скорострельность, режим огня, разброс) настраиваются здесь, как у обычного оружия.
+# Стрельба - обычная ЛКМ в боевом режиме; боезапас бесконечный, цену выстрела берёт заряд ядра (chargeCost).
+- type: entity
+  id: DisassemblyArmRocket
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: DroneArmWeapon
+    chargeCost: 3
+  - type: Gun
+    fireRate: 0.4
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    projectileSpeed: 22
+    minAngle: 0
+    maxAngle: 0
+    angleIncrease: 0
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rpgfire.ogg
+  - type: DroneAmmoProvider
+    proto: BulletDroneRocket
+
+- type: entity
+  id: DisassemblyArmSmg
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: DroneArmWeapon
+    chargeCost: 0.08
+  - type: Gun
+    fireRate: 9
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    projectileSpeed: 40
+    minAngle: 1
+    maxAngle: 7
+    angleIncrease: 1.2
+    angleDecay: 15
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/smg.ogg
+  - type: DroneAmmoProvider
+    proto: BulletDroneSmg
+
+- type: entity
+  id: DisassemblyArmEmp
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: DroneArmWeapon
+    chargeCost: 4
+  - type: Gun
+    fireRate: 0.2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    projectileSpeed: 28
+    minAngle: 0
+    maxAngle: 0
+    angleIncrease: 0
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - type: DroneAmmoProvider
+    proto: BulletDroneEmp
+
+# Сюрикены: центральное лезвие стреляет штатно, два боковых добавляет система (extraAngles, градусы)
+- type: entity
+  id: DisassemblyArmShuriken
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: DroneArmWeapon
+    chargeCost: 0.8
+    extraProjectile: BulletDroneShuriken
+    extraSpeed: 35
+    extraAngles: [ -9, 9 ]
+  - type: Gun
+    fireRate: 1.5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    projectileSpeed: 35
+    minAngle: 0
+    maxAngle: 0
+    angleIncrease: 0
+  - type: DroneAmmoProvider
+    proto: BulletDroneShuriken

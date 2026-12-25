@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Body.Events;
 using Content.Server.Body.Components;
@@ -9,9 +9,9 @@ using Content.Shared.Body.Components;
 
 namespace Content.Server._Shitmed.Body.Organ;
 
-public sealed class HeartSystem : EntitySystem
+public sealed partial class HeartSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBodySystem _bodySystem = default!;
+    [Dependency] SharedBodySystem _bodySystem = default!;
     public override void Initialize()
     {
         base.Initialize();

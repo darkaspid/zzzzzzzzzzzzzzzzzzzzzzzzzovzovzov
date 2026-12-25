@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.DeviceNetwork.Components;
@@ -13,10 +13,10 @@ namespace Content.Server.DeviceNetwork.Systems;
 /// Keeps one active server entity per station. Activates another available one if the currently active server becomes unavailable
 /// Server in this context means an entity that manages the devicenet packets like the <see cref="Content.Server.Medical.CrewMonitoring.CrewMonitoringServerSystem"/>
 /// </summary>
-public sealed class SingletonDeviceNetServerSystem : EntitySystem
+public sealed partial class SingletonDeviceNetServerSystem : EntitySystem
 {
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
+    [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] StationSystem _stationSystem = default!;
 
     public override void Initialize()
     {
@@ -132,10 +132,10 @@ public sealed class SingletonDeviceNetServerSystem : EntitySystem
 /// Raised when a server gets activated and connected to the device net
 /// </summary>
 [ByRefEvent]
-public record struct DeviceNetServerConnectedEvent;
+public partial record struct DeviceNetServerConnectedEvent;
 
 /// <summary>
 /// Raised when a server gets disconnected
 /// </summary>
 [ByRefEvent]
-public record struct DeviceNetServerDisconnectedEvent;
+public partial record struct DeviceNetServerDisconnectedEvent;

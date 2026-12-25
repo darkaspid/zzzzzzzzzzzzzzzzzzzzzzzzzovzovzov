@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -12,11 +12,11 @@ using Robust.Shared.Network;
 namespace Content.Server.Info;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class ShowRulesCommand : LocalizedCommands
+public sealed partial class ShowRulesCommand : LocalizedCommands
 {
-    [Dependency] private readonly IConfigurationManager _configuration = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] IConfigurationManager _configuration = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IPlayerManager _player = default!;
 
     public override string Command => "showrules";
 

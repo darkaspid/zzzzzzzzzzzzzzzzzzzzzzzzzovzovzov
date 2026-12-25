@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Server.Spawners.Components;
@@ -17,12 +17,12 @@ namespace Content.Server._EstacaoPirata.OpenTriggeredStorageFill;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed class OpenTriggeredStorageFillSystem : EntitySystem
+public sealed partial class OpenTriggeredStorageFillSystem : EntitySystem
 {
 
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] SharedStorageSystem _storage = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
@@ -10,14 +10,14 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Shared._EinsteinEngines.Items;
 
-public sealed class RestrictedMeleeSystem : EntitySystem
+public sealed partial class RestrictedMeleeSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] StatusEffectsSystem _statusEffects = default!;
+    [Dependency] SharedAudioSystem _audioSystem = default!;
+    [Dependency] EntityWhitelistSystem _entityWhitelist = default!;
 
     public override void Initialize()
     {

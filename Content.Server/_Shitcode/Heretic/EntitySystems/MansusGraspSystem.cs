@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Common.Religion;
@@ -30,25 +30,25 @@ using Robust.Shared.Map;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class MansusGraspSystem : SharedMansusGraspSystem
+public sealed partial class MansusGraspSystem : SharedMansusGraspSystem
 {
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly RatvarianLanguageSystem _language = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly UseDelaySystem _delay = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly HereticAbilitySystem _ability = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
+    [Dependency] ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] SharedStaminaSystem _stamina = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] RatvarianLanguageSystem _language = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] StatusEffectsSystem _statusEffect = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] UseDelaySystem _delay = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] HereticAbilitySystem _ability = default!;
+    [Dependency] SharedActionsSystem _actions = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] HereticSystem _heretic = default!;
 
     public static readonly SoundSpecifier DefaultSound = new SoundPathSpecifier("/Audio/Items/welder.ogg");
 

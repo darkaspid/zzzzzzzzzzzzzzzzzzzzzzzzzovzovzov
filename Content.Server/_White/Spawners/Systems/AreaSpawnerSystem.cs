@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Server._White.Spawners.Components;
 using Content.Server.Atmos.Components;
 using Content.Shared.Maps;
@@ -10,13 +10,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._White.Spawners.Systems;
 
-public sealed class AreaSpawnerSystem : EntitySystem
+public sealed partial class AreaSpawnerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] MapSystem _map = default!;
+    [Dependency] TransformSystem _transform = default!;
 
     private readonly List<Vector2> _offsets = new List<Vector2>
     {

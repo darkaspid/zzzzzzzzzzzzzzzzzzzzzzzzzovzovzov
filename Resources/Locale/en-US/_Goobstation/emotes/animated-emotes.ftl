@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+chat-emote-name-backflip = Backflip
+chat-emote-msg-backflip = does a backflip!
+chat-emote-name-breakdance = Breakdance
+chat-emote-msg-breakdance = breakdances!
+chat-emote-name-headspin = Headspin
+chat-emote-msg-headspin = does a headspin!
+chat-emote-name-pirouette = Pirouette
+chat-emote-msg-pirouette = does a graceful pirouette!
+chat-emote-name-moonwalk = Moonwalk
+chat-emote-msg-moonwalk = moonwalks!
+chat-emote-name-dab = Dab
+chat-emote-msg-dab = hits a dab!
+chat-emote-name-floss = Floss
+chat-emote-msg-floss = does the floss!
+chat-emote-name-robot-dance = Robot dance
+chat-emote-msg-robot-dance = does the robot!
+chat-emote-name-wiggle = Wiggle
+chat-emote-msg-wiggle = wiggles around!
+chat-emote-name-boogie = Boogie
+chat-emote-msg-boogie = busts a move!
+chat-emote-name-bow = Take a bow
+chat-emote-msg-bow = takes a bow.
+chat-emote-name-cheer = Cheer
+chat-emote-msg-cheer = hops with joy!
+chat-emote-name-shiver = Shiver
+chat-emote-msg-shiver = shivers violently!
+chat-emote-name-cartwheel = Cartwheel
+chat-emote-msg-cartwheel = does a cartwheel!
+chat-emote-name-tantrum = Throw a tantrum
+chat-emote-msg-tantrum = stomps angrily!
+chat-emote-name-sway = Sway
+chat-emote-msg-sway = sways side to side.

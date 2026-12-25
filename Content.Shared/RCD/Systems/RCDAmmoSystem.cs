@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
@@ -10,11 +10,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.RCD.Systems;
 
-public sealed class RCDAmmoSystem : EntitySystem
+public sealed partial class RCDAmmoSystem : EntitySystem
 {
-    [Dependency] private readonly SharedChargesSystem _sharedCharges = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedChargesSystem _sharedCharges = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

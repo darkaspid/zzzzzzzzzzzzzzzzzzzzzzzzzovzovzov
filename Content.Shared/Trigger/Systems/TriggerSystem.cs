@@ -27,23 +27,23 @@ namespace Content.Shared.Trigger.Systems;
 /// </remarks>
 public sealed partial class TriggerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly FixtureSystem _fixture = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
-    [Dependency] private readonly SharedDeviceLinkSystem _deviceLink = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly EntityTableSystem _entityTable = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] FixtureSystem _fixture = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] UseDelaySystem _useDelay = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] ItemToggleSystem _itemToggle = default!;
+    [Dependency] SharedDeviceLinkSystem _deviceLink = default!;
+    [Dependency] SharedRoleSystem _role = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] EntityTableSystem _entityTable = default!;
 
     public const string DefaultTriggerKey = "trigger";
 

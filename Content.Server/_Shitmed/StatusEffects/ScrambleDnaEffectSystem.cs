@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Forensics;
 using Content.Server.Humanoid;
@@ -13,14 +13,14 @@ using Content.Shared.Forensics.Components;
 
 namespace Content.Server._Shitmed.StatusEffects;
 
-public sealed class ScrambleDnaEffectSystem : EntitySystem
+public sealed partial class ScrambleDnaEffectSystem : EntitySystem
 {
 
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearance = default!;
-    [Dependency] private readonly ForensicsSystem _forensicsSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] HumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] ForensicsSystem _forensicsSystem = default!;
+    [Dependency] MetaDataSystem _metaData = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] IdentitySystem _identity = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<ScrambleDnaEffectComponent, ComponentInit>(OnInit);

@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.NPC.HTN;
 using Robust.Shared.Console;
 
 namespace Content.Client.NPC;
 
-public sealed class ShowHtnCommand : LocalizedEntityCommands
+public sealed partial class ShowHtnCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly HTNSystem _htnSystem = default!;
+    [Dependency] HTNSystem _htnSystem = default!;
 
     public override string Command => "showhtn";
 

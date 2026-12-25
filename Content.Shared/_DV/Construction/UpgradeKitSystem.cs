@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
@@ -13,14 +13,14 @@ namespace Content.Shared._DV.Construction;
 /// <summary>
 /// Handles upgrading machines using upgrade kits.
 /// </summary>
-public sealed class UpgradeKitSystem : EntitySystem
+public sealed partial class UpgradeKitSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedWiresSystem _wires = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedWiresSystem _wires = default!;
 
     public override void Initialize()
     {

@@ -1,17 +1,17 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Movement.Components;
 using Robust.Shared.Physics.Events;
 
 namespace Content.Server.Movement.Systems;
 
-public sealed class BoundarySystem : EntitySystem
+public sealed partial class BoundarySystem : EntitySystem
 {
     /*
      * The real reason this even exists is because with out mover controller it's really easy to clip out of bounds on chain shapes.
      */
 
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Robust.Client.GameObjects;
 using Content.Shared.Atmos.Visuals;
@@ -9,9 +9,9 @@ namespace Content.Client.Atmos.Visualizers;
 /// <summary>
 /// Controls client-side visuals for portable scrubbers.
 /// </summary>
-public sealed class PortableScrubberSystem : VisualizerSystem<PortableScrubberVisualsComponent>
+public sealed partial class PortableScrubberSystem : VisualizerSystem<PortableScrubberVisualsComponent>
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     protected override void OnAppearanceChange(EntityUid uid, PortableScrubberVisualsComponent component, ref AppearanceChangeEvent args)
     {

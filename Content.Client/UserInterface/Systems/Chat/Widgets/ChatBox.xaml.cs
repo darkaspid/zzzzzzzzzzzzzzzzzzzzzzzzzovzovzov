@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 
 using Content.Goobstation.Common.CCVar;
@@ -24,11 +24,11 @@ namespace Content.Client.UserInterface.Systems.Chat.Widgets;
 public partial class ChatBox : UIWidget
 {
     // <Trauma>
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly ILocalizationManager _loc = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] ILocalizationManager _loc = default!;
     // </Trauma>
-    [Dependency] private readonly IEntityManager _entManager = default!;
-    [Dependency] private readonly ILogManager _log = default!;
+    [Dependency] IEntityManager _entManager = default!;
+    [Dependency] ILogManager _log = default!;
 
     private readonly ISawmill _sawmill;
     private readonly ChatUIController _controller;

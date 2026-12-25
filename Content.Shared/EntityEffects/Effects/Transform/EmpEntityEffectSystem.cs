@@ -11,8 +11,8 @@ namespace Content.Shared.EntityEffects.Effects.Transform;
 /// <inheritdoc cref="EntityEffectSystem{T,TEffect}"/>
 public sealed partial class EmpEntityEffectSystem : EntityEffectSystem<TransformComponent, Emp>
 {
-    [Dependency] private readonly SharedEmpSystem _emp = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] SharedEmpSystem _emp = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<Emp> args)
     {

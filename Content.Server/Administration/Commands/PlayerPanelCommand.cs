@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.EUI;
@@ -9,11 +9,11 @@ using Robust.Shared.Console;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class PlayerPanelCommand : LocalizedCommands
+public sealed partial class PlayerPanelCommand : LocalizedCommands
 {
-    [Dependency] private readonly IPlayerLocator _locator = default!;
-    [Dependency] private readonly EuiManager _euis = default!;
-    [Dependency] private readonly IPlayerManager _players = default!;
+    [Dependency] IPlayerLocator _locator = default!;
+    [Dependency] EuiManager _euis = default!;
+    [Dependency] IPlayerManager _players = default!;
 
     public override string Command => "playerpanel";
 

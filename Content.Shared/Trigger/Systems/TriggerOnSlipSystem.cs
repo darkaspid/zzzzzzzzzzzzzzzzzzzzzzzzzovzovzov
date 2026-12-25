@@ -14,6 +14,6 @@ public sealed partial class TriggerOnSlipSystem : TriggerOnXSystem
 
     private void OnSlip(Entity<TriggerOnSlipComponent> ent, ref SlipEvent args)
     {
-        Trigger.Trigger(ent.Owner, args.Slipped, ent.Comp.KeyOut);
+        _trigger.Trigger(ent.Owner, args.Slipped, ent.Comp.KeyOut);
     }
 }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Anomaly.Components;
 using Content.Shared.Anomaly.Components;
@@ -6,10 +6,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Anomaly.Effects;
 
-public sealed class ShuffleParticlesAnomalySystem : EntitySystem
+public sealed partial class ShuffleParticlesAnomalySystem : EntitySystem
 {
-    [Dependency] private readonly AnomalySystem _anomaly = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] AnomalySystem _anomaly = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {

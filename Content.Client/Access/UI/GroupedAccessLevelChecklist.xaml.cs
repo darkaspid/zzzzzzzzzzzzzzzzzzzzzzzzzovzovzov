@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
@@ -19,7 +19,7 @@ public sealed partial class GroupedAccessLevelChecklist : BoxContainer
 {
     private static readonly ProtoId<AccessGroupPrototype> GeneralAccessGroup = "General";
 
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] IPrototypeManager _protoManager = default!;
 
     private bool _isMonotone;
     private string? _labelStyleClass;
@@ -381,7 +381,7 @@ public sealed partial class GroupedAccessLevelChecklist : BoxContainer
         return checkbox;
     }
 
-    private sealed class AccessLevelEntry : BoxContainer
+    private sealed partial class AccessLevelEntry : BoxContainer
     {
         public ProtoId<AccessLevelPrototype> AccessLevel;
         public readonly CheckBox CheckBox;
@@ -414,7 +414,7 @@ public sealed partial class GroupedAccessLevelChecklist : BoxContainer
         }
     }
 
-    private sealed class LineRenderer : Control
+    private sealed partial class LineRenderer : Control
     {
         /// <summary>
         /// List of lines to render (their start and end x-y coordinates).

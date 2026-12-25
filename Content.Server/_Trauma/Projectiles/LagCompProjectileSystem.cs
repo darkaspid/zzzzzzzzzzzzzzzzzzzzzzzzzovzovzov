@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.CCVar;
+﻿using Content.Goobstation.Common.CCVar;
 using Content.Server.Movement.Components;
 using Content.Server.Movement.Systems;
 using Content.Shared._Trauma.Projectiles;
@@ -15,13 +15,13 @@ namespace Content.Server._Trauma.Projectiles;
 /// Compensates for shooter's lag by using flyby fixture to check for where the shooter saw the target at time of shooting.
 /// Uses flyby fixture as for most entities this will overlap with the client's opinion of where the target "currently" is.
 /// </summary>
-public sealed class LagCompProjectileSystem : EntitySystem
+public sealed partial class LagCompProjectileSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly LagCompensationSystem _lag = default!;
-    [Dependency] private readonly PredictedProjectileSystem _projectile = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] LagCompensationSystem _lag = default!;
+    [Dependency] PredictedProjectileSystem _projectile = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedContainerSystem _container = default!;
 
     private EntityQuery<ActorComponent> _actorQuery;
     private EntityQuery<LagCompensationComponent> _lagQuery;

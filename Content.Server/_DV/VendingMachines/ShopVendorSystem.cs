@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Advertise;
 using Content.Server.Advertise.Components;
@@ -8,9 +8,9 @@ using Content.Shared.Advertise.Systems;
 
 namespace Content.Server._DV.VendingMachines;
 
-public sealed class ShopVendorSystem : SharedShopVendorSystem
+public sealed partial class ShopVendorSystem : SharedShopVendorSystem
 {
-    [Dependency] private readonly SharedSpeakOnUIClosedSystem _speakOnUIClosed = default!;
+    [Dependency] SharedSpeakOnUIClosedSystem _speakOnUIClosed = default!;
 
     public override void Update(float frameTime)
     {

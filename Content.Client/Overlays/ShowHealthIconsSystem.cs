@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Inventory.Events;
@@ -16,7 +16,7 @@ namespace Content.Client.Overlays;
 /// </summary>
 public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealthIconsComponent> // Goob - made partial
 {
-    [Dependency] private readonly IPrototypeManager _prototypeMan = default!;
+    [Dependency] IPrototypeManager _prototypeMan = default!;
 
     [ViewVariables]
     public HashSet<string> DamageContainers = new();

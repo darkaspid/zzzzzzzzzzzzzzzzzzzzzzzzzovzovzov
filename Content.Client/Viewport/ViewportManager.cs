@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
@@ -10,9 +10,9 @@ namespace Content.Client.Viewport
     ///     Event proxy for <see cref="MainViewport"/> to listen to config events.
     /// </summary>
     // ReSharper disable once ClassNeverInstantiated.Global
-    public sealed class ViewportManager
+    public sealed partial class ViewportManager
     {
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
 
         private readonly List<MainViewport> _viewports = new();
 

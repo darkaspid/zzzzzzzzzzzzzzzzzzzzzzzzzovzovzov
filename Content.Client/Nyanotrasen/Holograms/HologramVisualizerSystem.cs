@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Graphics;
 using Content.Shared.Nyanotrasen.Holograms;
@@ -8,10 +8,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Nyanotrasen.Holograms;
 
-public sealed class HologramVisualizerSystem : EntitySystem
+public sealed partial class HologramVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     private const string PostShaderId = "hologram";
 

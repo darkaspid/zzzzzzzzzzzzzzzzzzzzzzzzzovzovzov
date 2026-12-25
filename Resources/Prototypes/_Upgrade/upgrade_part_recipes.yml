@@ -1,0 +1,2756 @@
+# Добавьте эти рецепты в статические рецепты протолата или в ветку исследований.
+- type: latheRecipe
+  id: UpgPartDiode01
+  result: UpgPartDiode01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartDiode02
+  result: UpgPartDiode02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartDiode03
+  result: UpgPartDiode03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartDiode04
+  result: UpgPartDiode04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartDiode05
+  result: UpgPartDiode05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartDiode06
+  result: UpgPartDiode06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartDiode07
+  result: UpgPartDiode07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartDiode08
+  result: UpgPartDiode08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartDiode09
+  result: UpgPartDiode09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartDiode10
+  result: UpgPartDiode10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartDiode11
+  result: UpgPartDiode11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartDiode12
+  result: UpgPartDiode12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartDiode13
+  result: UpgPartDiode13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartDiode14
+  result: UpgPartDiode14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartDiode15
+  result: UpgPartDiode15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartDiode16
+  result: UpgPartDiode16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartDiode17
+  result: UpgPartDiode17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartDiode18
+  result: UpgPartDiode18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartDiode19
+  result: UpgPartDiode19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartDiode20
+  result: UpgPartDiode20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartTransistor01
+  result: UpgPartTransistor01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartTransistor02
+  result: UpgPartTransistor02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartTransistor03
+  result: UpgPartTransistor03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartTransistor04
+  result: UpgPartTransistor04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartTransistor05
+  result: UpgPartTransistor05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartTransistor06
+  result: UpgPartTransistor06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartTransistor07
+  result: UpgPartTransistor07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartTransistor08
+  result: UpgPartTransistor08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartTransistor09
+  result: UpgPartTransistor09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartTransistor10
+  result: UpgPartTransistor10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartTransistor11
+  result: UpgPartTransistor11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartTransistor12
+  result: UpgPartTransistor12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartTransistor13
+  result: UpgPartTransistor13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartTransistor14
+  result: UpgPartTransistor14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartTransistor15
+  result: UpgPartTransistor15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartTransistor16
+  result: UpgPartTransistor16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartTransistor17
+  result: UpgPartTransistor17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartTransistor18
+  result: UpgPartTransistor18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartTransistor19
+  result: UpgPartTransistor19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartTransistor20
+  result: UpgPartTransistor20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartThyristor01
+  result: UpgPartThyristor01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartThyristor02
+  result: UpgPartThyristor02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartThyristor03
+  result: UpgPartThyristor03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartThyristor04
+  result: UpgPartThyristor04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartThyristor05
+  result: UpgPartThyristor05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartThyristor06
+  result: UpgPartThyristor06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartThyristor07
+  result: UpgPartThyristor07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartThyristor08
+  result: UpgPartThyristor08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartThyristor09
+  result: UpgPartThyristor09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartThyristor10
+  result: UpgPartThyristor10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartThyristor11
+  result: UpgPartThyristor11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartThyristor12
+  result: UpgPartThyristor12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartThyristor13
+  result: UpgPartThyristor13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartThyristor14
+  result: UpgPartThyristor14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartThyristor15
+  result: UpgPartThyristor15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartThyristor16
+  result: UpgPartThyristor16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartThyristor17
+  result: UpgPartThyristor17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartThyristor18
+  result: UpgPartThyristor18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartThyristor19
+  result: UpgPartThyristor19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartThyristor20
+  result: UpgPartThyristor20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartChip01
+  result: UpgPartChip01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartChip02
+  result: UpgPartChip02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartChip03
+  result: UpgPartChip03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartChip04
+  result: UpgPartChip04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartChip05
+  result: UpgPartChip05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartChip06
+  result: UpgPartChip06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartChip07
+  result: UpgPartChip07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartChip08
+  result: UpgPartChip08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartChip09
+  result: UpgPartChip09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartChip10
+  result: UpgPartChip10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartChip11
+  result: UpgPartChip11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartChip12
+  result: UpgPartChip12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartChip13
+  result: UpgPartChip13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartChip14
+  result: UpgPartChip14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartChip15
+  result: UpgPartChip15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartChip16
+  result: UpgPartChip16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartChip17
+  result: UpgPartChip17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartChip18
+  result: UpgPartChip18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartChip19
+  result: UpgPartChip19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartChip20
+  result: UpgPartChip20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartMcu01
+  result: UpgPartMcu01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartMcu02
+  result: UpgPartMcu02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartMcu03
+  result: UpgPartMcu03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartMcu04
+  result: UpgPartMcu04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartMcu05
+  result: UpgPartMcu05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartMcu06
+  result: UpgPartMcu06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartMcu07
+  result: UpgPartMcu07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartMcu08
+  result: UpgPartMcu08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartMcu09
+  result: UpgPartMcu09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartMcu10
+  result: UpgPartMcu10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartMcu11
+  result: UpgPartMcu11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartMcu12
+  result: UpgPartMcu12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartMcu13
+  result: UpgPartMcu13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartMcu14
+  result: UpgPartMcu14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartMcu15
+  result: UpgPartMcu15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartMcu16
+  result: UpgPartMcu16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartMcu17
+  result: UpgPartMcu17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartMcu18
+  result: UpgPartMcu18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartMcu19
+  result: UpgPartMcu19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartMcu20
+  result: UpgPartMcu20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartResistor01
+  result: UpgPartResistor01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartResistor02
+  result: UpgPartResistor02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartResistor03
+  result: UpgPartResistor03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartResistor04
+  result: UpgPartResistor04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartResistor05
+  result: UpgPartResistor05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartResistor06
+  result: UpgPartResistor06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartResistor07
+  result: UpgPartResistor07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartResistor08
+  result: UpgPartResistor08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartResistor09
+  result: UpgPartResistor09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartResistor10
+  result: UpgPartResistor10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartResistor11
+  result: UpgPartResistor11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartResistor12
+  result: UpgPartResistor12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartResistor13
+  result: UpgPartResistor13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartResistor14
+  result: UpgPartResistor14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartResistor15
+  result: UpgPartResistor15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartResistor16
+  result: UpgPartResistor16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartResistor17
+  result: UpgPartResistor17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartResistor18
+  result: UpgPartResistor18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartResistor19
+  result: UpgPartResistor19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartResistor20
+  result: UpgPartResistor20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartCapacitor01
+  result: UpgPartCapacitor01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartCapacitor02
+  result: UpgPartCapacitor02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartCapacitor03
+  result: UpgPartCapacitor03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartCapacitor04
+  result: UpgPartCapacitor04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartCapacitor05
+  result: UpgPartCapacitor05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartCapacitor06
+  result: UpgPartCapacitor06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartCapacitor07
+  result: UpgPartCapacitor07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartCapacitor08
+  result: UpgPartCapacitor08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartCapacitor09
+  result: UpgPartCapacitor09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartCapacitor10
+  result: UpgPartCapacitor10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartCapacitor11
+  result: UpgPartCapacitor11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartCapacitor12
+  result: UpgPartCapacitor12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartCapacitor13
+  result: UpgPartCapacitor13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartCapacitor14
+  result: UpgPartCapacitor14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartCapacitor15
+  result: UpgPartCapacitor15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartCapacitor16
+  result: UpgPartCapacitor16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartCapacitor17
+  result: UpgPartCapacitor17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartCapacitor18
+  result: UpgPartCapacitor18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartCapacitor19
+  result: UpgPartCapacitor19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartCapacitor20
+  result: UpgPartCapacitor20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartInductor01
+  result: UpgPartInductor01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartInductor02
+  result: UpgPartInductor02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartInductor03
+  result: UpgPartInductor03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartInductor04
+  result: UpgPartInductor04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartInductor05
+  result: UpgPartInductor05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartInductor06
+  result: UpgPartInductor06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartInductor07
+  result: UpgPartInductor07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartInductor08
+  result: UpgPartInductor08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartInductor09
+  result: UpgPartInductor09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartInductor10
+  result: UpgPartInductor10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartInductor11
+  result: UpgPartInductor11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartInductor12
+  result: UpgPartInductor12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartInductor13
+  result: UpgPartInductor13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartInductor14
+  result: UpgPartInductor14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartInductor15
+  result: UpgPartInductor15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartInductor16
+  result: UpgPartInductor16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartInductor17
+  result: UpgPartInductor17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartInductor18
+  result: UpgPartInductor18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartInductor19
+  result: UpgPartInductor19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartInductor20
+  result: UpgPartInductor20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartTransformer01
+  result: UpgPartTransformer01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartTransformer02
+  result: UpgPartTransformer02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartTransformer03
+  result: UpgPartTransformer03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartTransformer04
+  result: UpgPartTransformer04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartTransformer05
+  result: UpgPartTransformer05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartTransformer06
+  result: UpgPartTransformer06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartTransformer07
+  result: UpgPartTransformer07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartTransformer08
+  result: UpgPartTransformer08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartTransformer09
+  result: UpgPartTransformer09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartTransformer10
+  result: UpgPartTransformer10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartTransformer11
+  result: UpgPartTransformer11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartTransformer12
+  result: UpgPartTransformer12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartTransformer13
+  result: UpgPartTransformer13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartTransformer14
+  result: UpgPartTransformer14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartTransformer15
+  result: UpgPartTransformer15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartTransformer16
+  result: UpgPartTransformer16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartTransformer17
+  result: UpgPartTransformer17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartTransformer18
+  result: UpgPartTransformer18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartTransformer19
+  result: UpgPartTransformer19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartTransformer20
+  result: UpgPartTransformer20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartFuse01
+  result: UpgPartFuse01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartFuse02
+  result: UpgPartFuse02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartFuse03
+  result: UpgPartFuse03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartFuse04
+  result: UpgPartFuse04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartFuse05
+  result: UpgPartFuse05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartFuse06
+  result: UpgPartFuse06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartFuse07
+  result: UpgPartFuse07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartFuse08
+  result: UpgPartFuse08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartFuse09
+  result: UpgPartFuse09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartFuse10
+  result: UpgPartFuse10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartFuse11
+  result: UpgPartFuse11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartFuse12
+  result: UpgPartFuse12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartFuse13
+  result: UpgPartFuse13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartFuse14
+  result: UpgPartFuse14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartFuse15
+  result: UpgPartFuse15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartFuse16
+  result: UpgPartFuse16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartFuse17
+  result: UpgPartFuse17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartFuse18
+  result: UpgPartFuse18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartFuse19
+  result: UpgPartFuse19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartFuse20
+  result: UpgPartFuse20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartResonator01
+  result: UpgPartResonator01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartResonator02
+  result: UpgPartResonator02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartResonator03
+  result: UpgPartResonator03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartResonator04
+  result: UpgPartResonator04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartResonator05
+  result: UpgPartResonator05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartResonator06
+  result: UpgPartResonator06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartResonator07
+  result: UpgPartResonator07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartResonator08
+  result: UpgPartResonator08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartResonator09
+  result: UpgPartResonator09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartResonator10
+  result: UpgPartResonator10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartResonator11
+  result: UpgPartResonator11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartResonator12
+  result: UpgPartResonator12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartResonator13
+  result: UpgPartResonator13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartResonator14
+  result: UpgPartResonator14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartResonator15
+  result: UpgPartResonator15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartResonator16
+  result: UpgPartResonator16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartResonator17
+  result: UpgPartResonator17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartResonator18
+  result: UpgPartResonator18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartResonator19
+  result: UpgPartResonator19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartResonator20
+  result: UpgPartResonator20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartConnector01
+  result: UpgPartConnector01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartConnector02
+  result: UpgPartConnector02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartConnector03
+  result: UpgPartConnector03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartConnector04
+  result: UpgPartConnector04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartConnector05
+  result: UpgPartConnector05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartConnector06
+  result: UpgPartConnector06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartConnector07
+  result: UpgPartConnector07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartConnector08
+  result: UpgPartConnector08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartConnector09
+  result: UpgPartConnector09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartConnector10
+  result: UpgPartConnector10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartConnector11
+  result: UpgPartConnector11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartConnector12
+  result: UpgPartConnector12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartConnector13
+  result: UpgPartConnector13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartConnector14
+  result: UpgPartConnector14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartConnector15
+  result: UpgPartConnector15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartConnector16
+  result: UpgPartConnector16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartConnector17
+  result: UpgPartConnector17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartConnector18
+  result: UpgPartConnector18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartConnector19
+  result: UpgPartConnector19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartConnector20
+  result: UpgPartConnector20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400
+
+- type: latheRecipe
+  id: UpgPartMatter01
+  result: UpgPartMatter01
+  completetime: 3
+  materials:
+    Steel: 100
+    Glass: 55
+
+- type: latheRecipe
+  id: UpgPartMatter02
+  result: UpgPartMatter02
+  completetime: 4
+  materials:
+    Steel: 140
+    Glass: 80
+
+- type: latheRecipe
+  id: UpgPartMatter03
+  result: UpgPartMatter03
+  completetime: 5
+  materials:
+    Steel: 180
+    Glass: 105
+    Gold: 60
+
+- type: latheRecipe
+  id: UpgPartMatter04
+  result: UpgPartMatter04
+  completetime: 6
+  materials:
+    Steel: 220
+    Glass: 130
+    Gold: 80
+
+- type: latheRecipe
+  id: UpgPartMatter05
+  result: UpgPartMatter05
+  completetime: 7
+  materials:
+    Steel: 260
+    Glass: 155
+    Gold: 100
+
+- type: latheRecipe
+  id: UpgPartMatter06
+  result: UpgPartMatter06
+  completetime: 8
+  materials:
+    Steel: 300
+    Glass: 180
+    Gold: 120
+    Silver: 108
+
+- type: latheRecipe
+  id: UpgPartMatter07
+  result: UpgPartMatter07
+  completetime: 9
+  materials:
+    Steel: 340
+    Glass: 205
+    Gold: 140
+    Silver: 126
+
+- type: latheRecipe
+  id: UpgPartMatter08
+  result: UpgPartMatter08
+  completetime: 10
+  materials:
+    Steel: 380
+    Glass: 230
+    Gold: 160
+    Silver: 144
+
+- type: latheRecipe
+  id: UpgPartMatter09
+  result: UpgPartMatter09
+  completetime: 11
+  materials:
+    Steel: 420
+    Glass: 255
+    Gold: 180
+    Silver: 162
+    Plasma: 225
+
+- type: latheRecipe
+  id: UpgPartMatter10
+  result: UpgPartMatter10
+  completetime: 12
+  materials:
+    Steel: 460
+    Glass: 280
+    Gold: 200
+    Silver: 180
+    Plasma: 250
+
+- type: latheRecipe
+  id: UpgPartMatter11
+  result: UpgPartMatter11
+  completetime: 13
+  materials:
+    Steel: 500
+    Glass: 305
+    Gold: 220
+    Silver: 198
+    Plasma: 275
+
+- type: latheRecipe
+  id: UpgPartMatter12
+  result: UpgPartMatter12
+  completetime: 14
+  materials:
+    Steel: 540
+    Glass: 330
+    Gold: 240
+    Silver: 216
+    Plasma: 300
+
+- type: latheRecipe
+  id: UpgPartMatter13
+  result: UpgPartMatter13
+  completetime: 15
+  materials:
+    Steel: 580
+    Glass: 355
+    Gold: 260
+    Silver: 234
+    Plasma: 325
+
+- type: latheRecipe
+  id: UpgPartMatter14
+  result: UpgPartMatter14
+  completetime: 16
+  materials:
+    Steel: 620
+    Glass: 380
+    Gold: 280
+    Silver: 252
+    Plasma: 350
+    Uranium: 280
+
+- type: latheRecipe
+  id: UpgPartMatter15
+  result: UpgPartMatter15
+  completetime: 17
+  materials:
+    Steel: 660
+    Glass: 405
+    Gold: 300
+    Silver: 270
+    Plasma: 375
+    Uranium: 300
+
+- type: latheRecipe
+  id: UpgPartMatter16
+  result: UpgPartMatter16
+  completetime: 18
+  materials:
+    Steel: 700
+    Glass: 430
+    Gold: 320
+    Silver: 288
+    Plasma: 400
+    Uranium: 320
+
+- type: latheRecipe
+  id: UpgPartMatter17
+  result: UpgPartMatter17
+  completetime: 19
+  materials:
+    Steel: 740
+    Glass: 455
+    Gold: 340
+    Silver: 306
+    Plasma: 425
+    Uranium: 340
+
+- type: latheRecipe
+  id: UpgPartMatter18
+  result: UpgPartMatter18
+  completetime: 20
+  materials:
+    Steel: 780
+    Glass: 480
+    Gold: 360
+    Silver: 324
+    Plasma: 450
+    Uranium: 360
+
+- type: latheRecipe
+  id: UpgPartMatter19
+  result: UpgPartMatter19
+  completetime: 21
+  materials:
+    Steel: 820
+    Glass: 505
+    Gold: 380
+    Silver: 342
+    Plasma: 475
+    Uranium: 380
+
+- type: latheRecipe
+  id: UpgPartMatter20
+  result: UpgPartMatter20
+  completetime: 22
+  materials:
+    Steel: 860
+    Glass: 530
+    Gold: 400
+    Silver: 360
+    Plasma: 500
+    Uranium: 400

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
@@ -14,16 +14,16 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Communications;
 
-public sealed class CommsHackerSystem : SharedCommsHackerSystem
+public sealed partial class CommsHackerSystem : SharedCommsHackerSystem
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IRobustRandom _random = default!;
     // TODO: remove when generic check event is used
-    [Dependency] private readonly NinjaGlovesSystem _gloves = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly PowerReceiverSystem _powerReceiverSystem = default!; // Goobstation check power
+    [Dependency] NinjaGlovesSystem _gloves = default!;
+    [Dependency] SharedDoAfterSystem _doAfter = default!;
+    [Dependency] PowerReceiverSystem _powerReceiverSystem = default!; // Goobstation check power
     public override void Initialize()
     {
         base.Initialize();
@@ -95,4 +95,4 @@ public sealed class CommsHackerSystem : SharedCommsHackerSystem
 /// For example, you could add a marker component after a threat is called in then check if the user doesn't have that marker before adding CommsHackerComponent.
 /// </remarks>
 [ByRefEvent]
-public record struct ThreatCalledInEvent(EntityUid Used, EntityUid Target);
+public partial record struct ThreatCalledInEvent(EntityUid Used, EntityUid Target);

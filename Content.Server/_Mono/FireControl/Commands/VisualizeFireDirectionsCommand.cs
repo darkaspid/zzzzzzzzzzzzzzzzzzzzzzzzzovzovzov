@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Copyright Rane (elijahrane@gmail.com) 2025
 // All rights reserved. Relicensed under AGPL with permission
@@ -10,10 +10,10 @@ using Robust.Shared.Console;
 namespace Content.Server._Mono.FireControl.Commands;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class VisualizeFireDirectionsCommand : IConsoleCommand
+public sealed partial class VisualizeFireDirectionsCommand : IConsoleCommand
 {
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly IEntitySystemManager _systemManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
+    [Dependency] IEntitySystemManager _systemManager = default!;
 
     public string Command => "visualizefire";
     public string Description => "Toggles visualization of firing directions for a FireControllable entity";

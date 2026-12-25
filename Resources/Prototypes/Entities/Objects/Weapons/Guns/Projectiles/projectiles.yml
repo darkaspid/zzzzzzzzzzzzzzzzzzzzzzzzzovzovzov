@@ -231,14 +231,14 @@
       path: "/Audio/Weapons/Guns/Hits/taser_hit.ogg"
     forceSound: true
   - type: TimedDespawn
-    lifetime: 0.170 # Very short range
+    lifetime: 0.3 # Very short range
   - type: StunOnCollide
-    stunAmount: 0
-    knockdownAmount: 2.5 # Enough to subdue and follow up with a stun baton
+    stunAmount: 2
+    knockdownAmount: 4 # Enough to subdue and follow up with a stun baton
     drop: false #Ranged KD and item drop are too strong in one package
-    slowdownAmount: 2.5
-    walkSpeedModifier: 0.5
-    sprintSpeedModifier: 0.5
+    slowdownAmount: 5
+    walkSpeedModifier: 0.35
+    sprintSpeedModifier: 0.35
     # Begin DeltaV Additions
     blacklist:
       tags:
@@ -271,8 +271,8 @@
     drop: true # this is the evil taser
     knockdownAmount: 10
     slowdownAmount: 10
-    walkSpeedModifier: 0.5
-    sprintSpeedModifier: 0.5
+    walkSpeedModifier: 0.4
+    sprintSpeedModifier: 0.4
 
 - type: entity
   name : disabler bolt
@@ -308,13 +308,13 @@
       fly-by: *flybyfixture
   - type: Ammo
   - type: StaminaDamageOnCollide
-    damage: 20 # Goob edit
+    damage: 35 # Goob edit
   - type: Projectile
     impactEffect: BulletImpactEffectDisabler
     damage:
       types:
         Heat: 0
-        Ion: 10 # DeltaV
+        Ion: 16 # DeltaV
     soundHit:
       collection: WeakHit
     forceSound: true
@@ -949,11 +949,13 @@
     layers:
     - state: grenade
   - type: FlashOnTrigger
-    range: 7
+    range: 10
   - type: SpawnOnTrigger
     proto: GrenadeFlashEffect
   - type: DeleteOnTrigger
   - type: Flashbang # Goobstation
+    stunTime: 4
+    knockdownTime: 12
     minProtectionRange: 7 # Can't stun/knockdown people wearing any ear protection
   - type: SmartLinkBlacklist  # Goobstation
 
@@ -1232,13 +1234,13 @@
       fly-by: *flybyfixture
   - type: Ammo
   - type: StaminaDamageOnCollide
-    damage: 12 # Goob edit
+    damage: 22 # Goob edit
   - type: Projectile
     impactEffect: BulletImpactEffectDisabler
     damage:
       types:
         Heat: 0
-        Ion: 4 # DeltaV
+        Ion: 7 # DeltaV
     soundHit:
       collection: WeakHit
     forceSound: true

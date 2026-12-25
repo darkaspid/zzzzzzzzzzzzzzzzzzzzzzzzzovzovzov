@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -10,14 +10,14 @@ using Robust.Shared.Reflection;
 
 namespace Content.Client.Stylesheets
 {
-    public sealed class StylesheetManager : IStylesheetManager
+    public sealed partial class StylesheetManager : IStylesheetManager
     {
-        [Dependency] private readonly ILogManager _logManager = default!;
-        [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-        [Dependency] private readonly IReflectionManager _reflection = default!;
+        [Dependency] ILogManager _logManager = default!;
+        [Dependency] IUserInterfaceManager _userInterfaceManager = default!;
+        [Dependency] IReflectionManager _reflection = default!;
 
         [Dependency]
-        private readonly IResourceCache
+        IResourceCache
             _resCache = default!; // TODO: REMOVE (obsolete; used to construct StyleNano/StyleSpace)
 
         public Stylesheet SheetNanotrasen { get; private set; } = default!;

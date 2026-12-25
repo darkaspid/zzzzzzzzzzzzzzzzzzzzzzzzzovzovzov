@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -22,15 +22,15 @@ using static Robust.Client.UserInterface.Controls.BoxContainer;
 
 namespace Content.Client.LateJoin
 {
-    public sealed class LateJoinGui : DefaultWindow
+    public sealed partial class LateJoinGui : DefaultWindow
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-        [Dependency] private readonly IConfigurationManager _configManager = default!;
-        [Dependency] private readonly IEntitySystemManager _entitySystem = default!;
-        [Dependency] private readonly JobRequirementsManager _jobRequirements = default!;
-        [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
-        [Dependency] private readonly ILogManager _logManager = default!;
+        [Dependency] IPrototypeManager _prototypeManager = default!;
+        [Dependency] IClientConsoleHost _consoleHost = default!;
+        [Dependency] IConfigurationManager _configManager = default!;
+        [Dependency] IEntitySystemManager _entitySystem = default!;
+        [Dependency] JobRequirementsManager _jobRequirements = default!;
+        [Dependency] IClientPreferencesManager _preferencesManager = default!;
+        [Dependency] ILogManager _logManager = default!;
 
         public event Action<(NetEntity, string)> SelectedId;
 
@@ -339,7 +339,7 @@ namespace Content.Client.LateJoin
         }
     }
 
-    sealed class JobButton : ContainerButton
+    sealed partial class JobButton : ContainerButton
     {
         public Label JobLabel { get; }
         public string JobId { get; }

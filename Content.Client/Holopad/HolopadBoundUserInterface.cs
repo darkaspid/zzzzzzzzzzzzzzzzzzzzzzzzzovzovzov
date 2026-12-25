@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Holopad;
 using Content.Shared.Silicons.StationAi;
@@ -8,9 +8,9 @@ using System.Numerics;
 
 namespace Content.Client.Holopad;
 
-public sealed class HolopadBoundUserInterface : BoundUserInterface
+public sealed partial class HolopadBoundUserInterface : BoundUserInterface
 {
-    [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
+    [Dependency] ISharedPlayerManager _playerManager = default!;
 
     [ViewVariables]
     private HolopadWindow? _window;

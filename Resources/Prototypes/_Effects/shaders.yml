@@ -1,0 +1,4 @@
+- type: shader
+  id: VitalsEffect
+  kind: source
+  path: "/Textures/Shaders/_effects/vitals.swsl"

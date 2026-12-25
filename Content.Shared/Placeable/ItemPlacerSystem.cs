@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Whitelist;
 using Robust.Shared.Physics.Events;
@@ -9,11 +9,11 @@ namespace Content.Shared.Placeable;
 /// Tracks placed entities
 /// Subscribe to <see cref="ItemPlacedEvent"/> or <see cref="ItemRemovedEvent"/> to do things when items or placed or removed.
 /// </summary>
-public sealed class ItemPlacerSystem : EntitySystem
+public sealed partial class ItemPlacerSystem : EntitySystem
 {
-    [Dependency] private readonly CollisionWakeSystem _wake = default!;
-    [Dependency] private readonly PlaceableSurfaceSystem _placeableSurface = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] CollisionWakeSystem _wake = default!;
+    [Dependency] PlaceableSurfaceSystem _placeableSurface = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
 
     public override void Initialize()
     {

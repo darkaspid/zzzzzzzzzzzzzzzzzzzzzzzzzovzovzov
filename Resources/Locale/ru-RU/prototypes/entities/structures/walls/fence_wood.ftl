@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+ent-BaseFenceWood = деревянный забор
+    .desc = Деревянная секция забора. Надеюсь, за ней бабушкин огород.
+ent-BaseFenceWoodSmall = низкий деревянный забор
+    .desc = Деревянная секция низкого забора. Лучшая защита для ограждения частной территории!
+ent-FenceWoodHighStraight = { ent-BaseFenceWood }
+    .desc = { ent-BaseFenceWood.desc }
+    .suffix = Прямой
+ent-FenceWoodHighEnd = { ent-BaseFenceWood }
+    .desc = { ent-BaseFenceWood.desc }
+    .suffix = Концевой
+ent-FenceWoodHighCorner = { ent-BaseFenceWood }
+    .desc = { ent-BaseFenceWood.desc }
+    .suffix = Угловой
+ent-FenceWoodHighTJunction = { ent-BaseFenceWood }
+    .desc = { ent-BaseFenceWood.desc }
+    .suffix = Т-образный
+ent-FenceWoodHighGate = деревянная калитка
+    .desc = Знаете ли вы, что ждёт вас за этой калиткой? Это может быть как туалет, так и роскошный особняк. Но вы продолжаете любить своих эмо-мальчиков.
+ent-FenceWoodSmallStraight = { ent-BaseFenceWoodSmall }
+    .desc = { ent-BaseFenceWoodSmall.desc }
+    .suffix = Прямой
+ent-FenceWoodSmallEnd = { ent-BaseFenceWoodSmall }
+    .desc = { ent-BaseFenceWoodSmall.desc }
+    .suffix = Концевой
+ent-FenceWoodSmallCorner = { ent-BaseFenceWoodSmall }
+    .desc = { ent-BaseFenceWoodSmall.desc }
+    .suffix = Угловой
+ent-FenceWoodSmallTJunction = { ent-BaseFenceWoodSmall }
+    .desc = { ent-BaseFenceWoodSmall.desc }
+    .suffix = Т-образный
+ent-FenceWoodSmallGate = деревянная калитка
+    .desc = Глядя на эту калитку, вы вспоминаете знакомую картину. Где мой поросёнок?

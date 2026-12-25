@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Nutrition.Components;
 using Content.Shared.Chemistry.Components;
@@ -9,10 +9,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Nutrition.EntitySystems
 {
-    public sealed class TrashOnSolutionEmptySystem : EntitySystem
+    public sealed partial class TrashOnSolutionEmptySystem : EntitySystem
     {
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly TagSystem _tagSystem = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] TagSystem _tagSystem = default!;
 
         private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
 

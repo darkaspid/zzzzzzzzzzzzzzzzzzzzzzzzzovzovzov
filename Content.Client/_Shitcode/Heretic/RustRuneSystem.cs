@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.IconSmoothing;
@@ -10,10 +10,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class RustRuneSystem : EntitySystem
+public sealed partial class RustRuneSystem : EntitySystem
 {
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SpriteSystem _spriteSystem = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] SpriteSystem _spriteSystem = default!;
 
     public override void Initialize()
     {

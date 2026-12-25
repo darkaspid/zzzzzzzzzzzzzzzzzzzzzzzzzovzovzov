@@ -1,4 +1,4 @@
-using Content.Shared.ActionBlocker;
+﻿using Content.Shared.ActionBlocker;
 using Content.Shared.Input;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -15,12 +15,12 @@ namespace Content.Shared.Rotatable;
 /// <summary>
 /// Handles verbs for the <see cref="RotatableComponent"/> and <see cref="FlippableComponent"/> components.
 /// </summary>
-public sealed class RotatableSystem : EntitySystem
+public sealed partial class RotatableSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] SharedInteractionSystem _interaction = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {

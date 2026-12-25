@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.Antag.Components;
@@ -9,10 +9,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.PendingAntag;
 
-public sealed class PendingAntagSystem : EntitySystem
+public sealed partial class PendingAntagSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly AntagSelectionSystem _selection = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] AntagSelectionSystem _selection = default!;
 
     public Dictionary<NetUserId, (AntagSelectionDefinition, Entity<AntagSelectionComponent>)> PendingAntags = new();
 

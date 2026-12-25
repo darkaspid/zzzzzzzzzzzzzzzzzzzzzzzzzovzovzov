@@ -14,14 +14,14 @@ namespace Content.Shared.Singularity.EntitySystems;
 /// <summary>
 /// The entity system primarily responsible for managing <see cref="SingularityComponent"/>s.
 /// </summary>
-public abstract class SharedSingularitySystem : EntitySystem
+public abstract partial class SharedSingularitySystem : EntitySystem
 {
 #region Dependencies
-    [Dependency] private readonly SharedAppearanceSystem _visualizer = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly SharedEventHorizonSystem _horizons = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] protected readonly IViewVariablesManager Vvm = default!;
+    [Dependency] SharedAppearanceSystem _visualizer = default!;
+    [Dependency] SharedContainerSystem _containers = default!;
+    [Dependency] SharedEventHorizonSystem _horizons = default!;
+    [Dependency] SharedPhysicsSystem _physics = default!;
+    [Dependency] protected IViewVariablesManager Vvm = default!;
 #endregion Dependencies
 
     /// <summary>
@@ -269,7 +269,7 @@ public abstract class SharedSingularitySystem : EntitySystem
     /// A state wrapper used to sync the singularity between the server and client.
     /// </summary>
     [Serializable, NetSerializable]
-    protected sealed class SingularityComponentState : ComponentState
+    protected sealed partial class SingularityComponentState : ComponentState
     {
         /// <summary>
         /// The level of the singularity to sync.

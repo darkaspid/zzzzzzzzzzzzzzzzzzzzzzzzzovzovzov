@@ -1,0 +1,164 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# "Maxcaps" - gas tanks filled with a hot oxygen/plasma mixture at ~35 atmospheres.
+# The plasma self-ignites via the PlasmaFire gas reaction, the pressure spikes past the
+# fragment threshold and the tank detonates on its own. No custom components needed.
+
+- type: entity
+  parent: EmergencyOxygenTank
+  id: MaxCapEmergency
+  name: maxcap-emergency-name
+  description: maxcap-emergency-description
+  components:
+  - type: Sprite
+    sprite: Objects/Tanks/emergency.rsi
+  - type: Item
+    size: Small
+    sprite: Objects/Tanks/emergency.rsi
+  - type: Clothing
+    sprite: Objects/Tanks/emergency.rsi
+  - type: GasTank
+    outputPressure: 101.325
+    air:
+      volume: 0.66
+      temperature: 1400
+      moles:
+        Oxygen: 0.148
+        Plasma: 0.05
+    tankLowPressure: 0
+    tankLeakPressure: 9000
+    tankRupturePressure: 9500
+    tankFragmentScale: 100
+  - type: Explosive
+    explosionType: MaxCapBomb
+    intensitySlope: 1
+    maxIntensity: 10
+    totalIntensity: 10
+
+- type: entity
+  parent: OxygenTank
+  id: MaxCapSmall
+  name: maxcap-small-name
+  description: maxcap-small-description
+  components:
+  - type: Sprite
+    sprite: Objects/Tanks/oxygen.rsi
+  - type: Item
+    sprite: Objects/Tanks/oxygen.rsi
+  - type: Clothing
+    sprite: Objects/Tanks/oxygen.rsi
+  - type: GasTank
+    outputPressure: 101.325
+    air:
+      volume: 5
+      temperature: 1400
+      moles:
+        Oxygen: 1.1
+        Plasma: 0.4
+    tankLowPressure: 0
+    tankLeakPressure: 9000
+    tankRupturePressure: 9500
+    tankFragmentScale: 100
+  - type: Explosive
+    explosionType: MaxCapBomb
+    intensitySlope: 1
+    maxIntensity: 18
+    totalIntensity: 10
+
+- type: entity
+  parent: GasTankRoundBase
+  id: MaxCapMedium
+  name: maxcap-medium-name
+  description: maxcap-medium-description
+  components:
+  - type: Sprite
+    sprite: Objects/Tanks/plasma.rsi
+  - type: Item
+    size: Large
+    sprite: Objects/Tanks/plasma.rsi
+  - type: Clothing
+    sprite: Objects/Tanks/plasma.rsi
+  - type: GasTank
+    outputPressure: 101.325
+    air:
+      volume: 20
+      temperature: 1400
+      moles:
+        Oxygen: 4.5
+        Plasma: 1.5
+    tankLowPressure: 0
+    tankLeakPressure: 9000
+    tankRupturePressure: 9500
+    tankFragmentScale: 100
+  - type: Explosive
+    explosionType: MaxCapBomb
+    intensitySlope: 1
+    maxIntensity: 28
+    totalIntensity: 10
+
+- type: entity
+  parent: GasTankRoundBase
+  id: MaxCapLarge
+  name: maxcap-large-name
+  description: maxcap-large-description
+  components:
+  - type: Sprite
+    sprite: Objects/Tanks/generic.rsi
+  - type: Item
+    size: Huge
+    sprite: Objects/Tanks/generic.rsi
+  - type: Clothing
+    sprite: Objects/Tanks/generic.rsi
+    slots:
+    - Back
+    - suitStorage
+  - type: GasTank
+    outputPressure: 101.325
+    air:
+      volume: 100
+      temperature: 1400
+      moles:
+        Oxygen: 22.5
+        Plasma: 7.5
+    tankLowPressure: 0
+    tankLeakPressure: 9000
+    tankRupturePressure: 9500
+    tankFragmentScale: 100
+  - type: Explosive
+    explosionType: MaxCapBomb
+    intensitySlope: 1
+    maxIntensity: 45
+    totalIntensity: 10
+
+- type: entity
+  parent: GasTankBase
+  id: MaxCapCanister
+  name: maxcap-canister-name
+  description: maxcap-canister-description
+  components:
+  - type: Sprite
+    sprite: Objects/Tanks/red.rsi
+  - type: Item
+    size: Huge
+    sprite: Objects/Tanks/red.rsi
+  - type: Clothing
+    sprite: Objects/Tanks/red.rsi
+    slots:
+    - Back
+  - type: GasTank
+    outputPressure: 101.325
+    air:
+      volume: 500
+      temperature: 1400
+      moles:
+        Oxygen: 112.5
+        Plasma: 37.5
+    tankLowPressure: 0
+    tankLeakPressure: 9000
+    tankRupturePressure: 9500
+    tankFragmentScale: 100
+  - type: Explosive
+    explosionType: MaxCapBomb
+    intensitySlope: 1
+    maxIntensity: 60
+    totalIntensity: 10

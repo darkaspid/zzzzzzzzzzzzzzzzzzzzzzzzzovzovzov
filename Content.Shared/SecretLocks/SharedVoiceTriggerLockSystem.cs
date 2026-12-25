@@ -1,4 +1,4 @@
-using Content.Shared.Item.ItemToggle;
+﻿using Content.Shared.Item.ItemToggle;
 using Content.Shared.Lock;
 using Content.Shared.Trigger.Components.Triggers;
 
@@ -6,7 +6,7 @@ namespace Content.Shared.SecretLocks;
 
 public sealed partial class SharedVoiceTriggerLockSystem : EntitySystem
 {
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
 
     public override void Initialize()
     {

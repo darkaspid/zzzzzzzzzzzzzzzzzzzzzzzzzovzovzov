@@ -9,13 +9,13 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Lavaland.EntityShapes;
 
-public sealed class EntityShapeSystem : EntitySystem
+public sealed partial class EntityShapeSystem : EntitySystem
 {
-    [Dependency] private readonly AngerSystem _anger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] AngerSystem _anger = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
 
     private EntityQuery<ShapeSpawnerComponent> _spawnerQuery;
     private EntityQuery<ShapeSpawnerCounterComponent> _counterQuery;

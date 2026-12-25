@@ -1,0 +1,60 @@
+- type: entity
+  parent: BaseItem
+  id: RobustnessParticle
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Items/items.rsi
+    state: robustness
+  - type: PointLight
+    radius: 1.6
+    energy: 0.9
+    color: "#ff9a2e"
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseItem
+  id: ClownTear
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Items/items.rsi
+    state: tear
+  - type: SolutionContainerManager
+    solutions:
+      tear:
+        maxVol: 3
+        reagents:
+        - ReagentId: Water
+          Quantity: 3
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseItem
+  id: DegradolatScrap
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Items/items.rsi
+    state: scrap
+  - type: StaticPrice
+    price: 5
+
+- type: entity
+  parent: Paper
+  id: PaperBureau
+
+- type: entity
+  parent: BaseItem
+  id: HalfLife3Cartridge
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Items/items.rsi
+    state: hl3
+  - type: Cartridge
+    programName: half-life-3-program-name
+    icon:
+      sprite: _Upgrade/Items/items.rsi
+      state: hl3
+  - type: HalfLife3Cartridge
+  - type: StaticPrice
+    price: 24081996

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
@@ -10,9 +10,9 @@ using Robust.Shared.Containers;
 namespace Content.Server.Storage.EntitySystems
 {
     [UsedImplicitly]
-    public sealed class ItemCounterSystem : SharedItemCounterSystem
+    public sealed partial class ItemCounterSystem : SharedItemCounterSystem
     {
-        [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+        [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
         protected override int? GetCount(ContainerModifiedMessage msg, ItemCounterComponent itemCounter)
         {
             if (!TryComp(msg.Container.Owner, out StorageComponent? component))

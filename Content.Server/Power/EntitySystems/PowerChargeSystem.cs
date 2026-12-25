@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Audio;
@@ -10,12 +10,12 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server.Power.EntitySystems;
 
-public sealed class PowerChargeSystem : EntitySystem
+public sealed partial class PowerChargeSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly AmbientSoundSystem _ambientSoundSystem = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] UserInterfaceSystem _uiSystem = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] AmbientSoundSystem _ambientSoundSystem = default!;
 
     public override void Initialize()
     {

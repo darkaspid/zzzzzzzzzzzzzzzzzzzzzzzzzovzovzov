@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
@@ -8,9 +8,9 @@ using Robust.Shared.Console;
 namespace Content.Client.Commands;
 
 [AnyCommand]
-public sealed class ToggleOutlineCommand : LocalizedCommands
+public sealed partial class ToggleOutlineCommand : LocalizedCommands
 {
-    [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+    [Dependency] IConfigurationManager _configurationManager = default!;
 
     public override string Command => "toggleoutline";
 

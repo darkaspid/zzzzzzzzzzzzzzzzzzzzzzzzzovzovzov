@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Anomaly;
 using Content.Shared.Anomaly.Components;
@@ -10,11 +10,11 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.Anomaly.Effects;
 
-public sealed class TileAnomalySystem : SharedTileAnomalySystem
+public sealed partial class TileAnomalySystem : SharedTileAnomalySystem
 {
-    [Dependency] private readonly SharedAnomalySystem _anomaly = default!;
-    [Dependency] private readonly ITileDefinitionManager _tiledef = default!;
-    [Dependency] private readonly TileSystem _tile = default!;
+    [Dependency] SharedAnomalySystem _anomaly = default!;
+    [Dependency] ITileDefinitionManager _tiledef = default!;
+    [Dependency] TileSystem _tile = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

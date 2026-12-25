@@ -15,6 +15,15 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.Atmos.EntitySystems
 {
+    [ByRefEvent]
+    public readonly record struct HighPressureTileEvent(
+        EntityUid Grid,
+        Vector2i Indices,
+        float Difference,
+        AtmosDirection Direction,
+        bool ToSpace,
+        bool Fire);
+
     public sealed partial class AtmosphereSystem
     {
         private static readonly ProtoId<SoundCollectionPrototype> DefaultSpaceWindSounds = "SpaceWind";
@@ -22,6 +31,13 @@ namespace Content.Server.Atmos.EntitySystems
         private const int SpaceWindSoundCooldownCycles = 75;
 
         private int _spaceWindSoundCooldown = 0;
+        private readonly HashSet<(EntityUid Grid, Vector2i Indices)> _spaceZoneActiveBreaches = new();
+        private TimeSpan _spaceZoneGraceUntil;
+
+        private void InitializeSpaceZoneBreaches()
+        {
+            _spaceZoneGraceUntil = _gameTiming.CurTime + TimeSpan.FromSeconds(10);
+        }
 
         [ViewVariables(VVAccess.ReadWrite)]
         public SoundSpecifier? SpaceWindSound { get; private set; } = new SoundCollectionSpecifier(DefaultSpaceWindSounds, AudioParams.Default.WithVariation(0.125f));
@@ -104,6 +120,14 @@ namespace Content.Server.Atmos.EntitySystems
 
         private void HighPressureMovements(Entity<GridAtmosphereComponent> gridAtmosphere, TileAtmosphere tile, EntityQuery<PhysicsComponent> bodies, EntityQuery<TransformComponent> xforms, EntityQuery<MovedByPressureComponent> pressureQuery, EntityQuery<MetaDataComponent> metas)
         {
+            var breachKey = (tile.GridIndex, tile.GridIndices);
+
+            if (tile.PressureDifference <= 40f)
+            {
+                _spaceZoneActiveBreaches.Remove(breachKey);
+                return;
+            }
+
             if (tile.PressureDifference < SpaceWindMinimumCalculatedMass * SpaceWindMinimumCalculatedMass)
                 return;
             // TODO ATMOS finish this
@@ -128,6 +152,51 @@ namespace Content.Server.Atmos.EntitySystems
                 _spaceWindSoundCooldown = 0;
 
             // No atmos yeets, return early.
+            // SpaceZone edit start
+            if (tile.PressureDifference > 40f)
+            {
+                var toSpace = tile.PressureDirection != AtmosDirection.Invalid
+                              && tile.AdjacentBits.IsFlagSet(tile.PressureDirection)
+                              && tile.AdjacentTiles[tile.PressureDirection.ToIndex()] is { Space: true };
+
+                if (tile.Space)
+                    toSpace = false;
+
+                if (toSpace)
+                {
+                    var inGrace = _gameTiming.CurTime < _spaceZoneGraceUntil;
+                    if (inGrace)
+                    {
+                        // Снимаем снимок уже существующих пробоин на старте сервера:
+                        // они считаются не разгермой, а исходным состоянием карты.
+                        _spaceZoneActiveBreaches.Add(breachKey);
+                    }
+                    else if (_spaceZoneActiveBreaches.Add(breachKey))
+                    {
+                        var fire = tile.Hotspot.Valid;
+                        if (!fire)
+                        {
+                            foreach (var adj in tile.AdjacentTiles)
+                            {
+                                if (adj is { Hotspot.Valid: true })
+                                {
+                                    fire = true;
+                                    break;
+                                }
+                            }
+                        }
+                        var spaceZoneEv = new HighPressureTileEvent(
+                            tile.GridIndex, tile.GridIndices, tile.PressureDifference, tile.PressureDirection, true, fire);
+                        RaiseLocalEvent(ref spaceZoneEv);
+                    }
+                }
+                else
+                {
+                    _spaceZoneActiveBreaches.Remove(breachKey);
+                }
+            }
+            // SpaceZone edit end
+
             if (!SpaceWind)
                 return;
 

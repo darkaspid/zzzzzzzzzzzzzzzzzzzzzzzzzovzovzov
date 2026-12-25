@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Buckle;
 
 namespace Content.Server.Traits.Assorted;
 
-public sealed class BuckleOnMapInitSystem : EntitySystem
+public sealed partial class BuckleOnMapInitSystem : EntitySystem
 {
-    [Dependency] private readonly SharedBuckleSystem _buckleSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!; // Goobstation
+    [Dependency] SharedBuckleSystem _buckleSystem = default!;
+    [Dependency] SharedTransformSystem _transform = default!; // Goobstation
 
     public override void Initialize()
     {

@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2023 deltanedas <@deltanedas:kde.org>
+# SPDX-FileCopyrightText: 2023 keronshb <54602815+keronshb@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2023 metalgearsloth <comedian_vs_clown@hotmail.com>
+# SPDX-FileCopyrightText: 2024 AJCM-git <60196617+AJCM-git@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 BramvanZijp <56019239+BramvanZijp@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+ninja-no-power = Недостаточно заряда в батарее костюма!
+ninja-revealed = Вас обнаружили!
+ninja-suit-cooldown = Костюму нужно время, чтобы восстановиться после последней атаки.
+ninja-cell-downgrade = Костюм принимает только батарею мощнее установленной!
+ninja-cell-too-large = Этот источник питания не помещается в костюм ниндзя!
+
+ninja-download-fail = На сервере нет исследовательских данных...
+ninja-research-steal-fail = Новые узлы исследований не украдены...
+ninja-research-steal-success = Украдено новых узлов: {$count}. Источник: {THE($server)}.
+
+ninja-criminal-records-hack-announcement = ОШИБКА: в криминальных записях обнаружена ошибка [УДАЛЕНО] #*;"

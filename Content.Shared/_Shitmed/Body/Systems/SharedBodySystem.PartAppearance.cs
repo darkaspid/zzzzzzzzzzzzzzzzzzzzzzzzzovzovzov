@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.Body.Components;
@@ -13,9 +13,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.Body.Systems;
 public partial class SharedBodySystem
 {
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoid = default!;
-    [Dependency] private readonly MarkingManager _markingManager = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] SharedHumanoidAppearanceSystem _humanoid = default!;
+    [Dependency] MarkingManager _markingManager = default!;
+    [Dependency] INetManager _net = default!;
 
     private void InitializePartAppearances()
     {

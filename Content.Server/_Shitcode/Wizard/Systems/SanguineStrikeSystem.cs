@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
@@ -18,16 +18,16 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Wizard.Systems;
 
-public sealed class SanguineStrikeSystem : SharedSanguineStrikeSystem
+public sealed partial class SanguineStrikeSystem : SharedSanguineStrikeSystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly PointLightSystem _light = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly BloodstreamSystem _bloodStream = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] PointLightSystem _light = default!;
+    [Dependency] TransformSystem _transform = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] BloodstreamSystem _bloodStream = default!;
+    [Dependency] SharedSolutionContainerSystem _solution = default!;
+    [Dependency] PuddleSystem _puddle = default!;
+    [Dependency] IPrototypeManager _proto = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Stylesheets;
 using Robust.Client.State;
@@ -12,10 +12,10 @@ namespace Content.Client.Replay.UI.Loading;
 /// </summary>
 /// <seealso cref="ReplayLoadingFailedControl"/>
 /// <seealso cref="ContentReplayPlaybackManager"/>
-public sealed class ReplayLoadingFailed : State
+public sealed partial class ReplayLoadingFailed : State
 {
-    [Dependency] private readonly IStylesheetManager _stylesheetManager = default!;
-    [Dependency] private readonly IUserInterfaceManager _userInterface = default!;
+    [Dependency] IStylesheetManager _stylesheetManager = default!;
+    [Dependency] IUserInterfaceManager _userInterface = default!;
 
     private ReplayLoadingFailedControl? _control;
 

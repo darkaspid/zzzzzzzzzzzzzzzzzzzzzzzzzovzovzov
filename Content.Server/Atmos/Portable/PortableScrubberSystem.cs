@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Atmos.Piping.Unary.EntitySystems;
 using Content.Shared.Atmos.Piping.Unary.Components;
@@ -19,17 +19,17 @@ using Content.Shared.Power;
 
 namespace Content.Server.Atmos.Portable
 {
-    public sealed class PortableScrubberSystem : EntitySystem
+    public sealed partial class PortableScrubberSystem : EntitySystem
     {
-        [Dependency] private readonly GasVentScrubberSystem _scrubberSystem = default!;
-        [Dependency] private readonly GasCanisterSystem _canisterSystem = default!;
-        [Dependency] private readonly GasPortableSystem _gasPortableSystem = default!;
-        [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-        [Dependency] private readonly TransformSystem _transformSystem = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly AmbientSoundSystem _ambientSound = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
+        [Dependency] GasVentScrubberSystem _scrubberSystem = default!;
+        [Dependency] GasCanisterSystem _canisterSystem = default!;
+        [Dependency] GasPortableSystem _gasPortableSystem = default!;
+        [Dependency] AtmosphereSystem _atmosphereSystem = default!;
+        [Dependency] TransformSystem _transformSystem = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] AmbientSoundSystem _ambientSound = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] NodeContainerSystem _nodeContainer = default!;
 
         public override void Initialize()
         {

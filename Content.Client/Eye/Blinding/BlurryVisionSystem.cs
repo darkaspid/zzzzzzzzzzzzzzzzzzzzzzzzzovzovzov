@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Eye.Blinding.Components;
 using Robust.Client.Graphics;
@@ -7,10 +7,10 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Eye.Blinding;
 
-public sealed class BlurryVisionSystem : EntitySystem
+public sealed partial class BlurryVisionSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
+    [Dependency] IPlayerManager _player = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
     private BlurryVisionOverlay _overlay = default!;
 
     public override void Initialize()

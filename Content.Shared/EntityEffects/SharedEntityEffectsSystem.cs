@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+﻿using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Reaction;
@@ -17,10 +17,10 @@ namespace Content.Shared.EntityEffects;
 /// </summary>
 public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEffectRaiser
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private readonly SharedEntityConditionsSystem _condition = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!; // Goobstation - Delete when engine update
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] ISharedAdminLogManager _adminLog = default!;
+    [Dependency] SharedEntityConditionsSystem _condition = default!;
+    [Dependency] IPrototypeManager _proto = default!; // Goobstation - Delete when engine update
 
     public override void Initialize()
     {

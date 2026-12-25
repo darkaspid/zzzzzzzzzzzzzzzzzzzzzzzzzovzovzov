@@ -1,4 +1,4 @@
-using Content.Server.Chat.Systems;
+﻿using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Vocalization.Components;
 using Content.Shared.ActionBlocker;
@@ -15,10 +15,10 @@ namespace Content.Server.Vocalization.Systems;
 /// </summary>
 public sealed partial class VocalizationSystem : EntitySystem
 {
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -126,7 +126,7 @@ public sealed partial class VocalizationSystem : EntitySystem
 /// <param name="Message">Message to send, this is null when the event is just fired and should be set by a system</param>
 /// <param name="Handled">Whether the message was handled by a system</param>
 [ByRefEvent]
-public record struct TryVocalizeEvent(string? Message = null, bool Handled = false, bool Cancelled = false);
+public partial record struct TryVocalizeEvent(string? Message = null, bool Handled = false, bool Cancelled = false);
 
 /// <summary>
 /// Fired when the entity wants to vocalize and has a message. Allows for interception by other systems if the
@@ -135,4 +135,4 @@ public record struct TryVocalizeEvent(string? Message = null, bool Handled = fal
 /// <param name="Message">Message to send</param>
 /// <param name="Handled">Whether the message was handled by a system</param>
 [ByRefEvent]
-public record struct VocalizeEvent(string Message, bool Handled = false);
+public partial record struct VocalizeEvent(string Message, bool Handled = false);

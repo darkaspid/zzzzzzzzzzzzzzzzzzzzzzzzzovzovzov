@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Speech;
 using Content.Server.Actions;
@@ -14,13 +14,13 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed class VocalSystem : EntitySystem
+public sealed partial class VocalSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly ActionsSystem _actions = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] ActionsSystem _actions = default!;
 
     public override void Initialize()
     {

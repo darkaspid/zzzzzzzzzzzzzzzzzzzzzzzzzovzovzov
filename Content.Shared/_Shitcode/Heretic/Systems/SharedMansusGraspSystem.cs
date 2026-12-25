@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Heretic.Components.PathSpecific;
 using Content.Shared._EinsteinEngines.Silicon.Components;
@@ -35,28 +35,28 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedMansusGraspSystem : EntitySystem
+public abstract partial class SharedMansusGraspSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IComponentFactory _compFactory = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IComponentFactory _compFactory = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
 
-    [Dependency] private readonly SharedDoorSystem _door = default!;
-    [Dependency] private readonly DamageableSystem _damage = default!;
-    [Dependency] private readonly MobThresholdSystem _threshold = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
-    [Dependency] private readonly StatusEffectNew.StatusEffectsSystem _statusNew = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly BackStabSystem _backstab = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedVoidCurseSystem _voidCurse = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly NpcFactionSystem _faction = default!;
+    [Dependency] SharedDoorSystem _door = default!;
+    [Dependency] DamageableSystem _damage = default!;
+    [Dependency] MobThresholdSystem _threshold = default!;
+    [Dependency] StatusEffectsSystem _statusEffect = default!;
+    [Dependency] StatusEffectNew.StatusEffectsSystem _statusNew = default!;
+    [Dependency] TagSystem _tag = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] BackStabSystem _backstab = default!;
+    [Dependency] SharedStunSystem _stun = default!;
+    [Dependency] SharedVoidCurseSystem _voidCurse = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedStarMarkSystem _starMark = default!;
+    [Dependency] NpcFactionSystem _faction = default!;
 
     public bool TryApplyGraspEffectAndMark(EntityUid user,
         HereticComponent hereticComp,

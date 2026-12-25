@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
@@ -11,12 +11,12 @@ namespace Content.Shared.Containers;
 /// System for getting container that is linked to subject entity. Container is supposed to be present in certain character slot.
 /// Can be used for linking ammo feeder, solution source for spray nozzle, etc.
 /// </summary>
-public sealed class SlotBasedConnectedContainerSystem : EntitySystem
+public sealed partial class SlotBasedConnectedContainerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!; // Goob
+    [Dependency] SharedContainerSystem _containers = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] SharedHandsSystem _hands = default!; // Goob
 
     /// <inheritdoc />
     public override void Initialize()
@@ -100,7 +100,7 @@ public sealed class SlotBasedConnectedContainerSystem : EntitySystem
 /// Fills <see cref="ContainerEntity"/> if connected container exists.
 /// </summary>
 [ByRefEvent]
-public struct GetConnectedContainerEvent
+public partial struct GetConnectedContainerEvent
 {
     /// <summary>
     /// Container entity, if it exists, or null.

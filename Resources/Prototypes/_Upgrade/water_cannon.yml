@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Блоки боеприпасов и прочий контент водяной пушки.
+
+# ---- боеприпасы ----
+
+- type: entity
+  parent: BaseItem
+  id: WaterCannonPayloadSkewer
+  name: water-cannon-payload-skewer
+  description: A rack of sharpened skewers for the water cannon. Only fires when the cannon is emagged.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/skewer.rsi
+    state: skewer
+  - type: WaterCannonPayload
+    payload: Skewer
+  - type: StaticPrice
+    price: 300
+
+- type: entity
+  parent: BaseItem
+  id: WaterCannonPayloadTaser
+  name: water-cannon-payload-taser
+  description: An electrodes cartridge. Sprayed targets take a shock and are stunned.
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/thyristor.rsi
+    state: tier_05
+  - type: WaterCannonPayload
+    payload: Taser
+  - type: StaticPrice
+    price: 450
+
+- type: entity
+  parent: BaseItem
+  id: WaterCannonPayloadTesla
+  name: water-cannon-payload-tesla
+  description: A miniature Tesla coil. The arc jumps to the nearest victim.
+  components:
+  - type: Sprite
+    sprite: _Upgrade/Parts/inductor.rsi
+    state: tier_05
+  - type: WaterCannonPayload
+    payload: Tesla
+  - type: StaticPrice
+    price: 600
+
+# Шампуры и рёбрышки — ванильные: FoodKebabSkewer и FoodMealRibs.

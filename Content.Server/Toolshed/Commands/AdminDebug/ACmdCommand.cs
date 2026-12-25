@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
@@ -10,9 +10,9 @@ using Robust.Shared.Toolshed.Syntax;
 namespace Content.Server.Toolshed.Commands.AdminDebug;
 
 [ToolshedCommand, AdminCommand(AdminFlags.Debug)]
-public sealed class ACmdCommand : ToolshedCommand
+public sealed partial class ACmdCommand : ToolshedCommand
 {
-    [Dependency] private readonly IAdminManager _adminManager = default!;
+    [Dependency] IAdminManager _adminManager = default!;
 
     [CommandImplementation("perms")]
     public AdminFlags[]? Perms([PipedArgument] CommandSpec command)

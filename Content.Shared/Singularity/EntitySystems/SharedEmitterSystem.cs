@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Database;
 using Content.Shared.Examine;
@@ -10,10 +10,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Singularity.EntitySystems;
 
-public abstract class SharedEmitterSystem : EntitySystem
+public abstract partial class SharedEmitterSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

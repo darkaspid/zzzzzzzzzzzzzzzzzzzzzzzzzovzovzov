@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Lavaland.Procedural.Systems;
 using Content.Server.Administration;
@@ -10,10 +10,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Lavaland.Commands;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class LavalandMappingCommand : IConsoleCommand
+public sealed partial class LavalandMappingCommand : IConsoleCommand
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] IEntityManager _entityManager = default!;
 
     public string Command => "mappinglavaland";
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using System.Linq;
 using System.Text;
@@ -20,10 +20,10 @@ namespace Content.Server.NPC.HTN;
 
 public sealed partial class HTNSystem : EntitySystem // Goob - Partials
 {
-    [Dependency] private readonly IAdminManager _admin = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly NPCSystem _npc = default!;
-    [Dependency] private readonly NPCUtilitySystem _utility = default!;
+    [Dependency] IAdminManager _admin = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] NPCSystem _npc = default!;
+    [Dependency] NPCUtilitySystem _utility = default!;
 
     private readonly JobQueue _planQueue = new(0.004);
 

@@ -1,4 +1,4 @@
-using Content.Server.Fluids.EntitySystems;
+﻿using Content.Server.Fluids.EntitySystems;
 using Content.Server.Hands.Systems;
 using Content.Server.NPC.Queries;
 using Content.Server.NPC.Queries.Considerations;
@@ -54,27 +54,27 @@ namespace Content.Server.NPC.Systems;
 /// <summary>
 /// Handles utility queries for NPCs.
 /// </summary>
-public sealed class NPCUtilitySystem : EntitySystem
+public sealed partial class NPCUtilitySystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IngestionSystem _ingestion = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly WeldableSystem _weldable = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private readonly MobThresholdSystem _thresholdSystem = default!;
-    [Dependency] private readonly TurretTargetSettingsSystem _turretTargetSettings = default!;
-    [Dependency] private readonly SharedWieldableSystem _wieldable = default!; // Goobstation start
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly MetabolizerSystem _metabolizer = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ContainerSystem _container = default!;
+    [Dependency] EntityLookupSystem _lookup = default!;
+    [Dependency] HandsSystem _hands = default!;
+    [Dependency] InventorySystem _inventory = default!;
+    [Dependency] IngestionSystem _ingestion = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] NpcFactionSystem _npcFaction = default!;
+    [Dependency] PuddleSystem _puddle = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
+    [Dependency] SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] WeldableSystem _weldable = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] MobThresholdSystem _thresholdSystem = default!;
+    [Dependency] TurretTargetSettingsSystem _turretTargetSettings = default!;
+    [Dependency] SharedWieldableSystem _wieldable = default!; // Goobstation start
+    [Dependency] SharedBodySystem _body = default!;
+    [Dependency] MetabolizerSystem _metabolizer = default!;
     // Goobstation end
 
     private EntityQuery<PuddleComponent> _puddleQuery;
@@ -760,4 +760,4 @@ public readonly record struct UtilityResult(Dictionary<EntityUid, float> Entitie
     }
 }
 
-public record struct FoodUtilityParams(float TotalNutrition, float TotalHydration, bool IsToxic); // Goobstation edit
+public partial record struct FoodUtilityParams(float TotalNutrition, float TotalHydration, bool IsToxic); // Goobstation edit

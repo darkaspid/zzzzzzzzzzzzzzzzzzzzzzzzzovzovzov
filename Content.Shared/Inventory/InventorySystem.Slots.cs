@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -16,10 +16,10 @@ namespace Content.Shared.Inventory;
 
 public partial class InventorySystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IViewVariablesManager _vvm = default!;
-    [Dependency] private readonly RandomHelperSystem _randomHelper = default!; // Shitmed Change
-    [Dependency] private readonly IGameTiming _gameTiming = default!; // Goob
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IViewVariablesManager _vvm = default!;
+    [Dependency] RandomHelperSystem _randomHelper = default!; // Shitmed Change
+    [Dependency] IGameTiming _gameTiming = default!; // Goob
 
     private void InitializeSlots()
     {
@@ -230,7 +230,7 @@ public partial class InventorySystem : EntitySystem
     /// Enumerator for iterating over an inventory's slot containers. Also has methods that skip empty containers.
     /// It should be safe to add or remove items while enumerating.
     /// </summary>
-    public struct InventorySlotEnumerator
+    public partial struct InventorySlotEnumerator
     {
         private readonly SlotDefinition[] _slots;
         private readonly ContainerSlot[] _containers;

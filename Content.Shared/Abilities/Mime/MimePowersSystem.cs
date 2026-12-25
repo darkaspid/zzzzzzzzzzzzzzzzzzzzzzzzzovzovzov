@@ -1,4 +1,4 @@
-using Content.Shared.Popups;
+﻿using Content.Shared.Popups;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
 using Content.Shared.Alert;
@@ -14,15 +14,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Abilities.Mime;
 
-public sealed class MimePowersSystem : EntitySystem
+public sealed partial class MimePowersSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-    [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly TurfSystem _turf = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] SharedPopupSystem _popupSystem = default!;
+    [Dependency] SharedActionsSystem _actionsSystem = default!;
+    [Dependency] AlertsSystem _alertsSystem = default!;
+    [Dependency] TurfSystem _turf = default!;
+    [Dependency] SharedMapSystem _mapSystem = default!;
+    [Dependency] SharedContainerSystem _container = default!;
+    [Dependency] IGameTiming _timing = default!;
 
     public override void Initialize()
     {

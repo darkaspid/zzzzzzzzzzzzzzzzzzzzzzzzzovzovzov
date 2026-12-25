@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -50,14 +50,14 @@ using Content.Shared.Damage.Components;
 
 namespace Content.Client.UserInterface.Systems.Actions;
 
-public sealed class ActionUIController : UIController, IOnStateChanged<GameplayState>, IOnSystemChanged<ActionsSystem>
+public sealed partial class ActionUIController : UIController, IOnStateChanged<GameplayState>, IOnSystemChanged<ActionsSystem>
 {
-    [Dependency] private readonly IOverlayManager _overlays = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly IInputManager _input = default!;
-    [Dependency] private readonly IEyeManager _eye = default!; // Goobstation
-    [Dependency] private readonly IConfigurationManager _cfg = default!; // Goobstation
+    [Dependency] IOverlayManager _overlays = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] IInputManager _input = default!;
+    [Dependency] IEyeManager _eye = default!; // Goobstation
+    [Dependency] IConfigurationManager _cfg = default!; // Goobstation
 
     [UISystemDependency] private readonly ActionsSystem? _actionsSystem = default;
     [UISystemDependency] private readonly InteractionOutlineSystem? _interactionOutline = default;

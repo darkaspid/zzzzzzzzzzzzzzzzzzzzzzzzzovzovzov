@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -14,9 +14,9 @@ namespace Content.Server.GhostKick;
 // Basically we boot the client off the server without telling them, so the game shits itself.
 // Hilarious, isn't it?
 
-public sealed class GhostKickManager
+public sealed partial class GhostKickManager
 {
-    [Dependency] private readonly IServerNetManager _netManager = default!;
+    [Dependency] IServerNetManager _netManager = default!;
 
     public void Initialize()
     {
@@ -47,10 +47,10 @@ public sealed class GhostKickManager
 }
 
 [AdminCommand(AdminFlags.Moderator)]
-public sealed class GhostKickCommand : LocalizedEntityCommands
+public sealed partial class GhostKickCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
-    [Dependency] private readonly GhostKickManager _ghostKick = default!;
+    [Dependency] IPlayerManager _playerManager = default!;
+    [Dependency] GhostKickManager _ghostKick = default!;
 
     public override string Command => "ghostkick";
 

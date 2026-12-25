@@ -1,3 +1,4 @@
+# INFERNO-PATCHED
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #  Does not currently support prototype hot-reloading. See comments in c# file.
 
@@ -11,8 +12,8 @@
   id: Default
   damagePerIntensity:
     types:
-      Heat: 5
-      Blunt: 5
+      Heat: 8
+      Blunt: 8
       Slash: 5 # Goob edit
   tileBreakChance: [0, 0.5, 1]
   tileBreakIntensity: [0, 10, 30]
@@ -26,10 +27,10 @@
   id: DemolitionCharge
   damagePerIntensity:
     types:
-      Heat: 3
-      Blunt: 3
+      Heat: 4.8
+      Blunt: 4.8
       Slash: 3 # Goob edit
-      Structural: 50
+      Structural: 80
   tileBreakChance: [ 0, 0.5, 1 ]
   tileBreakIntensity: [ 0, 10, 30 ]
   tileBreakRerollReduction: 20
@@ -42,10 +43,10 @@
   id: MicroBomb
   damagePerIntensity:
     types:
-      Heat: 6
-      Blunt: 6
+      Heat: 9.6
+      Blunt: 9.6
       Slash: 6 # Goob edit
-      Structural: 20
+      Structural: 32
   tileBreakChance: [ 0, 0.5, 1 ]
   tileBreakIntensity: [ 1, 10, 15 ]
   tileBreakRerollReduction: 30
@@ -59,9 +60,9 @@
   id: Radioactive
   damagePerIntensity:
     types:
-      Radiation: 5
-      Heat: 4
-      Blunt: 3
+      Radiation: 8
+      Heat: 6.4
+      Blunt: 4.8
       Slash: 3 # Goob edit
   lightColor: Green
   fireColor: Green
@@ -72,9 +73,9 @@
   id: Cryo
   damagePerIntensity:
     types:
-      Cold: 5
-      Blunt: 2
-      Structural: 20
+      Cold: 8
+      Blunt: 3.2
+      Structural: 32
   tileBreakChance: [0]
   tileBreakIntensity: [0]
   lightColor: Blue
@@ -104,7 +105,7 @@
       Heat: 24 # Goob edit
       Blunt: 24 # Goob edit
       Slash: 24 # Goob edit
-      Structural: 30
+      Structural: 48
   tileBreakChance: [ 0, 0.5, 1 ]
   tileBreakIntensity: [ 1, 5, 10 ]
   tileBreakRerollReduction: 3
@@ -121,7 +122,7 @@
       Heat: 30 # Goob edit
       Blunt: 30 # Goob edit
       Slash: 12 # Goob edit
-      Structural: 40
+      Structural: 64
   tileBreakChance: [ 0, 0.5, 1 ]
   tileBreakIntensity: [ 0, 10, 30 ]
   tileBreakRerollReduction: 10
@@ -135,11 +136,28 @@
   id: FireBomb
   damagePerIntensity:
     types:
-      Heat: 1
-      Blunt: 2
+      Heat: 1.6
+      Blunt: 3.2
       Slash: 3 # Goob edit
   lightColor: Orange
   texturePath: /Textures/Effects/fire.rsi
   fireStates: 3
   fireStacks: 2
   temperature: 1500
+
+- type: explosion
+  id: MaxCapBomb
+  damagePerIntensity:
+    types:
+      Heat: 14
+      Blunt: 14
+      Slash: 7
+      Structural: 140
+  tileBreakChance: [0, 0.9, 1]
+  tileBreakIntensity: [5, 25, 60]
+  tileBreakRerollReduction: 5
+  intensityPerState: 20
+  lightColor: Orange
+  texturePath: /Textures/Effects/fire.rsi
+  fireStates: 3
+  temperature: 1200

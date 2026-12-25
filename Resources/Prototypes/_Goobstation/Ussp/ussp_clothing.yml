@@ -1,0 +1,168 @@
+# СССП: обмундирование
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformUSSPSoldier
+  name: USSP soldier's uniform
+  description: A khaki field jacket with red shoulder boards. Standard issue for the rank and file.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Uniforms/soldier.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Uniforms/soldier.rsi
+  - type: UsspUniform
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformUSSPOfficer
+  name: USSP officer's uniform
+  description: An olive tunic with golden shoulder boards, a cross strap and striped breeches.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Uniforms/officer.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Uniforms/officer.rsi
+  - type: UsspUniform
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformUSSPMarshal
+  name: USSP marshal's uniform
+  description: A double-breasted marshal's tunic with golden embroidery, ribbons and red stripes.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Uniforms/marshal.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Uniforms/marshal.rsi
+  - type: UsspUniform
+
+- type: entity
+  abstract: true
+  parent: ClothingOuterBase
+  id: ClothingOuterUSSPCoatBase
+  components:
+  - type: UsspUniform
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.85
+        Piercing: 0.9
+        Heat: 0.85
+
+- type: entity
+  parent: ClothingOuterUSSPCoatBase
+  id: ClothingOuterUSSPCoatSoldier
+  name: USSP soldier's greatcoat
+  description: A heavy belted greatcoat. It has seen worse winters than yours.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Coats/soldier.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Coats/soldier.rsi
+
+- type: entity
+  parent: ClothingOuterUSSPCoatBase
+  id: ClothingOuterUSSPCoatOfficer
+  name: USSP officer's greatcoat
+  description: A tailored olive greatcoat with golden shoulder boards.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Coats/officer.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Coats/officer.rsi
+
+- type: entity
+  parent: ClothingOuterUSSPCoatBase
+  id: ClothingOuterUSSPCoatMarshal
+  name: USSP marshal's greatcoat
+  description: A blue-grey winter greatcoat with red piping.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Coats/marshal.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Coats/marshal.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatUSSPPilotka
+  name: USSP side cap
+  description: A khaki side cap with a red star.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Head/pilotka.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Head/pilotka.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatUSSPOfficerCap
+  name: USSP officer's cap
+  description: A peaked cap with a red band and a golden cockade.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Head/cap_officer.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Head/cap_officer.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatUSSPMarshalCap
+  name: USSP marshal's cap
+  description: A marshal's peaked cap with a golden cord.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Head/cap_marshal.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Head/cap_marshal.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatUSSPPapakha
+  name: USSP papakha
+  description: A tall grey astrakhan hat. Very warm, very important.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Head/papakha.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Head/papakha.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1.05
+    coolingCoefficient: 0.5
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: ClothingHeadHelmetUSSP
+  name: USSP steel helmet
+  description: A green steel helmet with a red star. For the Union!
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Head/helmet.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Head/helmet.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.7
+        Piercing: 0.7
+        Heat: 0.8
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesBootsUSSP
+  name: USSP leather boots
+  description: Tall black boots. A knife fits inside.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Ussp/Shoes/boots.rsi
+  - type: Clothing
+    sprite: _Goobstation/Ussp/Shoes/boots.rsi

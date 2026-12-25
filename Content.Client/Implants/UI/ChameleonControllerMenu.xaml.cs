@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Numerics;
 using Content.Client.Roles;
 using Content.Client.Stylesheets;
@@ -17,8 +17,8 @@ namespace Content.Client.Implants.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ChameleonControllerMenu : FancyWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
+    [Dependency] IPrototypeManager _prototypeManager = default!;
+    [Dependency] IEntityManager _entityManager = default!;
     private readonly SpriteSystem _sprite;
     private readonly JobSystem _job;
 

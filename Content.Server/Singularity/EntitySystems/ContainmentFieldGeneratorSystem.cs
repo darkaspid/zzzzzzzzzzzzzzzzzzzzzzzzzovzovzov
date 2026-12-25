@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Popups;
@@ -17,15 +17,15 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Server.Singularity.EntitySystems;
 
-public sealed class ContainmentFieldGeneratorSystem : EntitySystem
+public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly AppearanceSystem _visualizer = default!;
-    [Dependency] private readonly PhysicsSystem _physics = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] AppearanceSystem _visualizer = default!;
+    [Dependency] PhysicsSystem _physics = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] SharedPointLightSystem _light = default!;
+    [Dependency] SharedTransformSystem _transformSystem = default!;
+    [Dependency] TagSystem _tags = default!;
 
     public override void Initialize()
     {

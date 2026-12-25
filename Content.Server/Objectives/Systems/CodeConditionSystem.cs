@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Objectives.Components;
 using Content.Shared.Objectives.Components;
@@ -10,9 +10,9 @@ namespace Content.Server.Objectives.Systems;
 /// <summary>
 /// Handles <see cref="CodeConditionComponent"/> progress and provides API for systems to use.
 /// </summary>
-public sealed class CodeConditionSystem : EntitySystem
+public sealed partial class CodeConditionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMindSystem _mind = default!;
+    [Dependency] SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {

@@ -1,4 +1,4 @@
-using Content.Shared.Audio;
+﻿using Content.Shared.Audio;
 using Content.Shared.Destructible;
 using Content.Shared.Examine;
 using Content.Shared.Explosion.EntitySystems;
@@ -16,13 +16,13 @@ namespace Content.Shared.Delivery;
 /// </summary>
 public sealed partial class DeliveryModifierSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly NameModifierSystem _nameModifier = default!;
-    [Dependency] private readonly SharedDeliverySystem _delivery = default!;
-    [Dependency] private readonly SharedExplosionSystem _explosion = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSound = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] NameModifierSystem _nameModifier = default!;
+    [Dependency] SharedDeliverySystem _delivery = default!;
+    [Dependency] SharedExplosionSystem _explosion = default!;
+    [Dependency] SharedAmbientSoundSystem _ambientSound = default!;
 
     public override void Initialize()
     {

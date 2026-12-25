@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Speech;
@@ -12,7 +12,7 @@ namespace Content.Client.VoiceMask;
 [GenerateTypedNameReferences]
 public sealed partial class VoiceMaskNameChangeWindow : FancyWindow
 {
-    [Dependency] private readonly IEntitySystemManager _entitySystem = default!; // Goob radio icons
+    [Dependency] IEntitySystemManager _entitySystem = default!; // Goob radio icons
     private readonly SpriteSystem _spriteSystem; // Goob radio icons
 
     public Action<string>? OnNameChange;

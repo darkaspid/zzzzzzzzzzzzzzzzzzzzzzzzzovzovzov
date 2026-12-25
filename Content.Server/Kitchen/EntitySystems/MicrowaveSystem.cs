@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Body.Systems;
@@ -48,28 +48,28 @@ namespace Content.Server.Kitchen.EntitySystems
 {
     public sealed partial class MicrowaveSystem : EntitySystem // Goob
     {
-        [Dependency] private readonly BodySystem _bodySystem = default!;
-        [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
-        [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-        [Dependency] private readonly PowerReceiverSystem _power = default!;
-        [Dependency] private readonly RecipeManager _recipeManager = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly LightningSystem _lightning = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly ExplosionSystem _explosion = default!;
-        [Dependency] private readonly SharedContainerSystem _container = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-        [Dependency] private readonly TagSystem _tag = default!;
-        [Dependency] private readonly TemperatureSystem _temperature = default!;
-        [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-        [Dependency] private readonly HandsSystem _handsSystem = default!;
-        [Dependency] private readonly SharedItemSystem _item = default!;
-        [Dependency] private readonly SharedStackSystem _stack = default!;
-        [Dependency] private readonly IPrototypeManager _prototype = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedSuicideSystem _suicide = default!;
+        [Dependency] BodySystem _bodySystem = default!;
+        [Dependency] DeviceLinkSystem _deviceLink = default!;
+        [Dependency] SharedPopupSystem _popupSystem = default!;
+        [Dependency] PowerReceiverSystem _power = default!;
+        [Dependency] RecipeManager _recipeManager = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] LightningSystem _lightning = default!;
+        [Dependency] IRobustRandom _random = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] ExplosionSystem _explosion = default!;
+        [Dependency] SharedContainerSystem _container = default!;
+        [Dependency] SharedSolutionContainerSystem _solutionContainer = default!;
+        [Dependency] TagSystem _tag = default!;
+        [Dependency] TemperatureSystem _temperature = default!;
+        [Dependency] UserInterfaceSystem _userInterface = default!;
+        [Dependency] HandsSystem _handsSystem = default!;
+        [Dependency] SharedItemSystem _item = default!;
+        [Dependency] SharedStackSystem _stack = default!;
+        [Dependency] IPrototypeManager _prototype = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] SharedSuicideSystem _suicide = default!;
 
         private static readonly EntProtoId MalfunctionSpark = "Spark";
 

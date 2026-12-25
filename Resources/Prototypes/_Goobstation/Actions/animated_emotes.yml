@@ -1,0 +1,286 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Procedural animated emotes. The animation itself lives in Content.Goobstation.Client/Emoting/EmoteMotions.cs
+# Tuning per emote: duration (seconds), intensity (0.25..2), interruptOnMove, allowBorg.
+# NOTE: chatTriggers must be unique across ALL emote prototypes (see SharedChatSystem.CacheEmotes).
+
+- type: emote
+  id: Backflip
+  name: chat-emote-name-backflip
+  icon: _Goobstation/Interface/Emotes/backflip.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-backflip"]
+  chatTriggers:
+  - backflip
+  - backflips
+  - does a backflip
+  - does a backflip.
+  - does a backflip!
+  - flips backwards
+  - flips backward
+  event: !type:AnimationEmoteEvent
+    kind: Backflip
+    allowBorg: true
+
+- type: emote
+  id: Breakdance
+  name: chat-emote-name-breakdance
+  icon: _Goobstation/Interface/Emotes/breakdance.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-breakdance"]
+  chatTriggers:
+  - breakdance
+  - breakdances
+  - breakdancing
+  - break dances
+  - does a windmill
+  - busts out a windmill
+  event: !type:AnimationEmoteEvent
+    kind: Breakdance
+
+- type: emote
+  id: Headspin
+  name: chat-emote-name-headspin
+  icon: _Goobstation/Interface/Emotes/headspin.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-headspin"]
+  chatTriggers:
+  - headspin
+  - headspins
+  - does a headspin
+  - spins on their head
+  - spins on his head
+  - spins on her head
+  - spins on its head
+  event: !type:AnimationEmoteEvent
+    kind: Headspin
+
+- type: emote
+  id: Pirouette
+  name: chat-emote-name-pirouette
+  icon: _Goobstation/Interface/Emotes/pirouette.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-pirouette"]
+  chatTriggers:
+  - pirouette
+  - pirouettes
+  - does a pirouette
+  - twirls
+  - twirls gracefully
+  event: !type:AnimationEmoteEvent
+    kind: Pirouette
+    allowBorg: true
+
+- type: emote
+  id: Moonwalk
+  name: chat-emote-name-moonwalk
+  icon: _Goobstation/Interface/Emotes/moonwalk.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-moonwalk"]
+  chatTriggers:
+  - moonwalk
+  - moonwalks
+  - moonwalking
+  - glides backwards
+  - glides backward
+  event: !type:AnimationEmoteEvent
+    kind: Moonwalk
+
+- type: emote
+  id: Dab
+  name: chat-emote-name-dab
+  icon: _Goobstation/Interface/Emotes/dab.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-dab"]
+  chatTriggers:
+  - dab
+  - dabs
+  - dabbing
+  - hits a dab
+  - hits the dab
+  event: !type:AnimationEmoteEvent
+    kind: Dab
+
+- type: emote
+  id: Floss
+  name: chat-emote-name-floss
+  icon: _Goobstation/Interface/Emotes/floss.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-floss"]
+  chatTriggers:
+  - floss dance
+  - does the floss
+  - flosses
+  - flossing
+  event: !type:AnimationEmoteEvent
+    kind: Floss
+
+- type: emote
+  id: RobotDance
+  name: chat-emote-name-robot-dance
+  icon: _Goobstation/Interface/Emotes/robot-dance.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-robot-dance"]
+  chatTriggers:
+  - robot dance
+  - does the robot
+  - robots
+  - does robot dance
+  event: !type:AnimationEmoteEvent
+    kind: Robot
+    allowBorg: true
+
+- type: emote
+  id: Wiggle
+  name: chat-emote-name-wiggle
+  icon: _Goobstation/Interface/Emotes/wiggle.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-wiggle"]
+  chatTriggers:
+  - wiggles around
+  - wiggles
+  - shimmies
+  - shimmy
+  - shakes it
+  - shakes their groove thing
+  event: !type:AnimationEmoteEvent
+    kind: Wiggle
+    allowBorg: true
+
+- type: emote
+  id: Boogie
+  name: chat-emote-name-boogie
+  icon: _Goobstation/Interface/Emotes/boogie.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-boogie"]
+  chatTriggers:
+  - boogies
+  - boogie
+  - busts a move
+  - grooves
+  - dances disco
+  - does the disco
+  event: !type:AnimationEmoteEvent
+    kind: Boogie
+    allowBorg: true
+
+- type: emote
+  id: Bow
+  name: chat-emote-name-bow
+  icon: _Goobstation/Interface/Emotes/bow.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-bow"]
+  chatTriggers:
+  - takes a bow
+  - bows deeply
+  - bows politely
+  - bows respectfully
+  event: !type:AnimationEmoteEvent
+    kind: Bow
+
+- type: emote
+  id: Cheer
+  name: chat-emote-name-cheer
+  icon: _Goobstation/Interface/Emotes/cheer.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-cheer"]
+  chatTriggers:
+  - cheers happily
+  - hops with joy
+  - celebrates
+  - jumps for joy
+  - does a victory hop
+  event: !type:AnimationEmoteEvent
+    kind: Cheer
+    allowBorg: true
+
+- type: emote
+  id: Shiver
+  name: chat-emote-name-shiver
+  icon: _Goobstation/Interface/Emotes/shiver.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-shiver"]
+  chatTriggers:
+  - shivers violently
+  - shudders
+  - trembles
+  - shakes with cold
+  - shivers from cold
+  event: !type:AnimationEmoteEvent
+    kind: Shiver
+    allowBorg: true
+
+- type: emote
+  id: Cartwheel
+  name: chat-emote-name-cartwheel
+  icon: _Goobstation/Interface/Emotes/cartwheel.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-cartwheel"]
+  chatTriggers:
+  - cartwheel
+  - cartwheels
+  - does a cartwheel
+  - does a cartwheel!
+  event: !type:AnimationEmoteEvent
+    kind: Cartwheel
+
+- type: emote
+  id: Tantrum
+  name: chat-emote-name-tantrum
+  icon: _Goobstation/Interface/Emotes/tantrum.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-tantrum"]
+  chatTriggers:
+  - stomps angrily
+  - throws a tantrum
+  - has a tantrum
+  - stomps their feet
+  - stomps in rage
+  event: !type:AnimationEmoteEvent
+    kind: Tantrum
+
+- type: emote
+  id: Sway
+  name: chat-emote-name-sway
+  icon: _Goobstation/Interface/Emotes/sway.png
+  whitelist:
+    components:
+    - AnimatedEmotes
+  chatMessages: ["chat-emote-msg-sway"]
+  chatTriggers:
+  - sways
+  - sways side to side
+  - sways gently
+  - sways lazily
+  event: !type:AnimationEmoteEvent
+    kind: Sway
+    allowBorg: true

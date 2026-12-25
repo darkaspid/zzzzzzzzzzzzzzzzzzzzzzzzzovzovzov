@@ -10,11 +10,11 @@ namespace Content.Shared._Lavaland.Megafauna.Systems;
 
 public sealed partial class MegafaunaSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _protoMan = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IPrototypeManager _protoMan = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] SharedTransformSystem _xform = default!;
 
     private EntityQuery<AggressiveComponent> _aggressiveQuery;
 

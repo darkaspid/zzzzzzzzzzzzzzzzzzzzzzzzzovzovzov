@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Effects;
 using Content.Server.Communications;
@@ -24,14 +24,14 @@ namespace Content.Server.Ninja.Systems;
 /// <summary>
 /// Main ninja system that handles ninja setup, provides helper methods for the rest of the code to use.
 /// </summary>
-public sealed class SpaceNinjaSystem : SharedSpaceNinjaSystem
+public sealed partial class SpaceNinjaSystem : SharedSpaceNinjaSystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
-    [Dependency] private readonly CodeConditionSystem _codeCondition = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SparksSystem _sparks = default!; // goob edit - sparks everywhere
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
+    [Dependency] CodeConditionSystem _codeCondition = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] SharedMindSystem _mind = default!;
+    [Dependency] SparksSystem _sparks = default!; // goob edit - sparks everywhere
 
     public override void Initialize()
     {

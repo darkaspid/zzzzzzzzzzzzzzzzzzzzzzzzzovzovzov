@@ -1,0 +1,13 @@
+advertisement-chefvend-1 = Гарантируем: не менее 60% яиц останутся целыми!
+advertisement-chefvend-2 = Рис, рис, детка.
+advertisement-chefvend-3 = Добавь немного масла!
+advertisement-chefvend-4 = Ты стоишь своей соли? А мы — да.
+advertisement-chefvend-5 = М-м-м, мясо.
+advertisement-chefvend-6 = Используй силу муки.
+advertisement-chefvend-7 = Покажите клиентам, кто здесь лучший повар: попробуйте наш знаменитый на всю галактику и отмеченный наградами соус для барбекю.
+advertisement-chefvend-8 = Обожаю сырые яйца!
+advertisement-chefvend-9 = Насладитесь свежими сырыми яйцами!
+thankyou-chefvend-1 = Пора готовить!
+thankyou-chefvend-2 = Спасибо за доверие к нашим качественным ингредиентам!
+thankyou-chefvend-3 = Теперь они получат то, чего им так хотелось!
+thankyou-chefvend-4 = Иди готовь бургеры!

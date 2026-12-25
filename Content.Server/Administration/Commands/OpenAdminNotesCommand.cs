@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Administration.Notes;
@@ -10,10 +10,10 @@ using Robust.Shared.Network;
 namespace Content.Server.Administration.Commands;
 
 [AdminCommand(AdminFlags.ViewNotes)]
-public sealed class OpenAdminNotesCommand : LocalizedCommands
+public sealed partial class OpenAdminNotesCommand : LocalizedCommands
 {
-    [Dependency] private readonly IAdminNotesManager _adminNotes = default!;
-    [Dependency] private readonly IPlayerLocator _locator = default!;
+    [Dependency] IAdminNotesManager _adminNotes = default!;
+    [Dependency] IPlayerLocator _locator = default!;
 
     public const string CommandName = "adminnotes";
 

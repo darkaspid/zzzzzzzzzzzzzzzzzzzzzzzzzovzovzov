@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.GameTicking.Events;
 using Content.Shared.Clock;
@@ -8,10 +8,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Clock;
 
-public sealed class ClockSystem : SharedClockSystem
+public sealed partial class ClockSystem : SharedClockSystem
 {
-    [Dependency] private readonly PvsOverrideSystem _pvsOverride = default!;
-    [Dependency] private readonly IRobustRandom _robustRandom = default!;
+    [Dependency] PvsOverrideSystem _pvsOverride = default!;
+    [Dependency] IRobustRandom _robustRandom = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

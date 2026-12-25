@@ -1,4 +1,4 @@
-using Content.Shared.Inventory.Events;
+﻿using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
 using Robust.Client.Graphics;
 
@@ -6,7 +6,7 @@ namespace Content.Client.Overlays;
 
 public sealed partial class NoirOverlaySystem : EquipmentHudSystem<NoirOverlayComponent>
 {
-    [Dependency] private readonly IOverlayManager _overlayMan = default!;
+    [Dependency] IOverlayManager _overlayMan = default!;
 
     private NoirOverlay _overlay = default!;
 

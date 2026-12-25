@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Antag;
 using Content.Server.Spawners.Components;
@@ -10,10 +10,10 @@ namespace Content.Server.GameTicking.Rules;
 /// <summary>
 /// Handles storing grids from <see cref="RuleLoadedGridsEvent"/> and antags spawning on their spawners.
 /// </summary>
-public sealed class RuleGridsSystem : GameRuleSystem<RuleGridsComponent>
+public sealed partial class RuleGridsSystem : GameRuleSystem<RuleGridsComponent>
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {
@@ -82,4 +82,4 @@ public sealed class RuleGridsSystem : GameRuleSystem<RuleGridsComponent>
 /// A single rule can only load grids for a single map, attempts to load more are ignored.
 /// </summary>
 [ByRefEvent]
-public record struct RuleLoadedGridsEvent(MapId Map, IReadOnlyList<EntityUid> Grids);
+public partial record struct RuleLoadedGridsEvent(MapId Map, IReadOnlyList<EntityUid> Grids);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Popups;
@@ -15,13 +15,13 @@ namespace Content.Server.Teleportation;
 /// <summary>
 /// This handles creating portals from a hand teleporter.
 /// </summary>
-public sealed class HandTeleporterSystem : EntitySystem
+public sealed partial class HandTeleporterSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly LinkedEntitySystem _link = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doafter = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] LinkedEntitySystem _link = default!;
+    [Dependency] AudioSystem _audio = default!;
+    [Dependency] SharedDoAfterSystem _doafter = default!;
+    [Dependency] PopupSystem _popup = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Robust.Shared.Console;
 
 namespace Content.Client.Audio;
 
-public sealed class AmbientOverlayCommand : LocalizedEntityCommands
+public sealed partial class AmbientOverlayCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly AmbientSoundSystem _ambient = default!;
+    [Dependency] AmbientSoundSystem _ambient = default!;
 
     public override string Command => "showambient";
 

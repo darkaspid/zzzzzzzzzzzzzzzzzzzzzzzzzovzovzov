@@ -1,0 +1,13 @@
+operation-prefix-honkops-dataset-1 = Хонк
+operation-prefix-honkops-dataset-2 = Бонк
+operation-prefix-honkops-dataset-3 = Клоун
+operation-prefix-honkops-dataset-4 = Убийственный
+operation-prefix-honkops-dataset-5 = Розыгрыш
+operation-prefix-honkops-dataset-6 = Паяц
+operation-prefix-honkops-dataset-7 = Цирковой
+operation-prefix-honkops-dataset-8 = Берзерк
+operation-prefix-honkops-dataset-9 = Прикольный
+operation-prefix-honkops-dataset-10 = Хохочущий
+operation-prefix-honkops-dataset-11 = Шутник
+operation-prefix-honkops-dataset-12 = Бум
+operation-prefix-honkops-dataset-13 = Смешной

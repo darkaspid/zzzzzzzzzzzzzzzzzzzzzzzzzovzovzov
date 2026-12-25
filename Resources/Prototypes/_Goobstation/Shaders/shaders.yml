@@ -65,3 +65,13 @@
   id: Jiggle
   kind: source
   path: "/Textures/_Goobstation/Shaders/jiggle.swsl"
+
+- type: shader
+  id: PuddleReflection
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/puddle_reflection.swsl"
+
+- type: shader
+  id: WindowReflection
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/window_reflection.swsl"

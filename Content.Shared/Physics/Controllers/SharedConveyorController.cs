@@ -17,15 +17,15 @@ using Robust.Shared.Threading;
 
 namespace Content.Shared.Physics.Controllers;
 
-public abstract class SharedConveyorController : VirtualController
+public abstract partial class SharedConveyorController : VirtualController
 {
-    [Dependency] protected readonly SharedMapSystem MapSystem = default!;
-    [Dependency] private   readonly IParallelManager _parallel = default!;
-    [Dependency] private   readonly CollisionWakeSystem _wake = default!;
-    [Dependency] protected readonly EntityLookupSystem Lookup = default!;
-    [Dependency] private   readonly FixtureSystem _fixtures = default!;
-    [Dependency] private   readonly SharedGravitySystem _gravity = default!;
-    [Dependency] private   readonly SharedMoverController _mover = default!;
+    [Dependency] protected SharedMapSystem MapSystem = default!;
+    [Dependency] IParallelManager _parallel = default!;
+    [Dependency] CollisionWakeSystem _wake = default!;
+    [Dependency] protected EntityLookupSystem Lookup = default!;
+    [Dependency] FixtureSystem _fixtures = default!;
+    [Dependency] SharedGravitySystem _gravity = default!;
+    [Dependency] SharedMoverController _mover = default!;
 
     protected const string ConveyorFixture = "conveyor";
 
@@ -366,7 +366,7 @@ public abstract class SharedConveyorController : VirtualController
         return component.State != ConveyorState.Off && component.Powered;
     }
 
-    private record struct ConveyorJob : IParallelRobustJob
+    private partial record struct ConveyorJob : IParallelRobustJob
     {
         public int BatchSize => 16;
 

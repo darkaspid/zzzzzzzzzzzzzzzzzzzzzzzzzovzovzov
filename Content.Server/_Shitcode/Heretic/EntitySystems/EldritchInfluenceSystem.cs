@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text.RegularExpressions;
 using Content.Goobstation.Common.Heretic;
@@ -22,17 +22,17 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Heretic.EntitySystems;
 
-public sealed class EldritchInfluenceSystem : EntitySystem
+public sealed partial class EldritchInfluenceSystem : EntitySystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doafter = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly HereticSystem _heretic = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IChatManager _chatMan = default!;
-    [Dependency] private readonly IPlayerManager _playerMan = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedEntityEffectsSystem _effect = default!;
+    [Dependency] SharedDoAfterSystem _doafter = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] HereticSystem _heretic = default!;
+    [Dependency] MindSystem _mind = default!;
+    [Dependency] SharedAudioSystem _audio = default!;
+    [Dependency] IChatManager _chatMan = default!;
+    [Dependency] IPlayerManager _playerMan = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedEntityEffectsSystem _effect = default!;
 
     public override void Initialize()
     {

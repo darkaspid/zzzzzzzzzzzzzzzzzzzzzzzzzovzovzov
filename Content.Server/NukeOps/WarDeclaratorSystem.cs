@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.SpecialAnimation;
 using Content.Server.Administration.Logs;
@@ -21,16 +21,16 @@ namespace Content.Server.NukeOps;
 /// <summary>
 ///     This handles nukeops special war mode declaration device and directly using nukeops game rule
 /// </summary>
-public sealed class WarDeclaratorSystem : EntitySystem
+public sealed partial class WarDeclaratorSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private readonly SharedSpecialAnimationSystem _specialAnimation = default!; // Goob edit
+    [Dependency] IAdminLogManager _adminLogger = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] ChatSystem _chat = default!;
+    [Dependency] PopupSystem _popupSystem = default!;
+    [Dependency] AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] SharedSpecialAnimationSystem _specialAnimation = default!; // Goob edit
 
     public override void Initialize()
     {

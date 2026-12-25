@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Threading;
 using Content.Server.Administration.Logs;
@@ -33,17 +33,17 @@ namespace Content.Server.RoundEnd
     /// </summary>
     public sealed partial class RoundEndSystem : EntitySystem // Goob - partial
     {
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly IChatManager _chatManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IPrototypeManager _protoManager = default!;
-        [Dependency] private readonly ChatSystem _chatSystem = default!;
-        [Dependency] private readonly GameTicker _gameTicker = default!;
-        [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
-        [Dependency] private readonly EmergencyShuttleSystem _shuttle = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly StationSystem _stationSystem = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] IConfigurationManager _cfg = default!;
+        [Dependency] IChatManager _chatManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IPrototypeManager _protoManager = default!;
+        [Dependency] ChatSystem _chatSystem = default!;
+        [Dependency] GameTicker _gameTicker = default!;
+        [Dependency] DeviceNetworkSystem _deviceNetworkSystem = default!;
+        [Dependency] EmergencyShuttleSystem _shuttle = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] StationSystem _stationSystem = default!;
 
         public TimeSpan DefaultCooldownDuration { get; set; } = TimeSpan.FromSeconds(30);
 
@@ -400,7 +400,7 @@ namespace Content.Server.RoundEnd
         }
     }
 
-    public sealed class RoundEndSystemChangedEvent : EntityEventArgs
+    public sealed partial class RoundEndSystemChangedEvent : EntityEventArgs
     {
         public static RoundEndSystemChangedEvent Default { get; } = new();
     }

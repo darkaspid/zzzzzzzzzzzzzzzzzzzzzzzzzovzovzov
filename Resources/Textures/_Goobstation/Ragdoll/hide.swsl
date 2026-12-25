@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+light_mode unshaded;
+
+void fragment() {
+    COLOR = vec4(0.0, 0.0, 0.0, 0.0);
+}

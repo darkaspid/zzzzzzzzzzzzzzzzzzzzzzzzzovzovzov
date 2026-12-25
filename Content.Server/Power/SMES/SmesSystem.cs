@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -13,11 +13,11 @@ using Robust.Shared.Timing;
 namespace Content.Server.Power.SMES;
 
 [UsedImplicitly]
-public sealed class SmesSystem : EntitySystem // goob edit - made public
+public sealed partial class SmesSystem : EntitySystem // goob edit - made public
 {
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedBatterySystem _battery = default!;
+    [Dependency] IGameTiming _gameTiming = default!;
+    [Dependency] SharedAppearanceSystem _appearance = default!;
+    [Dependency] SharedBatterySystem _battery = default!;
 
     public override void Initialize()
     {

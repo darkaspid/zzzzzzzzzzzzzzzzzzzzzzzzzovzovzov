@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Logs;
 using Content.Server.Damage.Components;
@@ -11,11 +11,11 @@ using ItemToggleComponent = Content.Shared.Item.ItemToggle.Components.ItemToggle
 
 namespace Content.Server.Damage.Systems
 {
-    public sealed class DamageOnToolInteractSystem : EntitySystem
+    public sealed partial class DamageOnToolInteractSystem : EntitySystem
     {
-        [Dependency] private readonly Shared.Damage.Systems.DamageableSystem _damageableSystem = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly SharedToolSystem _toolSystem = default!;
+        [Dependency] Shared.Damage.Systems.DamageableSystem _damageableSystem = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] SharedToolSystem _toolSystem = default!;
 
         public override void Initialize()
         {

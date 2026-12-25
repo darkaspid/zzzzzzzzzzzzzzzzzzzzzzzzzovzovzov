@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq; // Goob - ghost cosmetics
 using Content.Client.Lobby.UI;
@@ -24,17 +24,17 @@ using static Robust.Client.UserInterface.Controls.TabContainer;
 
 namespace Content.Client._RMC14.LinkAccount;
 
-public sealed class LinkAccountUIController : UIController, IOnSystemChanged<LinkAccountSystem>
+public sealed partial class LinkAccountUIController : UIController, IOnSystemChanged<LinkAccountSystem>
 {
-    [Dependency] private readonly IClipboardManager _clipboard = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!; // Goob - ghost cosmetics
-    [Dependency] private readonly IEntityNetworkManager _entityNet = default!; // Goob - ghost cosmetics
-    [Dependency] private readonly LinkAccountManager _linkAccount = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!; // Goob - ghost cosmetics
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IUriOpener _uriOpener = default!;
+    [Dependency] IClipboardManager _clipboard = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] IEntityManager _entityManager = default!; // Goob - ghost cosmetics
+    [Dependency] IEntityNetworkManager _entityNet = default!; // Goob - ghost cosmetics
+    [Dependency] LinkAccountManager _linkAccount = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IPrototypeManager _prototype = default!; // Goob - ghost cosmetics
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IUriOpener _uriOpener = default!;
 
     private LinkAccountWindow? _window;
     private PatronPerksWindow? _patronPerksWindow;

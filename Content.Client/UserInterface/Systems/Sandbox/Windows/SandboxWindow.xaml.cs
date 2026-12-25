@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Client.SubFloor;
 using Content.Client.Stylesheets;
@@ -11,7 +11,7 @@ namespace Content.Client.UserInterface.Systems.Sandbox.Windows;
 [GenerateTypedNameReferences]
 public sealed partial class SandboxWindow : DefaultWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = null!;
+    [Dependency] IEntityManager _entManager = null!;
 
     public SandboxWindow()
     {

@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Power.Generator;
 
 namespace Content.Server.Power.Generator;
 
-public sealed class GeneratorSignalControlSystem: EntitySystem
+public sealed partial class GeneratorSignalControlSystem: EntitySystem
 {
-    [Dependency] private readonly GeneratorSystem _generator = default!;
-    [Dependency] private readonly ActiveGeneratorRevvingSystem _revving = default!;
+    [Dependency] GeneratorSystem _generator = default!;
+    [Dependency] ActiveGeneratorRevvingSystem _revving = default!;
 
     public override void Initialize()
     {

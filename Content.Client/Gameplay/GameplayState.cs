@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Client.Changelog;
@@ -19,14 +19,14 @@ using Robust.Shared.Timing;
 namespace Content.Client.Gameplay
 {
     [Virtual]
-    public class GameplayState : GameplayStateBase, IMainViewportState
+    public partial class GameplayState : GameplayStateBase, IMainViewportState
     {
-        [Dependency] private readonly IEyeManager _eyeManager = default!;
-        [Dependency] private readonly IOverlayManager _overlayManager = default!;
-        [Dependency] private readonly IGameTiming _gameTiming = default!;
-        [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
-        [Dependency] private readonly ChangelogManager _changelog = default!;
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+        [Dependency] IEyeManager _eyeManager = default!;
+        [Dependency] IOverlayManager _overlayManager = default!;
+        [Dependency] IGameTiming _gameTiming = default!;
+        [Dependency] IUserInterfaceManager _uiManager = default!;
+        [Dependency] ChangelogManager _changelog = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
 
         private FpsCounter _fpsCounter = default!;
         private Label _version = default!;

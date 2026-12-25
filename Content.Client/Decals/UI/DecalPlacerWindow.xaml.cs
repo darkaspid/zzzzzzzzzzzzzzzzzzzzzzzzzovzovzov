@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Client.Stylesheets;
@@ -18,8 +18,8 @@ namespace Content.Client.Decals.UI;
 [GenerateTypedNameReferences]
 public sealed partial class DecalPlacerWindow : DefaultWindow
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IEntityManager _e = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
+    [Dependency] IEntityManager _e = default!;
 
     private readonly DecalPlacementSystem _decalPlacementSystem;
     private readonly SpriteSystem _sprite;

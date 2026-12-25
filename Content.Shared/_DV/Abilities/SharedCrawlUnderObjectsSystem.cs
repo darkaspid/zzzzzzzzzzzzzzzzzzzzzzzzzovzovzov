@@ -1,11 +1,11 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Popups;
 
 namespace Content.Shared._DV.Abilities;
-public abstract class SharedCrawlUnderObjectsSystem : EntitySystem
+public abstract partial class SharedCrawlUnderObjectsSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

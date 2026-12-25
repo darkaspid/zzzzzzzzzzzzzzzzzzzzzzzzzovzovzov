@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.IgnitionSource;
@@ -12,10 +12,10 @@ namespace Content.Server.Trigger.Systems;
 /// Handles igniting when triggered and stopping ignition after the delay.
 /// </summary>
 /// <seealso cref="FireStackOnTriggerSystem"/>
-public sealed class IgniteOnTriggerSystem : EntitySystem
+public sealed partial class IgniteOnTriggerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedIgnitionSourceSystem _source = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] SharedIgnitionSourceSystem _source = default!;
 
     public override void Initialize()
     {

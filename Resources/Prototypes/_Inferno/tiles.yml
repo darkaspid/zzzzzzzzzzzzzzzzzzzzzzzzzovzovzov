@@ -1,0 +1,25 @@
+- type: tile
+  id: FloorInfernoScorched
+  name: tiles-inferno-scorched
+  sprite: /Textures/_Inferno/Tiles/scorched.png
+  variants: 4
+  placementVariants: [ 0, 1, 2, 3 ]
+  baseTurf: Plating
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorInfernoCharred
+  name: tiles-inferno-charred
+  sprite: /Textures/_Inferno/Tiles/charred.png
+  variants: 4
+  placementVariants: [ 0, 1, 2, 3 ]
+  baseTurf: Plating
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepFloor
+  friction: 0.3
+  heatCapacity: 10000

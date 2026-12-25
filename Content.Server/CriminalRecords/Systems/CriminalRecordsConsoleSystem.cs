@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
 using Content.Server.Radio.EntitySystems;
@@ -25,13 +25,13 @@ namespace Content.Server.CriminalRecords.Systems;
 /// </summary>
 public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecordsConsoleSystem
 {
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly CriminalRecordsSystem _criminalRecords = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly StationRecordsSystem _records = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] AccessReaderSystem _access = default!;
+    [Dependency] CriminalRecordsSystem _criminalRecords = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] RadioSystem _radio = default!;
+    [Dependency] StationRecordsSystem _records = default!;
+    [Dependency] StationSystem _station = default!;
+    [Dependency] UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {

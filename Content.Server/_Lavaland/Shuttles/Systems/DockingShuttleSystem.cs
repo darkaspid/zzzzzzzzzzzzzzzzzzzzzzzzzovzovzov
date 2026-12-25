@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Shuttles.Events;
 using Content.Server.Station.Components;
@@ -17,11 +17,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Lavaland.Shuttles.Systems;
 
-public sealed class DockingShuttleSystem : SharedDockingShuttleSystem
+public sealed partial class DockingShuttleSystem : SharedDockingShuttleSystem
 {
-    [Dependency] private readonly DockingConsoleSystem _console = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] DockingConsoleSystem _console = default!;
+    [Dependency] EntityWhitelistSystem _whitelist = default!;
+    [Dependency] StationSystem _station = default!;
 
     public override void Initialize()
     {
@@ -106,7 +106,7 @@ public sealed class DockingShuttleSystem : SharedDockingShuttleSystem
     }
 }
 
-public sealed class ShuttleAddStationEvent : EntityEventArgs
+public sealed partial class ShuttleAddStationEvent : EntityEventArgs
 {
     public readonly EntityUid MapUid;
     public readonly MapId MapId;

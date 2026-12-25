@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Clothing;
 using Content.Shared.Damage.Components;
@@ -9,9 +9,9 @@ using Content.Shared.Movement.Systems;
 
 namespace Content.Shared.Damage.Systems;
 
-public sealed class SlowOnDamageSystem : EntitySystem
+public sealed partial class SlowOnDamageSystem : EntitySystem
 {
-    [Dependency] private readonly MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
+    [Dependency] MovementSpeedModifierSystem _movementSpeedModifierSystem = default!;
 
     public override void Initialize()
     {
@@ -108,7 +108,7 @@ public sealed class SlowOnDamageSystem : EntitySystem
 }
 
 [ByRefEvent]
-public record struct ModifySlowOnDamageSpeedEvent(float Speed) : IInventoryRelayEvent
+public partial record struct ModifySlowOnDamageSpeedEvent(float Speed) : IInventoryRelayEvent
 {
     public SlotFlags TargetSlots => SlotFlags.WITHOUT_POCKET;
 }

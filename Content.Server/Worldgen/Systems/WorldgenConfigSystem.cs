@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Server.Administration;
 using Content.Server.GameTicking;
@@ -19,14 +19,14 @@ namespace Content.Server.Worldgen.Systems;
 /// <summary>
 ///     This handles configuring world generation during round start.
 /// </summary>
-public sealed class WorldgenConfigSystem : EntitySystem
+public sealed partial class WorldgenConfigSystem : EntitySystem
 {
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IConsoleHost _conHost = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly ISerializationManager _ser = default!;
+    [Dependency] GameTicker _gameTicker = default!;
+    [Dependency] IConfigurationManager _cfg = default!;
+    [Dependency] IConsoleHost _conHost = default!;
+    [Dependency] SharedMapSystem _map = default!;
+    [Dependency] IPrototypeManager _proto = default!;
+    [Dependency] ISerializationManager _ser = default!;
 
     private bool _enabled;
     private string _worldgenConfig = default!;

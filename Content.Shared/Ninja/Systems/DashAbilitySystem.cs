@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.BlockTeleport;
 using Content.Shared.Actions;
@@ -17,15 +17,15 @@ namespace Content.Shared.Ninja.Systems;
 /// <summary>
 /// Handles dashing logic including charge consumption and checking attempt events.
 /// </summary>
-public sealed class DashAbilitySystem : EntitySystem
+public sealed partial class DashAbilitySystem : EntitySystem
 {
-    [Dependency] private readonly ActionContainerSystem _actionContainer = default!;
-    [Dependency] private readonly SharedChargesSystem _sharedCharges = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly PullingSystem _pullingSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] ActionContainerSystem _actionContainer = default!;
+    [Dependency] SharedChargesSystem _sharedCharges = default!;
+    [Dependency] SharedHandsSystem _hands = default!;
+    [Dependency] ExamineSystemShared _examine = default!;
+    [Dependency] SharedPopupSystem _popup = default!;
+    [Dependency] PullingSystem _pullingSystem = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {
@@ -113,4 +113,4 @@ public sealed class DashAbilitySystem : EntitySystem
 /// Raised on the item before adding the dash action and when using the action.
 /// </summary>
 [ByRefEvent]
-public record struct CheckDashEvent(EntityUid User, bool Cancelled = false);
+public partial record struct CheckDashEvent(EntityUid User, bool Cancelled = false);

@@ -1,3 +1,4 @@
+using Robust.Shared.Timing;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Xenoarchaeology.Artifact.Components;
@@ -9,9 +10,10 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAT;
 /// <summary>
 /// System for xeno artifact trigger that requires certain damage to be applied to artifact within a timeframe.
 /// </summary>
-public sealed class XATDamageThresholdReachedSystem : BaseXATSystem<XATDamageThresholdReachedComponent>
+public sealed partial class XATDamageThresholdReachedSystem : BaseXATSystem<XATDamageThresholdReachedComponent>
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] IPrototypeManager _prototype = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -27,7 +29,7 @@ public sealed class XATDamageThresholdReachedSystem : BaseXATSystem<XATDamageThr
             return;
 
         var damageTriggerComponent = node.Comp1;
-        if (Timing.IsFirstTimePredicted)
+        if (_timing.IsFirstTimePredicted)
             damageTriggerComponent.AccumulatedDamage += args.DamageDelta;
 
         foreach (var (type, needed) in damageTriggerComponent.TypesNeeded)

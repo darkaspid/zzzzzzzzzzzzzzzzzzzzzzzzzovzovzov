@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.Random;
 using Content.Shared._EinsteinEngines.Silicon.Components;
@@ -31,17 +31,17 @@ using Robust.Shared.Physics.Components;
 
 namespace Content.Server._EinsteinEngines.Silicon.Charge;
 
-public sealed class SiliconChargeSystem : EntitySystem
+public sealed partial class SiliconChargeSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _moveMod = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly PowerCellSystem _powerCell = default!;
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly BatterySystem _battery = default!; // Goobstation - Energycrit
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] MobStateSystem _mobState = default!;
+    [Dependency] PopupSystem _popup = default!;
+    [Dependency] MovementSpeedModifierSystem _moveMod = default!;
+    [Dependency] IGameTiming _timing = default!;
+    [Dependency] IConfigurationManager _config = default!;
+    [Dependency] PowerCellSystem _powerCell = default!;
+    [Dependency] AlertsSystem _alerts = default!;
+    [Dependency] BatterySystem _battery = default!; // Goobstation - Energycrit
 
     public override void Initialize()
     {

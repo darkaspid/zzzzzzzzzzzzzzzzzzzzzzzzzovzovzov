@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Robust.Shared.Map;
@@ -7,12 +7,12 @@ using Robust.Shared.Random;
 
 namespace Content.Shared._Goobstation.Wizard.SupermatterHalberd;
 
-public sealed class RaysSystem : EntitySystem
+public sealed partial class RaysSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPointLightSystem _pointLight = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] INetManager _net = default!;
+    [Dependency] IRobustRandom _random = default!;
+    [Dependency] SharedPointLightSystem _pointLight = default!;
+    [Dependency] SharedTransformSystem _transform = default!;
 
     public EntityUid? DoRays(MapCoordinates coords,
         Color colorA,

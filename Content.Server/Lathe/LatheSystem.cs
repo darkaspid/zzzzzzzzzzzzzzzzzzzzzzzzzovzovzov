@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -39,23 +39,23 @@ namespace Content.Server.Lathe
     [UsedImplicitly]
     public sealed partial class LatheSystem : SharedLatheSystem
     {
-        [Dependency] private readonly IGameTiming _timing = default!;
-        [Dependency] private readonly IPrototypeManager _proto = default!;
-        [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-        [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-        [Dependency] private readonly SharedAudioSystem _audio = default!;
-        [Dependency] private readonly ContainerSystem _container = default!;
-        [Dependency] private readonly EmagSystem _emag = default!;
-        [Dependency] private readonly UserInterfaceSystem _uiSys = default!;
-        [Dependency] private readonly MaterialStorageSystem _materialStorage = default!;
-        [Dependency] private readonly PopupSystem _popup = default!;
-        [Dependency] private readonly PuddleSystem _puddle = default!;
-        [Dependency] private readonly ReagentSpeedSystem _reagentSpeed = default!;
-        [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-        [Dependency] private readonly StackSystem _stack = default!;
-        [Dependency] private readonly TransformSystem _transform = default!;
-        [Dependency] private readonly RadioSystem _radio = default!;
+        [Dependency] IGameTiming _timing = default!;
+        [Dependency] IPrototypeManager _proto = default!;
+        [Dependency] IAdminLogManager _adminLogger = default!;
+        [Dependency] AtmosphereSystem _atmosphere = default!;
+        [Dependency] SharedAppearanceSystem _appearance = default!;
+        [Dependency] SharedAudioSystem _audio = default!;
+        [Dependency] ContainerSystem _container = default!;
+        [Dependency] EmagSystem _emag = default!;
+        [Dependency] UserInterfaceSystem _uiSys = default!;
+        [Dependency] MaterialStorageSystem _materialStorage = default!;
+        [Dependency] PopupSystem _popup = default!;
+        [Dependency] PuddleSystem _puddle = default!;
+        [Dependency] ReagentSpeedSystem _reagentSpeed = default!;
+        [Dependency] SharedSolutionContainerSystem _solution = default!;
+        [Dependency] StackSystem _stack = default!;
+        [Dependency] TransformSystem _transform = default!;
+        [Dependency] RadioSystem _radio = default!;
 
         /// <summary>
         /// Per-tick cache

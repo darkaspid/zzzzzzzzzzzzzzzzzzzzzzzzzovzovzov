@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.PowerCell;
@@ -7,10 +7,10 @@ using Robust.Shared.Physics.Components;
 
 namespace Content.Server.Weapons.Misc;
 
-public sealed class TetherGunSystem : SharedTetherGunSystem
+public sealed partial class TetherGunSystem : SharedTetherGunSystem
 {
-    [Dependency] private readonly PowerCellSystem _cell = default!;
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
+    [Dependency] PowerCellSystem _cell = default!;
+    [Dependency] ItemToggleSystem _toggle = default!;
 
     public override void Initialize()
     {

@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: MIT
+﻿// SPDX-License-Identifier: MIT
 
 using Content.Shared.Chemistry.Components;
 using Robust.Client.GameObjects;
 
 namespace Content.Client.Chemistry.EntitySystems;
 
-public sealed class PillSystem : EntitySystem
+public sealed partial class PillSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

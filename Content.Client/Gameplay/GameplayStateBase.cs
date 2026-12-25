@@ -32,17 +32,17 @@ namespace Content.Client.Gameplay
     [Virtual]
     public partial class GameplayStateBase : State, IEntityEventSubscriber
     {
-        [Dependency] private readonly IEyeManager _eyeManager = default!;
-        [Dependency] private readonly IInputManager _inputManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
-        [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] IEyeManager _eyeManager = default!;
+        [Dependency] IInputManager _inputManager = default!;
+        [Dependency] IPlayerManager _playerManager = default!;
+        [Dependency] IEntitySystemManager _entitySystemManager = default!;
+        [Dependency] IGameTiming _timing = default!;
         private SharedMapSystem _mapSystem => _entityManager.System<SharedMapSystem>();
-        [Dependency] protected readonly IUserInterfaceManager UserInterfaceManager = default!;
-        [Dependency] private readonly IEntityManager _entityManager = default!;
-        [Dependency] private readonly IViewVariablesManager _vvm = default!;
-        [Dependency] private readonly IConsoleHost _conHost = default!;
-        [Dependency] private readonly IConfigurationManager _configurationManager = default!;
+        [Dependency] protected IUserInterfaceManager UserInterfaceManager = default!;
+        [Dependency] IEntityManager _entityManager = default!;
+        [Dependency] IViewVariablesManager _vvm = default!;
+        [Dependency] IConsoleHost _conHost = default!;
+        [Dependency] IConfigurationManager _configurationManager = default!;
 
         private ClickableEntityComparer _comparer = default!;
 
@@ -180,7 +180,7 @@ namespace Content.Client.Gameplay
             return foundEntities.Select(a => a.Item1);
         }
 
-        private sealed class ClickableEntityComparer : IComparer<(EntityUid clicked, int depth, uint renderOrder, float bottom)>
+        private sealed partial class ClickableEntityComparer : IComparer<(EntityUid clicked, int depth, uint renderOrder, float bottom)>
         {
             public int Compare((EntityUid clicked, int depth, uint renderOrder, float bottom) x,
                 (EntityUid clicked, int depth, uint renderOrder, float bottom) y)
