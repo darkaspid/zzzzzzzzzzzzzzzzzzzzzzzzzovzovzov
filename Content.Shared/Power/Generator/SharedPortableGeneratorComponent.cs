@@ -105,6 +105,9 @@ public sealed class PortableGeneratorComponentBuiState : BoundUserInterfaceState
     public float MaximumPower;
     public float OptimalPower;
     public bool On;
+    public float CurrentSupply;
+    public TimeSpan RunTime;
+    public BiomassReadout? Biomass;
 
     public PortableGeneratorComponentBuiState(
         FuelGeneratorComponent component,
@@ -121,6 +124,9 @@ public sealed class PortableGeneratorComponentBuiState : BoundUserInterfaceState
         NetworkStats = networkStats;
     }
 }
+
+[Serializable, NetSerializable]
+public record struct BiomassReadout(float Temperature, float Ash, int Planks, float Rice, float MaxRice);
 
 [Serializable, NetSerializable]
 public enum GeneratorComponentUiKey
@@ -148,4 +154,9 @@ public enum GeneratorVisuals : byte
     /// Boolean: is the generator running?
     /// </summary>
     Running,
+
+    /// <summary>
+    /// Float 0-1 in steps of 0.1: electrical load, drives effect intensity.
+    /// </summary>
+    Load,
 }

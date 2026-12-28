@@ -185,6 +185,12 @@
   icon: { sprite:  Structures/Power/Generation/portable_generator.rsi, state: portgen3 } # Goobstation
   result: PortableGeneratorJrPacmanMachineCircuitboard
 
+- type: latheRecipe
+  parent: PortableGeneratorPacmanMachineCircuitboard
+  id: PortableGeneratorRicePacmanMachineCircuitboard
+  icon: { sprite: Structures/Power/Generation/rice_generator.rsi, state: riceg0 }
+  result: PortableGeneratorRicePacmanMachineCircuitboard
+
 ## Medical
 
 - type: latheRecipe

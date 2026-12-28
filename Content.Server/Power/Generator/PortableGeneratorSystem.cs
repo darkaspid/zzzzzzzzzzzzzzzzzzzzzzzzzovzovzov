@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.DoAfter;
 using Content.Server.Popups;
@@ -29,6 +29,7 @@ public sealed partial class PortableGeneratorSystem : SharedPortableGeneratorSys
     [Dependency] GeneratorSystem _generator = default!;
     [Dependency] PowerSwitchableSystem _switchable = default!;
     [Dependency] ActiveGeneratorRevvingSystem _revving = default!;
+    [Dependency] BiomassGeneratorSystem _biomass = default!;
 
     public override void Initialize()
     {
@@ -119,7 +120,10 @@ public sealed partial class PortableGeneratorSystem : SharedPortableGeneratorSys
         var sound = empty ? component.StartSoundEmpty : component.StartSound;
         _audio.PlayPvs(sound, uid);
 
-        if (!clogged && !empty && _random.Prob(component.StartChance))
+        var chance = new GeneratorStartChanceEvent(component.StartChance);
+        RaiseLocalEvent(uid, ref chance);
+
+        if (!clogged && !empty && _random.Prob(chance.Chance))
         {
             _generator.SetFuelGeneratorOn(uid, true, fuelGenerator);
 
@@ -221,9 +225,18 @@ public sealed partial class PortableGeneratorSystem : SharedPortableGeneratorSys
         if (powerSupplier.Net is { IsConnectedNetwork: true } net)
             networkStats = (net.NetworkNode.LastCombinedLoad, net.NetworkNode.LastCombinedSupply);
 
-        _uiSystem.SetUiState(
-            uid,
-            GeneratorComponentUiKey.Key,
-            new PortableGeneratorComponentBuiState(fuelComp, fuel, clogged, networkStats));
+        var state = new PortableGeneratorComponentBuiState(fuelComp, fuel, clogged, networkStats)
+        {
+            CurrentSupply = fuelComp.On ? powerSupplier.CurrentSupply : 0,
+            RunTime = fuelComp.RunTime,
+        };
+
+        if (TryComp<BiomassFuelGeneratorAdapterComponent>(uid, out var bio))
+        {
+            state.Biomass = new BiomassReadout(MathF.Round(bio.Temperature), MathF.Round(bio.Ash),
+                _biomass.Planks(uid, bio), bio.Rice, bio.MaxRice);
+        }
+
+        _uiSystem.SetUiState(uid, GeneratorComponentUiKey.Key, state);
     }
 }

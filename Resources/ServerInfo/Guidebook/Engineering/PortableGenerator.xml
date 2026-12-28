@@ -28,6 +28,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   Welding fuel is the only fuel source the J.R.P.A.C.M.A.N. can use and it can be found in welding fuel tanks across the station, commonly in maintenance areas.
 
+  # The Rice One
+
+  <Box>
+    <GuideEntityEmbed Entity="PortableGeneratorRicePacman" Caption="R.I.C.E.P.A.C.M.A.N."/>
+    <GuideEntityEmbed Entity="MaterialWoodPlank"/>
+    <GuideEntityEmbed Entity="RiceBushel"/>
+  </Box>
+
+  A makeshift [color=green]LV[/color] gasifier, worse than the Junior in every way: up to 5 kW, hard to start cold, and it needs to warm up before giving full power.
+
+  Insert wood planks and rice bushels. Burning both together heats it best; rice alone runs cold and makes lots of ash.
+  A dirty grate chokes the output, and a full ash pan stalls the engine. Stop it and shake the grate.
+
   # The Big Ones
 
   <Box>

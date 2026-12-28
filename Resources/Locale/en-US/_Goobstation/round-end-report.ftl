@@ -1,0 +1,107 @@
+round-end-report-search = Search by name, job or ckey…
+round-end-report-filter-all = All
+round-end-report-filter-antags = Antagonists
+round-end-report-filter-dead = Deceased
+round-end-report-filter-evacuated = Evacuated
+round-end-report-filter-observers = Observers
+
+round-end-report-group-antags = Enemies of the Corporation
+round-end-report-group-observers = Observers
+round-end-report-group-other = Other personnel
+
+round-end-report-record-medic = Medic of the shift: {$name} ({$value} healed)
+round-end-report-record-damage = Most dangerous: {$name} ({$value} damage dealt)
+round-end-report-record-deaths = Died most often: {$name} ({$value} deaths)
+
+round-end-report-identity = {$role} • {$player}
+round-end-report-details = Personnel file
+
+round-end-report-condition-unknown = UNKNOWN
+round-end-report-condition-alive = ALIVE
+round-end-report-condition-critical = CRITICAL
+round-end-report-condition-dead = DECEASED
+round-end-report-condition-destroyed = DESTROYED
+round-end-report-where-evacuated = evacuated
+round-end-report-where-station = on station
+round-end-report-where-offstation = off station
+round-end-report-where-cryosleep = in cryosleep
+round-end-report-detained = in custody
+round-end-report-disconnected = SSD
+
+round-end-report-death-short = Died {$time} into the shift: {$cause}
+round-end-report-gibbed = (body torn apart)
+round-end-report-section-death = Death certificate
+round-end-report-section-damage = Injuries at the end of the shift
+round-end-report-section-stats = Shift statistics
+round-end-report-section-objectives = Objectives
+round-end-report-immediate = Immediate cause
+round-end-report-underlying = Underlying injury
+round-end-report-killer = Suspected culprit
+round-end-report-weapon = Suspected weapon
+round-end-report-self-inflicted = Injuries were self-inflicted
+round-end-report-location = Place of death
+round-end-report-conditions = Circumstances
+round-end-report-vacuum = vacuum
+round-end-report-high-pressure = overpressure
+round-end-report-freezing = extreme cold
+round-end-report-heat = extreme heat
+round-end-report-on-fire = body was on fire
+round-end-report-blood = blood volume {$percent}%
+round-end-report-last-words = Last words
+
+round-end-report-stats = Deaths: {$deaths}, revivals: {$revivals}, damage dealt: {$dealt}, healed on others: {$healed}
+round-end-report-victims = Involved in the death of
+round-end-report-objectives-short = Objectives completed: {$done} of {$total}
+round-end-report-objective-done = DONE
+round-end-report-objective-partial = PARTIAL {$percent}%
+round-end-report-objective-failed = FAILED
+round-end-report-objective-hidden = •
+
+round-end-report-cause-unknown = undetermined
+round-end-report-cause-blunt = blunt trauma
+round-end-report-cause-slash = lacerations
+round-end-report-cause-piercing = penetrating wounds
+round-end-report-cause-heat = thermal burns
+round-end-report-cause-cold = hypothermia
+round-end-report-cause-shock = electrocution
+round-end-report-cause-caustic = chemical burns
+round-end-report-cause-poison = poisoning
+round-end-report-cause-radiation = radiation sickness
+round-end-report-cause-asphyxiation = asphyxiation
+round-end-report-cause-bloodloss = blood loss
+round-end-report-cause-cellular = cellular damage
+round-end-report-cause-holy = holy damage
+round-end-report-cause-structural = structural failure
+
+round-end-report-group-damage-brute = Brute
+round-end-report-group-damage-burn = Burn
+round-end-report-group-damage-airloss = Airloss
+round-end-report-group-damage-toxin = Toxin
+round-end-report-group-damage-genetic = Genetic
+round-end-report-group-damage-metaphysical = Metaphysical
+round-end-report-group-damage-electronic = Electronic
+round-end-report-group-damage-immaterial = Immaterial
+
+round-end-report-tile-crew = Personnel
+round-end-report-tile-alive = Alive
+round-end-report-tile-dead = Dead
+round-end-report-tile-evacuated = Evacuated
+round-end-report-tile-antags = Threats
+round-end-report-section-record = Service record
+round-end-report-field-job = Job
+round-end-report-field-ckey = Account
+round-end-report-field-state = Condition
+round-end-report-no-incidents = No incidents recorded this shift.
+round-end-report-quote-author = Nanotrasen Human Resources
+round-end-report-quote-1 = Being dead is not a valid reason to miss your shift.
+round-end-report-quote-2 = The station can be rebuilt. The paperwork is due either way.
+round-end-report-quote-3 = A hull breach is an opportunity to show initiative.
+round-end-report-quote-4 = The clown is not an emergency. Officially.
+round-end-report-quote-5 = Thank you for your shift. Survivors are thanked separately.
+round-end-report-quote-6 = There was no Syndicate aboard. Please amend your reports.
+round-end-report-quote-7 = Engineering reminds you: do not touch the supermatter.
+round-end-report-quote-8 = Medbay is open to anyone who can crawl there.
+round-end-report-quote-9 = Evacuation does not excuse you from returning equipment.
+round-end-report-quote-10 = We value every employee at their depreciated cost.
+round-end-report-quote-11 = The atmospherics fire was scheduled. As of now.
+round-end-report-quote-12 = If you are reading this, you still do not get a bonus.

@@ -1,0 +1,4 @@
+- type: shader
+  id: GeneratorGlow
+  kind: source
+  path: "/Textures/Shaders/generator_glow.swsl"

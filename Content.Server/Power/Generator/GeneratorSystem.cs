@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Audio;
 using Content.Server.Fluids.EntitySystems;
@@ -227,7 +227,13 @@ public sealed partial class GeneratorSystem : SharedGeneratorSystem
 
             supplier.Enabled = true;
 
-            supplier.MaxSupply = gen.TargetPower;
+            var output = new GeneratorModifyOutputEvent(gen.TargetPower);
+            RaiseLocalEvent(uid, ref output);
+            supplier.MaxSupply = output.Power;
+
+            gen.RunTime += TimeSpan.FromSeconds(frameTime);
+            var load = Math.Clamp(supplier.CurrentSupply / gen.MaxTargetPower, 0f, 1f);
+            _appearance.SetData(uid, GeneratorVisuals.Load, MathF.Round(load, 1));
 
             var eff = 1 / CalcFuelEfficiency(gen.TargetPower, gen.OptimalPower, gen);
             var consumption = gen.OptimalBurnRate * frameTime * eff;

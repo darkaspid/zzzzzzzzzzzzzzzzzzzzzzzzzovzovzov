@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Derived from portgen3 sprites by PJB3005 (adapted from Baystation12 portgen.dmi); wood and rice recolor and firebox made for R.I.C.E.P.A.C.M.A.N. (AI-assisted).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "riceg0"
+    },
+    {
+      "name": "riceg0on",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "riceg_unlit",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

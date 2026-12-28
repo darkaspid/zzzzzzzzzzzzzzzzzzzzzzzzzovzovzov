@@ -1,0 +1,107 @@
+round-end-report-search = Поиск по имени, должности или ckey…
+round-end-report-filter-all = Все
+round-end-report-filter-antags = Антагонисты
+round-end-report-filter-dead = Погибшие
+round-end-report-filter-evacuated = Эвакуированные
+round-end-report-filter-observers = Наблюдатели
+
+round-end-report-group-antags = Враги корпорации
+round-end-report-group-observers = Наблюдатели
+round-end-report-group-other = Прочий персонал
+
+round-end-report-record-medic = Лучший медик смены: {$name} (вылечено {$value})
+round-end-report-record-damage = Самый опасный: {$name} (нанесено урона {$value})
+round-end-report-record-deaths = Чаще всех умирал(а): {$name} (смертей: {$value})
+
+round-end-report-identity = {$role} • {$player}
+round-end-report-details = Личное дело
+
+round-end-report-condition-unknown = НЕИЗВЕСТНО
+round-end-report-condition-alive = ЖИВ
+round-end-report-condition-critical = В КРИТЕ
+round-end-report-condition-dead = МЁРТВ
+round-end-report-condition-destroyed = УНИЧТОЖЕН
+round-end-report-where-evacuated = эвакуирован
+round-end-report-where-station = на станции
+round-end-report-where-offstation = вне станции
+round-end-report-where-cryosleep = в криосне
+round-end-report-detained = под стражей
+round-end-report-disconnected = SSD
+
+round-end-report-death-short = Смерть в {$time} от начала смены: {$cause}
+round-end-report-gibbed = (тело разорвано на части)
+round-end-report-section-death = Заключение о смерти
+round-end-report-section-damage = Повреждения тела на конец смены
+round-end-report-section-stats = Статистика смены
+round-end-report-section-objectives = Цели
+round-end-report-immediate = Непосредственная причина
+round-end-report-underlying = Первичное повреждение
+round-end-report-killer = Предполагаемый виновник
+round-end-report-weapon = Предполагаемое орудие
+round-end-report-self-inflicted = Повреждения нанесены самостоятельно
+round-end-report-location = Место смерти
+round-end-report-conditions = Обстоятельства
+round-end-report-vacuum = вакуум
+round-end-report-high-pressure = избыточное давление
+round-end-report-freezing = сильный холод
+round-end-report-heat = сильный жар
+round-end-report-on-fire = тело горело
+round-end-report-blood = объём крови {$percent}%
+round-end-report-last-words = Последние слова
+
+round-end-report-stats = Смертей: {$deaths}, реанимаций: {$revivals}, нанесено урона: {$dealt}, вылечено у других: {$healed}
+round-end-report-victims = Причастен к смерти
+round-end-report-objectives-short = Цели выполнены: {$done} из {$total}
+round-end-report-objective-done = ВЫПОЛНЕНО
+round-end-report-objective-partial = ЧАСТИЧНО {$percent}%
+round-end-report-objective-failed = ПРОВАЛ
+round-end-report-objective-hidden = •
+
+round-end-report-cause-unknown = не установлена
+round-end-report-cause-blunt = тупая травма
+round-end-report-cause-slash = рубленые и резаные раны
+round-end-report-cause-piercing = проникающие ранения
+round-end-report-cause-heat = термические ожоги
+round-end-report-cause-cold = переохлаждение
+round-end-report-cause-shock = поражение электрическим током
+round-end-report-cause-caustic = химические ожоги
+round-end-report-cause-poison = отравление
+round-end-report-cause-radiation = лучевое поражение
+round-end-report-cause-asphyxiation = удушье
+round-end-report-cause-bloodloss = кровопотеря
+round-end-report-cause-cellular = клеточные повреждения
+round-end-report-cause-holy = святое воздействие
+round-end-report-cause-structural = разрушение корпуса
+
+round-end-report-group-damage-brute = Механические
+round-end-report-group-damage-burn = Ожоги
+round-end-report-group-damage-airloss = Кислородные
+round-end-report-group-damage-toxin = Токсины
+round-end-report-group-damage-genetic = Генетические
+round-end-report-group-damage-metaphysical = Метафизические
+round-end-report-group-damage-electronic = Электронные
+round-end-report-group-damage-immaterial = Нематериальные
+
+round-end-report-tile-crew = Персонал
+round-end-report-tile-alive = Живы
+round-end-report-tile-dead = Погибли
+round-end-report-tile-evacuated = Эвакуированы
+round-end-report-tile-antags = Угрозы
+round-end-report-section-record = Служебные сведения
+round-end-report-field-job = Должность
+round-end-report-field-ckey = Учётная запись
+round-end-report-field-state = Состояние
+round-end-report-no-incidents = Происшествий за смену не зафиксировано.
+round-end-report-quote-author = Отдел кадров Nanotrasen
+round-end-report-quote-1 = Ваша смерть не является уважительной причиной для прогула.
+round-end-report-quote-2 = Станцию можно отстроить. Отчётность придётся заполнить в любом случае.
+round-end-report-quote-3 = Разгерметизация — это возможность проявить инициативу.
+round-end-report-quote-4 = Клоун не считается чрезвычайной ситуацией. Официально.
+round-end-report-quote-5 = Благодарим за смену. Выжившим благодарность объявляется отдельно.
+round-end-report-quote-6 = Синдиката на борту не было. Просьба убрать обратное из отчётов.
+round-end-report-quote-7 = Инженерный отдел напоминает: суперматерия не трогается руками.
+round-end-report-quote-8 = Медицинский отсек открыт для всех, кто сумел до него доползти.
+round-end-report-quote-9 = Эвакуация не освобождает от сдачи инвентаря.
+round-end-report-quote-10 = Мы ценим каждого сотрудника по его остаточной стоимости.
+round-end-report-quote-11 = Пожар в атмосферном отсеке был запланированным. Теперь.
+round-end-report-quote-12 = Если вы это читаете, премия вам всё равно не положена.

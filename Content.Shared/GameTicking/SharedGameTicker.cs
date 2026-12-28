@@ -213,6 +213,8 @@ namespace Content.Shared.GameTicking
             public MobState EntMobState;
 
             public Dictionary<string, FixedPoint2> DamagePerGroup;
+
+            public Content.Shared._Goobstation.RoundEndReport.RoundEndPlayerReport? Report;
             #endregion
         }
 

@@ -908,6 +908,27 @@
       price: 40
 
 - type: entity
+  id: PortableGeneratorRicePacmanMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: R.I.C.E.P.A.C.M.A.N.-type generator machine board
+  components:
+    - type: Sprite
+      state: engineering
+    - type: MachineBoard
+      prototype: PortableGeneratorRicePacman
+      stackRequirements:
+        Manipulator: 1
+        Cable: 5
+        WoodPlank: 10
+    - type: PhysicalComposition
+      materialComposition:
+        Glass: 200
+      chemicalComposition:
+        Silicon: 20
+    - type: StaticPrice
+      price: 25
+
+- type: entity
   id: ReagentGrinderMachineCircuitboard
   parent: BaseMachineCircuitboard
   name: reagent grinder machine board

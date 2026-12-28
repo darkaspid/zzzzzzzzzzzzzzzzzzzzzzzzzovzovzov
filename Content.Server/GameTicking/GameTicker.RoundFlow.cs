@@ -622,7 +622,9 @@ namespace Content.Server.GameTicking
                     // Goob Station - End of Round Screen
                     LastWords = lastWords,
                     EntMobState = mobState,
-                    DamagePerGroup = damagePerGroup
+                    DamagePerGroup = damagePerGroup,
+                    Report = EntityManager.System<Content.Server._Goobstation.RoundEndReport.RoundEndReportSystem>()
+                        .BuildReport(mindId, mind, lastMob, connected)
                 };
                 listOfPlayerInfo.Add(playerEndRoundInfo);
             }

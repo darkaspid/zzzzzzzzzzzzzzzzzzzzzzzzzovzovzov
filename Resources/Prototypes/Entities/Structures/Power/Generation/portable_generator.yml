@@ -155,6 +155,24 @@
             True: { visible: true }
             False: { visible: false }
 
+    - type: GeneratorPanel
+      model: P.A.C.M.A.N. PG-30
+      paint: "#4a4f57"
+      accent: "#d9913f"
+    - type: GeneratorEffects
+      style: Plasma
+      exhaust: -0.31, -0.34
+      smokeColor: "#8f8699"
+      smokeRate: 1
+      sparkColor: "#c9a6ff"
+      sparkRate: 0
+      shake: 0.01
+      lightEnergy: 0.6
+    - type: PointLight
+      enabled: false
+      radius: 1.4
+      color: "#a99ac4"
+      castShadows: false
     - type: Machine
       board: PortableGeneratorPacmanMachineCircuitboard
     - type: FuelGenerator
@@ -216,6 +234,24 @@
             True: { visible: true }
             False: { visible: false }
 
+    - type: GeneratorPanel
+      model: S.U.P.E.R.P.A.C.M.A.N. PG-50U
+      paint: "#3d4a42"
+      accent: "#a3b86c"
+    - type: GeneratorEffects
+      style: Radiation
+      exhaust: -0.31, -0.34
+      smokeColor: "#9aa596"
+      smokeRate: 1.2
+      sparkColor: "#9be06a"
+      sparkRate: 0
+      shake: 0.01
+      lightEnergy: 0.6
+    - type: PointLight
+      enabled: false
+      radius: 1.4
+      color: "#a4c496"
+      castShadows: false
     - type: Machine
       board: PortableGeneratorSuperPacmanMachineCircuitboard
     - type: FuelGenerator
@@ -290,6 +326,26 @@
             True: { visible: true }
             False: { visible: false }
 
+    - type: GeneratorPanel
+      model: J.R.P.A.C.M.A.N. PG-8
+      wear: 0.35
+      paint: "#5a4038"
+      accent: "#7fb0bd"
+    - type: GeneratorEffects
+      style: Combustion
+      exhaust: -0.22, -0.28
+      smokeColor: "#5a5a5a"
+      smokeRate: 2.5
+      sparkColor: "#f2b43a"
+      sparkRate: 0
+      shake: 0.03
+      lightEnergy: 0.5
+      backfireRate: 0.05
+    - type: PointLight
+      enabled: false
+      radius: 1.4
+      color: "#d9a878"
+      castShadows: false
     - type: Machine
       board: PortableGeneratorJrPacmanMachineCircuitboard
     - type: FuelGenerator
@@ -365,3 +421,90 @@
           behaviors:
             - !type:SolutionExplosionBehavior
               solution: tank
+
+- type: entity
+  name: R.I.C.E.P.A.C.M.A.N.-type wood gasifier generator
+  description: |-
+    A barrel, a lawnmower engine and a sack of rice, held together by optimism.
+    Gasifies wood planks and rice. Rated for up to 5 kW, on a good day.
+  parent: PortableGeneratorBase
+  id: PortableGeneratorRicePacman
+  suffix: Wood and Rice, 5 kW
+  components:
+    - type: ESVerbAnchorable # Goob
+    - type: AmbientSound
+      range: 6
+      volume: -3
+    - type: Sprite
+      sprite: Structures/Power/Generation/rice_generator.rsi
+      layers:
+        - state: riceg0
+          map: [ "enum.GeneratorVisualLayers.Body" ]
+        - state: riceg_unlit
+          map: [ "enum.GeneratorVisualLayers.Unlit" ]
+          shader: unshaded
+          visible: false
+    - type: GenericVisualizer
+      visuals:
+        enum.GeneratorVisuals.Running:
+          enum.GeneratorVisualLayers.Body:
+            True: { state: riceg0on }
+            False: { state: riceg0 }
+          enum.GeneratorVisualLayers.Unlit:
+            True: { visible: true }
+            False: { visible: false }
+    - type: Machine
+      board: PortableGeneratorRicePacmanMachineCircuitboard
+    - type: FuelGenerator
+      minTargetPower: 2000
+      targetPower: 4000
+      optimalPower: 4000
+      maxTargetPower: 5000
+      # One plank-equivalent every 20 seconds.
+      optimalBurnRate: 0.05
+      fuelEfficiencyConstant: 0.9
+    - type: BiomassFuelGeneratorAdapter
+    - type: MaterialStorage
+      storageLimit: 3000
+      materialWhiteList: [Wood]
+    - type: PortableGenerator
+      startTime: 3
+    - type: NodeContainer
+      examinable: true
+      nodes:
+        output:
+          !type:CableDeviceNode
+          nodeGroupID: Apc
+    - type: PowerMonitoringDevice
+      group: Generator
+      loadNode: output
+      sprite: Structures/Power/Generation/rice_generator.rsi
+      state: riceg0
+    - type: PowerSupplier
+      voltage: Apc
+      supplyRampRate: 250
+      supplyRampTolerance: 500
+    - type: GeneratorExhaustGas
+      gasType: CarbonDioxide
+      moleRatio: 3
+    - type: GeneratorPanel
+      model: R.I.C.E.P.A.C.M.A.N. PG-5
+      wear: 1
+      paint: "#5c432c"
+      accent: "#e8d59a"
+    - type: GeneratorEffects
+      style: Biomass
+      exhaust: -0.22, -0.28
+      smokeColor: "#aaa59a"
+      smokeRate: 3.5
+      sparkColor: "#df6a1e"
+      sparkRate: 0
+      huskRate: 3
+      shake: 0.04
+      lightEnergy: 0.8
+      backfireRate: 0.07
+    - type: PointLight
+      enabled: false
+      radius: 1.4
+      color: "#d9905a"
+      castShadows: false

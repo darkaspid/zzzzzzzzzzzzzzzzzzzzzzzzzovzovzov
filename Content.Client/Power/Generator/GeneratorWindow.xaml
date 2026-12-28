@@ -1,52 +1,48 @@
 <!--
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- Pixel-art layout: one art pixel is 2 UI units, so every offset and size here is even. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-                xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                MinSize="450 250"
-                SetSize="450 250"
+                xmlns:p="clr-namespace:Content.Client.Power.Generator.Panel"
+                MinSize="724 660"
+                SetSize="724 660"
                 Resizable="False"
                 Title="{Loc 'portable-generator-ui-title'}">
-    <BoxContainer Margin="4 0" Orientation="Horizontal">
-        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="2" VerticalAlignment="Top" Margin="5">
-            <GridContainer Margin="2 0 0 0" Columns="2" HorizontalExpand="True">
-                <Label Name="StatusLabel" Text="{Loc 'portable-generator-ui-power-switch'}" HorizontalExpand="True" />
-                <Control MinWidth="120">
-                    <Button Name="StartButton" Text="{Loc 'portable-generator-ui-start'}" />
-                    <Button Name="StopButton" Text="{Loc 'portable-generator-ui-stop'}" />
-                    <ProgressBar Name="StartProgress" MaxValue="1" />
-                    <Label Name="LabelUnanchored" Text="{Loc 'portable-generator-ui-unanchored'}" />
-                </Control>
-                <!-- Power -->
-                <Label Text="{Loc 'portable-generator-ui-target-power-label'}"/>
-                <SpinBox Name="TargetPower" HorizontalExpand="True"/>
-                <Label Text="{Loc 'portable-generator-ui-efficiency-label'}"/>
-                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                    <Label Name="Efficiency" Text="???%" />
-                    <Label Name="Eta" HorizontalExpand="True" Margin="4 0 0 0" />
-                </BoxContainer>
-                <Label Text="{Loc 'portable-generator-ui-fuel-use-label'}"/>
-                <ProgressBar Name="FuelFraction" MinValue="0" MaxValue="1" HorizontalExpand="True"/>
-                <Label Text="{Loc 'portable-generator-ui-fuel-left-label'}"/>
-                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                    <Label Name="FuelLeft" Text="0" HorizontalExpand="True"/>
-                    <Button Name="FuelEject" Text="{Loc 'portable-generator-ui-eject'}" />
-                </BoxContainer>
-                <Label Name="OutputSwitchLabel" Text="{Loc 'portable-generator-ui-switch'}" Visible="False" />
-                <Button Name="OutputSwitchButton" Visible="False" />
-                <!-- Network stats menu -->
-                <Label Text="{Loc 'portable-generator-ui-network-stats'}"/>
-                <Control>
-                    <Label Name="NetworkStats" />
-                </Control>
-            </GridContainer>
-            <Label Margin="2 0 0 0" Name="CloggedLabel" FontColorOverride="Red" Text="{Loc 'portable-generator-ui-clogged'}" />
-        </BoxContainer>
-        <cc:VSeparator StyleClasses="LowDivider"/>
-        <PanelContainer Margin="12 0 0 0" StyleClasses="Inset" VerticalAlignment="Center">
-            <SpriteView Name="EntityView" SetSize="64 64" Scale="2 2" OverrideDirection="South" Margin="15"/>
-        </PanelContainer>
-    </BoxContainer>
+    <p:PanelPlate Name="Chassis" SetSize="720 624" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <!-- Nameplate -->
+        <SpriteView Name="EntityView" Margin="18 18 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="64 64" Scale="2 2" OverrideDirection="South"/>
+        <p:PixelLabel Name="ModelLabel" Margin="94 24 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="476 28" TextScale="2"/>
+        <p:PixelLabel Name="RatingLabel" Margin="94 60 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="476 14" FontColorOverride="#d8dadd"/>
+        <p:HourMeter Name="Hours" Margin="576 22 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:PanelSection Name="MeterSection" Margin="12 94 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="696 156"/>
+        <p:AnalogGauge Name="VoltGauge" Margin="20 114 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:AnalogGauge Name="LoadGauge" Margin="192 114 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:AnalogGauge Name="FreqGauge" Margin="364 114 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:AnalogGauge Name="EngineGauge" Margin="536 114 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:PanelSection Name="ControllerSection" Margin="12 256 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="456 196"/>
+        <p:LcdScreen Name="Lcd" Margin="20 274 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:PanelSection Name="SignalSection" Margin="472 256 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="236 196"/>
+        <p:IndicatorLamp Name="RunLamp" Margin="478 278 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:IndicatorLamp Name="AnchorLamp" Margin="478 300 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:IndicatorLamp Name="StartLamp" Margin="478 322 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:IndicatorLamp Name="FuelLamp" Margin="582 278 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:IndicatorLamp Name="OverloadLamp" Margin="582 300 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:IndicatorLamp Name="FaultLamp" Margin="582 322 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:LevelBar Name="FuelBar" Margin="480 348 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:LevelBar Name="RiceBar" Margin="480 380 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" Visible="False"/>
+        <p:LevelBar Name="AshBar" Margin="480 412 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" Visible="False"/>
+        <p:PanelSection Name="ControlSection" Margin="12 458 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="696 158" Cells="True"/>
+        <p:PowerKnob Name="Knob" Margin="20 480 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:RotarySelector Name="OutputSwitchButton" Margin="196 480 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" Visible="False"/>
+        <Control Margin="304 486 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="128 92">
+            <BoxContainer Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <p:PanelButton Name="FuelEject" SetSize="96 80"/>
+                <p:PanelButton Name="CleanButton" SetSize="96 36" Margin="0 4 0 0" Visible="False"/>
+            </BoxContainer>
+        </Control>
+        <p:KeySwitch Name="StartButton" Margin="442 480 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <p:PanelButton Name="StopButton" Margin="590 492 0 0" HorizontalAlignment="Left" VerticalAlignment="Top" SetSize="104 104" Round="True"/>
+    </p:PanelPlate>
 </controls:FancyWindow>

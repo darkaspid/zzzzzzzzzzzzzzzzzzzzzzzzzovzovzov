@@ -62,4 +62,10 @@ public sealed partial class FuelGeneratorComponent : Component
     /// </summary>
     [DataField]
     public float FuelEfficiencyConstant = 1.3f;
+
+    /// <summary>
+    /// Total time this generator has been running (hour meter).
+    /// </summary>
+    [DataField]
+    public TimeSpan RunTime;
 }

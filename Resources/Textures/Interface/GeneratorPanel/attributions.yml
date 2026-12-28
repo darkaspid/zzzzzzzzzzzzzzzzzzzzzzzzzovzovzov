@@ -1,0 +1,4 @@
+- files: ["chassis.png", "font.png", "gauge.png", "gauge_hub.png", "key.png", "lamp.png", "lcd.png", "rust.png", "stop.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Generated for the generator overhaul"
+  source: "Original work"

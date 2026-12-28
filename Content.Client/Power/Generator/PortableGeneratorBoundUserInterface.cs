@@ -35,6 +35,7 @@ public sealed class PortableGeneratorBoundUserInterface : BoundUserInterface
         _window.OnPower += SetTargetPower;
         _window.OnEjectFuel += EjectFuel;
         _window.OnSwitchOutput += SwitchOutput;
+        _window.OnCleanAsh += () => SendMessage(new PortableGeneratorCleanAshMessage());
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
