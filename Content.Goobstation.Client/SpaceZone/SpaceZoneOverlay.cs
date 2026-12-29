@@ -9,7 +9,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Client.SpaceZone;
 
-/// <summary>Туман разгерма (обзор 1 тайл) + красно-чёрная пелена G-LOC.</summary>
+/// <summary>Туман разгерметизации.</summary>
 public sealed partial class SpaceZoneOverlay : Overlay
 {
     [Dependency] private IEntityManager _entMan = default!;
@@ -33,7 +33,7 @@ public sealed partial class SpaceZoneOverlay : Overlay
     {
         if (_player.LocalEntity is not { } uid || !_entMan.TryGetComponent(uid, out SpaceStatusComponent? s))
             return false;
-        return _timing.CurTime < s.FogUntil || s.GLoc > 0.01f || _fog > 0.01f;
+        return _timing.CurTime < s.FogUntil || _fog > 0.01f;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -48,7 +48,6 @@ public sealed partial class SpaceZoneOverlay : Overlay
 
         _shader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
         _shader.SetParameter("fog", _fog);
-        _shader.SetParameter("gloc", s.GLoc);
 
         var h = args.WorldHandle;
         h.UseShader(_shader);

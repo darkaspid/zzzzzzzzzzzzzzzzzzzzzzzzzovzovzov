@@ -7,6 +7,8 @@
   id: BaseMobDwarf
   abstract: true
   components:
+  - type: RimBody
+    body: RimDwarf
   - type: Hunger
   - type: Thirst
   - type: Icon

@@ -28,8 +28,33 @@ public sealed class RagdollBody
         Count = 15;
 
     private const float Step = 1f / 120f;
-    private const float Gravity = 200f;
-    private const float FallTime = 0.5f;
+    /// <summary>How far from horizontal a body on the floor may lie, radians.</summary>
+    private const float MaxLieTilt = 0.3f;
+    private const float FallTime = 0.65f;
+    /// <summary>The knees give way first, the trunk starts to tip only after this.</summary>
+    private const float BuckleTime = 0.12f;
+
+    /// <summary>
+    /// Ways a person really ends up on the floor. Per side: shoulder, elbow, hip, knee. Last value: head.
+    /// Positive angles open away from the body, negative ones fold towards it.
+    /// </summary>
+    private static readonly float[][] Poses =
+    {
+        // Lopsided on purpose: matching limbs look like a toy, four spread ones like a starfish.
+        // One arm thrown past the head, the other on the stomach, one knee up.
+        new[] { 2.2f, 0.3f, 0.02f, 0f, 0.15f, -0.4f, 0.15f, -0.65f, 0.35f },
+        // One arm out, the other across the chest, one leg folded.
+        new[] { 1.2f, 0.45f, 0.35f, -0.7f, -0.2f, -0.35f, -0.05f, 0f, -0.35f },
+        // Half curled, knees at different heights.
+        new[] { 0.7f, -0.5f, 0.42f, -0.7f, 0.15f, -0.3f, 0f, -0.35f, 0.4f },
+        // An arm trapped by the side, the other one up.
+        new[] { -0.1f, 0f, 0.05f, 0f, 1.7f, 0.5f, 0.3f, -0.65f, -0.3f },
+        // Arms fallen at different angles, legs loose.
+        new[] { 1.0f, -0.5f, -0.05f, -0.1f, 2.0f, 0.35f, 0.3f, -0.3f, 0.25f },
+    };
+
+    /// <summary>Poses of someone alive and in pain: clutching and curling.</summary>
+    private static readonly int[] HurtPoses = { 1, 2 };
     private const int Iterations = 8;
 
     /// <summary>A heavy torso drags the light limbs around, not the other way round.</summary>
@@ -54,6 +79,8 @@ public sealed class RagdollBody
     private readonly Joint[] _joints;
     /// <summary>The relaxed angle of each joint, a little different on every fall.</summary>
     private readonly float[] _slack;
+    /// <summary>The same for critical condition.</summary>
+    private readonly float[] _hurt;
     private readonly float[] _phase;
     private readonly Random _random;
     private readonly bool _sideView;
@@ -78,6 +105,7 @@ public sealed class RagdollBody
 
     /// <summary>Where on the tile the middle of the torso comes to rest.</summary>
     private readonly Vector2 _home;
+    private readonly Vector2 _start;
 
     /// <summary>Turning speed of the whole body, radians per second.</summary>
     private float _spin;
@@ -171,33 +199,25 @@ public sealed class RagdollBody
         _joints = new[]
         {
             J(Pelvis, Neck, Head, 0.4f, 1.0f),
-            J(Neck, ShoulderL, ElbowL, 2.3f * swing, 0.5f), J(ShoulderL, ElbowL, HandL, 1.3f * swing, 0.35f),
-            J(Neck, ShoulderR, ElbowR, 2.3f * swing, 0.5f), J(ShoulderR, ElbowR, HandR, 1.3f * swing, 0.35f),
-            J(Neck, HipL, KneeL, 0.55f, 0.8f), J(HipL, KneeL, FootL, 1.3f, 0.5f),
-            J(Neck, HipR, KneeR, 0.55f, 0.8f), J(HipR, KneeR, FootR, 1.3f, 0.5f),
+            J(Neck, ShoulderL, ElbowL, 2.3f * swing, 0.5f), J(ShoulderL, ElbowL, HandL, 0.55f * swing, 0.4f),
+            J(Neck, ShoulderR, ElbowR, 2.3f * swing, 0.5f), J(ShoulderR, ElbowR, HandR, 0.55f * swing, 0.4f),
+            J(Neck, HipL, KneeL, 0.45f, 0.9f), J(HipL, KneeL, FootL, 0.75f, 0.8f),
+            J(Neck, HipR, KneeR, 0.45f, 0.9f), J(HipR, KneeR, FootR, 0.75f, 0.8f),
         };
 
-        _slack = new float[_joints.Length];
+        var mirror = _random.Next(2) == 0;
+        _slack = MakePose(Poses[_random.Next(Poses.Length)], mirror);
+        _hurt = MakePose(Poses[HurtPoses[_random.Next(HurtPoses.Length)]], mirror);
         _phase = new float[_joints.Length];
         for (var j = 0; j < _joints.Length; j++)
         {
-            var child = _joints[j].Child;
-            // Limbs fall away from the body, not through it: outwards is negative on the left, positive on the right.
-            var side = child is ElbowL or HandL or KneeL or FootL ? -1f : 1f;
-            _slack[j] = child switch
-            {
-                Head => Range(-1f, 1f),
-                // Elbows and knees fold either way when seen from above.
-                HandL or HandR => Range(-0.55f, 0.55f),
-                // Knees fold back towards the middle, so a splayed thigh does not become a split.
-                FootL or FootR => side * Range(-0.75f, 0.1f),
-                _ => side * Range(-0.1f, 0.85f),
-            } * _joints[j].Range;
             _phase[j] = Range(0, MathF.Tau);
         }
 
-        LieAngle = FallSign * (MathF.PI / 2f + Range(-0.95f, 0.95f));
-        _home = new Vector2(Range(-3f, 3f), Range(-4f, 2f));
+        LieAngle = FallSign * (MathF.PI / 2f + Range(-MaxLieTilt, MaxLieTilt));
+        _home = new Vector2(Range(-1f, 1f), Range(-1f, 0f));
+
+        _start = (Rest[Neck] + Rest[Pelvis]) * 0.5f;
 
         if (startLying)
             Settle();
@@ -207,6 +227,25 @@ public sealed class RagdollBody
         void Set(int i, float x, float y) => Rest[i] = new Vector2(x, y);
         Link L(int a, int b) => new(a, b, Vector2.Distance(Rest[a], Rest[b]));
         Joint J(int a, int b, int c, float range, float tone) => new(a, b, c, Bend(Rest, a, b, c), range, tone);
+    }
+
+    /// <summary>Turns a pose into joint offsets, with a little noise so no two bodies match exactly.</summary>
+    private float[] MakePose(float[] pose, bool mirror)
+    {
+        var result = new float[_joints.Length];
+        result[0] = pose[8] * (mirror ? -1f : 1f);
+        for (var j = 1; j < _joints.Length; j++)
+        {
+            // Joints are listed as: head, left arm, right arm, left leg, right leg.
+            var left = _joints[j].Child is ElbowL or HandL or KneeL or FootL;
+            var lower = _joints[j].Child is HandL or HandR or FootL or FootR;
+            var leg = _joints[j].Child is KneeL or KneeR or FootL or FootR;
+            var column = (left ^ mirror ? 0 : 4) + (leg ? 2 : 0) + (lower ? 1 : 0);
+            var angle = (pose[column] + Range(-0.06f, 0.06f)) * (left ? -1f : 1f);
+            result[j] = Math.Clamp(angle, -_joints[j].Range, _joints[j].Range);
+        }
+
+        return result;
     }
 
     /// <summary>Puts a body which was found already down straight into its final sprawl.</summary>
@@ -246,35 +285,26 @@ public sealed class RagdollBody
     /// </summary>
     public static float HeadingAngle(Vector2 velocity) => MathF.Atan2(-velocity.X, velocity.Y);
 
-    public void Slide(Vector2 velocity)
-    {
-        var speed = velocity.Length();
-        if (speed < 1f)
-            return;
-
-        velocity *= MathF.Min(speed, 90f) / speed;
-        for (var i = 0; i < Count; i++)
-        {
-            _prev[i] -= velocity * Step;
-        }
-    }
 
     /// <summary>Makes the body fall towards where it was heading, give or take.</summary>
     public void FallTowards(Vector2 velocity)
     {
-        LieAngle = Wrap(HeadingAngle(velocity) + Range(-0.35f, 0.35f));
-        FallSign = LieAngle < 0 ? -1f : 1f;
+        var heading = Wrap(HeadingAngle(velocity) + Range(-0.15f, 0.15f));
+        // Running straight up or down has no side of its own: keep the one already picked.
+        if (MathF.Abs(velocity.X) > MathF.Abs(velocity.Y) * 0.3f)
+            FallSign = heading < 0 ? -1f : 1f;
+
+        // The sprite is a side-on figure, so a corpse lies across the tile and never ends up on its head.
+        LieAngle = FallSign * Math.Clamp(MathF.Abs(heading), MathF.PI / 2f - MaxLieTilt, MathF.PI / 2f + MaxLieTilt);
     }
 
     /// <summary>Initial toppling: the further a point is from the feet, the faster it swings.</summary>
     public void Topple(float strength = 1f)
     {
-        // The knees give way and the arms fly up, never the same way twice.
-        Impulse(KneeL, new Vector2(Range(-35, 35), Range(-10, 20)) * strength);
-        Impulse(KneeR, new Vector2(Range(-35, 35), Range(-10, 20)) * strength);
-        Impulse(HandL, new Vector2(Range(-60, 20), Range(-20, 60)) * strength);
-        Impulse(HandR, new Vector2(Range(-20, 60), Range(-20, 60)) * strength);
-        Impulse(Head, new Vector2(-FallSign * Range(10, 35), 0) * strength);
+        // Loose arms and a head which drops late.
+        Impulse(HandL, new Vector2(Range(-16, 4), Range(-6, 18)) * strength);
+        Impulse(HandR, new Vector2(Range(-4, 16), Range(-6, 18)) * strength);
+        Impulse(Head, new Vector2(-FallSign * Range(4, 14), 0) * strength);
     }
 
     public void Impulse(int point, Vector2 velocity)
@@ -328,9 +358,9 @@ public sealed class RagdollBody
     }
 
     /// <summary>Rotates the whole body around its middle without adding speed to the limbs.</summary>
-    private void Turn(float angle, float limbs = 1f)
+    private void Turn(float angle, float limbs = 1f, Vector2? around = null)
     {
-        var pivot = (Pos[Neck] + Pos[Pelvis]) * 0.5f;
+        var pivot = around ?? (Pos[Neck] + Pos[Pelvis]) * 0.5f;
         for (var i = 0; i < Count; i++)
         {
             var part = i is Neck or Pelvis or ShoulderL or ShoulderR or HipL or HipR or Head ? angle : angle * limbs;
@@ -371,10 +401,9 @@ public sealed class RagdollBody
         _since += Step;
         Breathe();
 
-        // Gravity only matters while falling. Once flat on the floor it pushes into the screen.
+        // Seen from above, gravity pushes into the screen: the fall itself is driven by GuideFall.
         var falling = !Weightless && _time < FallTime;
         var drag = Weightless ? 0.995f : falling ? 0.98f : 0.955f;
-        var gravity = falling ? 110f : 0f;
 
         var motion = 0f;
         for (var i = 0; i < Count; i++)
@@ -387,7 +416,7 @@ public sealed class RagdollBody
 
             motion = MathF.Max(motion, velocity.LengthSquared());
             _prev[i] = Pos[i];
-            Pos[i] += velocity + new Vector2(0, -gravity * Step * Step);
+            Pos[i] += velocity;
         }
 
         _calm = motion < 0.0004f && MathF.Abs(_spin) < 0.05f ? _calm + Step : 0;
@@ -397,12 +426,22 @@ public sealed class RagdollBody
         if (!Weightless)
             _spin *= 0.975f;
 
-        // Stay over the own tile.
-        var drift = ((Pos[Neck] + Pos[Pelvis]) * 0.5f - (falling || Weightless ? Vector2.Zero : _home)) * 0.04f;
+        // The middle of the torso glides once to its resting spot: no dip on the way and no pull back.
+        var settle = Math.Clamp(_time / FallTime, 0f, 1f);
+        var drift = Weightless
+            ? (Pos[Neck] + Pos[Pelvis]) * 0.5f * 0.03f
+            : ((Pos[Neck] + Pos[Pelvis]) * 0.5f - Vector2.Lerp(_start, _home, settle * settle)) * 0.25f;
         for (var i = 0; i < Count; i++)
         {
             Pos[i] -= drift;
             _prev[i] -= drift;
+        }
+
+        // Upright or head down reads as broken: ease the body back to lying, whatever turned it.
+        if (!Weightless && _time > FallTime * 3 && MathF.Abs(MathF.Abs(Angle) - MathF.PI / 2f) > MaxLieTilt + 0.1f)
+        {
+            Turn(Math.Clamp(Wrap(LieAngle - Angle), -0.012f, 0.012f));
+            _calm = 0;
         }
 
         // Muscles. A stun locks the body up in a tremor which wears off; death lets go over half a second.
@@ -419,14 +458,14 @@ public sealed class RagdollBody
                 tremor = 0f;
                 break;
             default:
-                tone = 0.001f + 0.006f * MathF.Max(0, 1f - _since * 2f);
+                tone = 0.01f;
                 tremor = 0f;
                 break;
         }
 
         // While going down the limbs are still being thrown into their places.
-        if (_time < FallTime * 3)
-            tone = MathF.Max(tone, 0.008f);
+        if (_time < FallTime * 2.5f)
+            tone = MathF.Max(tone, _time < FallTime ? 0.006f : 0.025f);
 
         if (Weightless)
         {
@@ -439,29 +478,62 @@ public sealed class RagdollBody
             GuideFall();
         }
 
+        // Loose ends have weight: while the trunk goes down they lag and swing towards the floor.
+        if (!Weightless && _time < FallTime * 1.4f)
+        {
+            foreach (var end in new[] { Head, ElbowL, HandL, ElbowR, HandR, KneeL, FootL, KneeR, FootR })
+            {
+                Pos[end] -= new Vector2(0, (end is HandL or HandR ? 130f : 70f) * Step * Step);
+            }
+        }
+
         Twitch();
 
         for (var iteration = 0; iteration < Iterations; iteration++)
         {
+            var buckle = !Weightless && _time < FallTime
+                ? MathF.Sin(MathF.PI * MathF.Min(1f, _time / FallTime * 1.15f))
+                : 0f;
+            // A stunned body goes stiff as a board and only relaxes as the shock wears off.
+            var relax = Condition == RagdollCondition.Stunned ? 1f - MathF.Exp(-_since * 1.6f) : 1f;
+            var pose = Condition == RagdollCondition.Critical ? _hurt : _slack;
+
             for (var j = 0; j < _joints.Length; j++)
             {
+                var joint = _joints[j];
                 var shake = tremor * MathF.Sin(_time * 34f + _phase[j]);
                 if (Weightless)
-                    shake = 0.45f * MathF.Sin(_time * 0.9f + _phase[j]);
-                SolveJoint(_joints[j], _slack[j] + shake, tone * _joints[j].Tone);
+                    shake = 0.3f * MathF.Sin(_time * 0.9f + _phase[j]);
+
+                var target = pose[j] * relax + shake;
+                var strength = tone * joint.Tone;
+
+                // Both knees fold to the same side as the legs give way, the head drops with them.
+                if (buckle > 0f && joint.Child is FootL or FootR)
+                {
+                    target = Math.Clamp(target + FallSign * 0.3f * buckle, -joint.Range, joint.Range);
+                    strength = MathF.Max(strength, 0.008f);
+                }
+                else if (buckle > 0f && joint.Child is KneeL or KneeR)
+                {
+                    target -= FallSign * 0.12f * buckle;
+                    strength = MathF.Max(strength, 0.008f);
+                }
+
+                SolveJoint(joint, target, strength);
             }
 
             foreach (var link in _links)
                 SolveLink(link);
 
-            // Only once the body is down: fighting the fall itself would add momentum.
-            if (!_sideView && !Weightless && _time > FallTime * 2)
+            if (!_sideView)
             {
-                KeepOutside(ElbowL);
-                KeepOutside(HandL);
-                KeepOutside(ElbowR);
-                KeepOutside(HandR);
+                KeepApart(KneeL, -1f, 1.6f);
+                KeepApart(KneeR, 1f, 1.6f);
+                KeepApart(FootL, -1f, 1.8f);
+                KeepApart(FootR, 1f, 1.8f);
             }
+
         }
 
         DampJoints();
@@ -482,28 +554,25 @@ public sealed class RagdollBody
 
             if (_time < FallTime * 3 && _idle > FallTime)
                 Turn(Wrap(LieAngle - Angle) * 0.04f);
-            // A body nearly upright on screen reads as standing: ease it over once left alone.
-            else if (_idle > 0.5f && MathF.Abs(Angle) < 0.7f)
-                Turn((Angle < 0 ? -1f : 1f) * 0.006f);
 
             return;
         }
 
-        var progress = _time / FallTime;
-        var error = Wrap(LieAngle * progress * progress - Angle);
+        var progress = Math.Clamp((_time - BuckleTime) / (FallTime - BuckleTime), 0f, 1f);
+        var error = Wrap(LieAngle * MathF.Pow(progress, 2.2f) - Angle);
 
         // While falling never pull the body back up.
         if (error * MathF.Sign(LieAngle) > 0)
-            Turn(error * 0.12f, 0.35f);
+            Turn(error * 0.14f, 0.55f);
     }
 
     /// <summary>On hitting the floor the head whips and the loose ends bounce once.</summary>
     private void Slap()
     {
-        Impulse(Head, new Vector2(-FallSign * Range(10, 30), Range(-30, 30)));
+        Impulse(Head, new Vector2(-FallSign * Range(6, 16), Range(-14, 14)));
         foreach (var end in new[] { HandL, HandR, FootL, FootR })
         {
-            Impulse(end, new Vector2(Range(-35, 35), Range(-45, 45)));
+            Impulse(end, new Vector2(Range(-7, 7), Range(-4, 12)));
         }
     }
 
@@ -528,13 +597,26 @@ public sealed class RagdollBody
 
         // Critical patients breathe slowly and in gasps (agonal breathing).
         var critical = Condition == RagdollCondition.Critical;
-        var breath = MathF.Max(0, MathF.Sin(_time * (critical ? 1.8f : 5f)));
-        if (critical)
-            breath *= breath * breath * breath;
+        var rate = critical ? 1.8f : 5f;
+        var depth = critical ? 0.7f : 0.3f;
+        var change = (Chest(_time) - Chest(_time - Step)) * depth;
+        var spine = Pos[Neck] - Pos[Pelvis];
+        if (spine.LengthSquared() < 0.01f)
+            return;
 
-        var offset = new Vector2(0, breath * (critical ? 0.022f : 0.008f));
-        Pos[Neck] += offset;
-        Pos[Head] += offset;
+        // Along the spine and into the history as well: breathing must never add speed, or the body creeps.
+        var offset = Vector2.Normalize(spine) * change;
+        foreach (var i in new[] { Head, Neck, ShoulderL, ShoulderR })
+        {
+            Pos[i] += offset;
+            _prev[i] += offset;
+        }
+
+        float Chest(float time)
+        {
+            var breath = MathF.Max(0, MathF.Sin(time * rate));
+            return critical ? breath * breath * breath * breath : breath;
+        }
     }
 
     /// <summary>Rare single jerks of one hand, foot or the head.</summary>
@@ -580,22 +662,21 @@ public sealed class RagdollBody
         Pos[joint.Pivot] -= shift * (1f - share);
     }
 
-    /// <summary>Stops an arm from passing through the chest to the other side of the body.</summary>
-    private void KeepOutside(int point)
+    /// <summary>Keeps a leg on its own side of the body's middle line.</summary>
+    private void KeepApart(int point, float side, float minimum)
     {
         var spine = Pos[Neck] - Pos[Pelvis];
         if (spine.LengthSquared() < 0.01f)
             return;
 
         spine = Vector2.Normalize(spine);
-        var normal = new Vector2(spine.Y, -spine.X) * MathF.Sign(Rest[point].X);
+        var normal = new Vector2(spine.Y, -spine.X) * side;
         var distance = Vector2.Dot(Pos[point] - Pos[Pelvis], normal);
-        var minimum = MathF.Abs(Rest[point].X) * 0.75f;
         if (distance >= minimum)
             return;
 
-        // Move the history too: a pure position fix must not add speed, or the body would fly off.
-        var fix = normal * (minimum - distance) * 0.3f;
+        // Into the history too: a pure position fix adds no speed.
+        var fix = normal * (minimum - distance) * 0.5f;
         Pos[point] += fix;
         _prev[point] += fix;
     }

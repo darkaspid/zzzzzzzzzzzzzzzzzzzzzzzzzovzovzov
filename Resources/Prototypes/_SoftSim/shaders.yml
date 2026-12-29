@@ -1,0 +1,32 @@
+- type: shader
+  id: SoftSimLattice
+  kind: source
+  path: "/Textures/_SoftSim/Shaders/lattice.swsl"
+
+- type: shader
+  id: SoftSimCloth
+  kind: source
+  path: "/Textures/_SoftSim/Shaders/cloth.swsl"
+
+- type: shader
+  id: SoftSimClothUnshaded
+  kind: source
+  path: "/Textures/_SoftSim/Shaders/cloth_unshaded.swsl"
+
+- type: shader
+  id: SoftSimClothDisplaced
+  kind: source
+  path: "/Textures/_SoftSim/Shaders/cloth_displaced.swsl"
+  params:
+    displacementSize: 127
+
+- type: shader
+  id: SoftSimClothDisplacedStencil
+  kind: source
+  path: "/Textures/_SoftSim/Shaders/cloth_displaced.swsl"
+  stencil:
+    ref: 1
+    op: Keep
+    func: NotEqual
+  params:
+    displacementSize: 127

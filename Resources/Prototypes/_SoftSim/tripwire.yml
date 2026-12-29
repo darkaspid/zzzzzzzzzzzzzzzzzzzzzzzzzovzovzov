@@ -1,0 +1,89 @@
+- type: stack
+  id: SoftSimTripwire
+  name: softsim-tripwire-stack
+  spawn: SoftSimTripwireCoil1
+  maxCount: 10
+
+- type: entity
+  id: SoftSimTripwireCoil
+  parent: BaseItem
+  name: tripwire spool
+  description: Thin steel wire. Lay it tile by tile, then rig a gun, grenade or charge to it.
+  components:
+  - type: Sprite
+    sprite: _SoftSim/tripwire.rsi
+    state: coil
+  - type: Item
+    size: Small
+  - type: Stack
+    stackType: SoftSimTripwire
+    count: 10
+  - type: SoftSimTripwireCoil
+
+- type: entity
+  id: SoftSimTripwireCoil1
+  parent: SoftSimTripwireCoil
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  id: SoftSimTripwire
+  name: tripwire
+  description: Barely visible. Do not stretch it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _SoftSim/tripwire.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: tripcable_0
+    - state: post
+      map: [ "post" ]
+      visible: false
+    - state: mount
+      map: [ "mount" ]
+      visible: false
+    - state: mount
+      map: [ "device" ]
+      visible: false
+    - state: led_arming
+      map: [ "led" ]
+      shader: unshaded
+      visible: false
+  - type: IconSmooth
+    key: softsimTripwire
+    base: tripcable_
+    mode: CardinalFlags
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.SoftSimTripwireVisuals.State:
+        mount:
+          Empty: { visible: false }
+          Arming: { visible: true }
+          Armed: { visible: true }
+        led:
+          Empty: { visible: false }
+          Arming: { visible: true, state: led_arming }
+          Armed: { visible: true, state: led_armed }
+  - type: ContainerContainer
+    containers:
+      softsim_device: !type:ContainerSlot
+  - type: SoftSimTripwire
+
+- type: listing
+  id: UplinkSoftSimTripwire
+  name: softsim-uplink-tripwire-name
+  description: softsim-uplink-tripwire-desc
+  productEntity: SoftSimTripwireCoil
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkExplosives

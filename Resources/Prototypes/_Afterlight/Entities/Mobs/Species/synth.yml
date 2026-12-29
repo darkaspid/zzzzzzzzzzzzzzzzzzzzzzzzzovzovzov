@@ -5,6 +5,8 @@
   id: BaseMobSynth
   name: Urist McBeeper
   components:
+  - type: RimBody
+    body: RimSynth
   - type: LanguageKnowledge
     speaks:
     - TauCetiBasic

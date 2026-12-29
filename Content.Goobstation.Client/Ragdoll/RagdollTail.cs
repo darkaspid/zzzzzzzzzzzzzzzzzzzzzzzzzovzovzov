@@ -120,7 +120,7 @@ public sealed class RagdollTail
                 var velocity = (Pos[i] - _prev[i]) * (body.Weightless ? 0.99f : 0.92f);
                 _prev[i] = Pos[i];
                 // Gravity only while falling: a tail on the floor or in space does not hang down.
-                var gravity = !body.Weightless && body.Time < 0.5f ? 110f : 0f;
+                var gravity = !body.Weightless && body.Time < 0.65f ? 110f : 0f;
                 Pos[i] += velocity + new Vector2(0, -gravity * step * step);
 
                 // A living tail lashes (stun) or sways weakly (critical). The tip moves the most.

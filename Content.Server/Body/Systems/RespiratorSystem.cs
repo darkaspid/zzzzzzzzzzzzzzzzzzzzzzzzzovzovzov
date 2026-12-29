@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Body;
 using Content.Server.Administration.Logs;
@@ -79,9 +79,15 @@ public sealed partial class RespiratorSystem : EntitySystem // Goob - made parti
     {
         base.Update(frameTime);
 
+        var entries = new List<(EntityUid, RespiratorComponent, BodyComponent)>();
         var query = EntityQueryEnumerator<RespiratorComponent, BodyComponent>();
-        while (query.MoveNext(out var uid, out var respirator, out var body))
+        while (query.MoveNext(out var qUid, out var qRespirator, out var qBody))
+            entries.Add((qUid, qRespirator, qBody));
+
+        foreach (var (uid, respirator, body) in entries)
         {
+            if (Deleted(uid))
+                continue;
             if (_gameTiming.CurTime < respirator.NextUpdate)
                 continue;
 

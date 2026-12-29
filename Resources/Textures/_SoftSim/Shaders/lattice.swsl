@@ -1,0 +1,46 @@
+light_mode unshaded;
+
+// Post-shader: warps the already lit sprite by a 3x3 lattice. Offsets are sprite pixels, +y up.
+uniform highp vec2 n0;
+uniform highp vec2 n1;
+uniform highp vec2 n2;
+uniform highp vec2 n3;
+uniform highp vec2 n4;
+uniform highp vec2 n5;
+uniform highp vec2 n6;
+uniform highp vec2 n7;
+uniform highp vec2 n8;
+uniform highp vec2 spriteSize;
+uniform highp float pxScale;
+
+highp vec2 displacement(highp vec2 q) {
+    highp vec2 p = clamp(q, 0.0, 1.0) * 2.0;
+    highp vec2 cell = min(floor(p), vec2(1.0));
+    highp vec2 f = p - cell;
+
+    highp vec2 bl;
+    highp vec2 br;
+    highp vec2 tl;
+    highp vec2 tr;
+
+    if (cell.y < 0.5) {
+        if (cell.x < 0.5) { bl = n0; br = n1; tl = n3; tr = n4; }
+        else { bl = n1; br = n2; tl = n4; tr = n5; }
+    } else {
+        if (cell.x < 0.5) { bl = n3; br = n4; tl = n6; tr = n7; }
+        else { bl = n4; br = n5; tl = n7; tr = n8; }
+    }
+
+    return mix(mix(bl, br, f.x), mix(tl, tr, f.x), f.y);
+}
+
+void fragment() {
+    // The render target is 1.25x the sprite, so the sprite covers 0.1..0.9.
+    highp vec2 q = (UV2 - vec2(0.1)) / 0.8;
+
+    // Two fixed-point steps of the inverse warp.
+    highp vec2 d = displacement(q);
+    d = displacement(q - d / spriteSize);
+
+    COLOR = zTexture(UV - d * pxScale * TEXTURE_PIXEL_SIZE);
+}

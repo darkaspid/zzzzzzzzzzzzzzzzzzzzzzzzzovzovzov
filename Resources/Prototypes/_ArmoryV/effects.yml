@@ -1,0 +1,263 @@
+- type: entity
+  id: ArmoryFxMuzzleKinetic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.16
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: muzzle-kinetic
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#ffc85a"
+    radius: 2.0
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxImpactKinetic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: impact-kinetic
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#ffc85a"
+    radius: 1.6
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxMuzzleTesla
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.16
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: muzzle-tesla
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#50dcff"
+    radius: 2.0
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxImpactTesla
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: impact-tesla
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#50dcff"
+    radius: 1.6
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxMuzzlePulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.16
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: muzzle-pulse
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#ff9628"
+    radius: 2.0
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxImpactPulse
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: impact-pulse
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#ff9628"
+    radius: 1.6
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxMuzzleGauss
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.16
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: muzzle-gauss
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#aac8ff"
+    radius: 2.0
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxImpactGauss
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: impact-gauss
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#aac8ff"
+    radius: 1.6
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxMuzzleMag
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.16
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: muzzle-mag
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#c882ff"
+    radius: 2.0
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxImpactMag
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: impact-mag
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#c882ff"
+    radius: 1.6
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxMuzzleAp
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.16
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: muzzle-ap
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#ff463c"
+    radius: 2.0
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: ArmoryFxImpactAp
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.3
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: _ArmoryV/Effects/effects.rsi
+      state: impact-ap
+      shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+  - type: EffectVisuals
+  - type: PointLight
+    color: "#ff463c"
+    radius: 1.6
+    energy: 2
+  - type: Tag
+    tags:
+    - HideContextMenu

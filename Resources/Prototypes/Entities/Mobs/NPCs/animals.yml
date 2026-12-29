@@ -1587,6 +1587,8 @@
   parent: MobBaseAncestor
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
+  - type: RimBody
+    body: RimMonkey
   - type: NameIdentifier
     group: Monkey
   - type: Speech
@@ -1689,6 +1691,8 @@
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   abstract: true
   components:
+  - type: RimBody
+    body: RimKobold
   - type: NameIdentifier
     group: Kobold
   - type: LizardAccent

@@ -32,6 +32,11 @@ public sealed partial class PassiveDamageSystem : EntitySystem
         var query = EntityQueryEnumerator<PassiveDamageComponent, DamageableComponent>();
         while (query.MoveNext(out var uid, out var comp, out var damage))
         {
+            // <Rim:passive> раны не затягиваются сами
+            if (HasComp<Content.Shared._Rim.Medical.RimBodyComponent>(uid))
+                continue;
+            // </Rim>
+
             // Make sure they're up for a damage tick
             if (comp.NextDamage > curTime)
                 continue;

@@ -1,0 +1,99 @@
+- type: cargoProduct
+  id: ArmoryProductA21
+  icon:
+    sprite: _ArmoryV/Guns/a21.rsi
+    state: icon
+  product: ArmoryCrateA21
+  cost: 3500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductA24
+  icon:
+    sprite: _ArmoryV/Guns/a24.rsi
+    state: icon
+  product: ArmoryCrateA24
+  cost: 4800
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductA27
+  icon:
+    sprite: _ArmoryV/Guns/a27.rsi
+    state: icon
+  product: ArmoryCrateA27
+  cost: 5500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductA31
+  icon:
+    sprite: _ArmoryV/Guns/a31.rsi
+    state: icon
+  product: ArmoryCrateA31
+  cost: 7500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductBR6
+  icon:
+    sprite: _ArmoryV/Guns/br6.rsi
+    state: icon
+  product: ArmoryCrateBR6
+  cost: 8500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductEV8
+  icon:
+    sprite: _ArmoryV/Guns/ev8.rsi
+    state: icon
+  product: ArmoryCrateEV8
+  cost: 11500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductIV3
+  icon:
+    sprite: _ArmoryV/Guns/iv3.rsi
+    state: icon
+  product: ArmoryCrateIV3
+  cost: 9500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductGV1
+  icon:
+    sprite: _ArmoryV/Guns/gv1.rsi
+    state: icon
+  product: ArmoryCrateGV1
+  cost: 15000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductMV9
+  icon:
+    sprite: _ArmoryV/Guns/mv9.rsi
+    state: icon
+  product: ArmoryCrateMV9
+  cost: 18000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryProductKS6
+  icon:
+    sprite: _ArmoryV/Guns/ks6.rsi
+    state: icon
+  product: ArmoryCrateKS6
+  cost: 21000
+  category: cargoproduct-category-name-armory
+  group: market

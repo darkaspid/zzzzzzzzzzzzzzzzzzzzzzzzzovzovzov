@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "SoftSim contributors, 2026",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "tripcable_0"
+    },
+    {
+      "name": "tripcable_1"
+    },
+    {
+      "name": "tripcable_2"
+    },
+    {
+      "name": "tripcable_3"
+    },
+    {
+      "name": "tripcable_4"
+    },
+    {
+      "name": "tripcable_5"
+    },
+    {
+      "name": "tripcable_6"
+    },
+    {
+      "name": "tripcable_7"
+    },
+    {
+      "name": "tripcable_8"
+    },
+    {
+      "name": "tripcable_9"
+    },
+    {
+      "name": "tripcable_10"
+    },
+    {
+      "name": "tripcable_11"
+    },
+    {
+      "name": "tripcable_12"
+    },
+    {
+      "name": "tripcable_13"
+    },
+    {
+      "name": "tripcable_14"
+    },
+    {
+      "name": "tripcable_15"
+    },
+    {
+      "name": "post"
+    },
+    {
+      "name": "mount"
+    },
+    {
+      "name": "coil"
+    },
+    {
+      "name": "led_arming",
+      "delays": [
+        [
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "led_armed",
+      "delays": [
+        [
+          2.2,
+          0.1
+        ]
+      ]
+    }
+  ]
+}

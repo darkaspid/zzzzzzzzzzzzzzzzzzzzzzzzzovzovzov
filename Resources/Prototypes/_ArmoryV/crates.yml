@@ -1,0 +1,136 @@
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateA21
+  name: ящик А-21
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleA21
+        - id: ArmoryMagazineA30
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateA24
+  name: ящик А-24 «Стандарт»
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleA24
+        - id: ArmoryMagazineA30
+          amount: 2
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateA27
+  name: ящик А-27 «Шершень»
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleA27
+        - id: ArmoryMagazineA32
+          amount: 2
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateA31
+  name: ящик А-31 «Тяжёлый»
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleA31
+        - id: ArmoryMagazineA24H
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateBR6
+  name: ящик БР-6
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleBR6
+        - id: ArmoryMagazineBR20
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateEV8
+  name: ящик ЭВ-8 «Тесла»
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleEV8
+        - id: ArmoryMagazineEV24
+        - id: PowerCellMedium
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateIV3
+  name: ящик ИВ-3 «Скат»
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleIV3
+        - id: ArmoryCellIV3
+          amount: 2
+        - id: PortableRecharger
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateGV1
+  name: ящик Гаусс-винтовка ГВ-1
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleGV1
+        - id: ArmoryMagazineGV16
+        - id: PortableRecharger
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateMV9
+  name: ящик Магнитная винтовка МВ-9
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleMV9
+        - id: ArmoryMagazineMV20
+        - id: PortableRecharger
+
+- type: entity
+  parent: [ CrateWeaponSecure, BaseSecurityContraband ]
+  id: ArmoryCrateKS6
+  name: ящик Винтовка КС-6 «Клин»
+  description: Комплект вооружения. Требуется доступ в оружейную.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ArmoryRifleKS6
+        - id: ArmoryMagazineKS18

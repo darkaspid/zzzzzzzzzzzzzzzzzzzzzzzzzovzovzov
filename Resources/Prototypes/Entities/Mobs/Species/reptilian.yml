@@ -7,6 +7,8 @@
   id: BaseMobReptilian
   abstract: true
   components:
+  - type: RimBody
+    body: RimReptilian
   - type: HumanoidAppearance
     species: Reptilian
     hideLayersOnEquip:

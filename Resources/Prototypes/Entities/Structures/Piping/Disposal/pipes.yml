@@ -61,6 +61,7 @@
   - type: ContainerContainer
     containers:
       DisposalTube: !type:Container
+  - type: PipeCrawlAccess # Goobstation - pipecrawl
   - type: StaticPrice
     price: 30
 

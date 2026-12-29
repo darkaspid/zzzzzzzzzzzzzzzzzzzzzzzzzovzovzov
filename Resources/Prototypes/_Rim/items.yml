@@ -1,0 +1,534 @@
+# id = ID прототипа предмета. Добавляй свои сколько нужно.
+
+- type: rimItem
+  id: Gauze
+  action: Dressing
+  quality: 0.6
+  time: 2.5
+  consume: true
+  materials: [ flesh, chitin, slime, bone ]
+
+- type: rimItem
+  id: Gauze1
+  action: Dressing
+  quality: 0.6
+  time: 2.5
+  consume: true
+  materials: [ flesh, chitin, slime, bone ]
+
+- type: rimItem
+  id: Brutepack
+  action: Dressing
+  quality: 0.8
+  time: 3
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: rimItem
+  id: Brutepack1
+  action: Dressing
+  quality: 0.8
+  time: 3
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: rimItem
+  id: Ointment
+  action: Dressing
+  quality: 0.65
+  time: 3
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: rimItem
+  id: Ointment1
+  action: Dressing
+  quality: 0.65
+  time: 3
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: rimItem
+  id: MedicatedSuture
+  action: Surgical
+  quality: 0.9
+  time: 3
+  tool: Suture
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: rimItem
+  id: RegenerativeMesh
+  action: Surgical
+  quality: 0.9
+  time: 3
+  tool: Suture
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: rimItem
+  id: Bloodpack
+  action: Transfuse
+  quality: 1
+  time: 4
+  consume: true
+
+- type: rimItem
+  id: Scalpel
+  action: Surgical
+  quality: 0.75
+  time: 4
+  tool: Incise
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: ScalpelShiv
+  action: Surgical
+  quality: 0.4
+  time: 6
+  tool: Incise
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: ScalpelAdvanced
+  action: Surgical
+  quality: 0.85
+  time: 3
+  tool: Incise
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: ScalpelLaser
+  action: Surgical
+  quality: 0.92
+  time: 3
+  tool: Incise
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: Hemostat
+  action: Surgical
+  quality: 0.75
+  time: 4
+  tool: Clamp
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: Retractor
+  action: Surgical
+  quality: 0.75
+  time: 3
+  tool: Retract
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: Cautery
+  action: Surgical
+  quality: 0.75
+  time: 3
+  tool: Cauterize
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: Saw
+  action: Surgical
+  quality: 0.7
+  time: 7
+  tool: Saw
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: SawImprov
+  action: Surgical
+  quality: 0.4
+  time: 10
+  tool: Saw
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: SawElectric
+  action: Surgical
+  quality: 0.75
+  time: 4
+  tool: Saw
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: SawAdvanced
+  action: Surgical
+  quality: 0.9
+  time: 3
+  tool: Saw
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: Drill
+  action: Surgical
+  quality: 0.7
+  time: 6
+  tool: Drill
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: Bonesetter
+  action: Surgical
+  quality: 0.75
+  time: 5
+  tool: SetBone
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: BoneGel
+  action: Surgical
+  quality: 0.8
+  time: 4
+  tool: BoneGel
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: Syringe
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Drain
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: rimItem
+  id: HandheldHealthAnalyzer
+  action: Diagnose
+  quality: 1
+  time: 1
+
+- type: rimItem
+  id: Defibrillator
+  action: Defibrillate
+  quality: 1
+  time: 3
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: rimItem
+  id: DefibrillatorCompact
+  action: Defibrillate
+  quality: 1
+  time: 3
+  materials: [ flesh, chitin, slime, plant ]
+
+# синтетики: сварка латает пробоины, кабель восстанавливает проводку и тяги
+
+- type: rimItem
+  id: Welder
+  action: Dressing
+  quality: 0.95
+  time: 4
+  materials: [ mech ]
+
+- type: rimItem
+  id: CableApcStack
+  action: Surgical
+  quality: 0.8
+  time: 4
+  tool: Suture
+  consume: true
+  materials: [ mech ]
+
+- type: rimItem
+  id: RimSuture
+  action: Surgical
+  quality: 0.75
+  time: 3
+  tool: Suture
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: entity
+  parent: BaseItem
+  id: RimSuture
+  name: хирургические нити
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: gauze
+
+- type: rimItem
+  id: RimHemostatic
+  action: Pack
+  quality: 0.85
+  time: 4
+  consume: true
+  materials: [ flesh, chitin, slime ]
+
+- type: entity
+  parent: BaseItem
+  id: RimHemostatic
+  name: гемостатический тампон
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: gauze
+
+- type: rimItem
+  id: RimTourniquet
+  action: Tourniquet
+  quality: 1
+  time: 2
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: entity
+  parent: BaseItem
+  id: RimTourniquet
+  name: жгут
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: gauze
+
+- type: rimItem
+  id: RimSplint
+  action: Splint
+  quality: 1
+  time: 5
+  consume: true
+  materials: [ flesh, chitin, slime, bone, plant ]
+
+- type: entity
+  parent: BaseItem
+  id: RimSplint
+  name: шина
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: gauze
+
+- type: rimItem
+  id: RimChestSeal
+  action: ChestSeal
+  quality: 1
+  time: 3
+  consume: true
+  materials: [ flesh, chitin, slime ]
+
+- type: entity
+  parent: BaseItem
+  id: RimChestSeal
+  name: окклюзионная наклейка
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: gauze
+
+- type: rimItem
+  id: RimNeedle
+  action: Decompress
+  quality: 1
+  time: 3
+  consume: true
+  materials: [ flesh, chitin, slime ]
+
+- type: entity
+  parent: BaseItem
+  id: RimNeedle
+  name: декомпрессионная игла
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: gauze
+
+- type: rimItem
+  id: RimAntiseptic
+  action: Antiseptic
+  quality: 0.85
+  time: 2
+  consume: true
+  materials: [ flesh, chitin, slime, plant, bone ]
+
+- type: entity
+  parent: BaseItem
+  id: RimAntiseptic
+  name: флакон антисептика
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: ointment
+
+- type: rimItem
+  id: RimAntibiotic
+  action: Antibiotic
+  quality: 0.7
+  time: 2
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: entity
+  parent: BaseItem
+  id: RimAntibiotic
+  name: шприц-тюбик антибиотика
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: ointment
+
+- type: rimItem
+  id: RimMorphine
+  action: Painkiller
+  quality: 0.65
+  time: 1.5
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: entity
+  parent: BaseItem
+  id: RimMorphine
+  name: ампула морфина
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: ointment
+
+- type: rimItem
+  id: RimAnesthetic
+  action: Anesthetic
+  quality: 0.8
+  time: 3
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: entity
+  parent: BaseItem
+  id: RimAnesthetic
+  name: ампула анестетика
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: ointment
+
+- type: rimItem
+  id: RimAdrenaline
+  action: Adrenaline
+  quality: 1
+  time: 1.5
+  consume: true
+  materials: [ flesh, chitin, slime, plant ]
+
+- type: entity
+  parent: BaseItem
+  id: RimAdrenaline
+  name: ампула адреналина
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: ointment
+
+- type: entity
+  parent: BaseItem
+  id: RimMedkit
+  name: полевой набор медика
+  description: Всё, чем не дают умереть до операционной.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    state: gauze
+  - type: SpawnItemsOnUse
+    items:
+    - id: RimSuture
+    - id: RimHemostatic
+    - id: RimTourniquet
+    - id: RimSplint
+    - id: RimChestSeal
+    - id: RimNeedle
+    - id: RimAntiseptic
+    - id: RimAntibiotic
+    - id: RimMorphine
+    - id: RimAnesthetic
+    - id: RimAdrenaline
+
+# запасные профили: предметы, распознанные по компонентам, а не по ID
+
+- type: rimItem
+  id: RimFallbackDressing
+  action: Dressing
+  quality: 0.4
+  time: 3
+  consume: true
+
+- type: rimItem
+  id: RimFallbackBlood
+  action: Transfuse
+  quality: 1
+  time: 4
+  consume: true
+
+- type: rimItem
+  id: RimFallbackAnalyzer
+  action: Diagnose
+  quality: 1
+  time: 1
+
+- type: rimItem
+  id: RimToolIncise
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Incise
+
+- type: rimItem
+  id: RimToolClamp
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Clamp
+
+- type: rimItem
+  id: RimToolRetract
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Retract
+
+- type: rimItem
+  id: RimToolSuture
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Suture
+
+- type: rimItem
+  id: RimToolCauterize
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Cauterize
+
+- type: rimItem
+  id: RimToolSaw
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Saw
+
+- type: rimItem
+  id: RimToolDrill
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: Drill
+
+- type: rimItem
+  id: RimToolSetBone
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: SetBone
+
+- type: rimItem
+  id: RimToolBoneGel
+  action: Surgical
+  quality: 0.7
+  time: 4
+  tool: BoneGel
+
+- type: rimItem
+  id: RimToolWrong
+  action: Surgical
+  quality: 0.5
+  time: 1

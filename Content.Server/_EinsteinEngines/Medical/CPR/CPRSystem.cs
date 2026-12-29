@@ -115,6 +115,18 @@ public sealed partial class CPRSystem : EntitySystem
             return;
         }
 
+        // <Rim:cpr>
+        if (HasComp<Content.Shared._Rim.Medical.RimBodyComponent>(args.Target.Value))
+        {
+            var rim = new Content.Shared._Rim.Medical.RimCprEvent();
+            RaiseLocalEvent(args.Target.Value, ref rim);
+            args.Repeat = rim.Repeat;
+            if (!rim.Repeat)
+                performer.Comp.CPRPlayingStream = _audio.Stop(performer.Comp.CPRPlayingStream);
+            return;
+        }
+        // </Rim>
+
         if (!performer.Comp.CPRHealing.Empty)
             _damageable.TryChangeDamage(args.Target.Value, performer.Comp.CPRHealing, true, origin: performer, targetPart: TargetBodyPart.All); // Shitmed Change
 

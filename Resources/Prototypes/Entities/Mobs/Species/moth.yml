@@ -7,6 +7,8 @@
   id: BaseMobMoth
   abstract: true
   components:
+  - type: RimBody
+    body: RimMoth
   - type: HumanoidAppearance
     species: Moth
     hideLayersOnEquip:

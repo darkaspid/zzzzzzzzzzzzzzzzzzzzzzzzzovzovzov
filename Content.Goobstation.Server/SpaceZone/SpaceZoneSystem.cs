@@ -39,7 +39,6 @@ public sealed partial class SpaceZoneSystem : EntitySystem
     {
         EnsureComp<SpaceStatusComponent>(ent);
         EnsureComp<SpaceDoseComponent>(ent);
-        EnsureComp<SpaceAdaptationComponent>(ent);
     }
 
     public bool IsSpaceTile(Tile tile)

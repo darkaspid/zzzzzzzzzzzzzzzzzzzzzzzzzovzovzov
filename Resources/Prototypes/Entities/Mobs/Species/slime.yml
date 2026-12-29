@@ -6,6 +6,8 @@
   id: BaseMobSlimePerson
   abstract: true
   components:
+  - type: RimBody
+    body: RimSlimePerson
   - type: Hunger
   - type: Thirst
   - type: Icon

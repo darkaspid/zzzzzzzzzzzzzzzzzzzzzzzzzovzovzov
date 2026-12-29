@@ -7,6 +7,8 @@
   id: BaseMobDiona
   abstract: true
   components:
+  - type: RimBody
+    body: RimDiona
   # Goobstation - Diona can see through kudzu rendered on the "kudzu" layer.
   - type: SeeOverLayer
     layers:

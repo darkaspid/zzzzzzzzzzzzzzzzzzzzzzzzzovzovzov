@@ -1,0 +1,27 @@
+# Add your own prototypes here. "prefixes" match the start of an entity prototype ID.
+- type: softSimRule
+  id: SoftSimBodyBags
+  kind: SoftBag
+  ids: [ BodyBag ]
+
+- type: softSimRule
+  id: SoftSimFlags
+  kind: Flag
+  ids: [ BlankFlag, NTFlag, SyndieFlag, LGBTQFlag, PirateFlag ]
+
+- type: softSimRule
+  id: SoftSimCurtains
+  kind: Curtain
+  prefixes: [ Curtains, HospitalCurtains ]
+
+- type: softSimRule
+  id: SoftSimBanners
+  kind: Banner
+  prefixes: [ Banner ]
+
+- type: softSimRule
+  id: SoftSimWornCloth
+  kind: Cloth
+  prefixes: [ ClothingNeckCloak, ClothingNeckMantle, ClothingOuterCoat, ClothingOuterRobe, ClothingOuterBathrobe, ClothingOuterBathRobe, ClothingOuterWizard ]
+  ids: [ ClothingOuterHasturRobes, ClothingOuterNunRobe, ClothingOuterSuitWitchRobes, ClothingOuterSuitWitchRobesReal, ClothingOuterHoodieChaplain ]
+  exclude: [ Jacket, Bomber ]

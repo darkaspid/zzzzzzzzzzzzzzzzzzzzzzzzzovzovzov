@@ -75,6 +75,7 @@
   - type: ContainerContainer # Goobstation - ventcrawl
     containers:
       VentCrawlerTube: !type:Container
+  - type: PipeCrawlAccess # Goobstation - pipecrawl
   # Goobstation edit start
   - type: EmitSoundOnPickup
     sound:

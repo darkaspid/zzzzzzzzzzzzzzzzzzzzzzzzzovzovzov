@@ -5,6 +5,8 @@
   save: false
   abstract: true
   components:
+  - type: RimBody
+    body: RimFeroxi
   - type: HumanoidAppearance
     species: Feroxi
     hideLayersOnEquip:

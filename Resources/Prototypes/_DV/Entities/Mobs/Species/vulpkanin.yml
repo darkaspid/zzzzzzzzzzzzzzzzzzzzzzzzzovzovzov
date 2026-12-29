@@ -7,6 +7,8 @@
   id: BaseMobVulpkanin
   abstract: true
   components:
+  - type: RimBody
+    body: RimVulpkanin
   - type: HumanoidAppearance
     species: Vulpkanin
   - type: Hunger

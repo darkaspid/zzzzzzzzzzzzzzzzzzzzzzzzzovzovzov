@@ -1,0 +1,707 @@
+- type: entity
+  abstract: true
+  id: ArmoryBaseRifle
+  parent: [ BaseItem, BaseGunWieldable, BaseSecurityContraband ]
+  components:
+  - type: Sprite
+  - type: Item
+    size: Huge
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Gun
+  - type: Appearance
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: AltFireMelee
+    attackType: Heavy
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 12
+    angle: 0
+    wideAnimationRotation: 90
+    soundHit:
+      collection: MetalThud
+  - type: Multishot
+    missChance: 0.4
+    spreadMultiplier: 3
+    spreadAddition: 60
+  - type: EmitSoundOnPickup
+    sound:
+      collection: RiflesPickUp
+  - type: EmitSoundOnDrop
+    sound:
+      collection: RiflesDrop
+  - type: EmitSoundOnLand
+    sound:
+      collection: RiflesDrop
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleA21
+  name: А-21
+  description: "Универсальная автоматическая винтовка Консорциума. Надёжна в вакууме, пыли и холоде, нечувствительна к ЭМИ."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/a21.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/a21.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/a21.rsi
+  - type: Gun
+    fireRate: 5.0
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 40
+    minAngle: 3
+    maxAngle: 18
+    angleIncrease: 1.5
+    angleDecay: 20
+    cameraRecoilScalar: 1.0
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rifle.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineA30
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagA30
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - ArmoryRoundA30
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: true
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: StaticPrice
+    price: 437
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleA24
+  name: А-24 «Стандарт»
+  description: "Служебная модернизация А-21: вывешенный ствол, доработанный УСМ и электронный счётчик патронов."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/a24.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/a24.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/a24.rsi
+  - type: Gun
+    fireRate: 5.5
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 44
+    minAngle: 2.25
+    maxAngle: 13.5
+    angleIncrease: 1.5
+    angleDecay: 22
+    cameraRecoilScalar: 0.8
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/batrifle.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineA30
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagA30
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - ArmoryRoundA30
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: true
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: AmmoCounter
+  - type: ArmoryBallistics
+    damage:
+      types:
+        Piercing: 12
+        Blunt: 3
+      armorPenetration: 0.25
+  - type: StaticPrice
+    price: 600
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleA27
+  name: А-27 «Шершень»
+  description: "Лёгкий композитный булл-пап с очень высоким темпом огня. Следите за расходом патронов."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/a27.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/a27.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/a27.rsi
+  - type: Gun
+    fireRate: 8.0
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 40
+    minAngle: 3
+    maxAngle: 22
+    angleIncrease: 1.2
+    angleDecay: 24
+    cameraRecoilScalar: 0.8
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineA32
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagA32
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - ArmoryRoundA32
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: true
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: AmmoCounter
+  - type: StaticPrice
+    price: 687
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleA31
+  name: А-31 «Тяжёлый»
+  description: "Тяжёлая штурмовая винтовка под мощный патрон. Крушит укрытия. Сошки раскладываются, когда стрелок лежит."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/a31.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/a31.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/a31.rsi
+  - type: Gun
+    fireRate: 4.0
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 46
+    minAngle: 3
+    maxAngle: 20
+    angleIncrease: 2.5
+    angleDecay: 16
+    cameraRecoilScalar: 1.6
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineA24H
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagA24H
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - ArmoryRoundA24H
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: true
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: AmmoCounter
+  - type: ArmoryBipod
+  - type: HeldSpeedModifier
+    walkModifier: 0.92
+    sprintModifier: 0.92
+  - type: StaticPrice
+    price: 937
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleBR6
+  name: БР-6
+  description: "Марксманская винтовка с оптикой. Возьмите в обе руки и смотрите вдаль."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/br6.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/br6.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/br6.rsi
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    projectileSpeed: 65
+    minAngle: 1
+    maxAngle: 9
+    angleIncrease: 2.5
+    angleDecay: 16
+    cameraRecoilScalar: 1.5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineBR20
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagBR20
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - ArmoryRoundBR20
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: true
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: AmmoCounter
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 4
+    pvsIncrease: 0.4
+  - type: StaticPrice
+    price: 1062
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleEV8
+  name: ЭВ-8 «Тесла»
+  description: "Электромагнитная винтовка с ионизирующим каналом. Попадания выводят электронику из строя. Нужна батарея."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/ev8.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/ev8.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/ev8.rsi
+  - type: Gun
+    fireRate: 3.5
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 60
+    minAngle: 0.5
+    maxAngle: 4
+    angleIncrease: 1.0
+    angleDecay: 18
+    cameraRecoilScalar: 0.6
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineEV24
+        insertSound: /Audio/Weapons/Guns/MagIn/sfrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagEV24
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMedium
+        whitelist:
+          tags:
+          - PowerCell
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      cell_slot: !type:ContainerSlot
+  - type: MagazineAmmoProvider
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: ArmoryCapacitor
+    cost: 15
+  - type: AmmoCounter
+  - type: StaticPrice
+    price: 1437
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleIV3
+  name: ИВ-3 «Скат»
+  description: "Импульсная энергетическая винтовка. Без отдачи; один сменный элемент на 32 выстрела."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/iv3.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/iv3.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/iv3.rsi
+  - type: Gun
+    fireRate: 4.5
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 45
+    minAngle: 1
+    maxAngle: 5
+    angleIncrease: 1.0
+    angleDecay: 18
+    cameraRecoilScalar: 0.0
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryCellIV3
+        insertSound: /Audio/Weapons/Guns/MagIn/sfrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryCellIV3
+        whitelistFailPopup: gun-magazine-whitelist-fail
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+  - type: MagazineAmmoProvider
+  - type: AmmoCounter
+  - type: StaticPrice
+    price: 1187
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleGV1
+  name: Гаусс-винтовка ГВ-1
+  description: "Многоступенчатая гаусс-винтовка. Пробивает броню и переборки. Питается от батареи."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/gv1.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/gv1.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/gv1.rsi
+  - type: Gun
+    fireRate: 1.4
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    projectileSpeed: 85
+    minAngle: 0.5
+    maxAngle: 5
+    angleIncrease: 2.5
+    angleDecay: 12
+    cameraRecoilScalar: 2.2
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineGV16
+        insertSound: /Audio/Weapons/Guns/MagIn/sfrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagGV16
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMedium
+        whitelist:
+          tags:
+          - PowerCell
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      cell_slot: !type:ContainerSlot
+  - type: MagazineAmmoProvider
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: ArmoryCapacitor
+    cost: 35
+  - type: AmmoCounter
+  - type: HeldSpeedModifier
+    walkModifier: 0.92
+    sprintModifier: 0.92
+  - type: StaticPrice
+    price: 1875
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleMV9
+  name: Магнитная винтовка МВ-9
+  description: "Адаптивная магнитная винтовка с тремя режимами ускорения (меню предмета). Нужна батарея."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/mv9.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/mv9.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/mv9.rsi
+  - type: Gun
+    fireRate: 2.8
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 60
+    minAngle: 1
+    maxAngle: 8
+    angleIncrease: 1.5
+    angleDecay: 18
+    cameraRecoilScalar: 1.2
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/estocshot.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineMV20
+        insertSound: /Audio/Weapons/Guns/MagIn/sfrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagMV20
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMedium
+        whitelist:
+          tags:
+          - PowerCell
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      cell_slot: !type:ContainerSlot
+  - type: MagazineAmmoProvider
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: ArmoryCapacitor
+    cost: 25
+  - type: AmmoCounter
+  - type: ArmoryModes
+    modes:
+    - name: armory-mode-eco
+      fireRate: 4.5
+      cost: 12
+      sound:
+        path: /Audio/Weapons/Guns/Gunshots/taser.ogg
+      damage:
+        types:
+          Piercing: 13
+          Shock: 6
+        armorPenetration: 0.25
+    - name: armory-mode-std
+      fireRate: 2.8
+      cost: 25
+      sound:
+        path: /Audio/Weapons/Guns/Gunshots/estocshot.ogg
+      damage:
+        types:
+          Piercing: 26
+          Shock: 10
+        armorPenetration: 0.45
+    - name: armory-mode-breach
+      fireRate: 1.2
+      cost: 60
+      sound:
+        path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+      damage:
+        types:
+          Piercing: 78
+          Structural: 60
+        armorPenetration: 0.75
+  - type: StaticPrice
+    price: 2250
+
+- type: entity
+  parent: ArmoryBaseRifle
+  id: ArmoryRifleKS6
+  name: Винтовка КС-6 «Клин»
+  description: "Антиброневой комплекс с подкалиберными боеприпасами: игнорирует до 80% защиты брони и щитов."
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Guns/ks6.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _ArmoryV/Worn/ks6.rsi
+    size: Huge
+    shape:
+    - 0,0,3,1
+  - type: Clothing
+    sprite: _ArmoryV/Worn/ks6.rsi
+  - type: Gun
+    fireRate: 2.2
+    selectedMode: FullAuto
+    availableModes: [ FullAuto, SemiAuto ]
+    projectileSpeed: 60
+    minAngle: 2
+    maxAngle: 14
+    angleIncrease: 2.5
+    angleDecay: 16
+    cameraRecoilScalar: 1.8
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: ArmoryMagazineKS18
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - ArmoryMagKS18
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+          - ArmoryRoundKS18
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: true
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: AmmoCounter
+  - type: ArmoryBipod
+  - type: HeldSpeedModifier
+    walkModifier: 0.92
+    sprintModifier: 0.92
+  - type: StaticPrice
+    price: 2625

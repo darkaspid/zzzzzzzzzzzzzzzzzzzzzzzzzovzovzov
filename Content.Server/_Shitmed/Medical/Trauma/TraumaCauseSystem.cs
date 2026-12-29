@@ -66,6 +66,11 @@ public sealed partial class TraumaCauseSystem : EntitySystem
 
     private void OnBeforeExplode(Entity<BodyComponent> ent, ref BeforeExplodeEvent args)
     {
+        // <Rim:explode> взрыв уже разобран на ранения
+        if (HasComp<Content.Shared._Rim.Medical.RimBodyComponent>(ent))
+            return;
+        // </Rim>
+
         if (!_causesByType.TryGetValue(typeof(ExplosionCause), out var causes))
             return;
 

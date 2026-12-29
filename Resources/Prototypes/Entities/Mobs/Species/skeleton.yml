@@ -9,6 +9,8 @@
   id: BaseMobSkeletonPerson
   abstract: true
   components:
+  - type: RimBody
+    body: RimSkeleton
   - type: Carriable # Goobstation
   - type: HumanoidAppearance
     species: Skeleton

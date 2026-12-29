@@ -6,6 +6,8 @@
   id: BaseMobTajaran
   abstract: true
   components:
+  - type: RimBody
+    body: RimTajaran
   - type: Hunger
   - type: Thirst
   - type: Sprite # smaller size

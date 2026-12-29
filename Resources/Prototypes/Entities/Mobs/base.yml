@@ -89,7 +89,7 @@
   - type: Destructible
     thresholds:
     - trigger:
-        !type:DamageTypeTrigger
+        !type:RimGibTrigger
         damageType: Blunt
         damage: 400
       behaviors:

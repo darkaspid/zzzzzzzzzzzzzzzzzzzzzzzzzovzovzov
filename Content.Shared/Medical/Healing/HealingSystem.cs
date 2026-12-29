@@ -528,6 +528,15 @@ public sealed partial class HealingSystem : EntitySystem
         if (TryComp<StackComponent>(healing, out var stack) && stack.Count < 1)
             return false;
 
+        // <Rim:healing> лечением занимается RimMedicalSystem
+        if (HasComp<Content.Shared._Rim.Medical.RimBodyComponent>(target))
+        {
+            var rim = new Content.Shared._Rim.Medical.RimUseMedicineEvent(user, healing.Owner);
+            RaiseLocalEvent(target, ref rim);
+            return true;
+        }
+        // </Rim>
+
         // Shitmed Change Start
         var anythingToDo =
             HasDamage(healing, (target.Owner, target.Comp)) ||

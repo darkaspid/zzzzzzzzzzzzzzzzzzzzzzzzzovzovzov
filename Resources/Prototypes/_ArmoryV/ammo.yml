@@ -1,0 +1,700 @@
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletA30
+  name: поражающий элемент (А-21)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: kinetic
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleKinetic
+  - type: Projectile
+    impactEffect: ArmoryFxImpactKinetic
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+    damage:
+      types:
+        Piercing: 12
+        Blunt: 2
+      armorPenetration: 0.2
+  - type: TimedDespawn
+    lifetime: 0.450
+
+- type: Tag
+  id: ArmoryMagA30
+
+- type: Tag
+  id: ArmoryRoundA30
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeA30
+  name: боеприпас (А-21)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundA30
+  - type: CartridgeAmmo
+    proto: ArmoryBulletA30
+    muzzleFlash: ArmoryFxMuzzleKinetic
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineA30
+  name: магазин А-21/А-24
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagA30
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundA30
+    proto: ArmoryCartridgeA30
+    capacity: 30
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/a30.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletA27
+  name: поражающий элемент (А-27 «Шершень»)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: kinetic
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleKinetic
+  - type: Projectile
+    impactEffect: ArmoryFxImpactKinetic
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+    damage:
+      types:
+        Piercing: 10
+        Blunt: 2
+      armorPenetration: 0.2
+  - type: TimedDespawn
+    lifetime: 0.400
+
+- type: Tag
+  id: ArmoryMagA32
+
+- type: Tag
+  id: ArmoryRoundA32
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeA32
+  name: боеприпас (А-27 «Шершень»)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundA32
+  - type: CartridgeAmmo
+    proto: ArmoryBulletA27
+    muzzleFlash: ArmoryFxMuzzleKinetic
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineA32
+  name: магазин А-27 «Шершень»
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagA32
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundA32
+    proto: ArmoryCartridgeA32
+    capacity: 36
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/a32.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletA31
+  name: поражающий элемент (А-31 «Тяжёлый»)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: kinetic
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleKinetic
+  - type: Projectile
+    impactEffect: ArmoryFxImpactKinetic
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+    damage:
+      types:
+        Piercing: 20
+        Blunt: 4
+        Structural: 20
+      armorPenetration: 0.45
+  - type: TimedDespawn
+    lifetime: 0.478
+
+- type: Tag
+  id: ArmoryMagA24H
+
+- type: Tag
+  id: ArmoryRoundA24H
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeA24H
+  name: боеприпас (А-31 «Тяжёлый»)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundA24H
+  - type: CartridgeAmmo
+    proto: ArmoryBulletA31
+    muzzleFlash: ArmoryFxMuzzleKinetic
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineA24H
+  name: магазин А-31 «Тяжёлый»
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagA24H
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundA24H
+    proto: ArmoryCartridgeA24H
+    capacity: 24
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/a24h.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletBR6
+  name: поражающий элемент (БР-6)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: kinetic
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleKinetic
+  - type: Projectile
+    impactEffect: ArmoryFxImpactKinetic
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+    damage:
+      types:
+        Piercing: 28
+        Blunt: 6
+      armorPenetration: 0.55
+  - type: TimedDespawn
+    lifetime: 0.431
+
+- type: Tag
+  id: ArmoryMagBR20
+
+- type: Tag
+  id: ArmoryRoundBR20
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeBR20
+  name: боеприпас (БР-6)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundBR20
+  - type: CartridgeAmmo
+    proto: ArmoryBulletBR6
+    muzzleFlash: ArmoryFxMuzzleKinetic
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineBR20
+  name: магазин БР-6
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagBR20
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundBR20
+    proto: ArmoryCartridgeBR20
+    capacity: 20
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/br20.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletEV8
+  name: поражающий элемент (ЭВ-8 «Тесла»)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: tesla
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleTesla
+  - type: Projectile
+    impactEffect: ArmoryFxImpactTesla
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/taser_hit.ogg
+    damage:
+      types:
+        Piercing: 16
+        Shock: 12
+      armorPenetration: 0.35
+  - type: TimedDespawn
+    lifetime: 0.367
+  - type: PointLight
+    radius: 1.5
+    color: "#50dcff"
+  - type: ArmoryEmpOnHit
+    range: 1.5
+
+- type: Tag
+  id: ArmoryMagEV24
+
+- type: Tag
+  id: ArmoryRoundEV24
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeEV24
+  name: сердечник (ЭВ-8 «Тесла»)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundEV24
+  - type: CartridgeAmmo
+    proto: ArmoryBulletEV8
+    muzzleFlash: ArmoryFxMuzzleTesla
+    deleteOnSpawn: true
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineEV24
+  name: кассета ЭВ-8 «Тесла»
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagEV24
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundEV24
+    proto: ArmoryCartridgeEV24
+    capacity: 24
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/ev24.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletIV3
+  name: поражающий элемент (ИВ-3 «Скат»)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: pulse
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzlePulse
+  - type: Projectile
+    impactEffect: ArmoryFxImpactPulse
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/taser_hit.ogg
+    damage:
+      types:
+        Heat: 14
+        Shock: 8
+      armorPenetration: 0.15
+  - type: TimedDespawn
+    lifetime: 0.444
+  - type: PointLight
+    radius: 1.5
+    color: "#ff9628"
+
+- type: Tag
+  id: ArmoryCellIV3
+
+- type: entity
+  parent: PowerCellMedium
+  id: ArmoryCellIV3
+  name: импульсный элемент ИВ-3
+  description: Сменная батарея на 32 импульса. Заряжается в обычном зарядном устройстве.
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Mags/cell.rsi
+    layers:
+    - map: [ "enum.PowerCellVisualLayers.Base" ]
+      state: iv3
+    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
+      state: o2
+      shader: unshaded
+  - type: Tag
+    tags:
+    - PowerCell
+    - ArmoryCellIV3
+  - type: Battery
+    maxCharge: 640
+    startingCharge: 640
+  - type: BatteryAmmoProvider
+    proto: ArmoryBulletIV3
+    fireCost: 20
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletGV1
+  name: поражающий элемент (Гаусс-винтовка ГВ-1)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: gauss
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleGauss
+  - type: Projectile
+    impactEffect: ArmoryFxImpactGauss
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+    damage:
+      types:
+        Piercing: 52
+        Blunt: 13
+        Structural: 80
+      armorPenetration: 0.75
+  - type: TimedDespawn
+    lifetime: 0.376
+  - type: PointLight
+    radius: 1.5
+    color: "#aac8ff"
+
+- type: Tag
+  id: ArmoryMagGV16
+
+- type: Tag
+  id: ArmoryRoundGV16
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeGV16
+  name: сердечник (Гаусс-винтовка ГВ-1)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundGV16
+  - type: CartridgeAmmo
+    proto: ArmoryBulletGV1
+    muzzleFlash: ArmoryFxMuzzleGauss
+    deleteOnSpawn: true
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineGV16
+  name: кассета Гаусс-винтовка ГВ-1
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagGV16
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundGV16
+    proto: ArmoryCartridgeGV16
+    capacity: 16
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/gv16.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletMV9
+  name: поражающий элемент (Магнитная винтовка МВ-9)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: mag
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleMag
+  - type: Projectile
+    impactEffect: ArmoryFxImpactMag
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/taser_hit.ogg
+    damage:
+      types:
+        Piercing: 26
+        Shock: 10
+      armorPenetration: 0.45
+  - type: TimedDespawn
+    lifetime: 0.433
+  - type: PointLight
+    radius: 1.5
+    color: "#c882ff"
+
+- type: Tag
+  id: ArmoryMagMV20
+
+- type: Tag
+  id: ArmoryRoundMV20
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeMV20
+  name: сердечник (Магнитная винтовка МВ-9)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundMV20
+  - type: CartridgeAmmo
+    proto: ArmoryBulletMV9
+    muzzleFlash: ArmoryFxMuzzleMag
+    deleteOnSpawn: true
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineMV20
+  name: кассета Магнитная винтовка МВ-9
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagMV20
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundMV20
+    proto: ArmoryCartridgeMV20
+    capacity: 20
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/mv20.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: BaseBullet
+  id: ArmoryBulletKS6
+  name: поражающий элемент (Винтовка КС-6 «Клин»)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ArmoryV/Effects/effects.rsi
+    layers:
+    - state: ap
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: ArmoryFxMuzzleAp
+  - type: Projectile
+    impactEffect: ArmoryFxImpactAp
+    soundHit:
+      path: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+    damage:
+      types:
+        Piercing: 36
+        Blunt: 12
+      armorPenetration: 0.8
+  - type: TimedDespawn
+    lifetime: 0.417
+  - type: PointLight
+    radius: 1.5
+    color: "#ff463c"
+
+- type: Tag
+  id: ArmoryMagKS18
+
+- type: Tag
+  id: ArmoryRoundKS18
+
+- type: entity
+  parent: BaseCartridgeLightRifle
+  id: ArmoryCartridgeKS18
+  name: боеприпас (Винтовка КС-6 «Клин»)
+  components:
+  - type: Tag
+    tags:
+    - ArmoryRoundKS18
+  - type: CartridgeAmmo
+    proto: ArmoryBulletKS6
+    muzzleFlash: ArmoryFxMuzzleAp
+
+- type: entity
+  parent: [ BaseItem, BaseSecurityContraband ]
+  id: ArmoryMagazineKS18
+  name: магазин Винтовка КС-6 «Клин»
+  components:
+  - type: Tag
+    tags:
+    - ArmoryMagKS18
+  - type: Item
+    size: Small
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - ArmoryRoundKS18
+    proto: ArmoryCartridgeKS18
+    capacity: 18
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _ArmoryV/Mags/ks18.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: StaticPrice
+    price: 40

@@ -2,7 +2,6 @@
 
 using Content.Goobstation.Common.SpaceZone;
 using Content.Server.Chat.Systems;
-using Content.Server.Medical;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -26,7 +25,6 @@ public sealed partial class SpaceRadiationSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ChatSystem _chat = default!;
-    [Dependency] private VomitSystem _vomit = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -147,11 +145,6 @@ public sealed partial class SpaceRadiationSystem : EntitySystem
             else if (dose.DoseMsv >= SicknessMsv)
                 _zone.Hurt(uid, "Radiation", 2f);
 
-            if (_random.Prob(0.35f))
-            {
-                _popup.PopupEntity("Вас мутит и жжёт изнутри — лучевая болезнь.", uid, uid, PopupType.MediumCaution);
-                _vomit.Vomit(uid);
-            }
         }
     }
 }

@@ -27,6 +27,115 @@ public sealed class RagdollMesh
     private readonly float[] _angle;
     /// <summary>Rotation step of rigid parts, zero for the soft mesh. Stops pixel art edges from shimmering.</summary>
     private readonly float _snap;
+    /// <summary>Arms and legs which bend smoothly at the elbow or knee, by bone index.</summary>
+    private readonly Limb?[] _limbs;
+
+    /// <summary>
+    /// A limb is one continuous strip bent along a curve. Cutting it in two at the joint would open a gap
+    /// there, which looks like a broken bone on a sprite this small.
+    /// </summary>
+    private sealed class Limb
+    {
+        private const float Spacing = 0.5f;
+        /// <summary>Half length of the curved section around the joint, in pixels.</summary>
+        private const float Softness = 1.6f;
+
+        private Vector2 _start;
+        private Vector2 _axis;
+        private float _joint;
+        private Vector2[] _curve = Array.Empty<Vector2>();
+        private float _upper;
+        private float _bend;
+
+        /// <summary>Finds the line down the middle of the limb as it is really drawn on this species.</summary>
+        public static Limb? Measure(bool[] mask, int size, RagdollMesh mesh, int bone)
+        {
+            var low = size;
+            var high = -1;
+            for (var i = 0; i < mask.Length; i++)
+            {
+                if (!mask[i])
+                    continue;
+
+                low = Math.Min(low, i / size);
+                high = Math.Max(high, i / size);
+            }
+
+            if (high - low < 3)
+                return null;
+
+            var top = Vector2.Zero;
+            var bottom = Vector2.Zero;
+            var tops = 0;
+            var bottoms = 0;
+            for (var i = 0; i < mask.Length; i++)
+            {
+                if (!mask[i])
+                    continue;
+
+                var pixel = new Vector2(i % size + 0.5f - size / 2f, i / size + 0.5f - size / 2f);
+                if (i / size >= high - 1)
+                {
+                    top += pixel;
+                    tops++;
+                }
+
+                if (i / size <= low + 1)
+                {
+                    bottom += pixel;
+                    bottoms++;
+                }
+            }
+
+            var limb = new Limb { _start = top / tops };
+            var line = bottom / bottoms - limb._start;
+            limb._axis = Vector2.Normalize(line);
+            limb._joint = line.Length() * 0.5f;
+
+            var reach = line.Length();
+            for (var v = 0; v < mesh.Rest.Length; v++)
+            {
+                if (mesh._bone[v * Influences] == bone)
+                    reach = MathF.Max(reach, Vector2.Dot(mesh.Rest[v] - limb._start, limb._axis));
+            }
+
+            limb._curve = new Vector2[(int) (reach / Spacing) + 2];
+            return limb;
+        }
+
+        private float AngleAt(float along)
+        {
+            var t = Math.Clamp((along - _joint + Softness) / (2f * Softness), 0f, 1f);
+            return _upper + _bend * t * t * (3f - 2f * t);
+        }
+
+        /// <summary>Lays the middle line out again for the current angles of both halves.</summary>
+        public void Bend(Vector2 pivot, Vector2 restPivot, float upper, float lower)
+        {
+            _upper = upper;
+            _bend = RagdollBody.Wrap(lower - upper);
+            _curve[0] = pivot + RagdollBody.Rotate(_start - restPivot, upper);
+            for (var i = 1; i < _curve.Length; i++)
+            {
+                _curve[i] = _curve[i - 1] + RagdollBody.Rotate(_axis * Spacing, AngleAt((i - 0.5f) * Spacing));
+            }
+        }
+
+        public Vector2 Place(Vector2 point)
+        {
+            var offset = point - _start;
+            var along = Vector2.Dot(offset, _axis);
+            var across = offset - _axis * along;
+
+            // Above the shoulder or hip the limb just continues straight.
+            if (along <= 0)
+                return _curve[0] + RagdollBody.Rotate(offset, _upper);
+
+            var index = Math.Min((int) (along / Spacing), _curve.Length - 2);
+            var middle = Vector2.Lerp(_curve[index], _curve[index + 1], along / Spacing - index);
+            return middle + RagdollBody.Rotate(across, AngleAt(along));
+        }
+    }
 
     public static readonly RagdollBone[] Humanoid =
     {
@@ -45,9 +154,6 @@ public sealed class RagdollMesh
     /// <summary>Order of the masks passed to <see cref="FromParts"/>.</summary>
     public const int Torso = 0, Head = 1, FirstArm = 2, FirstLeg = 4, PartCount = 6;
 
-    /// <summary>Forearms and shins, cut off the four limbs: limb part plus this offset.</summary>
-    private const int Lower = 4, BoneCount = PartCount + 4;
-
     public static RagdollBone[] Chain(int segments)
     {
         var bones = new RagdollBone[segments];
@@ -64,6 +170,7 @@ public sealed class RagdollMesh
     public RagdollMesh(Vector2[] points, RagdollBone[] bones, int size, int cell)
     {
         _bones = bones;
+        _limbs = new Limb?[bones.Length];
         var side = size / cell + 1;
         Rest = new Vector2[side * side];
         Deformed = new Vector2[Rest.Length];
@@ -144,6 +251,7 @@ public sealed class RagdollMesh
     {
         _bones = bones;
         _angle = new float[bones.Length];
+        _limbs = new Limb?[bones.Length];
         _snap = MathF.Tau / 144f;
         Rest = rest;
         Deformed = new Vector2[rest.Length];
@@ -200,41 +308,16 @@ public sealed class RagdollMesh
         }
 
         // Parts are assigned to the skeleton's left or right by where they are on screen, not by name.
-        var bones = new RagdollBone[BoneCount];
+        var bones = new RagdollBone[PartCount];
         bones[Torso] = new(RagdollBody.Pelvis, RagdollBody.Neck, 0, 0);
         bones[Head] = new(RagdollBody.Neck, RagdollBody.Head, 0, 0);
-        Pair(FirstArm, new(RagdollBody.ShoulderL, RagdollBody.ElbowL, 0, 0), new(RagdollBody.ShoulderR, RagdollBody.ElbowR, 0, 0));
-        Pair(FirstLeg, new(RagdollBody.HipL, RagdollBody.KneeL, 0, 0), new(RagdollBody.HipR, RagdollBody.KneeR, 0, 0));
-
-        // Bend the limbs: everything past the elbow or knee belongs to the lower bone.
-        for (var limb = FirstArm; limb < PartCount; limb++)
-        {
-            var upper = bones[limb];
-            // In the skeleton the end point always follows the middle one.
-            bones[limb + Lower] = new(upper.B, upper.B + 1, 0, 0);
-            var elbow = points[upper.B];
-            var axis = points[upper.B + 1] - points[upper.A];
-            for (var i = 0; i < label.Length; i++)
-            {
-                if (label[i] != limb)
-                    continue;
-
-                var pixel = new Vector2(i % size + 0.5f - size / 2f, i / size + 0.5f - size / 2f);
-                if (Vector2.Dot(pixel - elbow, axis) > 0)
-                    label[i] = limb + Lower;
-            }
-        }
-
-        var draw = new[]
-        {
-            FirstLeg + Lower, FirstLeg + 1 + Lower, FirstLeg, FirstLeg + 1, Torso,
-            FirstArm, FirstArm + 1, FirstArm + Lower, FirstArm + 1 + Lower, Head,
-        };
+        Pair(FirstArm, new(RagdollBody.ShoulderL, RagdollBody.HandL, 0, 0), new(RagdollBody.ShoulderR, RagdollBody.HandR, 0, 0));
+        Pair(FirstLeg, new(RagdollBody.HipL, RagdollBody.FootL, 0, 0), new(RagdollBody.HipR, RagdollBody.FootR, 0, 0));
 
         var rest = new List<Vector2>();
         var bone = new List<int>();
         var indices = new List<ushort>();
-        foreach (var part in draw)
+        foreach (var part in order)
         {
             var joint = points[bones[part].A];
             var torsoJoint = part == Torso;
@@ -248,7 +331,8 @@ public sealed class RagdollMesh
                     if (inside && start < 0)
                         start = x;
 
-                    if (inside || start < 0)
+                    var full = part >= FirstArm && start >= 0 && x - start >= 2;
+                    if (inside && !full || start < 0)
                         continue;
 
                     // One quad per horizontal run of pixels.
@@ -263,12 +347,18 @@ public sealed class RagdollMesh
                     }
 
                     indices.AddRange(new[] { n, (ushort) (n + 1), (ushort) (n + 2), n, (ushort) (n + 2), (ushort) (n + 3) });
-                    start = -1;
+                    start = inside ? x : -1;
                 }
             }
         }
 
-        return new RagdollMesh(rest.ToArray(), bone.ToArray(), indices.ToArray(), bones);
+        var mesh = new RagdollMesh(rest.ToArray(), bone.ToArray(), indices.ToArray(), bones);
+        for (var part = FirstArm; part < PartCount; part++)
+        {
+            mesh._limbs[part] = Limb.Measure(masks[part], size, mesh, part);
+        }
+
+        return mesh;
 
         void Spread(int x, int y, int part)
         {
@@ -310,9 +400,6 @@ public sealed class RagdollMesh
                 return true;
 
             var pixel = new Vector2(x + 0.5f - half, y + 0.5f - half);
-            if (part >= PartCount && own == part - Lower)
-                return Vector2.Distance(pixel, joint) <= 1.6f;
-
             if (torso || own != Torso || Vector2.Distance(pixel, joint) > 2.5f)
                 return false;
 
@@ -331,10 +418,31 @@ public sealed class RagdollMesh
             var to = current[_bones[b].B] - current[_bones[b].A];
             var angle = MathF.Atan2(to.Y, to.X) - MathF.Atan2(from.Y, from.X);
             _angle[b] = _snap > 0 ? MathF.Round(angle / _snap) * _snap : angle;
+
+            if (_limbs[b] is not { } limb)
+                continue;
+
+            // Shoulder or hip, then elbow or knee, then hand or foot: neighbouring points of the skeleton.
+            var a = _bones[b].A;
+            limb.Bend(current[a], rest[a], Turned(a), Turned(a + 1));
+
+            float Turned(int from)
+            {
+                var before = rest[from + 1] - rest[from];
+                var after = current[from + 1] - current[from];
+                var turn = RagdollBody.Wrap(MathF.Atan2(after.Y, after.X) - MathF.Atan2(before.Y, before.X));
+                return MathF.Round(turn / _snap) * _snap;
+            }
         }
 
         for (var v = 0; v < Rest.Length; v++)
         {
+            if (_limbs[_bone[v * Influences]] is { } bent)
+            {
+                Deformed[v] = bent.Place(Rest[v]);
+                continue;
+            }
+
             var result = Vector2.Zero;
             for (var k = 0; k < Influences; k++)
             {

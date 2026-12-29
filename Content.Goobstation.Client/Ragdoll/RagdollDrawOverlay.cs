@@ -85,7 +85,7 @@ public sealed partial class RagdollDrawOverlay : Overlay
     private void DrawShadow(DrawingHandleWorld handle, RagdollBody body)
     {
         // Nothing to cast a contact shadow on in space, and none before the body is down.
-        if (body.Weightless || body.Time < 0.45f)
+        if (body.Weightless || body.Time < 0.6f)
             return;
 
         var head = body.Pos[RagdollBody.Head];

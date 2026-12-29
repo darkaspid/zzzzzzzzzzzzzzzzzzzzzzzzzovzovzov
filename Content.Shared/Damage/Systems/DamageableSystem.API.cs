@@ -175,6 +175,12 @@ public sealed partial class DamageableSystem
         if (before.Cancelled)
             return damageDone;
 
+        // <Rim>
+        if (TryRimDamage(ent, damage, ignoreResistances, ignoreGlobalModifiers, interruptsDoAfters, origin,
+                partMultiplier, targetPart, out var rimDone))
+            return rimDone;
+        // </Rim>
+
         // <Woundmed>
         if (_bodyQuery.TryComp(ent, out var bodyComp)
             && bodyComp.BodyType == BodyType.Complex)

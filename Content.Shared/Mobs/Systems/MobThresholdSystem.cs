@@ -385,6 +385,11 @@ public sealed partial class MobThresholdSystem : EntitySystem
     private void CheckThresholds(EntityUid target, MobStateComponent mobStateComponent,
         MobThresholdsComponent thresholdsComponent, DamageableComponent damageableComponent, EntityUid? origin = null)
     {
+        // <Rim:thresholds>
+        if (HasComp<Content.Shared._Rim.Medical.RimBodyComponent>(target))
+            return;
+        // </Rim>
+
         foreach (var (threshold, mobState) in thresholdsComponent.Thresholds.Reverse())
         {
             if (CheckVitalDamage(target, damageableComponent) < threshold) // GoobStation
@@ -514,6 +519,11 @@ public sealed partial class MobThresholdSystem : EntitySystem
 
     private void OnUpdateMobState(EntityUid target, MobThresholdsComponent component, ref UpdateMobStateEvent args)
     {
+        // <Rim:mobstate>
+        if (HasComp<Content.Shared._Rim.Medical.RimBodyComponent>(target))
+            return;
+        // </Rim>
+
         if (!component.AllowRevives && component.CurrentThresholdState == MobState.Dead)
         {
             args.State = MobState.Dead;

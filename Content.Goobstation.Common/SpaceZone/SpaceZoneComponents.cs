@@ -5,28 +5,18 @@ using Robust.Shared.GameStates;
 namespace Content.Goobstation.Common.SpaceZone;
 
 /// <summary>
-/// Сетевое состояние "космических" эффектов гуманоида: вращение, перегрузка, тишина, туман, глухота, СКА.
+/// Сетевое состояние эффектов вакуума: тишина, туман и глухота.
 /// Сервер пишет, клиент читает (камера, оверлей, звук).
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SpaceStatusComponent : Component
 {
-    /// <summary>Угол тела (рад). Камера и WASD привязаны к нему в невесомости.</summary>
-    [AutoNetworkedField] public float Angle;
-    /// <summary>Угловая скорость, рад/с.</summary>
-    [AutoNetworkedField] public float Omega;
-    /// <summary>0..1 уровень перегрузки G-LOC (красная/чёрная пелена).</summary>
-    [AutoNetworkedField] public float GLoc;
     /// <summary>В вакууме все звуки глушатся.</summary>
     [AutoNetworkedField] public bool Silenced;
     /// <summary>Баротравма ушей: до этого момента глухота + звон.</summary>
     [AutoNetworkedField] public TimeSpan DeafUntil;
     /// <summary>Адиабатический туман: до этого момента обзор 1 тайл.</summary>
     [AutoNetworkedField] public TimeSpan FogUntil;
-    /// <summary>Синдром космической адаптации: качка камеры.</summary>
-    [AutoNetworkedField] public bool Wobble;
-    /// <summary>Иллюзия переворота: камера перевёрнута до этого момента.</summary>
-    [AutoNetworkedField] public TimeSpan FlipUntil;
 }
 
 /// <summary>Накопленная доза облучения (мЗв). Только сервер.</summary>
@@ -43,19 +33,6 @@ public sealed partial class SpaceDoseComponent : Component
 public sealed partial class SpaceRadiationShieldComponent : Component
 {
     [DataField] public float Multiplier = 0.2f;
-}
-
-/// <summary>Адаптация к невесомости. Первые AdaptSeconds секунд невесомости — СКА.</summary>
-[RegisterComponent]
-public sealed partial class SpaceAdaptationComponent : Component
-{
-    [DataField] public float WeightlessSeconds;
-    [DataField] public float AdaptSeconds = 900f;
-    [DataField] public float NextVomitAt;
-    [DataField] public float NextFlipAt = 40f;
-    [ViewVariables] public bool OnAntiEmetic;
-    /// <summary>Реагенты-противорвотные (замедляют реакцию).</summary>
-    [DataField] public List<string> AntiEmetics = new() { "Ondansetron" };
 }
 
 /// <summary>Затвор приварен вакуумной сваркой — оружие не стреляет (дубина).</summary>

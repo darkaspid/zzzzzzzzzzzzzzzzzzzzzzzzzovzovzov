@@ -1,0 +1,25 @@
+- type: entity
+  parent: MobHuman
+  id: MobZinaida
+  name: прапорщица Зинаида Громова
+  description: Ветеран морской пехоты с очень активной жизненной позицией.
+  suffix: AI
+  components:
+  - type: Zinaida
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: Loadout
+    prototypes: [ ZinaidaGear ]
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: Access
+    groups:
+    - AllAccess
+
+- type: startingGear
+  id: ZinaidaGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMercenary
+    head: ClothingHeadHatBeret
+    shoes: ClothingShoesBootsJack

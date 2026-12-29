@@ -194,7 +194,6 @@ public sealed partial class RagdollSystem : EntitySystem
             var world = _transform.GetWorldRotation(xform.ParentUid).RotateVec(physics.LinearVelocity);
             var velocity = eyeRotation.RotateVec(world) * EyeManager.PixelsPerMeter;
             ragdoll.Body.FallTowards(velocity);
-            ragdoll.Body.Slide(velocity * 0.5f);
         }
 
         if (!alreadyDown && !ragdoll.Body.Weightless)

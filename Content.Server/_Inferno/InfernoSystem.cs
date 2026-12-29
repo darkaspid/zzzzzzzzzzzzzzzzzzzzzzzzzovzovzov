@@ -85,10 +85,9 @@ public sealed partial class InfernoSystem : EntitySystem
 
         foreach (var (uid, fl) in burning)
         {
-            if (TerminatingOrDeleted(uid))
+            if (TerminatingOrDeleted(uid) || !TryComp<TransformComponent>(uid, out var xf))
                 continue;
 
-            var xf = Transform(uid);
             var mc = _xform.GetMapCoordinates(uid, xf);
             var stacks = Math.Clamp(fl.FireStacks, 0f, 15f);
             var mob = HasComp<MobStateComponent>(uid);
@@ -99,24 +98,24 @@ public sealed partial class InfernoSystem : EntitySystem
             if (!mob && stacks > 1.5f && _rng.Prob(0.4f)) Fx("InfernoFlame", mc, 0.3f);
 
             // сам горящий
-            if (stacks > 2f)
-                Damage(uid, "Heat", Math.Min(14f, stacks * (mob ? 0.4f : 1.25f) * FireDamageMul), !mob);
             if (xf.Anchored && stacks > 1f)
                 AddSoot(uid);
+            if (stacks > 2f)
+                Damage(uid, "Heat", Math.Min(14f, stacks * (mob ? 0.4f : 1.25f) * FireDamageMul), !mob);
 
             // соседи: предметы, структуры, люди
             foreach (var e in _lookup.GetEntitiesInRange<DamageableComponent>(xf.Coordinates, 1.15f))
             {
                 var o = e.Owner;
-                if (o == uid || TerminatingOrDeleted(o))
+                if (o == uid || TerminatingOrDeleted(o) || !TryComp<TransformComponent>(o, out var oXf))
                     continue;
 
                 var oMob = HasComp<MobStateComponent>(o);
+                if (oXf.Anchored && stacks > 1.5f)
+                    AddSoot(o);
                 if (stacks > 1f)
                     Damage(o, "Heat", Math.Min(8f, stacks * 0.85f * FireDamageMul), !oMob);
-                if (Transform(o).Anchored && stacks > 1.5f)
-                    AddSoot(o);
-                if (stacks > 2.5f && TryComp<FlammableComponent>(o, out var ofl) && !ofl.OnFire &&
+                if (stacks > 2.5f && !TerminatingOrDeleted(o) && TryComp<FlammableComponent>(o, out var ofl) && !ofl.OnFire &&
                     _rng.Prob(0.12f + stacks * 0.025f))
                     _flam.AdjustFireStacks(o, 1f + stacks * 0.25f, ofl, ignite: true);
             }
@@ -267,7 +266,7 @@ public sealed partial class InfernoSystem : EntitySystem
             return;
         var spec = new DamageSpecifier();
         spec.DamageDict[type] = FixedPoint2.New(amount);
-        if (Transform(uid).Anchored && type is "Heat" or "Blunt" or "Shock")
+        if (TryComp<TransformComponent>(uid, out var xf) && xf.Anchored && type is "Heat" or "Blunt" or "Shock")
             spec.DamageDict["Structural"] = FixedPoint2.New(amount * StructureDamageMul);
         _dmg.TryChangeDamage(uid, spec, ignoreResistances: ignoreResistances);
     }
