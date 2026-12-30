@@ -188,16 +188,13 @@ public sealed partial class RimMedicalSystem : EntitySystem
         var painful = 0f;
         var cracked = false;
         var lungs = false;
-        string? destroyed = null, broken = null;
+        string? broken = null;
 
         foreach (var hit in hits)
         {
             var part = state.Parts[hit.Part];
             painful = Math.Max(painful, hit.Severity);
             lungs |= part.Cavity is RimCavity.ThoraxRight or RimCavity.ThoraxLeft && part.Kind == RimKind.Organ;
-
-            if (hit.Destroyed)
-                destroyed ??= part.Name;
 
             if (hit.Type == RimInjuryType.Fracture && !cracked)
             {
@@ -218,12 +215,9 @@ public sealed partial class RimMedicalSystem : EntitySystem
                 _stun.TryUpdateStunDuration(ent.Owner, TimeSpan.FromSeconds(2));
         }
 
-        if (destroyed != null)
-            _popup.PopupEntity(Loc.GetString("rim-popup-destroyed", ("part", destroyed)), ent, PopupType.LargeCaution);
         if (broken != null)
         {
             _audio.PlayPvs(CrackSound, ent);
-            _popup.PopupEntity(Loc.GetString("rim-popup-fracture", ("part", broken)), ent, PopupType.MediumCaution);
         }
         if (lungs && !_mobState.IsIncapacitated(ent))
             _chat.TryEmoteWithChat(ent, "Cough");

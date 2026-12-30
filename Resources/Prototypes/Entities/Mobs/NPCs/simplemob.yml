@@ -10,6 +10,7 @@
   suffix: AI
   abstract: true
   components:
+  - type: StainTarget # Stains
   - type: Reactive
     groups:
       Flammable: [Touch]

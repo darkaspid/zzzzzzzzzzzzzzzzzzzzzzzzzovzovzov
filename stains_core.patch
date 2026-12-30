@@ -1,0 +1,121 @@
+diff --git a/Content.Shared/Chemistry/ReactiveSystem.cs b/Content.Shared/Chemistry/ReactiveSystem.cs
+index 5d70f6d3a..461f1da8e 100644
+--- a/Content.Shared/Chemistry/ReactiveSystem.cs
++++ b/Content.Shared/Chemistry/ReactiveSystem.cs
+@@ -16,6 +16,9 @@ public sealed partial class ReactiveSystem : EntitySystem
+ 
+     public void DoEntityReaction(EntityUid uid, Solution solution, ReactionMethod method)
+     {
++        var splash = new Content.Shared._Stains.StainSplashEvent(uid, solution, method); // Stains
++        RaiseLocalEvent(ref splash); // Stains
++
+         foreach (var reagent in solution.Contents.ToArray())
+         {
+             ReactionEntity(uid, method, reagent);
+diff --git a/Content.Shared/Gibbing/Systems/GibbingSystem.cs b/Content.Shared/Gibbing/Systems/GibbingSystem.cs
+index 42337c5be..35182f39d 100644
+--- a/Content.Shared/Gibbing/Systems/GibbingSystem.cs
++++ b/Content.Shared/Gibbing/Systems/GibbingSystem.cs
+@@ -321,6 +321,11 @@ public sealed partial class GibbingSystem : EntitySystem
+     private void FlingDroppedEntity(EntityUid target, Vector2? direction, float impulse, float impulseVariance,
+         Angle scatterConeAngle)
+     {
++        var launch = new Content.Shared._Gore.GoreLaunchEvent(target, null, direction ?? Vector2.Zero); // Gore
++        RaiseLocalEvent(ref launch); // Gore
++        if (launch.Handled) // Gore
++            return; // Gore
++
+         var scatterAngle = direction?.ToAngle() ?? _random.NextAngle();
+         var scatterVector = _random.NextAngle(scatterAngle - scatterConeAngle / 2, scatterAngle + scatterConeAngle / 2)
+             .ToVec() * (impulse + _random.NextFloat(impulseVariance));
+diff --git a/Content.Shared/_Shitmed/Surgery/Wounds/Systems/WoundSystem.Destruction.cs b/Content.Shared/_Shitmed/Surgery/Wounds/Systems/WoundSystem.Destruction.cs
+index 7be63caf0..ce5edd299 100644
+--- a/Content.Shared/_Shitmed/Surgery/Wounds/Systems/WoundSystem.Destruction.cs
++++ b/Content.Shared/_Shitmed/Surgery/Wounds/Systems/WoundSystem.Destruction.cs
+@@ -1,4 +1,5 @@
+ using Content.Goobstation.Maths.FixedPoint;
++using Content.Shared._Gore;
+ using Content.Shared._Shitmed.Medical.Surgery.Traumas;
+ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
+ using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
+@@ -97,6 +98,8 @@ public void DestroyWoundable(EntityUid parentWoundableEntity, EntityUid woundabl
+             if (bodyPart.PartType is BodyPartType.Hand or BodyPartType.Arm)
+                 _hands.TryDrop(body, woundableEntity);
+ 
++            var burst = new GoreBurstEvent(body); // Gore
++            RaiseLocalEvent(ref burst); // Gore
+             DropWoundableOrgans(woundableEntity, woundableComp);
+ 
+             _body.DetachPart(parentWoundableEntity, bodyPartId.Remove(0, SharedBodySystem.PartSlotContainerIdPrefix.Length), woundableEntity);
+@@ -142,7 +145,8 @@ public void AmputateWoundable(EntityUid parentWoundableEntity, EntityUid woundab
+         WoundableComponent woundableComp,
+         BodyPartComponent bodyPart)
+     {
+-        _audio.PlayPvs(woundableComp.WoundableDelimbedSound, bodyPart.Body!.Value);
++        var owner = bodyPart.Body!.Value; // Gore
++        _audio.PlayPvs(woundableComp.WoundableDelimbedSound, owner);
+ 
+         var ampEv = new BeforeAmputationDamageEvent();
+         RaiseLocalEvent(bodyPart.Body.Value, ref ampEv);
+@@ -161,6 +165,12 @@ public void AmputateWoundable(EntityUid parentWoundableEntity, EntityUid woundab
+         if (!_net.IsServer)
+             return;
+ 
++        // Gore: realistic flight, the plain throw is only a fallback.
++        var launch = new GoreLaunchEvent(woundableEntity, owner, Vector2.Zero);
++        RaiseLocalEvent(ref launch);
++        if (launch.Handled)
++            return;
++
+         _throwing.TryThrow(
+             woundableEntity,
+             _random.NextAngle().ToWorldVec() * _random.NextFloat(0.8f, 5f),
+@@ -258,6 +268,11 @@ private void DropWoundableOrgans(EntityUid woundable, WoundableComponent? wounda
+             {
+                 // TODO: SFX for organs getting not destroyed, but thrown out
+                 _body.RemoveOrgan(organ.Id, organ.Component);
++
++                var launch = new GoreLaunchEvent(organ.Id, null, Vector2.Zero); // Gore
++                RaiseLocalEvent(ref launch); // Gore
++                if (launch.Handled) // Gore
++                    continue; // Gore
+                 var direction = _random.NextAngle().ToWorldVec();
+                 var dropAngle = _random.NextFloat(0.8f, 1.2f);
+                 var worldRotation = _transform.GetWorldRotation(organ.Id).ToVec();
+diff --git a/Resources/Prototypes/Entities/Mobs/NPCs/simplemob.yml b/Resources/Prototypes/Entities/Mobs/NPCs/simplemob.yml
+index 1d0e161e2..d5c05d84c 100644
+--- a/Resources/Prototypes/Entities/Mobs/NPCs/simplemob.yml
++++ b/Resources/Prototypes/Entities/Mobs/NPCs/simplemob.yml
+@@ -10,6 +10,7 @@
+   suffix: AI
+   abstract: true
+   components:
++  - type: StainTarget # Stains
+   - type: Reactive
+     groups:
+       Flammable: [Touch]
+diff --git a/Resources/Prototypes/Entities/Mobs/Species/base.yml b/Resources/Prototypes/Entities/Mobs/Species/base.yml
+index 4ff100340..2a7c23e0b 100644
+--- a/Resources/Prototypes/Entities/Mobs/Species/base.yml
++++ b/Resources/Prototypes/Entities/Mobs/Species/base.yml
+@@ -11,6 +11,7 @@
+   id: BaseMobSpecies
+   abstract: true
+   components:
++  - type: StainTarget # Stains
+   - type: Sprite
+     layers:
+     - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # Floof
+diff --git a/Resources/Prototypes/Entities/Structures/Furniture/sink.yml b/Resources/Prototypes/Entities/Structures/Furniture/sink.yml
+index f675aac30..490d264ec 100644
+--- a/Resources/Prototypes/Entities/Structures/Furniture/sink.yml
++++ b/Resources/Prototypes/Entities/Structures/Furniture/sink.yml
+@@ -8,6 +8,8 @@
+   placement:
+     mode: SnapgridCenter
+   components:
++  - type: WashStation # Stains
++    kind: Sink
+   - type: Clickable
+   - type: InteractionOutline
+   - type: Sprite

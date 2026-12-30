@@ -321,6 +321,11 @@ public sealed partial class GibbingSystem : EntitySystem
     private void FlingDroppedEntity(EntityUid target, Vector2? direction, float impulse, float impulseVariance,
         Angle scatterConeAngle)
     {
+        var launch = new Content.Shared._Gore.GoreLaunchEvent(target, null, direction ?? Vector2.Zero); // Gore
+        RaiseLocalEvent(ref launch); // Gore
+        if (launch.Handled) // Gore
+            return; // Gore
+
         var scatterAngle = direction?.ToAngle() ?? _random.NextAngle();
         var scatterVector = _random.NextAngle(scatterAngle - scatterConeAngle / 2, scatterAngle + scatterConeAngle / 2)
             .ToVec() * (impulse + _random.NextFloat(impulseVariance));

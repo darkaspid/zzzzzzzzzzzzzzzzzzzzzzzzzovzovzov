@@ -8,6 +8,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: WashStation # Stains
+    kind: Sink
   - type: Clickable
   - type: InteractionOutline
   - type: Sprite

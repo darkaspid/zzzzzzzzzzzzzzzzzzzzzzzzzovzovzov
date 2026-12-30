@@ -16,6 +16,9 @@ public sealed partial class ReactiveSystem : EntitySystem
 
     public void DoEntityReaction(EntityUid uid, Solution solution, ReactionMethod method)
     {
+        var splash = new Content.Shared._Stains.StainSplashEvent(uid, solution, method); // Stains
+        RaiseLocalEvent(ref splash); // Stains
+
         foreach (var reagent in solution.Contents.ToArray())
         {
             ReactionEntity(uid, method, reagent);

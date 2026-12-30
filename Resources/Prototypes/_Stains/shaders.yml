@@ -1,0 +1,11 @@
+- type: shader
+  id: StainOverlay
+  kind: source
+  path: "/Textures/_Stains/stain.swsl"
+
+- type: shader
+  id: StainOverlayDisplaced
+  kind: source
+  path: "/Textures/_Stains/stain_displaced.swsl"
+  params:
+    displacementSize: 127

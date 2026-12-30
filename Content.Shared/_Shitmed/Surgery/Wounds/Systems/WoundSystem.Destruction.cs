@@ -1,4 +1,6 @@
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared._Gore;
+using System.Numerics;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -97,6 +99,8 @@ public sealed partial class WoundSystem
             if (bodyPart.PartType is BodyPartType.Hand or BodyPartType.Arm)
                 _hands.TryDrop(body, woundableEntity);
 
+            var burst = new GoreBurstEvent(body); // Gore
+            RaiseLocalEvent(ref burst); // Gore
             DropWoundableOrgans(woundableEntity, woundableComp);
 
             _body.DetachPart(parentWoundableEntity, bodyPartId.Remove(0, SharedBodySystem.PartSlotContainerIdPrefix.Length), woundableEntity);
@@ -142,7 +146,8 @@ public sealed partial class WoundSystem
         WoundableComponent woundableComp,
         BodyPartComponent bodyPart)
     {
-        _audio.PlayPvs(woundableComp.WoundableDelimbedSound, bodyPart.Body!.Value);
+        var owner = bodyPart.Body!.Value; // Gore
+        _audio.PlayPvs(woundableComp.WoundableDelimbedSound, owner);
 
         var ampEv = new BeforeAmputationDamageEvent();
         RaiseLocalEvent(bodyPart.Body.Value, ref ampEv);
@@ -159,6 +164,12 @@ public sealed partial class WoundSystem
         ApplyDismembermentBleeding(parentWoundableEntity);
 
         if (!_net.IsServer)
+            return;
+
+        // Gore: realistic flight, the plain throw is only a fallback.
+        var launch = new GoreLaunchEvent(woundableEntity, owner, Vector2.Zero);
+        RaiseLocalEvent(ref launch);
+        if (launch.Handled)
             return;
 
         _throwing.TryThrow(
@@ -258,6 +269,11 @@ public sealed partial class WoundSystem
             {
                 // TODO: SFX for organs getting not destroyed, but thrown out
                 _body.RemoveOrgan(organ.Id, organ.Component);
+
+                var launch = new GoreLaunchEvent(organ.Id, null, Vector2.Zero); // Gore
+                RaiseLocalEvent(ref launch); // Gore
+                if (launch.Handled) // Gore
+                    continue; // Gore
                 var direction = _random.NextAngle().ToWorldVec();
                 var dropAngle = _random.NextFloat(0.8f, 1.2f);
                 var worldRotation = _transform.GetWorldRotation(organ.Id).ToVec();

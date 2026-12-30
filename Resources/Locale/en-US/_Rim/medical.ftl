@@ -1,6 +1,4 @@
 rim-verb-examine = Осмотреть тело
-rim-popup-destroyed = {$part}: уничтожено!
-rim-popup-fracture = Хруст! {$part}: перелом
 rim-popup-downed = Тело обмякает и падает!
 rim-popup-arrest = Дыхание сбивается... пульса больше нет!
 rim-popup-shock = Кожа бледнеет и покрывается холодным потом.

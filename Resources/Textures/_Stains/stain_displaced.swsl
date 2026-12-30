@@ -1,0 +1,180 @@
+uniform sampler2D displacementMap;
+uniform highp float displacementSize;
+uniform highp vec4 displacementUV;
+varying highp vec2 displacementUVOut;
+uniform highp vec4 color0;
+uniform highp vec4 color1;
+uniform highp vec4 color2;
+uniform highp vec3 shape0;
+uniform highp vec3 shape1;
+uniform highp vec3 shape2;
+uniform highp float seed;
+uniform highp vec2 texSize;
+
+highp float hash(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp float noise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+        f.y
+    );
+}
+
+highp float fbm(highp vec2 p) {
+    highp float v = 0.0;
+    highp float a = 0.56;
+    const highp mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+    v += a * noise(p);
+    p = rot * p * 2.03 + vec2(11.3, 7.1);
+    a *= 0.5;
+    v += a * noise(p);
+    p = rot * p * 2.07 + vec2(4.7, 19.3);
+    a *= 0.5;
+    v += a * noise(p);
+    return v;
+}
+
+highp vec4 splat(
+    highp vec2 px,
+    highp float height,
+    highp float crease,
+    highp vec4 color,
+    highp vec3 shape,
+    highp float salt
+) {
+    highp float cover = clamp(shape.x, 0.0, 1.0);
+    highp float minH = shape.y;
+    highp float maxH = shape.z;
+
+    if (cover <= 0.005 || color.a <= 0.001 || minH > maxH) {
+        return vec4(0.0);
+    }
+
+    highp float s = mod(seed, 512.0);
+    highp vec2 off = vec2(s * 0.37 + salt * 1.31, s * 0.19 + salt * 2.73);
+
+    highp float edgeWobble = (noise(vec2(px.x / 6.0, salt * 3.1) + off) - 0.5) * 0.11
+                           + (noise(vec2(px.x / 2.5, salt * 5.7) + off.yx) - 0.5) * 0.04;
+    highp float pad = 0.09;
+    if (height < minH - pad || height > maxH + pad) {
+        return vec4(0.0);
+    }
+
+    highp float hWarped = height + edgeWobble;
+    highp float feather = 0.045;
+    highp float zone = smoothstep(minH - feather, minH + feather, hWarped)
+                     * (1.0 - smoothstep(maxH - feather, maxH + feather, hWarped));
+
+    if (zone <= 0.001) {
+        return vec4(0.0);
+    }
+
+    highp vec2 warp = vec2(
+        noise(px / 5.5 + off),
+        noise(px / 5.5 + off.yx + vec2(17.3, 9.2))
+    ) - 0.5;
+    highp vec2 wp = px + warp * 2.4;
+
+    highp float blot = fbm(wp / 4.2 + off);
+
+    highp float localCover = clamp(cover * (0.85 + 0.30 * crease), 0.0, 1.0);
+    highp float density = localCover * (0.55 + 0.45 * zone);
+    highp float threshold = 1.0 - density * 0.80;
+
+    highp float runStrength = smoothstep(0.38, 0.85, localCover);
+    highp float runNoise = noise(vec2(px.x * 0.95 + warp.x * 0.45, px.y / 6.5) + off + vec2(3.7, 1.9));
+    highp float runAnchor = smoothstep(0.28, 0.72, fbm(vec2(px.x / 4.0, (px.y - 3.0) / 5.5) + off));
+    highp float run = step(0.76 - 0.14 * runStrength, runNoise * runAnchor) * step(0.01, runStrength);
+
+    highp float field = max(blot, run * (threshold + 0.12));
+    highp float body = step(threshold, field);
+
+    highp float halo = smoothstep(threshold - 0.24, threshold + 0.02, blot);
+    highp float dropNoise = hash(px + off * 1.7 + vec2(salt, -salt));
+    highp float drops = step(1.0 - localCover * (0.045 + 0.17 * halo), dropNoise)
+                      * step(0.25, zone);
+
+    highp float dither = hash(px + vec2(salt * 7.3, s * 0.41));
+    highp float zoneMask = step(dither * 0.45, zone);
+
+    highp float mask = max(max(body, drops), run) * zoneMask;
+    if (mask <= 0.0) {
+        return vec4(0.0);
+    }
+
+    highp float depth = clamp((field - threshold) / max(1.0 - threshold, 0.05), 0.0, 1.0);
+    highp float core = smoothstep(0.35, 0.95, depth);
+    highp float rim = body * (1.0 - smoothstep(0.0, 0.22, depth));
+
+    highp float micro = noise(px / 1.55 + off * 2.1);
+    highp float grain = (hash(px * 1.3 + off) - 0.5) * 0.08;
+    highp float tone = 0.84 + 0.24 * micro + grain;
+    tone *= (1.0 - 0.16 * rim) * (1.0 - 0.10 * core);
+
+    highp vec3 rgb = clamp(color.rgb * tone, 0.0, 1.0);
+    highp float alphaWeight = mix(0.72, 1.0, max(body * (0.78 + 0.22 * core), run * 0.88));
+    return vec4(rgb, color.a * mask * alphaWeight);
+}
+
+highp vec4 over(highp vec4 top, highp vec4 bottom) {
+    highp float a = top.a + bottom.a * (1.0 - top.a);
+    highp vec3 rgb = (top.rgb * top.a + bottom.rgb * bottom.a * (1.0 - top.a)) / max(a, 0.00001);
+    return vec4(rgb, a);
+}
+
+highp vec4 paint(highp vec4 source, highp vec2 uv2) {
+    if (source.a <= 0.001) {
+        return vec4(0.0);
+    }
+
+    highp vec2 safeSize = max(texSize, vec2(1.0));
+    highp vec2 clampedUV2 = clamp(uv2, vec2(0.0), vec2(1.0));
+    highp vec2 px = floor(clampedUV2 * safeSize);
+    highp float height = (px.y + 0.5) / safeSize.y;
+
+    highp float luma = dot(source.rgb, vec3(0.2126, 0.7152, 0.0722));
+    highp float crease = 1.0 - smoothstep(0.08, 0.65, luma);
+
+    highp vec4 result = splat(px, height, crease, color0, shape0, 1.0);
+    result = over(splat(px, height, crease, color1, shape1, 17.0), result);
+    result = over(splat(px, height, crease, color2, shape2, 41.0), result);
+
+    if (result.a <= 0.001) {
+        return vec4(0.0);
+    }
+
+    highp float light = clamp(0.28 + 1.12 * sqrt(max(luma, 0.0)), 0.28, 1.18);
+    highp vec3 blended = mix(result.rgb * light, result.rgb * (source.rgb * 1.15 + 0.15), 0.12);
+
+    return vec4(clamp(blended, 0.0, 1.0), result.a * source.a * 0.94);
+}
+
+void vertex() {
+    displacementUVOut = mix(displacementUV.xy, displacementUV.zw, tCoord2);
+}
+
+void fragment() {
+    highp vec4 map = texture2D(displacementMap, displacementUVOut);
+    if (map.a <= 0.001) {
+        COLOR = vec4(0.0);
+        return;
+    }
+
+    const highp float neutral = 128.0 / 255.0;
+    highp vec2 shift = (map.xy - vec2(neutral)) / (1.0 - neutral);
+    highp vec2 pixelOffset = shift * displacementSize * vec2(1.0, -1.0);
+
+    highp vec4 source = zTexture(UV + pixelOffset * TEXTURE_PIXEL_SIZE);
+    source.a *= map.a;
+
+    highp vec2 displacedUV2 = UV2 + pixelOffset / max(texSize, vec2(1.0));
+    COLOR = paint(source, displacedUV2);
+}

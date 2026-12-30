@@ -1,0 +1,291 @@
+uniform highp vec4 color0;
+uniform highp vec4 color1;
+uniform highp vec4 color2;
+uniform highp vec3 shape0;
+uniform highp vec3 shape1;
+uniform highp vec3 shape2;
+uniform highp float seed;
+uniform highp vec2 texSize;
+
+// --- Хеш, шум и FBM ---
+highp float hash(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp vec2 hash2(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+highp float noise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+    return mix(
+        mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+        u.y
+    );
+}
+
+highp float fbm(highp vec2 p) {
+    highp float v = 0.0;
+    highp float a = 0.54;
+    const highp mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+    v += a * noise(p);
+    p = rot * p * 2.02 + vec2(11.3, 7.1);
+    a *= 0.5;
+    v += a * noise(p);
+    p = rot * p * 2.06 + vec2(4.7, 19.3);
+    a *= 0.5;
+    v += a * noise(p);
+    p = rot * p * 2.04 + vec2(23.1, 2.9);
+    a *= 0.45;
+    v += a * noise(p);
+    return v * 0.96;
+}
+
+// Упорядоченная матрица Байера 4x4 для чистого пиксель-арт дизеринга
+highp float bayer4(highp vec2 px) {
+    highp vec2 p = mod(floor(px), 4.0);
+    highp float b0 = mod(floor(mod(p.x, 2.0) * 2.0 + mod(p.y, 2.0) * 3.0), 4.0);
+    highp float b1 = mod(floor(floor(p.x * 0.5) * 2.0 + floor(p.y * 0.5) * 3.0), 4.0);
+    return (b0 * 4.0 + b1) / 16.0;
+}
+
+// Кластеризованные капли/брызги разного размера (вместо случайного «снега»)
+highp float dropletField(highp vec2 px, highp vec2 off, highp float cellSize) {
+    highp vec2 g = px / cellSize;
+    highp vec2 i = floor(g);
+    highp vec2 f = fract(g);
+    highp vec2 rnd = hash2(i + off);
+    highp vec2 center = 0.22 + 0.56 * rnd;
+    highp float dist = length(f - center);
+    // Часть капель чуть крупнее (1.5–2 px), часть мелкие
+    highp float radius = mix(0.14, 0.34, hash(i * 1.9 + off.yx));
+    return (1.0 - smoothstep(radius - 0.08, radius + 0.06, dist)) * rnd.x;
+}
+
+// Реалистичный вертикальный подтёк, привязанный к пятну сверху (без «висящих» чёрточек)
+highp vec2 calcDrip(
+    highp vec2 px,
+    highp vec2 safeSize,
+    highp vec2 off,
+    highp float minH,
+    highp float maxH,
+    highp float runStrength,
+    highp float threshold,
+    highp float salt,
+    highp float bandShift
+) {
+    if (runStrength <= 0.02) {
+        return vec2(0.0);
+    }
+
+    const highp float cellW = 3.2;
+    highp float cellId = floor(px.x / cellW);
+    highp vec2 colRnd = hash2(vec2(cellId + bandShift * 37.0, salt * 13.7 + off.x * 0.13));
+
+    // Только часть колонок даёт подтёк
+    if (colRnd.x < 0.72 - 0.48 * runStrength) {
+        return vec2(0.0);
+    }
+
+    highp float cx = (cellId + 0.24 + 0.52 * colRnd.y) * cellW;
+    highp float spanH = max(maxH - minH, 0.04);
+    highp float topH = minH + clamp(bandShift * 0.45 + colRnd.y * 0.28, 0.02, 0.85) * spanH;
+    highp float topPx = topH * safeSize.y;
+
+    highp float yFromTop = px.y - topPx;
+    highp float maxLen = mix(3.5, 13.5, runStrength) * (0.45 + 0.85 * colRnd.x);
+    if (yFromTop < -0.5 || yFromTop > maxLen + 1.0) {
+        return vec2(0.0);
+    }
+
+    // Проверяем, есть ли реальное пятно в точке зарождения подтёка
+    highp float anchor = fbm(vec2(cx, topPx) / 4.3 + off);
+    if (anchor < threshold - 0.04) {
+        return vec2(0.0);
+    }
+
+    // Лёгкое органичное искривление траектории по мере стекания
+    highp float wobble = (noise(vec2(px.y * 0.24, cellId * 2.1 + salt) + off) - 0.5) * 0.85;
+    highp float dx = abs(px.x - (cx + wobble));
+
+    highp float t = clamp(yFromTop / max(maxLen, 1.0), 0.0, 1.0);
+    // Расширение у корня (стык с пятном) + тонкая шея + капля-бульба на кончике
+    highp float rootFlare = (1.0 - smoothstep(0.0, 0.26, t)) * 0.55;
+    highp float tipBulb = exp(-pow((t - 0.90) / 0.11, 2.0)) * 0.48;
+    highp float width = 0.48 + rootFlare + tipBulb;
+
+    highp float body = (1.0 - smoothstep(width - 0.12, width + 0.08, dx)) * step(t, 0.99);
+    // Второй компонент — фактор «выпуклости» для блика на капле-кончике
+    highp float bulbHighlight = body * smoothstep(0.76, 0.92, t) * (1.0 - smoothstep(0.92, 1.0, t));
+    return vec2(body, bulbHighlight);
+}
+
+// Сдвиг оттенка для более живых теней (холоднее/насыщеннее) и бликов (теплее)
+highp vec3 shadeColor(highp vec3 base, highp float lumMul, highp float rim, highp float spec) {
+    highp vec3 deep = base * vec3(0.78, 0.72, 0.86); // лёгкий холодный уход в тенях
+    highp vec3 c = mix(deep, base, smoothstep(0.65, 1.05, lumMul)) * lumMul;
+    // Более плотный и насыщенный край (эффект высохшей кромки / мениска)
+    highp vec3 rimTint = c * vec3(0.72, 0.66, 0.74);
+    c = mix(c, rimTint, rim * 0.65);
+    // Влажный глянцевый блик
+    c = mix(c, vec3(1.0, 0.98, 0.94), clamp(spec, 0.0, 0.55));
+    return clamp(c, 0.0, 1.0);
+}
+
+highp float sampleBlot(highp vec2 p, highp vec2 off) {
+    highp vec2 warp = vec2(
+        noise(p / 5.2 + off),
+        noise(p / 5.2 + off.yx + vec2(17.3, 9.2))
+    ) - 0.5;
+    highp vec2 wp = p + warp * 2.6;
+    return fbm(wp / 4.2 + off);
+}
+
+highp vec4 splat(
+    highp vec2 px,
+    highp vec2 safeSize,
+    highp float height,
+    highp float crease,
+    highp vec4 color,
+    highp vec3 shape,
+    highp float salt
+) {
+    highp float cover = clamp(shape.x, 0.0, 1.0);
+    highp float minH = shape.y;
+    highp float maxH = shape.z;
+
+    if (cover <= 0.005 || color.a <= 0.001 || minH > maxH) {
+        return vec4(0.0);
+    }
+
+    highp float s = mod(seed, 256.0);
+    highp vec2 off = vec2(s * 0.37 + salt * 1.31, s * 0.19 + salt * 2.73);
+
+    // Исправлен pad: раньше 0.09 был меньше амплитуды wobble + feather (0.12) и давал ровный срез
+    highp float pad = 0.14;
+    if (height < minH - pad || height > maxH + pad) {
+        return vec4(0.0);
+    }
+
+    highp float edgeWobble = (noise(vec2(px.x / 6.5, salt * 3.1) + off) - 0.5) * 0.11
+                           + (noise(vec2(px.x / 2.6, salt * 5.7) + off.yx) - 0.5) * 0.04;
+    highp float hWarped = height + edgeWobble;
+    highp float feather = 0.05;
+    highp float zone = smoothstep(minH - feather, minH + feather, hWarped)
+                     * (1.0 - smoothstep(maxH - feather, maxH + feather, hWarped));
+
+    if (zone <= 0.001) {
+        return vec4(0.0);
+    }
+
+    highp float blot = sampleBlot(px, off);
+
+    // В складках/тенях спрайта грязь/кровь/краска скапливается сильнее
+    highp float localCover = clamp(cover * (0.82 + 0.38 * crease), 0.0, 1.0);
+    highp float density = localCover * (0.50 + 0.50 * zone);
+    highp float threshold = 1.0 - density * 0.82;
+
+    // Два перекрывающихся яруса вертикальных подтёков
+    highp float runStrength = smoothstep(0.32, 0.85, localCover);
+    highp vec2 dripA = calcDrip(px, safeSize, off, minH, maxH, runStrength, threshold, salt, 0.0);
+    highp vec2 dripB = calcDrip(px, safeSize, off, minH, maxH, runStrength * 0.85, threshold, salt + 9.3, 0.65);
+    highp float run = max(dripA.x, dripB.x);
+    highp float dripBulb = max(dripA.y, dripB.y);
+
+    highp float bodyField = max(blot, run * (threshold + 0.14));
+    highp float body = step(threshold, bodyField);
+
+    // Органичные брызги вокруг основных пятен (2 масштаба капель)
+    highp float halo = smoothstep(threshold - 0.28, threshold + 0.01, blot);
+    highp float dropA = dropletField(px, off * 1.3 + vec2(salt, -salt), 2.8);
+    highp float dropB = dropletField(px, off * 2.1 + vec2(-salt, salt * 0.5), 4.6);
+    highp float dropDensity = localCover * (0.04 + 0.28 * halo) * smoothstep(0.15, 0.65, zone);
+    highp float drops = step(1.0 - dropDensity, max(dropA, dropB * 0.9));
+
+    // Чистый упорядоченный пиксель-арт дизеринг только на самой границе зоны
+    highp float dither = bayer4(px);
+    highp float zoneMask = step(dither * 0.38, zone);
+
+    // Основное тело и брызги уважают границу зоны, а подтёкам можно чуть свисать ниже
+    highp float mask = max(max(body, drops) * zoneMask, run);
+    if (mask <= 0.0) {
+        return vec4(0.0);
+    }
+
+    // --- Рельеф и направленный свет (считается только для видимых пикселей!) ---
+    highp float blotTL = sampleBlot(px + vec2(-1.0, -1.0), off);
+    highp float blotBR = sampleBlot(px + vec2(1.0, 1.0), off);
+    highp float grad = (blot - blotTL) - (blotBR - blot);
+
+    highp float depth = clamp((bodyField - threshold) / max(1.0 - threshold, 0.05), 0.0, 1.0);
+    highp float core = smoothstep(0.32, 0.92, depth);
+    highp float rim = body * (1.0 - smoothstep(0.0, 0.20, depth));
+
+    // Направленный свет сверху-слева: светлая кромка/выпуклость и теневой срез снизу-справа
+    highp float bevel = clamp(grad * 1.9, -0.22, 0.22);
+    highp float micro = noise(px / 1.8 + off * 2.1);
+    highp float grain = (hash(px + off) - 0.5) * 0.05;
+
+    highp float tone = 0.88 + 0.16 * micro + grain + bevel;
+    tone *= (1.0 - 0.12 * core);
+
+    // Влажный глянцевый блик на выпуклостях и на капле-кончике подтёка
+    highp float spec = max(
+        smoothstep(0.11, 0.22, bevel) * smoothstep(0.20, 0.60, depth) * 0.36,
+        dripBulb * 0.42
+    );
+    // Уменьшаем блик в глубоких складках/тенях
+    spec *= (1.0 - 0.65 * crease);
+
+    highp vec3 rgb = shadeColor(color.rgb, tone, rim, spec);
+    highp float alphaWeight = mix(0.76, 1.0, max(body * (0.80 + 0.20 * core), run * 0.92));
+    return vec4(rgb, color.a * mask * alphaWeight);
+}
+
+highp vec4 over(highp vec4 top, highp vec4 bottom) {
+    // Лёгкое контактное затемнение нижнего слоя там, где поверх него ложится верхний
+    highp vec3 botRgb = bottom.rgb * (1.0 - 0.14 * top.a * bottom.a);
+    highp float a = top.a + bottom.a * (1.0 - top.a);
+    highp vec3 rgb = (top.rgb * top.a + botRgb * bottom.a * (1.0 - top.a)) / max(a, 0.00001);
+    return vec4(rgb, a);
+}
+
+highp vec4 paint(highp vec4 source, highp vec2 uv2) {
+    if (source.a <= 0.001) {
+        return vec4(0.0);
+    }
+
+    highp vec2 safeSize = max(texSize, vec2(1.0));
+    highp vec2 px = floor(uv2 * safeSize);
+    highp float height = (px.y + 0.5) / safeSize.y;
+
+    highp float luma = dot(source.rgb, vec3(0.2126, 0.7152, 0.0722));
+    highp float crease = 1.0 - smoothstep(0.08, 0.62, luma);
+
+    highp vec4 result = splat(px, safeSize, height, crease, color0, shape0, 1.0);
+    result = over(splat(px, safeSize, height, crease, color1, shape1, 17.0), result);
+    result = over(splat(px, safeSize, height, crease, color2, shape2, 41.0), result);
+
+    if (result.a <= 0.001) {
+        return vec4(0.0);
+    }
+
+    // Мягкое сохранение освещения и тона подложки без «выбеливания» и грязи в тенях
+    highp float light = clamp(0.32 + 0.96 * pow(max(luma, 0.0), 0.62), 0.30, 1.15);
+    highp vec3 lit = result.rgb * light;
+    highp vec3 tinted = result.rgb * (source.rgb * 1.12 + 0.12);
+    highp vec3 blended = mix(lit, tinted, 0.14);
+
+    return vec4(clamp(blended, 0.0, 1.0), result.a * source.a * 0.96);
+}
+
+void fragment() {
+    COLOR = paint(zTexture(UV), UV2);
+}

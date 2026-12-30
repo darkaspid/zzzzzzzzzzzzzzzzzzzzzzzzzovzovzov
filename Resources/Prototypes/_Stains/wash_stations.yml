@@ -1,0 +1,62 @@
+- type: entity
+  id: StainShower
+  parent: BaseStructure
+  name: shower
+  description: Hot water, cold water and somebody else's hair in the drain.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Stains/shower.rsi
+    drawdepth: Mobs
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WashStationVisuals.Running:
+        base:
+          True: { state: on }
+          False: { state: off }
+  - type: Physics
+    canCollide: false
+  - type: WashStation
+    kind: Shower
+
+- type: entity
+  id: StainWashingMachine
+  parent: BaseStructure
+  name: washing machine
+  description: Spins blood out of uniforms. Do not ask it questions.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Stains/washer.rsi
+    layers:
+    - state: off
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WashStationVisuals.Running:
+        base:
+          True: { state: on }
+          False: { state: off }
+  - type: WashStation
+    kind: Washer
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: ExtensionCableReceiver
+  - type: Storage
+    grid:
+    - 0,0,7,3
+    maxItemSize: Large
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
