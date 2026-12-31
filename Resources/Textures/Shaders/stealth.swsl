@@ -1,3 +1,4 @@
+// Active optical camouflage: silhouette-edge Fresnel lensing, prismatic dispersion & metamaterial shimmer.
 light_mode unshaded;
 
 uniform sampler2D SCREEN_TEXTURE;
@@ -6,24 +7,39 @@ uniform mediump vec2 reference;
 
 void fragment() {
     highp vec4 sprite = zTexture(UV);
-
     if (sprite.a == 0.0) {
         discard;
     }
 
-    highp vec2 coords = (SCREEN_UV / SCREEN_PIXEL_SIZE + reference) * 0.06;
-    highp vec2 n = vec2(zNoise(coords + vec2(TIME * 0.35, 0.0)),
-                        zNoise(coords + vec2(7.3, -TIME * 0.29))) - 0.5;
-    highp vec2 bend = n * (7.0 + visibility * 4.0) * SCREEN_PIXEL_SIZE;
+    // Detect silhouette rim of the cloaked entity: real metamaterial cloaks bend light hardest at curved edges.
+    highp float aR = texture2D(TEXTURE, UV + vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a;
+    highp float aL = texture2D(TEXTURE, UV - vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a;
+    highp float aU = texture2D(TEXTURE, UV + vec2(0.0, TEXTURE_PIXEL_SIZE.y)).a;
+    highp float aD = texture2D(TEXTURE, UV - vec2(0.0, TEXTURE_PIXEL_SIZE.y)).a;
+    highp vec2 edgeNormal = vec2(aL - aR, aD - aU);
+    highp float rim = clamp(1.0 - min(min(aR, aL), min(aU, aD)), 0.0, 1.0);
 
-    highp vec3 background = zTextureSpec(SCREEN_TEXTURE, SCREEN_UV + bend).rgb;
-    background.r = zTextureSpec(SCREEN_TEXTURE, SCREEN_UV + bend * 1.25).r;
-    background.b = zTextureSpec(SCREEN_TEXTURE, SCREEN_UV + bend * 0.75).b;
+    highp vec2 worldPx = SCREEN_UV / SCREEN_PIXEL_SIZE + reference;
+    highp vec2 coords = worldPx * 0.065;
+    highp vec2 n = vec2(
+        zNoise(coords + vec2(TIME * 0.38, 0.0)),
+        zNoise(coords + vec2(7.3, -TIME * 0.31))
+    ) - 0.5;
 
-    // Faint glint where the light-bending field is steepest.
-    highp float glint = pow(clamp(length(n) * 1.8, 0.0, 1.0), 4.0);
-    background += vec3(0.05, 0.08, 0.10) * glint * (1.0 + visibility) * 0.5;
+    // Combine organic shimmer wave with silhouette Fresnel refraction.
+    highp float cloakScale = 6.5 + max(visibility, -0.5) * 4.5;
+    highp vec2 bend = (n * cloakScale + edgeNormal * 4.5) * SCREEN_PIXEL_SIZE;
 
-    highp float alpha = sprite.a * max(visibility, 0.0);
+    highp vec3 background = zTextureSpec(SCREEN_TEXTURE, clamp(SCREEN_UV + bend, vec2(0.001), vec2(0.999))).rgb;
+    background.r = zTextureSpec(SCREEN_TEXTURE, clamp(SCREEN_UV + bend * 1.28, vec2(0.001), vec2(0.999))).r;
+    background.b = zTextureSpec(SCREEN_TEXTURE, clamp(SCREEN_UV + bend * 0.72, vec2(0.001), vec2(0.999))).b;
+
+    // Faint micro-optic cell glint when light bends steeply or visibility fluctuates.
+    highp float microGrid = 0.5 + 0.5 * sin(worldPx.x * 1.4) * sin(worldPx.y * 1.4);
+    highp float glint = pow(clamp(length(n) * 1.85, 0.0, 1.0), 3.5);
+    highp float visFactor = clamp(0.45 + visibility * 0.55, 0.08, 1.0);
+    background += vec3(0.08, 0.14, 0.18) * (glint * 0.55 + rim * 0.45 * (0.7 + 0.3 * microGrid)) * visFactor;
+
+    highp float alpha = clamp(sprite.a * max(visibility, 0.0), 0.0, 1.0);
     COLOR = vec4(mix(background, sprite.rgb, alpha), 1.0);
 }

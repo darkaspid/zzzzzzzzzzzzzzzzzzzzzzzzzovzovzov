@@ -1,4 +1,5 @@
-// Gravitational lensing with spectral dispersion and a shadowed core.
+// Relativistic gravitational lensing: Einstein ring, spectral redshift dispersion,
+// pitch-black event horizon, blazing photon ring & swirling accretion shimmer.
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp vec2 renderScale;
 uniform highp float maxDistance;
@@ -13,6 +14,8 @@ void fragment() {
     highp vec2 finalCoords = FRAGCOORD.xy;
     highp vec2 bend = vec2(0.0);
     highp float shade = 1.0;
+    highp float photonRing = 0.0;
+    highp float corona = 0.0;
 
     for (int i = 0; i < 5; i++) {
         if (i >= count)
@@ -22,28 +25,53 @@ void fragment() {
         highp float dist = max(length(delta / renderScale), 0.001);
         highp float deformation = intensity[i] / pow(dist, falloffPower[i]);
 
-        if (dist >= maxDistance)
+        if (dist >= maxDistance) {
             deformation = 0.0;
-        else
+        } else {
             deformation *= (1.0 - pow(dist / maxDistance, 4.0));
+        }
 
-        if (deformation > 0.8)
+        // Subtle relativistic frame-dragging swirl near the photon sphere.
+        highp float angle = atan(delta.y, delta.x);
+        highp float swirl = zNoise(vec2(angle * 3.5 + TIME * 2.2, dist * 0.04 - TIME * 1.1));
+
+        highp float rawDef = deformation;
+        if (deformation > 0.8) {
             deformation = pow(deformation, 0.3);
+        }
 
-        finalCoords -= deformation * delta;
+        // Tangential frame-dragging kick right around the photon ring.
+        highp vec2 tang = vec2(-delta.y, delta.x) / max(length(delta), 0.001);
+        highp float drag = smoothstep(0.35, 1.05, rawDef) * (1.0 - smoothstep(1.05, 1.45, rawDef));
+        finalCoords -= deformation * delta - tang * drag * 8.0 * renderScale.x * (0.7 + 0.6 * swirl);
         bend += deformation * delta;
-        // Light falling past the horizon never comes back.
-        shade *= 1.0 - smoothstep(0.9, 1.25, deformation) * 0.85;
+
+        // Event horizon darkness: light past the horizon never escapes.
+        highp float horizon = 1.0 - smoothstep(0.86, 1.18, rawDef) * 0.96;
+        shade *= horizon;
+
+        // Razor-sharp inner photon ring + fiery swirling accretion halo.
+        highp float ringBand = exp(-pow((rawDef - 0.94) * 7.5, 2.0));
+        highp float outerHalo = exp(-pow((rawDef - 0.72) * 3.6, 2.0)) * (0.65 + 0.7 * swirl);
+        photonRing += ringBand;
+        corona += outerHalo;
     }
 
-    highp vec2 uv = finalCoords * SCREEN_PIXEL_SIZE;
-    highp vec2 disp = bend * SCREEN_PIXEL_SIZE * 0.04;
+    highp vec2 uv = clamp(finalCoords * SCREEN_PIXEL_SIZE, vec2(0.001), vec2(0.999));
+    highp vec2 disp = bend * SCREEN_PIXEL_SIZE * 0.045;
     highp vec4 col = zTextureSpec(SCREEN_TEXTURE, uv);
-    col.r = zTextureSpec(SCREEN_TEXTURE, uv + disp).r;
-    col.b = zTextureSpec(SCREEN_TEXTURE, uv - disp).b;
-    col.rgb *= shade;
-    // Thin photon ring where light orbits the shadow.
-    highp float ring = max(1.0 - shade, 0.0) * shade * 4.0;
-    col.rgb += vec3(0.55, 0.30, 0.10) * ring * ring * 0.6;
-    COLOR = col;
+    col.r = zTextureSpec(SCREEN_TEXTURE, clamp(uv + disp, vec2(0.001), vec2(0.999))).r;
+    col.b = zTextureSpec(SCREEN_TEXTURE, clamp(uv - disp, vec2(0.001), vec2(0.999))).b;
+
+    // Slight gravitational magnification brightening just outside the shadow.
+    highp float mag = 1.0 + clamp(corona * 0.22, 0.0, 0.30);
+    col.rgb *= shade * mag;
+
+    // Blazing white-gold photon ring + deep fiery orange-violet accretion glow.
+    highp vec3 ringColor = vec3(1.0, 0.88, 0.62) * photonRing * 0.85
+                         + vec3(0.75, 0.32, 0.12) * corona * 0.42
+                         + vec3(0.28, 0.14, 0.48) * corona * corona * 0.22;
+    col.rgb += ringColor;
+
+    COLOR = vec4(clamp(col.rgb, 0.0, 1.0), col.a);
 }

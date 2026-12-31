@@ -10,18 +10,31 @@ void fragment() {
     highp float angle = atan(delta.x, -delta.y) + PI;
     highp float dist = length(delta);
 #ifdef HAS_DFDX
-    highp float aa = fwidth(dist);
+    highp float aa = max(fwidth(dist), 0.008);
 #else
-    highp float aa = 0.03;
+    highp float aa = 0.025;
 #endif
 
-    highp float ring = 1.0 - smoothstep(0.1 - aa, 0.1, abs(dist - 0.35));
-    highp float arc = (progress * PI * 2.0 - angle) * dist;
-    highp float done = progress > 0.0 ? smoothstep(-aa * 0.5, aa * 0.5, arc) : 0.0;
-    highp float alpha = ring * (1.0 - done);
+    // Crisp anti-aliased radial ring with subtle outer shadow halo for readability over bright icons.
+    highp float ringDist = abs(dist - 0.35);
+    highp float ring = 1.0 - smoothstep(0.095 - aa, 0.095 + aa * 0.5, ringDist);
+    highp float shadowHalo = (1.0 - smoothstep(0.10, 0.145, ringDist)) * (1.0 - ring) * 0.45;
 
-    // Glowing leading edge and a little volume across the ring.
-    highp float head = exp(-abs(arc) * 28.0) * step(0.001, progress);
-    highp float bevel = 1.12 - abs(dist - 0.33) * 2.6;
-    COLOR = vec4(col.rgb * bevel + vec3(head * 0.6), alpha);
+    highp float arc = (progress * PI * 2.0 - angle) * dist;
+    highp float done = progress > 0.0 ? smoothstep(-aa * 0.6, aa * 0.6, arc) : 0.0;
+    highp float remain = 1.0 - done;
+    highp float alpha = ring * remain;
+
+    // Bright leading spark + soft comet trail behind the sweep edge.
+    highp float sweepMask = step(0.001, progress) * step(progress, 0.999);
+    highp float head = exp(-abs(arc) * 32.0) * sweepMask;
+    highp float trail = exp(-max(-arc, 0.0) * 7.5) * remain * sweepMask * 0.35;
+
+    // Sculpted glossy bevel across the ring thickness.
+    highp float bevel = 1.16 - abs(dist - 0.335) * 3.0;
+    highp vec3 ringRgb = col.rgb * bevel + vec3(head * 0.75 + trail * 0.35);
+
+    highp float outAlpha = clamp(alpha + shadowHalo * remain, 0.0, 1.0);
+    highp vec3 outRgb = mix(vec3(0.0), ringRgb, alpha / max(outAlpha, 0.001));
+    COLOR = vec4(clamp(outRgb, 0.0, 1.0), outAlpha);
 }

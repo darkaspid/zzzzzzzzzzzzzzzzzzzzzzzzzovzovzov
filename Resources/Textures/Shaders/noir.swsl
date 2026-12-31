@@ -1,21 +1,50 @@
-// Film noir: monochrome with filmic contrast and grain, reds stay.
+// 1940s 35mm Film Noir: silver-halide contrast, highlight halation, selective crimson & clean blacks.
 uniform sampler2D SCREEN_TEXTURE;
 
-void fragment() {
-    highp vec4 color = zTextureSpec(SCREEN_TEXTURE, UV);
-    highp float g = zGrayscale(color.rgb);
+highp vec3 toLinear(highp vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(2.2));
+}
 
+void fragment() {
+    highp vec2 px = SCREEN_PIXEL_SIZE;
+    highp vec4 color = zTextureSpec(SCREEN_TEXTURE, UV);
+    highp float rawLuma = dot(color.rgb, vec3(0.299, 0.587, 0.114));
+
+    // Subtle 4-tap film halation glow on bright speculars & street/station lamps.
+    highp vec2 r = px * 2.5;
+    highp vec3 h1 = toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(UV + vec2( r.x,  r.y), vec2(0.001), vec2(0.999))).rgb);
+    highp vec3 h2 = toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(UV + vec2(-r.x,  r.y), vec2(0.001), vec2(0.999))).rgb);
+    highp vec3 h3 = toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(UV + vec2( r.x, -r.y), vec2(0.001), vec2(0.999))).rgb);
+    highp vec3 h4 = toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(UV + vec2(-r.x, -r.y), vec2(0.001), vec2(0.999))).rgb);
+    highp float haloLuma = dot((h1 + h2 + h3 + h4) * 0.25, vec3(0.2126, 0.7152, 0.0722));
+    highp float halation = smoothstep(0.45, 0.95, haloLuma) * 0.14;
+
+    // Clean crimson / blood-red isolation (avoids warm wood/skin bleed).
     highp float peak = max(color.r, max(color.g, color.b));
     highp float low = min(color.r, min(color.g, color.b));
-    highp float sat = peak > 0.0 ? (peak - low) / peak : 0.0;
-    highp float redness = (color.r - max(color.g, color.b)) / max(peak - low, 0.001);
-    highp float keep = smoothstep(0.85, 0.95, redness) * smoothstep(0.35, 0.55, sat);
+    highp float delta = peak - low;
+    highp float sat = peak > 0.001 ? delta / peak : 0.0;
+    highp float redness = (color.r - max(color.g, color.b)) / max(delta, 0.001);
+    highp float warmCheck = 1.0 - smoothstep(0.45, 0.75, color.g / max(color.r, 0.001));
+    highp float keep = smoothstep(0.78, 0.93, redness) * smoothstep(0.36, 0.58, sat) * warmCheck;
 
-    highp float s = clamp(g, 0.0, 1.0);
-    highp float contrast = mix(s, s * s * (3.0 - 2.0 * s), 0.45);
-    highp float grain = fract(zRandom(FRAGCOORD.xy * 0.011 + mod(floor(TIME * 24.0), 97.0)).x * 9.1) - 0.5;
-    highp float vig = 1.0 - dot(UV - 0.5, UV - 0.5) * 0.55;
+    // Silver-halide high-contrast curve in linear space.
+    highp float gLin = dot(toLinear(color.rgb), vec3(0.24, 0.66, 0.10)) + halation;
+    highp float s = pow(clamp(gLin, 0.0, 1.0), 1.0 / 2.2);
+    highp float contrast = mix(s, s * s * (3.0 - 2.0 * s), 0.58);
+    // Slight deep shadow crush without losing readability.
+    contrast = pow(clamp(contrast, 0.0, 1.0), 1.08);
 
-    highp vec3 mono = vec3(contrast + grain * 0.03 * sqrt(s)) * vig;
-    COLOR = vec4(mix(mono, color.rgb * vig, keep), color.a);
+    // Classic selenium-silver split tone (cool ink blacks, creamy highlights).
+    highp vec3 silverTone = mix(vec3(0.93, 0.96, 1.02), vec3(1.03, 1.01, 0.96), contrast);
+
+    // Authentic 24fps film grain strictly masked off pure black.
+    highp float grainMask = smoothstep(0.025, 0.14, rawLuma);
+    highp float grain = fract(zRandom(FRAGCOORD.xy * 0.013 + mod(floor(TIME * 24.0), 97.0)).x * 13.7) - 0.5;
+    highp float vig = clamp(1.0 - dot(UV - 0.5, UV - 0.5) * 0.62, 0.0, 1.0);
+
+    highp vec3 mono = (vec3(contrast) * silverTone + vec3(grain * 0.026 * sqrt(max(s, 0.0)) * grainMask)) * vig;
+    highp vec3 vividRed = (color.rgb * vec3(1.12, 0.86, 0.86) + vec3(halation * 0.5, 0.0, 0.0)) * vig;
+
+    COLOR = vec4(clamp(mix(mono, vividRed, keep), 0.0, 1.0), color.a);
 }

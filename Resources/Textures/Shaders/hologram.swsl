@@ -1,3 +1,4 @@
+// Volumetric sci-fi hologram: 4-way Fresnel rim glow, phosphor scanlines, refresh beam & micro-glitches.
 light_mode unshaded;
 
 uniform highp vec3 color1;
@@ -10,22 +11,46 @@ uniform highp float t;
 const highp float PI = 3.14159265;
 
 void fragment() {
-    highp vec4 base = texture2D(TEXTURE, UV);
+    // Rare brief horizontal sync micro-glitch.
+    highp float glitchTick = floor(TIME * 9.0);
+    highp float glitchGate = step(0.91, zNoise(vec2(glitchTick * 1.7, 3.3)));
+    highp float bandMask = step(0.72, zNoise(vec2(UV.y * 18.0, glitchTick * 4.1)));
+    highp float glitchShift = (zNoise(vec2(UV.y * 40.0, TIME * 25.0)) - 0.5) * 0.08 * glitchGate * bandMask;
+
+    highp vec2 uv = UV + vec2(glitchShift, 0.0);
+    highp vec4 base = texture2D(TEXTURE, uv);
+    if (base.a < 0.005) {
+        discard;
+    }
+
+    // Subtle RGB chroma offset along the glitch tear.
+    highp float aR = texture2D(TEXTURE, uv + vec2(TEXTURE_PIXEL_SIZE.x * (0.6 + glitchGate * 1.8), 0.0)).a;
+    highp float aB = texture2D(TEXTURE, uv - vec2(TEXTURE_PIXEL_SIZE.x * (0.6 + glitchGate * 1.8), 0.0)).a;
+
     highp float bw = zGrayscale(base.rgb * intensity);
+    // Boost specular highlights so detailed sprites stay crisp as holograms.
+    bw = pow(clamp(bw, 0.0, 2.0), 0.88);
 
-    // Projector fringe: brighten silhouette edges.
-    highp float side = min(texture2D(TEXTURE, UV + vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a,
-                           texture2D(TEXTURE, UV - vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a);
-    highp float rim = base.a * (1.0 - side);
+    // 4-directional projector Fresnel edge rim.
+    highp float sideH = min(texture2D(TEXTURE, uv + vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a,
+                            texture2D(TEXTURE, uv - vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a);
+    highp float sideV = min(texture2D(TEXTURE, uv + vec2(0.0, TEXTURE_PIXEL_SIZE.y)).a,
+                            texture2D(TEXTURE, uv - vec2(0.0, TEXTURE_PIXEL_SIZE.y)).a);
+    highp float rim = base.a * (1.0 - min(sideH, sideV));
 
-    // Soft scanlines instead of hard two-colour stripes.
-    highp float line = smoothstep(-0.35, 0.35, sin(PI * (UV.y + t) * texHeight));
+    // Dual-layer soft scanlines + rising volumetric projector sweep.
+    highp float line = smoothstep(-0.32, 0.32, sin(PI * (uv.y + t) * texHeight));
     highp vec3 tint = mix(color2, color1, line);
+    highp vec3 rimTint = mix(tint, vec3(0.90, 0.98, 1.0), 0.45);
 
-    highp float flicker = 0.93 + 0.07 * zNoise(vec2(TIME * 14.0, 0.5));
-    highp float sweep = pow(max(sin((UV.y * texHeight * 0.12 + TIME * 0.8) * PI), 0.0), 24.0);
-    highp float grain = 0.9 + 0.2 * fract(zRandom(FRAGCOORD.xy + floor(TIME * 30.0)).x);
+    highp float flicker = 0.92 + 0.08 * zNoise(vec2(TIME * 15.0, 0.5)) - glitchGate * 0.08;
+    highp float sweep = pow(max(sin((uv.y * texHeight * 0.12 + TIME * 0.85) * PI), 0.0), 22.0);
+    highp float grain = 0.91 + 0.18 * fract(zRandom(FRAGCOORD.xy + floor(TIME * 30.0)).x * 7.3);
 
-    highp vec3 rgb = tint * (bw * grain + rim * 0.5 + sweep * 0.25);
-    COLOR = vec4(rgb, base.a * alpha * flicker);
+    highp vec3 rgb = tint * (bw * grain + sweep * 0.32) + rimTint * (rim * 0.62);
+    // Faint chromatic fringe on projector edges.
+    rgb.r += max(aR - base.a, 0.0) * 0.25 * tint.r;
+    rgb.b += max(aB - base.a, 0.0) * 0.30 * tint.b;
+
+    COLOR = vec4(rgb, clamp(base.a * alpha * flicker, 0.0, 1.0));
 }

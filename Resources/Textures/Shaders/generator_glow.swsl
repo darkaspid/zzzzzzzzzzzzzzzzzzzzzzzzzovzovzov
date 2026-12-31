@@ -2,5 +2,10 @@ light_mode unshaded;
 blend_mode add;
 
 void fragment() {
-    COLOR = zTexture(UV);
+    highp vec4 tex = zTexture(UV);
+    // Subtle electrical hum pulse and hot-core incandescent lift.
+    highp float hum = 0.94 + 0.06 * sin(TIME * 12.0 + UV.y * 6.2831853);
+    highp float peak = max(tex.r, max(tex.g, tex.b));
+    highp vec3 hotCore = mix(tex.rgb, vec3(1.0, 0.97, 0.92) * peak, smoothstep(0.65, 1.0, peak) * 0.28);
+    COLOR = vec4(hotCore * hum, tex.a);
 }

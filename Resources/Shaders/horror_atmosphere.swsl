@@ -1,0 +1,165 @@
+uniform sampler2D SCREEN_TEXTURE;
+
+uniform highp float darkness;
+uniform highp float dread;
+uniform highp float adaptation;
+uniform highp float claustrophobia;
+uniform highp float pulse;
+uniform highp float glare;
+uniform highp float strength;
+uniform highp vec2 centerOffset;
+uniform highp vec3 ambientTint;
+
+highp float hash12(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp vec3 toLinear(highp vec3 c)
+{
+    return pow(max(c, vec3(0.0)), vec3(2.2));
+}
+
+highp vec3 toSrgb(highp vec3 c)
+{
+    return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+}
+
+highp vec3 acesFilm(highp vec3 x)
+{
+    highp float a = 2.51;
+    highp float b = 0.03;
+    highp float c = 2.43;
+    highp float d = 0.59;
+    highp float e = 0.14;
+    return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+
+// Extracts only genuinely bright light sources (lamps, monitors, neon, sparks, flashlights).
+highp vec3 sampleBright(highp vec2 uv)
+{
+    highp vec3 s = texture(SCREEN_TEXTURE, clamp(uv, vec2(0.001), vec2(0.999))).rgb;
+    highp vec3 lin = toLinear(s);
+    highp float peak = max(lin.r, max(lin.g, lin.b));
+    highp float mask = smoothstep(0.42, 0.92, peak);
+    return lin * mask;
+}
+
+// Dual-ring optical bloom: tight inner halation + wide atmospheric scatter.
+highp vec3 computeBloom(highp vec2 uv, highp vec2 px)
+{
+    highp vec2 r1 = px * 2.5;
+    highp vec2 r2 = px * 6.5;
+
+    highp vec3 inner =
+        sampleBright(uv + vec2( r1.x,  r1.y)) +
+        sampleBright(uv + vec2(-r1.x,  r1.y)) +
+        sampleBright(uv + vec2( r1.x, -r1.y)) +
+        sampleBright(uv + vec2(-r1.x, -r1.y));
+
+    highp vec3 outer =
+        sampleBright(uv + vec2( r2.x,  0.0 )) +
+        sampleBright(uv + vec2(-r2.x,  0.0 )) +
+        sampleBright(uv + vec2( 0.0,   r2.y)) +
+        sampleBright(uv + vec2( 0.0,  -r2.y)) +
+        sampleBright(uv + vec2( r2.x * 0.707,  r2.y * 0.707)) +
+        sampleBright(uv + vec2(-r2.x * 0.707,  r2.y * 0.707)) +
+        sampleBright(uv + vec2( r2.x * 0.707, -r2.y * 0.707)) +
+        sampleBright(uv + vec2(-r2.x * 0.707, -r2.y * 0.707));
+
+    return inner * 0.14 + outer * 0.055;
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 centered = uv - 0.5 - centerOffset;
+    highp float dist = length(centered * vec2(1.12, 1.0));
+
+    highp float s = clamp(strength, 0.0, 2.0);
+    highp float dark = smoothstep(0.05, 1.0, darkness);
+    highp float activeDark = dark * clamp(s, 0.0, 1.4);
+    highp float activeDread = dread * clamp(s, 0.0, 1.5);
+
+    // 1. Subtle peripheral chromatic aberration (micro lens dispersion on edges, stronger in panic).
+    highp float caBase = 0.00045 * s;
+    highp float caPanic = (activeDread * 0.0018 + pulse * activeDread * 0.0022);
+    highp float caAmount = (caBase + caPanic) * smoothstep(0.32, 0.82, dist);
+    highp vec2 caDir = normalize(centered + vec2(0.0001)) * caAmount;
+
+    highp float r = texture(SCREEN_TEXTURE, clamp(uv + caDir, vec2(0.001), vec2(0.999))).r;
+    highp float g = texture(SCREEN_TEXTURE, uv).g;
+    highp float b = texture(SCREEN_TEXTURE, clamp(uv - caDir, vec2(0.001), vec2(0.999))).b;
+    highp vec3 col = vec3(r, g, b);
+
+    // Pure black stays pure black (keeps FOV mask and space seamless).
+    highp float rawLuma = dot(col, vec3(0.299, 0.587, 0.114));
+
+    // Convert to linear light for physically accurate bloom, exposure, and grading.
+    highp vec3 lin = toLinear(col);
+
+    // 2. Optical light bloom & halation (looks rich in lit rooms, dramatic in dark corridors).
+    highp vec3 bloom = computeBloom(uv, SCREEN_PIXEL_SIZE);
+    highp float bloomStrength = (0.32 + activeDark * 0.35 + glare * 1.15) * clamp(s, 0.35, 1.5);
+    lin += bloom * bloomStrength;
+
+    // 3. Eye exposure & dark adaptation (pupil dilation / temporary dazzle).
+    // Stepping into bright light while dark-adapted surges exposure naturally instead of a white veil.
+    highp float darkDip = activeDark * (1.0 - adaptation) * 0.22;
+    highp float adaptLift = activeDark * adaptation * 0.16 * smoothstep(0.004, 0.06, rawLuma);
+    highp float exposure = 1.04 - darkDip + adaptLift + glare * 0.65 * s;
+    lin *= max(exposure, 0.55);
+
+    // 4. Deepen shadows cleanly in dim/dark rooms while preserving bright light sources.
+    highp float linLuma = dot(lin, vec3(0.2126, 0.7152, 0.0722));
+    highp float shadowMask = 1.0 - smoothstep(0.02, 0.38, linLuma);
+    highp float shadowGamma = 1.0 + (0.06 + activeDark * 0.42) * shadowMask;
+    lin = pow(max(lin, vec3(0.0)), vec3(shadowGamma));
+
+    // 5. Filmic tone mapping (ACES blend): punchy contrast, smooth highlights, rich shadows.
+    highp vec3 filmic = acesFilm(lin * 0.94);
+    lin = mix(lin, filmic, clamp(0.58 * s, 0.0, 0.85));
+
+    // 6. Cinematic split-toning & Purkinje scotopic night vision.
+    // Cool deep steel shadows + slightly warm crisp highlights (works great in lit rooms too).
+    highp float hlMask = smoothstep(0.18, 0.75, linLuma);
+    highp vec3 coolShadowTint = mix(vec3(0.92, 0.96, 1.06), vec3(0.84, 0.92, 1.12), activeDark);
+    highp vec3 warmHighlightTint = mix(vec3(1.03, 1.00, 0.96), ambientTint * 0.35 + vec3(0.72), 0.25);
+    lin *= mix(coolShadowTint, warmHighlightTint, hlMask);
+
+    // Scotopic desaturation only affects dim pixels in the dark; bright flashlights/LEDs stay vivid.
+    highp float scotopicAmount = clamp(activeDark * 0.58 * shadowMask, 0.0, 0.68);
+    highp float gradedLuma = dot(lin, vec3(0.2126, 0.7152, 0.0722));
+    highp vec3 scotopic = vec3(gradedLuma * 0.86, gradedLuma * 0.94, gradedLuma * 1.10);
+    lin = mix(lin, scotopic, scotopicAmount);
+
+    // Subtle crimson adrenaline pulse on visible periphery during high dread.
+    highp float heartEdge = smoothstep(0.30, 0.85, dist) * pulse * activeDread;
+    lin.r *= 1.0 + heartEdge * 0.38;
+    lin.gb *= 1.0 - heartEdge * 0.14;
+
+    // 7. Pure multiplicative vignette (never turns black into gray!).
+    // Subtle natural camera framing in bright rooms -> tight claustrophobic tunnel in dark corridors.
+    highp float innerR = clamp(0.56 - activeDark * 0.22 - claustrophobia * activeDark * 0.09 - pulse * activeDread * 0.03, 0.18, 0.62);
+    highp float outerR = clamp(1.18 - activeDark * 0.30, 0.62, 1.25);
+    highp float vigMask = smoothstep(innerR, outerR, dist);
+    highp float vigStrength = clamp((0.20 + activeDark * 0.66 + activeDread * 0.12) * clamp(s, 0.4, 1.35), 0.0, 0.92);
+    lin *= (1.0 - vigMask * vigStrength);
+
+    // Back to sRGB.
+    col = toSrgb(lin);
+
+    // 8. Ultra-fine anti-banding film grain: strictly ZERO on pure black pixels!
+    highp float grainMask = smoothstep(0.025, 0.12, rawLuma) * (1.0 - smoothstep(0.35, 0.80, rawLuma));
+    if (grainMask > 0.01)
+    {
+        highp float grainTime = floor(TIME * 24.0);
+        highp float noise = hash12(FRAGCOORD.xy + vec2(grainTime * 19.1, grainTime * 37.3)) - 0.5;
+        highp float grainAmp = (0.008 + activeDark * 0.014) * clamp(s, 0.3, 1.2) * grainMask;
+        col += vec3(noise * grainAmp);
+    }
+
+    COLOR = vec4(clamp(col, 0.0, 1.0), 1.0);
+}

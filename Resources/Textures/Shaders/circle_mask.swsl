@@ -1,3 +1,4 @@
+// Organic, multi-octave breathing darkness mask with anti-banding dither.
 uniform highp float Zoom;
 
 uniform highp float CircleRadius;
@@ -6,17 +7,23 @@ uniform highp float CirclePow;
 uniform highp float CircleMax;
 uniform highp float CircleMult;
 
-void fragment(){
-    highp vec2 aspect = vec2(1.0/SCREEN_PIXEL_SIZE.x, 1.0/SCREEN_PIXEL_SIZE.y);
+void fragment() {
+    highp vec2 aspect = vec2(1.0 / SCREEN_PIXEL_SIZE.x, 1.0 / SCREEN_PIXEL_SIZE.y);
 
-    highp float circle = zCircleGradient(aspect, FRAGCOORD.xy, CircleMax, CircleRadius / Zoom, CircleMinDist / Zoom, CirclePow) * CircleMult;
+    highp float circle = zCircleGradient(aspect, FRAGCOORD.xy, CircleMax, CircleRadius / max(Zoom, 0.01), CircleMinDist / max(Zoom, 0.01), CirclePow) * CircleMult;
 
-    // Uneven, slowly shifting boundary; the clear centre stays clear.
-    highp vec2 p = FRAGCOORD.xy * SCREEN_PIXEL_SIZE.y * 5.0;
-    highp float n = zNoise(p + vec2(TIME * 0.12, -TIME * 0.09));
-    circle *= 0.8 + 0.4 * n;
+    // Two-octave slowly shifting organic boundary; the clear centre remains untouched.
+    highp vec2 p = FRAGCOORD.xy * SCREEN_PIXEL_SIZE.y * 4.5;
+    highp float n1 = zNoise(p + vec2(TIME * 0.11, -TIME * 0.08));
+    highp float n2 = zNoise(p * 2.35 + vec2(-TIME * 0.17, TIME * 0.13) + 5.7);
+    highp float organic = n1 * 0.68 + n2 * 0.32;
+    circle *= 0.78 + 0.44 * organic;
 
     highp float a = clamp(circle, 0.0, 1.0);
-    a += (fract(zRandom(FRAGCOORD.xy * 0.01).x * 5.1) - 0.5) / 255.0 * step(0.001, a);
+    // Triangular dither eliminates 8-bit gradient banding on smooth dark fades.
+    highp float r1 = fract(zRandom(FRAGCOORD.xy * 0.013).x * 13.7);
+    highp float r2 = fract(zRandom(FRAGCOORD.xy * 0.013 + vec2(1.7, 3.1)).x * 17.3);
+    a += (r1 + r2 - 1.0) / 255.0 * step(0.002, a);
+
     COLOR = vec4(0.0, 0.0, 0.0, clamp(a, 0.0, 1.0));
 }

@@ -29,6 +29,8 @@ public sealed partial class RimBodyState
     public float Toxin, Radiation, Cellular;
     public float Sepsis;                 // 0..1
     public float Painkiller, Antibiotic, Adrenaline, Anesthesia, CprTime;
+    public float AdrenalineReserve = 1f, WillpowerGrace, DownedTime;
+    public bool IsDowned;
     public float Nutrition = 1;          // задаёт игра по голоду
     public bool Dead;
     public string? DeathCause;
@@ -91,7 +93,7 @@ public sealed partial class RimBodyState
             foreach (var time in Tourniquets.Values)
                 pain += 8 + time / 20f;
 
-            var relief = Math.Clamp(Painkiller + Anesthesia, 0, 1);
+            var relief = Math.Clamp(Painkiller + Anesthesia + Adrenaline * 0.28f + (WillpowerGrace > 0f ? 0.35f : 0f), 0, 0.95f);
             return Math.Clamp(pain / 120f * Species.Pain * (1 - relief), 0, 1);
         }
     }
@@ -132,7 +134,85 @@ public sealed partial class RimBodyState
     }
 
     public float Manipulation => Capacity(RimCap.Manipulation) * Math.Min(1, Consciousness + 0.25f) * (1 - Pain * 0.3f);
-    public bool Downed => !Dead && (Consciousness < 0.3f || Pain >= 0.85f);
+    public bool Downed => !Dead && (Arrest || IsDowned);
+    public bool DownedByPain => !Dead && !Arrest && IsDowned && Consciousness >= 0.28f;
+
+    /// <summary>Естественный выброс адреналина на резкую травму, не дающий нелепо падать от пары ударов.</summary>
+    public bool TriggerAcuteAdrenaline(float damageAmount)
+    {
+        if (Dead || Arrest || IsDowned || !Species.Heart || Species.Pain <= 0.2f
+            || AdrenalineReserve < 0.18f || damageAmount < 12f)
+            return false;
+
+        var burst = MathF.Min(AdrenalineReserve, Math.Clamp(damageAmount / 60f, 0.20f, 0.55f));
+        AdrenalineReserve = MathF.Max(0f, AdrenalineReserve - burst);
+        Adrenaline = MathF.Min(1f, Adrenaline + burst * 1.15f);
+        return burst >= 0.24f;
+    }
+
+    /// <summary>Окно волевого рывка: не даёт тику _Rim немедленно уронить персонажа обратно в крит.</summary>
+    public void GrantWillpowerSurge(float seconds = 8f)
+    {
+        if (Dead || Arrest || Capacity(RimCap.Brain) - BrainDamage <= 0.12f)
+            return;
+
+        WillpowerGrace = MathF.Max(WillpowerGrace, seconds);
+        Adrenaline = MathF.Max(Adrenaline, 0.85f);
+        IsDowned = false;
+        DownedTime = 0f;
+    }
+
+    /// <summary>Обновляет флаг крита с гистерезисом, исключая дёрганье туда-сюда на границе порога.</summary>
+    public void EvaluateDowned(float dt = 0f)
+    {
+        if (Dead)
+        {
+            IsDowned = false;
+            DownedTime = 0f;
+            return;
+        }
+
+        if (Arrest)
+        {
+            IsDowned = true;
+            DownedTime += dt;
+            return;
+        }
+
+        var c = Consciousness;
+        var p = Pain;
+
+        if (WillpowerGrace > 0f)
+        {
+            if (c < 0.14f)
+            {
+                WillpowerGrace = 0f;
+                IsDowned = true;
+                DownedTime = 0f;
+            }
+            return;
+        }
+
+        if (!IsDowned)
+        {
+            if (c < 0.28f || p >= 0.88f)
+            {
+                IsDowned = true;
+                DownedTime = 0f;
+            }
+        }
+        else
+        {
+            DownedTime += dt;
+            var adrenalineWake = Adrenaline >= 0.72f && c >= 0.30f && p <= 0.82f;
+            var naturalWake = DownedTime >= 2.5f && c >= 0.36f && p <= 0.76f;
+            if (adrenalineWake || naturalWake)
+            {
+                IsDowned = false;
+                DownedTime = 0f;
+            }
+        }
+    }
 
     private static float Smooth(float value, float zero, float one) => Math.Clamp((value - zero) / (one - zero), 0, 1);
 
@@ -369,6 +449,9 @@ public sealed partial class RimBodyState
         Adrenaline = Math.Max(0, Adrenaline - dt / 60f);
         Anesthesia = Math.Max(0, Anesthesia - dt / 420f);
         CprTime = Math.Max(0, CprTime - dt);
+        WillpowerGrace = Math.Max(0, WillpowerGrace - dt);
+        if (!IsDowned && Pain < 0.25f && Adrenaline < 0.12f)
+            AdrenalineReserve = Math.Min(1f, AdrenalineReserve + dt / 90f);
         foreach (var region in new List<string>(Tourniquets.Keys))
         {
             Tourniquets[region] += dt;
@@ -479,6 +562,7 @@ public sealed partial class RimBodyState
         Radiation = Math.Min(Radiation, 0.8f);
         Cellular = Math.Min(Cellular, 0.8f);
         Pressure = 60;
+        IsDowned = false; DownedTime = 0; WillpowerGrace = 4f;
     }
 
     public void CheckDeath()

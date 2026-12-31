@@ -1,51 +1,72 @@
 using Content.Shared._Rim.Medical;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Robust.Client.Audio;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
-using Robust.Shared.Timing;
 
 namespace Content.Client._Rim.Medical;
 
 public sealed partial class RimClientSystem : EntitySystem
 {
-    [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IAudioManager _audioManager = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPlayerManager _player = default!;
 
-    private float _muffle = 1;
-
+    private float _muffle = 1f;
     private RimHealthWindow? _window;
-    private RimOverlay _overlay = default!;
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeNetworkEvent<RimHealthStateEvent>(OnState);
-        _overlay = new RimOverlay();
-        _overlays.AddOverlay(_overlay);
     }
 
     public override void Shutdown()
     {
         base.Shutdown();
-        _overlays.RemoveOverlay(_overlay);
         _window?.Close();
-        Muffle(1);
+        Muffle(1f);
     }
 
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
-        // повреждённые уши глушат весь звук, без них не слышно почти ничего
-        var target = _player.LocalEntity is { } uid && TryComp<RimBodyComponent>(uid, out var body)
-            ? Math.Clamp(0.08f + body.Hearing * 0.92f, 0, 1)
-            : 1;
-        if (MathF.Abs(target - _muffle) > 0.02f)
-            Muffle(target);
+
+        var target = 1f;
+        if (_player.LocalEntity is { } uid && TryComp<RimBodyComponent>(uid, out var body))
+        {
+            var earFactor = Math.Clamp(0.08f + body.Hearing * 0.92f, 0.08f, 1f);
+            var c = Math.Clamp(body.Consciousness, 0f, 1f);
+            var consciousFactor = c >= 0.65f ? 1f : Math.Clamp(0.16f + (c / 0.65f) * 0.84f, 0.16f, 1f);
+
+            if (TryComp<MobStateComponent>(uid, out var ms))
+            {
+                if (ms.CurrentState == MobState.Critical)
+                    consciousFactor = MathF.Min(consciousFactor, body.DownedByPain ? 0.40f : 0.18f);
+                else if (ms.CurrentState == MobState.Dead)
+                    consciousFactor = 0.16f;
+            }
+
+            if (body.Arrest)
+                consciousFactor = MathF.Min(consciousFactor, 0.14f);
+
+            // Всплеск адреналина временно возвращает остроту восприятия
+            if (body.Adrenaline > 0.35f && consciousFactor > 0.20f)
+                consciousFactor = Math.Clamp(consciousFactor + body.Adrenaline * 0.20f, 0.14f, 1f);
+
+            target = earFactor * consciousFactor;
+        }
+
+        var dt = Math.Clamp(frameTime, 0.001f, 0.1f);
+        var rate = target < _muffle ? 4.5f : 2.2f;
+        var next = _muffle + (target - _muffle) * (1f - MathF.Exp(-rate * dt));
+
+        if (MathF.Abs(next - _muffle) > 0.004f || (MathF.Abs(target - 1f) < 0.001f && MathF.Abs(_muffle - 1f) > 0.001f))
+            Muffle(MathF.Abs(next - target) < 0.004f ? target : next);
     }
 
     private void Muffle(float factor)
@@ -77,34 +98,5 @@ public sealed partial class RimClientSystem : EntitySystem
         }
 
         _window.Update(msg);
-    }
-}
-
-/// <summary>Боль краснит края, потеря сознания и зрения гасят экран.</summary>
-public sealed partial class RimOverlay : Overlay
-{
-    [Dependency] private IEntityManager _entities = default!;
-    [Dependency] private IPlayerManager _player = default!;
-    public override OverlaySpace Space => OverlaySpace.ScreenSpace;
-
-    public RimOverlay()
-    {
-        IoCManager.InjectDependencies(this);
-    }
-
-    protected override void Draw(in OverlayDrawArgs args)
-    {
-        if (_player.LocalEntity is not { } player || !_entities.TryGetComponent(player, out RimBodyComponent? body))
-            return;
-
-        var screen = args.ScreenHandle;
-        var bounds = args.ViewportBounds;
-
-        var dark = Math.Max(0, 0.6f - body.Consciousness) * 1.4f + (1 - body.Sight) * 0.5f;
-        if (body.Sight < 0.05f)
-            dark = 0.97f;
-        if (dark > 0.01f)
-            screen.DrawRect(bounds, Color.Black.WithAlpha(Math.Min(dark, 0.97f)));
-
     }
 }

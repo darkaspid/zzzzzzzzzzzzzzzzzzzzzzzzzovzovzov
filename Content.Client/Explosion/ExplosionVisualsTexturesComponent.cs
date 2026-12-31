@@ -19,9 +19,17 @@ public sealed partial class ExplosionVisualsTexturesComponent : Component
 
     /// <summary>
     ///     The textures used for the explosion fire effect. Each fire-state is associated with an explosion
-    ///     intensity range, and each stat itself has several textures.
+    ///     intensity range, and each state itself has several textures.
     /// </summary>
     public List<Texture[]> FireFrames = new();
 
     public Color? FireColor;
+
+    // Параметры реалистичного затухания света и детерминированного шума облаков.
+    public TimeSpan StartTime;
+    public float InitialLightRadius;
+    public float InitialLightEnergy;
+    public Color BaseLightColor = new(1.0f, 0.72f, 0.30f);
+    public float Seed;
+    public bool LightCalibrated;
 }

@@ -1,0 +1,310 @@
+uniform highp vec4 color0;
+uniform highp vec4 color1;
+uniform highp vec4 color2;
+uniform highp vec3 amounts;
+uniform highp vec3 anims;
+uniform highp vec3 drips;
+uniform highp vec3 wetness;
+
+uniform highp vec4 splatterColor;
+uniform highp vec4 splatterFx; // x: strength, y: impactProg (0..1), z: drip, w: visorFade
+uniform highp vec2 impactDir;
+uniform highp float hasVisor;
+uniform highp float seed;
+uniform highp float time;
+uniform highp float aspect;
+
+const highp float PIX_H = 270.0;
+
+highp float hash(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp vec2 hash2(highp vec2 p) {
+    return vec2(hash(p), hash(p + vec2(37.2, 17.5)));
+}
+
+highp float noise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+        u.y
+    );
+}
+
+highp float fbm(highp vec2 p) {
+    highp mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+    highp float v = 0.0;
+    highp float a = 0.5;
+    for (highp int i = 0; i < 4; i++) {
+        v += a * noise(p);
+        p = rot * p * 2.04 + vec2(13.7, 29.3);
+        a *= 0.5;
+    }
+    return v;
+}
+
+void blendOver(inout highp vec3 dstCol, inout highp float dstA, highp vec3 srcCol, highp float srcA) {
+    if (srcA <= 0.002)
+        return;
+    highp float outA = srcA + dstA * (1.0 - srcA);
+    if (outA > 0.001) {
+        dstCol = (srcCol * srcA + dstCol * dstA * (1.0 - srcA)) / outA;
+    }
+    dstA = outA;
+}
+
+// Капли с плавным раскрытием (spread), гравитационным вытягиванием (drip) и влажным бликом в .w
+highp vec4 microDrops(
+    highp vec2 uv,
+    highp float safeAspect,
+    highp float scale,
+    highp float density,
+    highp float minR,
+    highp float maxR,
+    highp float jag,
+    highp float salt,
+    highp float spread,
+    highp float dripAmt,
+    highp float impactBurst
+) {
+    highp vec2 p = vec2(uv.x * safeAspect, uv.y) * scale;
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p) - 0.5;
+
+    highp vec2 h = hash2(i + vec2(salt * 11.3, seed * 0.61));
+    if (h.x > density)
+        return vec4(0.0);
+
+    // Разнобойное время прилёта каждой капли в первые ~0.25 сек, чтобы не появлялись синхронной стеной
+    highp float arriveDelay = h.y * 0.55;
+    highp float localGrow = clamp((spread - arriveDelay) / max(1.0 - arriveDelay, 0.25), 0.0, 1.0);
+    if (localGrow <= 0.01)
+        return vec4(0.0);
+    highp float invG = 1.0 - localGrow;
+    highp float growEase = 1.0 - invG * invG * invG;
+
+    highp vec2 h2 = hash2(i + vec2(salt * 23.7 + 4.1, seed * 0.37));
+    highp vec2 center = (h2 - 0.5) * 0.42;
+
+    // Лёгкое сползание самой капли вниз + вытягивание хвоста потёка
+    highp float dropSlip = dripAmt * (0.45 + h.y * 1.35) * scale * 0.16;
+    center.y += min(dropSlip, 0.26);
+
+    highp float r = mix(minR, maxR, hash(i + vec2(salt * 5.9, seed * 0.83))) * mix(0.22, 1.0, growEase);
+
+    highp vec2 d = f - center;
+
+    // Короткое вытягивание вдоль направления удара в момент шлепка
+    if (impactBurst > 0.01) {
+        highp float along = dot(d, impactDir);
+        d -= impactDir * (along * impactBurst * 0.42);
+    }
+
+    // Вертикальное растяжение при стекании
+    highp float stretchY = mix(0.78, 1.0, h.y) / (1.0 + dripAmt * (1.2 + h.y * 1.8));
+    d.y *= stretchY;
+
+    highp float dist = length(d);
+
+    if (jag > 0.001 && dist > 0.0001) {
+        highp float ang = atan(d.y, d.x);
+        highp float w = sin(ang * 3.0 + h.y * 6.283) * 0.55 + sin(ang * 5.0 + h2.x * 6.283) * 0.45;
+        r *= 1.0 + w * jag;
+    }
+
+    highp float mask = 1.0 - smoothstep(r * 0.68, r, dist);
+    if (mask <= 0.01)
+        return vec4(0.0);
+
+    highp float height = clamp(1.0 - dist / max(r, 0.001), 0.0, 1.0);
+    highp float rim = smoothstep(r * 0.55, r * 0.94, dist) * mask;
+
+    // Пиксельный влажный блик в верхне-левой части капли
+    highp vec2 normD = d / max(r, 0.001);
+    highp float specDot = max(0.0, dot(normD, vec2(-0.655, -0.755)));
+    highp float spec = specDot * specDot * specDot * smoothstep(0.15, 0.65, height) * mask;
+
+    return vec4(mask * growEase, height, rim, spec);
+}
+
+void drawDarkDrop(
+    inout highp vec3 outCol,
+    inout highp float outA,
+    highp vec4 d,
+    highp vec4 tint,
+    highp float alphaMin,
+    highp float alphaMax,
+    highp float wet
+) {
+    if (d.x <= 0.01)
+        return;
+
+    // Влажная кровь чуть сочнее и с бликом, засохшая — тёмная матовая корка.
+    highp vec3 body = tint.rgb * mix(0.34, 0.48, wet);
+    highp vec3 edge = tint.rgb * mix(0.12, 0.16, wet);
+    highp vec3 col = mix(body, edge, d.z * 0.88);
+    col += mix(tint.rgb * 0.6, vec3(0.95, 0.86, 0.86), 0.65) * (d.w * wet * 0.52);
+
+    highp float a = mix(alphaMin, alphaMax, d.y) * d.x * tint.a;
+    blendOver(outCol, outA, col, clamp(a, 0.0, 0.96));
+}
+
+void applyStainLayer(
+    inout highp vec3 outCol,
+    inout highp float outA,
+    highp vec2 pixUv,
+    highp float safeAspect,
+    highp float cover,
+    highp vec4 tint,
+    highp float salt,
+    highp float isSplash,
+    highp float animProg,
+    highp float dripAmt,
+    highp float wet
+) {
+    if (cover <= 0.008 || tint.a <= 0.01)
+        return;
+
+    highp float aClamped = clamp(animProg, 0.0, 1.0);
+    highp float invA = 1.0 - aClamped;
+    highp float spreadEase = 1.0 - invA * invA * invA;
+    highp float impactBurst = (1.0 - spreadEase) * spreadEase * 4.0 * (isSplash > 0.5 ? 1.0 : 0.45);
+
+    // Волна прилёта по стеклу: брызг накатывает со стороны удара, визорное пятно расходится от сгустков.
+    highp vec2 c = (pixUv - 0.5) * 2.0;
+    highp float radial = length(vec2(c.x * 0.90, c.y * 1.04));
+    highp float edgeBoost = smoothstep(0.08, 1.15, radial);
+
+    highp float waveCoord = isSplash > 0.5
+        ? clamp(0.5 - dot(c * 0.5, impactDir), 0.0, 1.0)
+        : clamp(1.0 - radial * 0.55, 0.0, 1.0);
+
+    // Неравномерное стекание по вертикальным колонкам (потёки живут своей жизнью, а не ползут плоским листом).
+    highp float colIdx = floor(pixUv.x * safeAspect * 28.0);
+    highp float colHash = hash(vec2(colIdx, salt + floor(seed)));
+    highp float colStreak = noise(vec2(pixUv.x * safeAspect * 54.0 + salt * 4.3, 2.7));
+    highp float rivuletShift = dripAmt * (0.35 + colHash * 1.15) * (0.60 + colStreak * 0.85);
+
+    // Сгустки сползают медленно, тонкие потёки тянутся быстрее вниз (вычитание из Y в ScreenSpace сдвигает вниз).
+    highp vec2 sagUv = vec2(pixUv.x, clamp(pixUv.y - rivuletShift * 0.32, 0.0, 1.0));
+    highp vec2 streakUv = vec2(pixUv.x, clamp(pixUv.y - rivuletShift * 1.15, 0.0, 1.0));
+
+    highp vec2 off = vec2(seed * 0.17 + salt * 5.7, seed * 0.29 + salt * 3.9);
+    highp vec2 p = vec2(sagUv.x * safeAspect, sagUv.y);
+    highp vec2 pStreak = vec2(streakUv.x * safeAspect, streakUv.y);
+
+    // В момент удара слегка сдвигаем шум по вектору разлёта для ощущения шлепка.
+    p -= impactDir * (impactBurst * 0.035);
+
+    highp vec2 warp = vec2(
+        fbm(p * 2.6 + off + vec2(1.4, 5.1)),
+        fbm(p * 2.6 + off + vec2(4.7, 2.3))
+    );
+    highp float clotField = fbm(p * 3.3 + off + (warp - 0.5) * 1.15);
+    highp float fineNoise = noise(p * 12.0 + off * 1.7);
+    highp float organic = clotField * 0.78 + fineNoise * 0.22;
+
+    // Плавное прогрессивное раскрытие пятен по мере прилёта (полностью убирает резкий pop-in!).
+    highp float revealThreshold = mix(1.25, -0.35, spreadEase) + waveCoord * 0.38 * (1.0 - spreadEase);
+    highp float revealMask = smoothstep(revealThreshold, revealThreshold + 0.32, organic + 0.25);
+    highp float effCover = cover * mix(0.15, 1.0, spreadEase) * revealMask;
+
+    if (effCover <= 0.006)
+        return;
+
+    // 1. Тонкая влажная/мутная плёнка — нарастает только при сильном загрязнении, не замазывая экран сразу.
+    highp float soaked = smoothstep(0.42, 1.0, effCover);
+    if (soaked > 0.01) {
+        highp float hazeDensity = (0.24 + 0.36 * edgeBoost) * soaked * mix(0.65, 1.22, organic);
+        highp vec3 hazeCol = tint.rgb * mix(0.20, 0.32, fineNoise);
+        blendOver(outCol, outA, hazeCol, clamp(hazeDensity * tint.a, 0.0, 0.72));
+    }
+
+    // 2. Рваные сгустки с чётким тёмным ободком поверхностного натяжения (без «ватной» размытости).
+    highp float clotThresh = 0.90 - (effCover * (isSplash > 0.5 ? 0.40 : 0.46) + edgeBoost * 0.28);
+    highp float clot = smoothstep(clotThresh - 0.018, clotThresh + 0.048, organic);
+    highp float thick = smoothstep(clotThresh + 0.04, clotThresh + 0.24, organic);
+    highp float clotRim = clot * (1.0 - smoothstep(clotThresh + 0.03, clotThresh + 0.11, organic));
+    if (clot > 0.01) {
+        highp vec3 clotCol = mix(tint.rgb * mix(0.32, 0.42, wet), tint.rgb * 0.12, thick);
+        clotCol = mix(clotCol, tint.rgb * 0.09, clotRim * 0.75);
+        // Лёгкий влажный отблеск внутри свежего сгустка
+        clotCol += vec3(0.75, 0.65, 0.65) * (smoothstep(0.68, 0.92, fineNoise) * thick * wet * 0.14);
+        highp float clotA = mix(0.56, 0.94, thick) * clot * tint.a;
+        blendOver(outCol, outA, clotCol, clamp(clotA, 0.0, 0.95));
+    }
+
+    // 3. Вертикальные стекающие потёки от сгустков (появляются по мере того, как dripAmt > 0).
+    if (dripAmt > 0.015) {
+        highp float streakField = fbm(pStreak * 3.3 + off + (warp - 0.5) * 0.95);
+        highp float rivuletGate = smoothstep(0.62, 0.88, colStreak * 0.65 + colHash * 0.35);
+        highp float rivulet = smoothstep(clotThresh + 0.02, clotThresh + 0.10, streakField) * rivuletGate;
+        highp float dripVis = clamp(dripAmt * 5.5, 0.0, 1.0) * (1.0 - clot * 0.75);
+        if (rivulet * dripVis > 0.02) {
+            highp vec3 dripCol = mix(tint.rgb * 0.28, tint.rgb * 0.14, wet * 0.5);
+            highp float dripA = rivulet * dripVis * mix(0.38, 0.72, wet) * tint.a;
+            blendOver(outCol, outA, dripCol, clamp(dripA, 0.0, 0.82));
+        }
+    }
+
+    // 4. Кластерные капли и брызги в 3 масштабах с анимацией шлепка и влажными бликами.
+    highp float cluster = smoothstep(0.26, 0.76, organic + effCover * 0.22);
+    highp float boost = isSplash > 0.5 ? 1.25 : 1.0;
+
+    highp float dMed = clamp((0.10 + 0.54 * edgeBoost) * effCover * cluster * boost, 0.0, 0.88);
+    highp vec4 med = microDrops(sagUv, safeAspect, 16.0, dMed, 0.14, 0.36, 0.26, salt + 15.0, spreadEase, dripAmt, impactBurst);
+    drawDarkDrop(outCol, outA, med, tint, 0.62, 0.94, wet);
+
+    highp float dCrumbA = clamp((0.20 + 0.58 * edgeBoost) * effCover * cluster * boost, 0.0, 0.95);
+    highp vec4 crumbA = microDrops(sagUv, safeAspect, 28.0, dCrumbA, 0.13, 0.34, 0.20, salt + 7.0, spreadEase, dripAmt * 0.8, impactBurst);
+    highp vec4 crumbB = microDrops(sagUv + vec2(0.017, 0.011), safeAspect, 34.0, dCrumbA * 0.90, 0.11, 0.30, 0.16, salt + 19.0, spreadEase, dripAmt * 0.6, impactBurst);
+    drawDarkDrop(outCol, outA, crumbA, tint, 0.58, 0.92, wet);
+    drawDarkDrop(outCol, outA, crumbB, tint, 0.54, 0.88, wet);
+
+    highp float dDust = clamp((0.28 + 0.54 * edgeBoost) * effCover * cluster * boost, 0.0, 0.98);
+    highp vec4 dust = microDrops(pixUv, safeAspect, 52.0, dDust, 0.11, 0.26, 0.0, salt + 1.0, spreadEase, dripAmt * 0.25, impactBurst * 0.7);
+    drawDarkDrop(outCol, outA, dust, tint, 0.46, 0.80, wet);
+}
+
+void fragment() {
+    highp vec2 uv = clamp(UV, 0.0, 1.0);
+    highp float safeAspect = max(aspect, 0.1);
+
+    highp float splatStr = splatterFx.x;
+    highp float splatProg = splatterFx.y;
+    highp float splatDrip = splatterFx.z;
+
+    highp float totalCover = amounts.x + amounts.y + amounts.z + splatStr;
+    if (totalCover <= 0.005) {
+        COLOR = vec4(0.0);
+        return;
+    }
+
+    highp vec2 grid = vec2(PIX_H * safeAspect, PIX_H);
+    highp vec2 pixUv = (floor(uv * grid) + 0.5) / grid;
+
+    highp vec3 outCol = vec3(0.0);
+    highp float outA = 0.0;
+
+    applyStainLayer(outCol, outA, pixUv, safeAspect, amounts.x, color0, 1.0, 0.0, anims.x, drips.x, wetness.x);
+    applyStainLayer(outCol, outA, pixUv, safeAspect, amounts.y, color1, 13.0, 0.0, anims.y, drips.y, wetness.y);
+    applyStainLayer(outCol, outA, pixUv, safeAspect, amounts.z, color2, 29.0, 0.0, anims.z, drips.z, wetness.z);
+    applyStainLayer(outCol, outA, pixUv, safeAspect, splatStr, vec4(splatterColor.rgb, 0.96), 47.0, 1.0, splatProg, splatDrip, 1.0);
+
+    // Короткий направленный отблеск по краю со стороны удара в момент прилёта свежего брызга.
+    if (splatStr > 0.02) {
+        highp vec2 c = (pixUv - 0.5) * 2.0;
+        highp float rim = smoothstep(0.68, 1.32, length(c));
+        highp float sideBias = 0.55 + 0.45 * clamp(dot(c, impactDir), -1.0, 1.0);
+        highp float burstFade = 0.65 + 0.35 * (1.0 - clamp(splatProg, 0.0, 1.0));
+        blendOver(outCol, outA, splatterColor.rgb * 0.28, rim * sideBias * splatStr * 0.26 * burstFade);
+    }
+
+    COLOR = vec4(clamp(outCol, 0.0, 1.0), clamp(outA, 0.0, 1.0));
+}

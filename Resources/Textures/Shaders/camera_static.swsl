@@ -1,15 +1,50 @@
+// Analog CCTV security feed static: RF snow, horizontal sync glitches, phosphor scanlines & roll bar.
 void fragment() {
     highp vec2 px = FRAGCOORD.xy;
+    highp vec2 uv = px * SCREEN_PIXEL_SIZE;
     highp float frame = mod(floor(TIME * 30.0), 512.0);
+    highp float fastFrame = mod(floor(TIME * 60.0), 512.0);
 
-    highp float fine = fract(zRandom(floor(px / 1.5) * 0.013 + frame * 0.071).x * 13.7);
-    highp float coarse = zNoise(vec2(px.x * 0.02, px.y * 0.45 + frame * 7.0));
-    highp float uvy = px.y * SCREEN_PIXEL_SIZE.y;
-    highp float roll = smoothstep(0.10, 0.0, abs(fract(uvy - TIME * 0.11) - 0.5));
-    highp float scan = 0.82 + 0.18 * sin(px.y * 2.0);
+    // Subtle horizontal VHS tracking jitter on noisy lines.
+    highp float lineNoise = zNoise(vec2(uv.y * 42.0, frame * 1.37));
+    highp float glitchBand = smoothstep(0.86, 0.98, lineNoise);
+    highp float jitterX = (zNoise(vec2(uv.y * 120.0, fastFrame)) - 0.5) * 18.0 * glitchBand;
 
-    highp float v = (fine * 0.75 + coarse * 0.35) * scan * (1.0 + roll * 0.9);
-    highp float tear = step(0.975, zNoise(vec2(uvy * 60.0, frame)));
-    v += tear * 0.5;
-    COLOR = vec4(vec3(v * v * 0.075) * vec3(0.95, 1.0, 1.05), 1.0);
+    // Multi-scale sensor noise: fine thermal snow + stretched RF horizontal streaks.
+    highp float fine = fract(zRandom(floor((px + vec2(jitterX, 0.0)) / 1.5) * 0.017 + frame * 0.091).x * 19.3);
+    highp float streak = zNoise(vec2((px.x + jitterX) * 0.014, px.y * 0.55 + frame * 8.3));
+    highp float coarse = zNoise(vec2(px.x * 0.006, px.y * 0.18 - frame * 3.1));
+
+    // Rolling vertical-sync hum bar with bright leading edge.
+    highp float rollPos = abs(fract(uv.y - TIME * 0.13) - 0.5);
+    highp float roll = smoothstep(0.11, 0.0, rollPos);
+    highp float rollEdge = smoothstep(0.018, 0.0, abs(rollPos - 0.045));
+
+    // Crisp CRT scanlines + faint RGB phosphor aperture grille.
+    highp float scan = 0.78 + 0.22 * sin(px.y * 3.14159265);
+    highp float subPx = mod(floor(px.x), 3.0);
+    highp vec3 phosphor = mix(
+        vec3(0.94, 1.0, 1.04),
+        vec3(
+            subPx < 0.5 ? 1.08 : 0.90,
+            (subPx >= 0.5 && subPx < 1.5) ? 1.10 : 0.92,
+            subPx >= 1.5 ? 1.12 : 0.92
+        ),
+        0.35
+    );
+
+    // Occasional bright RF dropout tears.
+    highp float tear = step(0.972, zNoise(vec2(uv.y * 75.0, frame * 1.13)));
+    highp float spark = step(0.992, fract(zRandom(floor(px * vec2(0.18, 0.5)) + frame * 3.7).x * 11.7));
+
+    highp float v = (fine * 0.68 + streak * 0.34 + coarse * 0.18) * scan;
+    v *= (1.0 + roll * 0.85 + rollEdge * 0.45 + glitchBand * 0.55);
+    v += tear * 0.48 + spark * 0.65;
+
+    // Gentle CRT bezel roll-off so corners feel curved.
+    highp vec2 c = uv - 0.5;
+    highp float vig = 1.0 - dot(c, c) * 0.35;
+
+    highp vec3 col = vec3(v * v * 0.072) * phosphor * vig;
+    COLOR = vec4(clamp(col, 0.0, 1.0), 1.0);
 }

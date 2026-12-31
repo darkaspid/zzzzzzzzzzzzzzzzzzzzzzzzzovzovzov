@@ -1,0 +1,215 @@
+uniform sampler2D SCREEN_TEXTURE;
+
+uniform highp float FxTime;
+uniform highp vec4 VitalsA; // x: pain, y: hypoxia, z: crit, w: dead
+uniform highp vec4 VitalsB; // x: consciousness, y: eyelidClose, z: sightLoss, w: arrest
+uniform highp vec4 PulseFx; // x: heartPulse, y: breath, z: hitJolt, w: collapseSnap
+uniform highp vec4 SurgeFx; // x: adrenaline, y: surgeFlash, z: flashbang, w: swayAmount
+
+highp float hash12(highp vec2 p)
+{
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    highp float a = hash12(i);
+    highp float b = hash12(i + vec2(1.0, 0.0));
+    highp float c = hash12(i + vec2(0.0, 1.0));
+    highp float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 centered = uv - vec2(0.5);
+    highp float dist = length(centered);
+    highp vec2 radialDir = dist > 0.0001 ? (centered / dist) : vec2(0.0);
+
+    highp float pain = VitalsA.x;
+    highp float hypoxia = VitalsA.y;
+    highp float crit = VitalsA.z;
+    highp float dead = VitalsA.w;
+
+    highp float consciousness = VitalsB.x;
+    highp float eyelidClose = VitalsB.y;
+    highp float sightLoss = VitalsB.z;
+    highp float arrest = VitalsB.w;
+
+    highp float heart = PulseFx.x;
+    highp float breath = PulseFx.y;
+    highp float hit = PulseFx.z;
+    highp float collapse = PulseFx.w;
+
+    highp float adrenaline = SurgeFx.x;
+    highp float surge = SurgeFx.y;
+    highp float flash = SurgeFx.z;
+    highp float sway = SurgeFx.w;
+
+    // 1. Органичное покачивание и микро-рывок камеры при ударе/падении
+    highp vec2 drift = vec2(
+        sin(FxTime * 1.45) * 0.0055 + sin(FxTime * 2.9) * 0.0022,
+        cos(FxTime * 1.15) * 0.0045
+    ) * sway;
+
+    highp vec2 jolt = vec2(
+        sin(FxTime * 74.0) * 0.0065 * hit,
+        cos(FxTime * 61.0) * 0.0055 * hit - collapse * 0.018
+    );
+
+    // Лёгкое дыхательное приближение/отдаление в крите и гипоксии
+    highp float zoom = 1.0 - (crit * 0.024 + hypoxia * 0.012 + heart * pain * 0.007) * (0.65 + 0.35 * breath)
+                     - surge * 0.018;
+    highp vec2 sampleUv = clamp(vec2(0.5) + centered * zoom + drift + jolt, vec2(0.001), vec2(0.999));
+
+    // 2. Размытие, двоение при обмороке/падении и хроматический удар
+    highp float blurStrength = clamp(
+        crit * 0.58 +
+        collapse * 0.85 +
+        (1.0 - consciousness) * 0.45 +
+        sightLoss * 0.90 +
+        hypoxia * 0.25 +
+        hit * 0.30,
+        0.0, 1.0) * (1.0 - surge * 0.65);
+
+    highp float chroma = clamp(hit * 0.009 + collapse * 0.011 + pain * heart * 0.0035, 0.0, 0.018) * (0.35 + dist * 1.4);
+
+    highp vec3 col;
+    if (chroma > 0.0004)
+    {
+        highp vec2 cShift = radialDir * chroma;
+        col.r = zTextureSpec(SCREEN_TEXTURE, clamp(sampleUv + cShift, vec2(0.001), vec2(0.999))).r;
+        col.g = zTextureSpec(SCREEN_TEXTURE, sampleUv).g;
+        col.b = zTextureSpec(SCREEN_TEXTURE, clamp(sampleUv - cShift, vec2(0.001), vec2(0.999))).b;
+    }
+    else
+    {
+        col = zTextureSpec(SCREEN_TEXTURE, sampleUv).rgb;
+    }
+
+    if (blurStrength > 0.02)
+    {
+        highp float bRad = (0.0035 + dist * 0.011) * blurStrength;
+        highp vec2 b1 = radialDir * bRad;
+        highp vec2 b2 = vec2(-radialDir.y, radialDir.x) * (bRad * 0.72);
+        highp vec3 bCol =
+            col * 0.36 +
+            zTextureSpec(SCREEN_TEXTURE, clamp(sampleUv + b1, vec2(0.001), vec2(0.999))).rgb * 0.20 +
+            zTextureSpec(SCREEN_TEXTURE, clamp(sampleUv - b1, vec2(0.001), vec2(0.999))).rgb * 0.20 +
+            zTextureSpec(SCREEN_TEXTURE, clamp(sampleUv + b2, vec2(0.001), vec2(0.999))).rgb * 0.12 +
+            zTextureSpec(SCREEN_TEXTURE, clamp(sampleUv - b2, vec2(0.001), vec2(0.999))).rgb * 0.12;
+        col = mix(col, bCol, clamp(blurStrength * 0.85, 0.0, 0.88));
+
+        // Лёгкое головокружительное двоение в момент обморока и глубокого крита
+        highp float dbl = clamp(collapse * 0.75 + crit * (1.0 - consciousness) * 0.45, 0.0, 0.85);
+        if (dbl > 0.05)
+        {
+            highp vec2 ghostOff = vec2(sin(FxTime * 1.9), cos(FxTime * 1.3)) * (0.012 * dbl);
+            highp vec3 ghost = zTextureSpec(SCREEN_TEXTURE, clamp(sampleUv + ghostOff, vec2(0.001), vec2(0.999))).rgb;
+            col = mix(col, ghost, dbl * 0.34);
+        }
+    }
+
+    // 3. Цветокоррекция: холод гипоксии/кровопотери/остановки сердца с сохранением глубокого красного
+    highp float luma = dot(col, vec3(0.299, 0.587, 0.114));
+    highp float desat = clamp(
+        hypoxia * 0.62 +
+        (1.0 - consciousness) * 0.52 +
+        crit * 0.38 +
+        arrest * 0.45 +
+        dead * 0.88,
+        0.0, 0.96) * (1.0 - surge * 0.55);
+
+    highp float redPreserve = clamp((col.r - max(col.g, col.b)) * 2.2, 0.0, 1.0) * (1.0 - dead * 0.75);
+    highp vec3 coldMono = vec3(luma * 0.90, luma * 0.96, luma * 1.05);
+    col = mix(col, coldMono, desat * (1.0 - redPreserve * 0.55));
+
+    // Адреналиновый фокус: слегка поднимает контраст и тёплую резкость
+    if (adrenaline > 0.05 || surge > 0.02)
+    {
+        highp float adr = clamp(adrenaline * 0.45 + surge * 0.85, 0.0, 1.0);
+        col = mix(col, clamp((col - vec3(0.5)) * (1.0 + adr * 0.24) + vec3(0.5), vec3(0.0), vec3(1.0)), adr * 0.7);
+        col += vec3(0.14, 0.10, 0.04) * surge * (0.35 + (1.0 - dist) * 0.65);
+    }
+
+    // 4. Органичная сосудистая виньетка боли и пульсации (без мультяшного розового)
+    highp float painVis = clamp(pain * 0.88 + hit * 0.72 + crit * 0.25, 0.0, 1.0) * (1.0 - dead * 0.8);
+    if (painVis > 0.02)
+    {
+        highp float veinNoise = vnoise(centered * 7.5 + vec2(FxTime * 0.25, -FxTime * 0.18));
+        highp float fineNoise = vnoise(centered * 18.0 - radialDir * FxTime * 0.6);
+        highp float innerR = mix(0.46, 0.20, painVis) - heart * painVis * 0.055;
+        highp float edge = smoothstep(innerR, 0.82, dist + (veinNoise - 0.5) * 0.14 + (fineNoise - 0.5) * 0.05);
+        highp float pulseBoost = 0.72 + 0.42 * heart + hit * 0.45;
+        highp vec3 bloodTint = mix(vec3(0.32, 0.02, 0.02), vec3(0.62, 0.05, 0.03), clamp(hit + heart * 0.5, 0.0, 1.0));
+        col = mix(col, col * vec3(0.45, 0.12, 0.12) + bloodTint * 0.65, clamp(edge * painVis * pulseBoost * 0.85, 0.0, 0.88));
+    }
+
+    // 5. Туннельное зрение от гипоксии, потери крови и падения сознания
+    highp float tunnel = clamp(
+        hypoxia * 0.65 +
+        (1.0 - consciousness) * 0.78 +
+        crit * 0.52 +
+        arrest * 0.35 +
+        dead * 0.55,
+        0.0, 1.0) * (1.0 - surge * 0.62);
+
+    if (tunnel > 0.02)
+    {
+        highp float tStart = mix(0.56, 0.14, tunnel) + breath * 0.035 * (1.0 - dead);
+        highp float tEnd = mix(0.92, 0.54, tunnel);
+        highp float tMask = smoothstep(tStart, tEnd, dist);
+        col *= (1.0 - tMask * clamp(tunnel * 0.94, 0.0, 0.95));
+    }
+
+    // 6. Реалистичное смыкание век (кривая верхнего и нижнего века + тяжелое моргание в крите)
+    if (eyelidClose > 0.01)
+    {
+        highp float curve = centered.x * centered.x * 0.48;
+        highp float lidY = abs(centered.y) + curve;
+        highp float openHalf = mix(0.58, 0.018, clamp(eyelidClose, 0.0, 1.0));
+        highp float softness = mix(0.14, 0.055, eyelidClose);
+        highp float lidMask = smoothstep(openHalf - softness, openHalf + softness, lidY);
+        col *= (1.0 - lidMask * clamp(0.75 + eyelidClose * 0.24, 0.0, 0.99));
+    }
+
+    // 7. Повреждение глаз / слепота (мягко и только внутри вьюпорта, не закрывая чат и HUD)
+    if (sightLoss > 0.02)
+    {
+        highp float sightDark = smoothstep(0.05, 0.98, sightLoss) * 0.95;
+        col *= (1.0 - sightDark);
+    }
+
+    // 8. Короткий чёрный «хлопок» сознания в момент падения + тонкий шум при остановке сердца/смерти
+    if (collapse > 0.01)
+    {
+        col *= (1.0 - clamp(collapse * 0.72, 0.0, 0.76));
+    }
+
+    highp float grainAmt = clamp(arrest * 0.08 + dead * 0.06 + crit * (1.0 - consciousness) * 0.04, 0.0, 0.10);
+    if (grainAmt > 0.005)
+    {
+        highp float g = (hash12(floor(FRAGCOORD.xy * 0.5) + vec2(fract(FxTime * 23.0) * 100.0)) - 0.5) * grainAmt;
+        col = clamp(col + vec3(g), vec3(0.0), vec3(1.0));
+    }
+
+    if (dead > 0.02)
+    {
+        col *= (1.0 - dead * 0.52);
+    }
+
+    // 9. Светошумовая вспышка (геймплейный эффект, всегда поверх всего)
+    if (flash > 0.005)
+    {
+        highp vec3 flashCol = mix(vec3(1.0, 0.95, 0.85), vec3(1.0, 1.0, 1.0), clamp(flash * 1.25, 0.0, 1.0));
+        col = mix(col, flashCol, clamp(flash, 0.0, 0.98));
+    }
+
+    COLOR = vec4(col, 1.0);
+}

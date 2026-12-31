@@ -18,6 +18,17 @@ public sealed partial class RimBodyComponent : Component
     [DataField, AutoNetworkedField] public float Hearing = 1;
     [DataField, AutoNetworkedField] public float Speed = 1;
 
+    // Расширенная телеметрия для реалистичных клиентских эффектов крита, пульса и адреналина
+    [DataField, AutoNetworkedField] public float Blood = 1;
+    [DataField, AutoNetworkedField] public float SpO2 = 0.98f;
+    [DataField, AutoNetworkedField] public float HeartRate = 75f;
+    [DataField, AutoNetworkedField] public float Adrenaline;
+    [DataField, AutoNetworkedField] public RimShock Shock;
+    [DataField, AutoNetworkedField] public bool Arrest;
+    [DataField, AutoNetworkedField] public bool DownedByPain;
+    [DataField, AutoNetworkedField] public int CollapseCount;
+    [DataField, AutoNetworkedField] public int SurgeCount;
+
     /// <summary>Живое состояние. Только на сервере.</summary>
     public RimBodyState? State;
     /// <summary>Ранение, которое врач выбрал лечить первым.</summary>
@@ -147,8 +158,6 @@ public sealed partial class RimMovementSystem : EntitySystem
         args.ModifySpeed(ent.Comp.Speed, ent.Comp.Speed);
     }
 }
-
-// События из хуков в стандартных системах (их вставляет install.py)
 
 /// <summary>Кто-то применяет лечебный предмет старой системой, например из руки на себя.</summary>
 [ByRefEvent]

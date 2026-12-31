@@ -1,15 +1,29 @@
-// Soft, living glow along the screen edges.
+// Smooth, seam-free living energy glow along the screen perimeter.
 const highp vec4 borderColor = vec4(0.39, 0.58, 0.92, 1.0);
-const highp float borderSize = 70.0;
+const highp float borderSize = 76.0;
 
 void fragment() {
     highp vec2 size = 1.0 / SCREEN_PIXEL_SIZE;
     highp vec2 d = min(FRAGCOORD.xy, size - FRAGCOORD.xy);
-    highp float wisp = zNoise(FRAGCOORD.xy * 0.018 + vec2(TIME * 0.6, -TIME * 0.4));
-    highp float len = min(d.x, d.y) + (wisp - 0.5) * 34.0;
 
+    // Smooth-minimum corner distance eliminates the harsh 45-degree diagonal crease.
+    highp float cornerBlend = max(borderSize - d.x, 0.0) * max(borderSize - d.y, 0.0);
+    highp float smoothDist = min(d.x, d.y) - sqrt(cornerBlend) * 0.22;
+
+    // Two-layer flowing energy wisps along the border.
+    highp float wisp1 = zNoise(FRAGCOORD.xy * 0.016 + vec2(TIME * 0.55, -TIME * 0.38));
+    highp float wisp2 = zNoise(FRAGCOORD.xy * 0.042 + vec2(-TIME * 0.85, TIME * 0.62) + 4.3);
+    highp float wisp = wisp1 * 0.65 + wisp2 * 0.35;
+
+    highp float len = smoothDist + (wisp - 0.5) * 32.0;
     highp float k = clamp(1.0 - len / borderSize, 0.0, 1.0);
-    highp float breathe = 0.6 + 0.4 * sin(TIME * 2.0);
-    highp vec3 rgb = mix(borderColor.rgb, vec3(0.85, 0.93, 1.0), k * k * k * 0.3);
-    COLOR = vec4(rgb, k * k * breathe * 0.9);
+    highp float falloff = k * k * (3.0 - 2.0 * k);
+
+    // Dual-harmonic organic breathing + luminous electric inner rim.
+    highp float breathe = 0.68 + 0.24 * sin(TIME * 1.9) + 0.08 * sin(TIME * 4.3 + wisp1 * 3.0);
+    highp vec3 deepTint = borderColor.rgb * vec3(0.85, 0.95, 1.12);
+    highp vec3 coreTint = vec3(0.86, 0.95, 1.0);
+    highp vec3 rgb = mix(deepTint, coreTint, pow(k, 2.6) * 0.55 + wisp2 * k * 0.18);
+
+    COLOR = vec4(clamp(rgb, 0.0, 1.0), clamp(falloff * breathe * 0.88, 0.0, 1.0));
 }

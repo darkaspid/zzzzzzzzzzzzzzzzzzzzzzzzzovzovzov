@@ -1,19 +1,40 @@
+// Linear-light optical zoom/radial blur with distance falloff, jitter & subtle chromatic streak.
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp float Strength;
 const highp int SampleCount = 16;
 
+highp vec3 toLinear(highp vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(2.2));
+}
+
+highp vec3 toSrgb(highp vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+}
+
 void fragment() {
     highp vec4 color = zTexture(UV);
     highp vec2 direction = vec2(0.5, 0.5) - UV;
-    // Per-pixel jitter hides banding between samples.
+    // Distance falloff keeps the focal center slightly clearer while periphery streaks cleanly.
+    highp float edgeWeight = smoothstep(0.04, 0.48, length(direction));
+    highp float effStrength = Strength * (0.35 + 0.65 * edgeWeight);
+
+    // Interleaved gradient noise hides sample banding completely.
     highp float jitter = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
 
-    highp vec3 col = vec3(0.0);
+    highp vec3 colLin = vec3(0.0);
+    highp float totalW = 0.0;
     for (int i = 0; i < SampleCount; i++) {
-        highp float s = (float(i) + jitter) / float(SampleCount) * Strength;
-        col.r += zTextureSpec(SCREEN_TEXTURE, UV + direction * s * 1.06).r;
-        col.g += zTextureSpec(SCREEN_TEXTURE, UV + direction * s).g;
-        col.b += zTextureSpec(SCREEN_TEXTURE, UV + direction * s * 0.94).b;
+        highp float t = (float(i) + jitter) / float(SampleCount);
+        highp float s = t * effStrength;
+        highp float w = 1.0 - t * 0.45;
+        highp vec2 uvR = clamp(UV + direction * s * 1.05, vec2(0.001), vec2(0.999));
+        highp vec2 uvG = clamp(UV + direction * s,        vec2(0.001), vec2(0.999));
+        highp vec2 uvB = clamp(UV + direction * s * 0.95, vec2(0.001), vec2(0.999));
+        colLin.r += toLinear(zTextureSpec(SCREEN_TEXTURE, uvR).rgb).r * w;
+        colLin.g += toLinear(zTextureSpec(SCREEN_TEXTURE, uvG).rgb).g * w;
+        colLin.b += toLinear(zTextureSpec(SCREEN_TEXTURE, uvB).rgb).b * w;
+        totalW += w;
     }
-    COLOR = vec4(col / float(SampleCount), color.a);
+
+    COLOR = vec4(clamp(toSrgb(colLin / max(totalW, 0.001)), 0.0, 1.0), color.a);
 }

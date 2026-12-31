@@ -9,3 +9,8 @@
   path: "/Textures/_Stains/stain_displaced.swsl"
   params:
     displacementSize: 127
+
+- type: shader
+  id: VisorStainOverlay
+  kind: source
+  path: "/Textures/_Stains/visor_stain.swsl"

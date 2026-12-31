@@ -1,25 +1,41 @@
+// Retinal flashbang burn-in: searing white-out, cone-specific complementary afterimage & microsaccade drift.
 uniform highp float percentComplete;
-const highp float fadeFalloffExp = 8.0;
+const highp float fadeFalloffExp = 7.5;
 
 void fragment() {
     highp float p = clamp(percentComplete, 0.0, 1.0);
     highp float remaining = 1.0 - pow(p, fadeFalloffExp);
-
-    // Afterimage: the burned-in frame drifting with involuntary eye movement.
     highp float wobble = 1.0 - p;
-    highp vec2 o1 = vec2(sin(TIME * 3.0), cos(TIME * 2.6)) * 0.018 * wobble;
-    highp vec2 o2 = vec2(sin(TIME * 1.9 + 2.0), cos(TIME * 2.2 + 1.0)) * 0.010 * wobble;
-    highp vec3 img = (zTexture(UV + o1).rgb + zTexture(UV - o2).rgb + zTexture(UV + o2 * 2.0).rgb) / 3.0;
 
-    // Bleached photoreceptors: complementary-coloured negative that fades out.
+    // Involuntary ocular microsaccades drifting the burned-in afterimage.
+    highp vec2 o1 = vec2(sin(TIME * 3.1), cos(TIME * 2.5)) * 0.016 * wobble;
+    highp vec2 o2 = vec2(sin(TIME * 1.85 + 2.1), cos(TIME * 2.3 + 0.9)) * 0.009 * wobble;
+
+    highp vec3 img = vec3(0.0);
+    highp float spin = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+    highp float blurR = 0.010 * wobble;
+    for (int i = 0; i < 8; i++) {
+        highp float fi = float(i);
+        highp float a = fi * 2.3999632 + spin;
+        highp vec2 off = vec2(cos(a), sin(a)) * sqrt((fi + 0.5) / 8.0) * blurR;
+        img += zTexture(clamp(UV + o1 + off, vec2(0.001), vec2(0.999))).rgb;
+    }
+    img = mix(img / 8.0, zTexture(clamp(UV - o2, vec2(0.001), vec2(0.999))).rgb, 0.25);
+
+    // Cone-specific photoreceptor bleaching: cyan -> deep magenta/violet -> sickly green negative.
     highp float luma = zGrayscale(img);
-    highp vec3 negative = (1.0 - luma) * vec3(0.20, 0.12, 0.34) + luma * vec3(0.55, 0.75, 0.40);
-    highp vec3 recovering = mix(negative, img, smoothstep(0.35, 0.95, p));
+    highp vec3 negEarly = mix(vec3(0.16, 0.06, 0.34), vec3(0.50, 0.82, 0.62), luma);
+    highp vec3 negLate  = mix(vec3(0.24, 0.14, 0.30), vec3(0.62, 0.72, 0.42), 1.0 - luma);
+    highp vec3 negative = mix(negEarly, negLate, smoothstep(0.15, 0.65, p));
+    highp vec3 recovering = mix(negative, img, smoothstep(0.32, 0.96, p));
 
-    // Initial white-out, decaying from the periphery towards the centre of gaze.
-    highp float d = length(UV - 0.5);
-    highp float white = 1.0 - smoothstep(0.05, 0.55 + d * 0.3, p);
-    highp vec3 hot = vec3(1.0, 0.97, 0.90);
+    // Foveal burn-in persists longer at the center of gaze while periphery clears first.
+    highp vec2 c = UV - 0.5;
+    highp float d = length(c);
+    highp float white = 1.0 - smoothstep(0.04, 0.52 + (1.0 - d) * 0.28, p);
+    highp float ringGlow = exp(-pow((d - p * 0.85) * 6.0, 2.0)) * (1.0 - p) * 0.35;
+    highp vec3 hot = vec3(1.0, 0.98, 0.92);
 
-    COLOR = vec4(mix(recovering, hot, white), remaining);
+    highp vec3 finalRgb = mix(recovering, hot, clamp(white + ringGlow, 0.0, 1.0));
+    COLOR = vec4(clamp(finalRgb, 0.0, 1.0), remaining);
 }

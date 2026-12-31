@@ -143,3 +143,6 @@ rim-injury-chemical-plant = Едкий ожог коры
 rim-injury-scar-plant = Нарост
 rim-injury-missing-plant = Отломано
 rim-injury-incision-plant = Надрез садовника
+rim-popup-pain-downed = Болевой шок сбивает с ног!
+rim-popup-adrenaline-surge = Адреналин заглушает боль!
+rim-popup-willpower-surge = Рывок воли удерживает вас в сознании!

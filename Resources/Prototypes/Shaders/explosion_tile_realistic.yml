@@ -1,0 +1,9 @@
+- type: shader
+  id: ExplosionTileRealistic
+  kind: source
+  path: "/Textures/Shaders/explosion_tile_realistic.swsl"
+
+- type: shader
+  id: ExplosionTileGlow
+  kind: source
+  path: "/Textures/Shaders/explosion_tile_glow.swsl"

@@ -1,0 +1,45 @@
+light_mode unshaded;
+blend_mode add;
+
+uniform highp float cloudScale;
+uniform highp float elapsed;
+uniform highp float glowIntensity;
+uniform highp float seed;
+uniform highp vec3 glowColor;
+
+highp float hash21(highp vec2 p)
+{
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+        mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+        f.y);
+}
+
+void fragment()
+{
+    if (glowIntensity <= 0.005)
+        discard;
+
+    highp vec2 tileCell = floor(UV);
+    highp vec2 localUv = clamp((fract(UV) - vec2(0.02)) / 0.96, vec2(0.0), vec2(1.0));
+    highp float r = length((localUv - vec2(0.5)) * 2.0);
+    if (r >= 0.98)
+        discard;
+
+    highp vec2 worldPos = tileCell + vec2(localUv.x - 0.5, 0.5 - localUv.y) * cloudScale;
+    highp float n = 0.72 + 0.48 * vnoise(worldPos * 0.9 + vec2(seed * 3.1, elapsed * 1.4));
+    highp float falloff = pow(clamp(1.0 - r, 0.0, 1.0), 2.1);
+
+    highp vec3 col = glowColor * (falloff * n * glowIntensity);
+    COLOR = vec4(col, 1.0);
+}

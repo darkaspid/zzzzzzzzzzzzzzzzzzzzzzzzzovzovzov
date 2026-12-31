@@ -1,0 +1,168 @@
+light_mode unshaded;
+
+uniform highp float layerMode;     // 0 = чёрный дым, 1 = оранжевое пламя, 2 = белая плазма фронта
+uniform highp float cloudScale;
+uniform highp float elapsed;
+uniform highp float lifeAlpha;
+uniform highp float heatBoost;
+uniform highp float seed;
+uniform highp vec3 customTint;
+uniform highp float useCustomTint;
+
+highp float hash21(highp vec2 p)
+{
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+
+    highp float a = hash21(i);
+    highp float b = hash21(i + vec2(1.0, 0.0));
+    highp float c = hash21(i + vec2(0.0, 1.0));
+    highp float d = hash21(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+highp float fbm3(highp vec2 p)
+{
+    highp float v = 0.0;
+    highp float amp = 0.54;
+    for (int i = 0; i < 3; i++)
+    {
+        v += amp * vnoise(p);
+        p = vec2(p.x * 1.74 - p.y * 1.06, p.x * 1.06 + p.y * 1.74) + vec2(13.7, 29.3);
+        amp *= 0.5;
+    }
+    return v;
+}
+
+highp float bayer4(highp vec2 p)
+{
+    highp vec2 c = mod(floor(p), 4.0);
+    highp float x0 = mod(c.x, 2.0);
+    highp float y0 = mod(c.y, 2.0);
+    highp float x1 = floor(c.x * 0.5);
+    highp float y1 = floor(c.y * 0.5);
+    highp float v0 = mod(x0 + y0, 2.0) * 2.0 + y0;
+    highp float v1 = mod(x1 + y1, 2.0) * 2.0 + y1;
+    return (v0 * 4.0 + v1 + 0.5) / 16.0;
+}
+
+void fragment()
+{
+    if (lifeAlpha <= 0.01)
+        discard;
+
+    // UV кодирует целочисленные координаты тайла (0..63) + локальные UV (0.02..0.98)
+    highp vec2 tileCell = floor(UV);
+    highp vec2 localUv = clamp((fract(UV) - vec2(0.02)) / 0.96, vec2(0.0), vec2(1.0));
+
+    // Локальное смещение в тайлах с учётом оси Y (UIBox2 сверху вниз -> мир снизу вверх)
+    highp vec2 localOffset = vec2(localUv.x - 0.5, 0.5 - localUv.y) * cloudScale;
+    highp float r = length((localUv - vec2(0.5)) * 2.0);
+    if (r >= 0.97)
+        discard;
+
+    // Мировая непрерывная координата, привязанная к нативной сетке SS14 (32px/тайл)
+    // Соседние тайлы в зоне перекрытия дают ИДЕНТИЧНЫЕ пиксели и шум — сетка исчезает полностью!
+    highp vec2 worldTilePos = tileCell + localOffset;
+    highp vec2 pixelId = floor(worldTilePos * 32.0);
+    highp vec2 snappedPos = (pixelId + vec2(0.5)) / 32.0;
+
+    highp float dither = bayer4(pixelId);
+    highp float edgeMask = smoothstep(0.97, 0.24, r);
+
+    highp float flow = elapsed * (layerMode < 0.5 ? 0.55 : 1.45);
+    highp vec2 q = vec2(
+        fbm3(snappedPos * 0.72 + vec2(seed * 4.1, flow * 0.45)),
+        fbm3(snappedPos * 0.72 + vec2(seed * 7.3 + 5.1, -flow * 0.38))
+    );
+
+    highp float mainNoise = fbm3(snappedPos * 1.15 + (q - vec2(0.5)) * 1.25 + vec2(seed * 2.7));
+    highp float fineNoise = vnoise(snappedPos * 4.6 + vec2(seed * 9.1, -flow * 1.9));
+
+    highp float shape = edgeMask * (0.48 + mainNoise * 0.92 + (fineNoise - 0.5) * 0.24);
+
+    if (layerMode < 0.5)
+    {
+        // СЛОЙ 0: Густой чёрный клубящийся дым и копоть с тёплым отсветом
+        highp float density = clamp(shape * 1.28, 0.0, 1.0) * lifeAlpha;
+        if (density <= dither * 0.90)
+            discard;
+
+        highp float shade = clamp(mainNoise * 0.82 + fineNoise * 0.26, 0.0, 1.0);
+        highp vec3 col;
+        if (shade > 0.64)
+            col = vec3(0.22, 0.20, 0.19);
+        else if (shade > 0.38)
+            col = vec3(0.13, 0.12, 0.12);
+        else
+            col = vec3(0.06, 0.055, 0.055);
+
+        highp float innerGlow = clamp(heatBoost * mainNoise * 0.65, 0.0, 0.52);
+        highp vec3 glowTint = mix(vec3(1.0, 0.30, 0.05), customTint, useCustomTint);
+        col += glowTint * innerGlow;
+
+        COLOR = vec4(col, mix(0.78, 0.96, density));
+    }
+    else if (layerMode < 1.5)
+    {
+        // СЛОЙ 1: Кипящее багрово-оранжевое пламя и огненные трещины
+        highp float fireMask = clamp(shape * (0.68 + heatBoost * 0.65), 0.0, 1.0) * lifeAlpha;
+        if (fireMask <= dither * 0.86)
+            discard;
+
+        highp float temp = heatBoost * 0.62 + (mainNoise - 0.30) * 0.72 + (fineNoise - 0.5) * 0.24 - r * 0.28;
+        if (temp <= 0.18)
+            discard;
+
+        highp vec3 col;
+        if (temp > 0.76)
+            col = vec3(1.00, 0.86, 0.34);
+        else if (temp > 0.52)
+            col = vec3(0.98, 0.44, 0.08);
+        else if (temp > 0.32)
+            col = vec3(0.72, 0.14, 0.03);
+        else
+            col = vec3(0.32, 0.07, 0.03);
+
+        if (useCustomTint > 0.01)
+        {
+            highp float luma = dot(col, vec3(0.299, 0.587, 0.114));
+            col = mix(col, mix(customTint * luma * 1.5, vec3(1.0, 0.98, 0.94), smoothstep(0.72, 1.0, temp)), useCustomTint);
+        }
+
+        COLOR = vec4(col, mix(0.86, 0.99, clamp(temp, 0.0, 1.0)));
+    }
+    else
+    {
+        // СЛОЙ 2: Ослепительно-белая плазма фронта детонации
+        highp float hotMask = clamp(shape * (0.78 + heatBoost * 0.70), 0.0, 1.0) * lifeAlpha;
+        if (hotMask <= dither * 0.82)
+            discard;
+
+        highp float temp = heatBoost * 0.88 + (mainNoise - 0.34) * 0.68 + (fineNoise - 0.5) * 0.24 - r * 0.34;
+        if (temp <= 0.34)
+            discard;
+
+        highp vec3 col;
+        if (temp > 0.78)
+            col = vec3(1.00, 0.99, 0.92);
+        else if (temp > 0.56)
+            col = vec3(1.00, 0.84, 0.34);
+        else
+            col = vec3(1.00, 0.48, 0.10);
+
+        if (useCustomTint > 0.01)
+            col = mix(col, mix(customTint * 1.4, vec3(1.0, 0.99, 0.96), smoothstep(0.60, 0.95, temp)), useCustomTint);
+
+        COLOR = vec4(col, 0.99);
+    }
+}

@@ -1,28 +1,48 @@
-// Object position in screen space: keeps the noise anchored to the stamp.
+// Realistic rubber ink stamp on fibrous paper: capillary wicking, edge pigment pooling & uneven press.
 uniform highp vec2 objCoord;
 
 void fragment() {
     highp vec2 textureSize = 1.0 / TEXTURE_PIXEL_SIZE;
     highp vec2 p = FRAGCOORD.xy - objCoord;
 
-    // Ink creeping along paper fibres.
-    highp vec2 wick = vec2(zNoise(p * 0.35), zNoise(p * 0.35 + 19.0)) - 0.5;
-    highp vec2 uv = UV + wick * TEXTURE_PIXEL_SIZE * 1.4;
+    // Anisotropic capillary wicking along horizontal paper fibres.
+    highp vec2 wick = vec2(
+        zNoise(vec2(p.x * 0.28, p.y * 0.65)) - 0.5,
+        zNoise(vec2(p.x * 0.42, p.y * 0.42) + 19.0) - 0.5
+    );
+    highp vec2 uv = UV + wick * TEXTURE_PIXEL_SIZE * 1.35;
 
+    // Manual bilinear interpolation for crisp yet organic ink edges.
     highp vec4 tl = texture2D(TEXTURE, uv);
     highp vec4 tr = texture2D(TEXTURE, uv + vec2(TEXTURE_PIXEL_SIZE.x, 0.0));
     highp vec4 bl = texture2D(TEXTURE, uv + vec2(0.0, TEXTURE_PIXEL_SIZE.y));
     highp vec4 br = texture2D(TEXTURE, uv + TEXTURE_PIXEL_SIZE);
     highp vec2 f = fract(uv * textureSize);
-    COLOR = mix(mix(tl, tr, f.x), mix(bl, br, f.x), f.y);
+    highp vec4 base = mix(mix(tl, tr, f.x), mix(bl, br, f.x), f.y);
 
-    // Uneven pressure, poor contact and paper grain.
-    highp float contact = zNoise(p * 0.03) * zNoise(p * 0.08);
-    highp float pressure = 0.72 + 0.36 * zNoise(p * 0.012 + 7.0);
-    highp float fibre = zNoise(vec2(p.x * 0.22, p.y * 0.9));
-    highp float ink = (0.4 + smoothstep(0.05, 0.3, contact)) * pressure;
-    ink *= 1.0 - smoothstep(0.62, 0.78, fibre) * 0.45;
-    COLOR.a *= clamp(ink, 0.0, 0.92);
-    // Pigment pools darker where more of it lands.
-    COLOR.rgb *= mix(1.12, 0.82, clamp(ink, 0.0, 1.0));
+    // Detect stamp silhouette edges: real rubber stamps pool darker wet ink along the rim.
+    highp float minNeighbor = min(
+        min(texture2D(TEXTURE, uv + vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a,
+            texture2D(TEXTURE, uv - vec2(TEXTURE_PIXEL_SIZE.x, 0.0)).a),
+        min(texture2D(TEXTURE, uv + vec2(0.0, TEXTURE_PIXEL_SIZE.y)).a,
+            texture2D(TEXTURE, uv - vec2(0.0, TEXTURE_PIXEL_SIZE.y)).a)
+    );
+    highp float rimPool = clamp(base.a - minNeighbor, 0.0, 1.0);
+
+    // Uneven hand pressure, dry contact gaps, and microscopic paper tooth.
+    highp float contact = zNoise(p * 0.032) * zNoise(p * 0.085);
+    highp float pressure = 0.70 + 0.38 * zNoise(p * 0.011 + 7.3);
+    highp float fibre = zNoise(vec2(p.x * 0.20, p.y * 0.92));
+    highp float tooth = zNoise(p * 0.55 + 3.1);
+
+    highp float ink = (0.38 + smoothstep(0.04, 0.30, contact)) * pressure;
+    ink *= 1.0 - smoothstep(0.60, 0.78, fibre) * 0.42;
+    ink *= 0.88 + 0.22 * tooth;
+    ink += rimPool * 0.24;
+
+    base.a *= clamp(ink, 0.0, 0.94);
+    // Ink saturates and darkens where pigment pools (especially along pressed edges).
+    base.rgb *= mix(1.14, 0.76, clamp(ink + rimPool * 0.35, 0.0, 1.0));
+
+    COLOR = base;
 }

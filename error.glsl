@@ -4,7 +4,7 @@
 #define HAS_FLOAT_TEXTURES
 #define HAS_SRGB
 #define HAS_UNIFORM_BUFFERS
-#define VERTEX_SHADER
+#define FRAGMENT_SHADER
 
 // -- Utilities Start --
 
@@ -211,82 +211,96 @@ highp float zCircleGradient(highp vec2 ps, highp vec2 coord, highp float maxi, h
 
 // -- Utilities End --
 
-// Vertex position.
-/*layout (location = 0)*/ attribute vec2 aPos;
-// Texture coordinates.
-/*layout (location = 1)*/ attribute vec2 tCoord;
-/*layout (location = 2)*/ attribute vec2 tCoord2;
-// Colour modulation.
-/*layout (location = 3)*/ attribute vec4 modulate;
+// UV coordinates in texture-space. I.e., (0,0) is the corner of the texture currently being used to draw.
+// When drawing a sprite from a texture atlas, (0,0) is the corner of the atlas, not the specific sprite being drawn.
+varying highp vec2 UV;
 
-varying vec2 UV;
-varying vec2 UV2;
-varying vec2 SCREEN_UV;
-varying vec2 Pos;
-varying vec4 VtxModulate;
+// UV coordinates in quad-space. I.e., when drawing a sprite from a texture atlas (0,0) is the corner of the sprite
+// currently being drawn.
+varying highp vec2 UV2;
 
-// Maybe we should merge these CPU side.
-// idk yet.
-uniform mat3 modelMatrix;
+// UV coordinates in viewport screen-space. For sprite post-shaders, this stays relative to the original viewport
+// even when the shader is rendered through an intermediate render target.
+varying highp vec2 SCREEN_UV;
 
-// Allows us to do texture atlassing with texture coordinates 0->1
-// Input texture coordinates get mapped to this range.
-uniform vec4 modifyUV;
-uniform vec4 SCREEN_UV_RECT;
+// TBH I'm not sure what this is for. I think it is scree  UV coordiantes, i.e., FRAGCOORD.xy * SCREEN_PIXEL_SIZE ?
 // TODO CLYDE Is this still needed?
+varying highp vec2 Pos;
 
-uniform sampler2D SCREEN_TEXTURE;
-uniform ARRAY_HIGHP vec2 mirrorCenter;
-uniform ARRAY_HIGHP float mirrorAxis;
-uniform ARRAY_HIGHP float strength;
-uniform ARRAY_HIGHP float quality;
-uniform ARRAY_HIGHP float rippleAmount;
-uniform ARRAY_HIGHP float glintAmount;
+// Vertex colour modulation. Note that negative values imply that the LIGHTMAP should be ignored. This is used to avoid
+// having to set the texture to a white/blank texture for sprites that have no light shading applied.
+varying highp vec4 VtxModulate;
+
+// The current light map. Unless disabled, this is automatically sampled to create the LIGHT vector, which is then used
+// to modulate the output colour.
+// TODO CLYDE consistent shader variable naming
+uniform sampler2D lightMap;
+
+const ARRAY_HIGHP float PI =  3.14159265;
+uniform ARRAY_HIGHP float progress;
 
 
-ARRAY_HIGHP float hash21( ARRAY_HIGHP vec2 p) {
- p = fract ( p * vec2 ( 123.34 , 456.21 ) ) ;
- p += dot ( p , p + 45.32 ) ;
- return fract ( p . x * p . y ) ;
-
-}
-ARRAY_HIGHP float noise2( ARRAY_HIGHP vec2 p) {
- highp vec2 i = floor ( p ) ;
- highp vec2 f = fract ( p ) ;
- highp vec2 u = f * f * ( 3.0 - 2.0 * f ) ;
- return mix ( mix ( hash21 ( i ) , hash21 ( i + vec2 ( 1.0 , 0.0 ) ) , u . x ) , mix ( hash21 ( i + vec2 ( 0.0 , 1.0 ) ) , hash21 ( i + vec2 ( 1.0 , 1.0 ) ) , u . x ) , u . y ) ;
-
-}
 
 
 void main()
 {
-    vec3 transformed = projectionMatrix * viewMatrix * modelMatrix * vec3(aPos, 1.0);
-    vec2 VERTEX = transformed.xy;
+    highp vec4 FRAGCOORD = gl_FragCoord;
 
-    // [SHADER_CODE]
+    // The output colour. This should get set by the shader code block.
+    // This will get modified by the LIGHT and MODULATE vectors.
+    lowp vec4 COLOR;
 
-    // Pixel snapping to avoid sampling issues on nvidia.
-    VERTEX += 1.0;
-    VERTEX /= SCREEN_PIXEL_SIZE*2.0;
-    VERTEX = floor(VERTEX + 0.5);
-    VERTEX *= SCREEN_PIXEL_SIZE*2.0;
-    VERTEX -= 1.0;
+    // The light colour, usually sampled from the LIGHTMAP
+    lowp vec4 LIGHT;
 
-    gl_Position = vec4(VERTEX, 0.0, 1.0);
-    Pos = (VERTEX + 1.0) / 2.0;
-    UV = mix(modifyUV.xy, modifyUV.zw, tCoord);
-    UV2 = tCoord2;
-    SCREEN_UV = mix(SCREEN_UV_RECT.xy, SCREEN_UV_RECT.zw, tCoord2);
+    // Colour modulation vector.
+    highp vec4 MODULATE;
 
-    // Negative modulation is being used as a hacky way to squeeze in lighting data.
-    // I.e., negative modulation implies we ignore the lighting.
-    if (modulate.x < 0.0)
+    // Sample the texture outside of the branch / with uniform control flow.
+    LIGHT = texture2D(lightMap, Pos);
+
+    if (VtxModulate.x < 0.0)
     {
-        VtxModulate = -1.0 - zFromSrgb(-1.0 - modulate);
+        // Negative VtxModulate implies unshaded/no lighting.
+        MODULATE = -1.0 - VtxModulate;
+        LIGHT = vec4(1.0);
     }
     else
     {
-        VtxModulate = zFromSrgb(modulate);
+        MODULATE = VtxModulate;
     }
+
+    // TODO CLYDE consistent shader variable naming
+    // Requires breaking changes.
+    lowp vec3 lightSample = LIGHT.xyz;
+
+     highp vec4 col = zTexture ( UV ) ;
+ highp vec2 delta = UV - vec2 ( 0.5 ) ;
+ highp float angle = atan ( delta . x , - delta . y ) + PI ;
+ highp float dist = length ( delta ) ;
+ #ifdef  HAS_DFDX
+ highp float aa = max ( fwidth ( dist ) , 0.008 ) ;
+ #else 
+ highp float aa = 0.025 ;
+ #endif 
+ highp float ringDist = abs ( dist - 0.35 ) ;
+ highp float ring = 1.0 - smoothstep ( 0.095 - aa , 0.095 + aa * 0.5 , ringDist ) ;
+ highp float shadowHalo = ( 1.0 - smoothstep ( 0.10 , 0.145 , ringDist ) ) * ( 1.0 - ring ) * 0.45 ;
+ highp float arc = ( progress * PI * 2.0 - angle ) * dist ;
+ highp float done = progress > 0.0 ? smoothstep ( - aa * 0.6 , aa * 0.6 , arc ) : 0.0 ;
+ highp float active = 1.0 - done ;
+ highp float alpha = ring * active ;
+ highp float activeFlag = step ( 0.001 , progress ) * step ( progress , 0.999 ) ;
+ highp float head = exp ( - abs ( arc ) * 32.0 ) * activeFlag ;
+ highp float trail = exp ( - max ( - arc , 0.0 ) * 7.5 ) * active * activeFlag * 0.35 ;
+ highp float bevel = 1.16 - abs ( dist - 0.335 ) * 3.0 ;
+ highp vec3 ringRgb = col . rgb * bevel + vec3 ( head * 0.75 + trail * 0.35 ) ;
+ highp float outAlpha = clamp ( alpha + shadowHalo * active , 0.0 , 1.0 ) ;
+ highp vec3 outRgb = mix ( vec3 ( 0.0 ) , ringRgb , alpha / max ( outAlpha , 0.001 ) ) ;
+ COLOR = vec4 ( clamp ( outRgb , 0.0 , 1.0 ) , outAlpha ) ;
+
+
+    LIGHT.xyz = lightSample;
+
+    gl_FragColor = zAdjustResult(COLOR * MODULATE * LIGHT);
 }

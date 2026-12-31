@@ -1,0 +1,9 @@
+- type: shader
+  id: RealisticBlastFx
+  kind: source
+  path: "/Textures/Shaders/realistic_blast_fx.swsl"
+
+- type: shader
+  id: RealisticBlastPostProcess
+  kind: source
+  path: "/Textures/Shaders/realistic_blast.swsl"

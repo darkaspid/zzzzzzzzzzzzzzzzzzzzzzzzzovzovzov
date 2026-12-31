@@ -1,3 +1,4 @@
+// Ionizing radiation burst: heat-shimmer refraction, Cherenkov cyan-emerald plasma, filaments & sensor gamma hits.
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp vec2 positionInput;
 uniform highp vec2 renderScale;
@@ -7,46 +8,52 @@ uniform highp float range;
 void fragment() {
     highp vec2 p = (FRAGCOORD.xy - positionInput) / (renderScale * 32.0);
     highp float d = length(p);
-    highp float nlife = sqrt(max(sin(clamp(life, 0.0, 1.0) * 3.141592), 0.0));
+    highp float l = clamp(life, 0.0, 1.0);
+    highp float nlife = sqrt(max(sin(l * 3.14159265), 0.0));
     highp float on = clamp((range - d) / max(range, 0.001), 0.0, 1.0);
 
-    highp vec2 warp = vec2(zFBM(p + life * 0.5), zFBM(p.yx + life * 0.5 + 4.7));
-    highp float plasma = zFBM((p + warp) * 1.6 - vec2(life * 1.3, life * 0.7));
+    highp vec2 warp = vec2(zFBM(p + l * 0.55), zFBM(p.yx + l * 0.55 + 4.7));
+    highp float plasma = zFBM((p + warp * 1.1) * 1.65 - vec2(l * 1.4, l * 0.75));
     highp float glow = on * on * nlife;
 
-    // Hot air shimmer and lens dispersion.
+    // Hot ionizing air shimmer & chromatic lens dispersion.
     highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
-    highp vec2 shift = (warp - 0.45) * glow * 0.035;
-    highp vec2 disp = shift * 0.35;
-    highp vec4 scene = zTextureSpec(SCREEN_TEXTURE, uv + shift);
-    scene.r = zTextureSpec(SCREEN_TEXTURE, uv + shift + disp).r;
-    scene.b = zTextureSpec(SCREEN_TEXTURE, uv + shift - disp).b;
+    highp vec2 radial = p / max(d, 0.01);
+    highp vec2 shift = ((warp - 0.48) * 0.036 + radial * 0.008 * on) * glow;
+    highp vec2 disp = shift * 0.42;
 
-    // Keep field-of-view shadow dark.
-    highp float seen = clamp((scene.r + scene.g + scene.b) * 10.0, 0.0, 1.0);
+    highp vec4 scene = zTextureSpec(SCREEN_TEXTURE, clamp(uv + shift, vec2(0.001), vec2(0.999)));
+    scene.r = zTextureSpec(SCREEN_TEXTURE, clamp(uv + shift + disp, vec2(0.001), vec2(0.999))).r;
+    scene.b = zTextureSpec(SCREEN_TEXTURE, clamp(uv + shift - disp, vec2(0.001), vec2(0.999))).b;
 
-    // Ragged fireball edge and a shock front that follows the pulse.
-    highp float ragged = on + (plasma - 0.5) * 0.55 * on;
-    highp float body = max(ragged, 0.0) * nlife * (0.6 + plasma * 1.1);
-    highp vec3 emit = vec3(0.03, 0.30, 0.05) * smoothstep(0.04, 0.35, body);
-    emit += vec3(0.08, 0.55, 0.16) * smoothstep(0.22, 0.60, body);
-    emit += vec3(0.20, 0.45, 0.55) * smoothstep(0.55, 0.95, body);
-    emit += vec3(0.80, 0.85, 0.80) * smoothstep(0.85, 1.25, body);
+    // Strictly preserve field-of-view darkness.
+    highp float seen = smoothstep(0.005, 0.08, scene.r + scene.g + scene.b);
 
-    // Filaments of ionised air.
-    highp float fil = 1.0 - abs(zFBM((p + warp * 1.4) * 2.3 + life) * 2.0 - 1.0);
-    emit += vec3(0.25, 1.0, 0.45) * pow(clamp(fil, 0.0, 1.0), 10.0) * on * nlife * 0.8;
+    // Layered emerald-to-Cherenkov-blue ionized core.
+    highp float ragged = on + (plasma - 0.5) * 0.58 * on;
+    highp float body = max(ragged, 0.0) * nlife * (0.58 + plasma * 1.15);
+    highp vec3 emit = vec3(0.02, 0.28, 0.08) * smoothstep(0.04, 0.34, body);
+    emit += vec3(0.06, 0.56, 0.26) * smoothstep(0.22, 0.58, body);
+    emit += vec3(0.14, 0.58, 0.78) * smoothstep(0.52, 0.92, body); // Cherenkov blue glow
+    emit += vec3(0.82, 0.96, 0.92) * smoothstep(0.86, 1.28, body);
 
-    highp float front = range * (0.25 + 0.7 * clamp(life, 0.0, 1.0));
-    highp float wave = exp(-pow((d - front + (plasma - 0.5) * 0.7) * 5.0, 2.0));
-    emit += vec3(0.20, 0.85, 0.45) * wave * nlife * 0.45 * step(d, range);
+    // Branching filaments of ionized air.
+    highp float fil = 1.0 - abs(zFBM((p + warp * 1.45) * 2.45 + l * 1.1) * 2.0 - 1.0);
+    emit += vec3(0.24, 1.0, 0.58) * pow(clamp(fil, 0.0, 1.0), 10.0) * on * nlife * 0.85;
 
-    // Particles striking the retina: brief random specks and streaks.
-    highp vec2 cell = floor(FRAGCOORD.xy / vec2(2.0, 2.0));
+    // Expanding shock front with trailing Cherenkov ripple.
+    highp float front = range * (0.22 + 0.74 * l);
+    highp float wave = exp(-pow((d - front + (plasma - 0.5) * 0.65) * 5.2, 2.0));
+    emit += vec3(0.18, 0.88, 0.65) * wave * nlife * 0.52 * step(d, range);
+
+    // Gamma/beta particles striking the retina/camera sensor: bright specks + short ionizing streaks.
     highp float frame = floor(TIME * 24.0);
-    highp float speck = step(0.996, fract(zRandom(cell + frame * 17.3).x * 7.13));
-    emit += vec3(0.8, 1.0, 0.9) * speck * glow * 2.0;
+    highp vec2 cell = floor(FRAGCOORD.xy / vec2(2.0, 2.0));
+    highp float speck = step(0.9955, fract(zRandom(cell + frame * 17.3).x * 7.13));
+    highp vec2 streakCell = floor(FRAGCOORD.xy / vec2(7.0, 1.5));
+    highp float streak = step(0.9975, fract(zRandom(streakCell + frame * 29.1).x * 11.3));
+    emit += vec3(0.82, 1.0, 0.96) * (speck * 2.0 + streak * 1.4) * glow;
 
-    scene.rgb += emit * seen;
+    scene.rgb = clamp(scene.rgb + emit * seen, 0.0, 1.0);
     COLOR = scene;
 }

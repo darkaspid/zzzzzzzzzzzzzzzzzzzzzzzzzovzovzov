@@ -1,0 +1,171 @@
+using System.Numerics;
+using Robust.Client.Graphics;
+using Robust.Shared.Enums;
+using Robust.Shared.Maths;
+using Robust.Shared.Timing;
+
+namespace Content.Client._Gore;
+
+/// <summary>
+/// Отрисовывает в мировом пространстве расширяющийся фронт ударной волны, ядро вспышки и эхо-волну в узких коридорах.
+/// </summary>
+public sealed class RealisticBlastWorldOverlay : Overlay
+{
+    private readonly RealisticExplosionsClientSystem _system;
+    private readonly IGameTiming _timing;
+
+    public override OverlaySpace Space => OverlaySpace.WorldSpace;
+
+    public RealisticBlastWorldOverlay(RealisticExplosionsClientSystem system, IGameTiming timing)
+    {
+        _system = system;
+        _timing = timing;
+    }
+
+    protected override void Draw(in OverlayDrawArgs args)
+    {
+        if (_system.ActiveBlasts.Count == 0)
+            return;
+
+        var handle = args.WorldHandle;
+        var now = _timing.CurTime;
+
+        foreach (var blast in _system.ActiveBlasts)
+        {
+            if (blast.MapId != args.MapId)
+                continue;
+
+            var elapsed = (float) (now - blast.StartTime).TotalSeconds;
+            if (elapsed < 0f)
+                continue;
+
+            // 1. Первичная вспышка огненного шара в эпицентре (~0.24 сек).
+            const float coreDuration = 0.24f;
+            if (elapsed < coreDuration)
+            {
+                var coreT = elapsed / coreDuration;
+                var inv = 1f - coreT;
+                var coreRadius = Math.Clamp(blast.PowerScale * 0.85f, 0.8f, 3.2f) * (0.45f + coreT * 0.9f);
+
+                handle.DrawCircle(blast.Position, coreRadius * 1.45f, new Color(1.0f, 0.52f, 0.14f, 0.42f * inv * inv));
+                handle.DrawCircle(blast.Position, coreRadius, new Color(1.0f, 0.95f, 0.80f, 0.85f * inv));
+            }
+
+            // 2. Сверхзвуковое кольцо ударной волны.
+            var frontRadius = elapsed * blast.WaveSpeed;
+            if (frontRadius <= blast.MaxRadius)
+            {
+                var progress = Math.Clamp(frontRadius / MathF.Max(blast.MaxRadius, 0.1f), 0f, 1f);
+                var alpha = MathF.Pow(1f - progress, 1.35f);
+                var ringThickness = Math.Clamp(0.45f + blast.PowerScale * 0.22f, 0.45f, 1.35f) * (1f - progress * 0.45f);
+
+                // Полупрозрачный шлейф давления + яркая передняя кромка.
+                DrawRing(
+                    handle,
+                    blast.Position,
+                    MathF.Max(0f, frontRadius - ringThickness),
+                    frontRadius,
+                    new Color(1.0f, 0.92f, 0.78f, 0.34f * alpha));
+
+                DrawRing(
+                    handle,
+                    blast.Position,
+                    MathF.Max(0f, frontRadius - 0.12f),
+                    frontRadius,
+                    new Color(1.0f, 0.98f, 0.92f, 0.72f * alpha));
+            }
+
+            // 3. Вторичная отражённая волна в замкнутых помещениях/коридорах.
+            if (blast.Confinement > 0.25f && elapsed > 0.08f)
+            {
+                var echoRadius = (elapsed - 0.08f) * blast.WaveSpeed * 0.72f;
+                var echoMax = blast.MaxRadius * 0.82f;
+                if (echoRadius <= echoMax)
+                {
+                    var echoProgress = echoRadius / MathF.Max(echoMax, 0.1f);
+                    var echoAlpha = MathF.Pow(1f - echoProgress, 1.6f) * blast.Confinement * 0.45f;
+
+                    DrawRing(
+                        handle,
+                        blast.Position,
+                        MathF.Max(0f, echoRadius - 0.35f),
+                        echoRadius,
+                        new Color(1.0f, 0.82f, 0.62f, echoAlpha));
+                }
+            }
+        }
+    }
+
+    private static void DrawRing(
+        DrawingHandleWorld handle,
+        Vector2 center,
+        float innerRadius,
+        float outerRadius,
+        Color color)
+    {
+        if (outerRadius <= 0.01f || color.A <= 0.005f)
+            return;
+
+        const int segments = 48;
+        Span<Vector2> verts = stackalloc Vector2[(segments + 1) * 2];
+        var step = MathF.Tau / segments;
+
+        for (var i = 0; i <= segments; i++)
+        {
+            var angle = i * step;
+            var dir = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
+            verts[i * 2] = center + dir * outerRadius;
+            verts[i * 2 + 1] = center + dir * innerRadius;
+        }
+
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, verts, color);
+    }
+}
+
+/// <summary>
+/// Полноэкранная ослепляющая вспышка при наблюдении взрыва в прямой видимости.
+/// </summary>
+public sealed class RealisticBlastScreenOverlay : Overlay
+{
+    private readonly RealisticExplosionsClientSystem _system;
+    private readonly IGameTiming _timing;
+
+    public override OverlaySpace Space => OverlaySpace.ScreenSpace;
+
+    public RealisticBlastScreenOverlay(RealisticExplosionsClientSystem system, IGameTiming timing)
+    {
+        _system = system;
+        _timing = timing;
+    }
+
+    protected override void Draw(in OverlayDrawArgs args)
+    {
+        if (_system.ActiveBlasts.Count == 0)
+            return;
+
+        var now = _timing.CurTime;
+        var totalAlpha = 0f;
+
+        foreach (var blast in _system.ActiveBlasts)
+        {
+            if (blast.ScreenFlashIntensity <= 0.005f)
+                continue;
+
+            var elapsed = (float) (now - blast.StartTime).TotalSeconds;
+            if (elapsed < 0f || elapsed >= blast.FlashDuration)
+                continue;
+
+            var t = elapsed / blast.FlashDuration;
+            // Быстрый пик в первые ~50 мс и экспоненциальное угасание.
+            var decay = MathF.Pow(1f - t, 2.6f);
+            totalAlpha += blast.ScreenFlashIntensity * decay;
+        }
+
+        if (totalAlpha <= 0.005f)
+            return;
+
+        var clamped = Math.Clamp(totalAlpha, 0f, 0.92f);
+        var bounds = new UIBox2(0f, 0f, args.Viewport.Size.X, args.Viewport.Size.Y);
+        args.ScreenHandle.DrawRect(bounds, new Color(1.0f, 0.96f, 0.88f, clamped));
+    }
+}

@@ -1,0 +1,217 @@
+light_mode unshaded;
+
+uniform highp vec2 worldCenter;
+uniform highp float halfExtent;
+uniform highp float elapsed;
+uniform highp float powerScale;
+uniform highp float maxRadius;
+uniform highp float waveSpeed;
+uniform highp float totalDuration;
+uniform highp float seed;
+
+highp float hash21(highp vec2 p)
+{
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+highp float vnoise(highp vec2 p)
+{
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+
+    highp float a = hash21(i);
+    highp float b = hash21(i + vec2(1.0, 0.0));
+    highp float c = hash21(i + vec2(0.0, 1.0));
+    highp float d = hash21(i + vec2(1.0, 1.0));
+
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+highp float fbm(highp vec2 p)
+{
+    highp float v = 0.0;
+    highp float amp = 0.52;
+    for (int i = 0; i < 4; i++)
+    {
+        v += amp * vnoise(p);
+        p = vec2(p.x * 1.72 - p.y * 1.08, p.x * 1.08 + p.y * 1.72) + vec2(17.1, 31.7);
+        amp *= 0.5;
+    }
+    return v;
+}
+
+highp float bayer4(highp vec2 p)
+{
+    highp vec2 c = mod(floor(p), 4.0);
+    highp float x0 = mod(c.x, 2.0);
+    highp float y0 = mod(c.y, 2.0);
+    highp float x1 = floor(c.x * 0.5);
+    highp float y1 = floor(c.y * 0.5);
+    highp float v0 = mod(x0 + y0, 2.0) * 2.0 + y0;
+    highp float v1 = mod(x1 + y1, 2.0) * 2.0 + y1;
+    return (v0 * 4.0 + v1 + 0.5) / 16.0;
+}
+
+void fragment()
+{
+    highp vec2 localPos = (UV - vec2(0.5)) * (halfExtent * 2.0);
+    highp vec2 pixelId = floor((worldCenter + localPos) * 32.0);
+    highp vec2 snappedWorld = (pixelId + vec2(0.5)) / 32.0;
+    highp vec2 p = snappedWorld - worldCenter;
+
+    highp float r = length(p);
+    highp vec2 dir = r > 0.001 ? (p / r) : vec2(1.0, 0.0);
+    highp float dither = bayer4(pixelId);
+
+    // Масштабируется от гранаты (~1.5 тайла) до ядерного шара (~7.5 тайлов)
+    highp float fireMaxR = clamp(1.0 + powerScale * 0.62, 1.15, 7.5);
+    highp float smokeMaxR = fireMaxR * 1.55;
+
+    highp vec3 finalCol = vec3(0.0);
+    highp float finalAlpha = 0.0;
+
+    // 1. Гарь и раскалённые трещины в кратере
+    highp float scorchNoise = fbm(p * 2.4 + vec2(seed * 7.1, seed * 3.3));
+    highp float scorchR = fireMaxR * (0.60 + scorchNoise * 0.42);
+    if (r < scorchR)
+    {
+        highp float scorchFade = pow(clamp(1.0 - elapsed / max(totalDuration, 0.1), 0.0, 1.0), 1.25);
+        highp float scorchEdge = clamp(1.0 - r / max(scorchR, 0.01), 0.0, 1.0);
+        if (scorchEdge * 0.86 * scorchFade > dither * 0.72)
+        {
+            finalCol = vec3(0.05, 0.045, 0.045);
+            finalAlpha = 0.76 * scorchFade;
+
+            if (elapsed < 2.6 && r < scorchR * 0.76)
+            {
+                highp float crackField = abs(fbm(p * 6.0 + vec2(seed * 11.3, 4.2)) - 0.5);
+                highp float emberHot = clamp(1.0 - elapsed / 2.6, 0.0, 1.0);
+                highp float flicker = 0.75 + 0.25 * sin(elapsed * 22.0 + pixelId.x * 1.7 + pixelId.y * 2.3);
+                if (crackField < 0.048 * emberHot && scorchEdge > 0.20)
+                {
+                    finalCol = mix(vec3(0.55, 0.08, 0.02), vec3(1.0, 0.54, 0.10), emberHot * flicker);
+                    finalAlpha = 0.95;
+                }
+            }
+        }
+    }
+
+    // 2. Яркий сверхзвуковой пылевой и конденсационный фронт ударной волны
+    highp float frontR = elapsed * waveSpeed;
+    if (frontR <= maxRadius)
+    {
+        highp float waveProgress = clamp(frontR / max(maxRadius, 0.1), 0.0, 1.0);
+        highp float waveWidth = clamp(0.42 + powerScale * 0.18, 0.45, 1.85) * (1.0 - waveProgress * 0.35);
+        highp float distToFront = frontR - r;
+
+        if (distToFront >= -0.08 && distToFront <= waveWidth)
+        {
+            highp float band = 1.0 - abs(distToFront / max(waveWidth, 0.01) - 0.15) * 1.3;
+            highp float dustNoise = fbm(p * 3.2 - dir * elapsed * 2.8 + vec2(seed * 5.0));
+            highp float waveStrength = clamp(band, 0.0, 1.0) * pow(1.0 - waveProgress, 1.15) * (0.45 + 0.85 * dustNoise);
+
+            if (waveStrength * 0.92 > dither)
+            {
+                highp float sharpEdge = smoothstep(0.22, 0.0, abs(distToFront));
+                highp vec3 dustCol = mix(vec3(0.68, 0.62, 0.56), vec3(1.00, 0.96, 0.86), sharpEdge * 0.78);
+                highp float dustAlpha = mix(0.48, 0.88, sharpEdge) * (1.0 - waveProgress * 0.45);
+                finalCol = mix(finalCol, dustCol, dustAlpha);
+                finalAlpha = max(finalAlpha, dustAlpha);
+            }
+        }
+    }
+
+    // 3. Объёмный огненный шар + чёрный дым в эпицентре
+    highp float smokeLife = clamp(2.4 + powerScale * 0.45, 2.5, 4.8);
+    if (elapsed < smokeLife && r < smokeMaxR * 1.35)
+    {
+        highp float smokeT = elapsed / smokeLife;
+        highp float expand = 1.0 - exp(-elapsed * 5.2);
+        highp float curSmokeR = smokeMaxR * (0.22 + 0.78 * expand);
+
+        highp vec2 advected = p - dir * (expand * fireMaxR * 0.60);
+        highp vec2 q = vec2(
+            fbm(advected * 1.2 + vec2(seed * 3.7, elapsed * 0.45)),
+            fbm(advected * 1.2 + vec2(seed * 8.9 + 5.2, -elapsed * 0.38))
+        );
+        highp float cloudFbm = fbm(advected * 1.85 + (q - vec2(0.5)) * 1.35 + vec2(seed * 2.1));
+        highp float detailFbm = vnoise(p * 6.8 - dir * elapsed * 3.2 + vec2(seed * 13.0));
+
+        highp float radialNorm = r / max(curSmokeR, 0.05);
+        highp float centerHollow = smoothstep(0.22, 0.68, smokeT) * clamp(1.0 - radialNorm * 1.55, 0.0, 1.0) * 0.38;
+        highp float density = (1.14 - radialNorm) + (cloudFbm - 0.42) * 0.92 + (detailFbm - 0.5) * 0.22 - centerHollow;
+        highp float smokeFade = smoothstep(0.0, 0.03, elapsed) * pow(clamp(1.0 - smokeT, 0.0, 1.0), 1.1);
+        highp float cloudMask = clamp(density * 1.30, 0.0, 1.0) * smokeFade;
+
+        if (cloudMask > dither * 0.90)
+        {
+            highp float fireLife = clamp(0.60 + powerScale * 0.16, 0.65, 1.65);
+            highp float fireT = clamp(elapsed / fireLife, 0.0, 1.0);
+            highp float fireR = fireMaxR * (0.30 + 0.70 * (1.0 - exp(-elapsed * 8.5)));
+            highp float fireNorm = r / max(fireR, 0.05);
+
+            highp float crackNoise = fbm(advected * 3.0 + q * 1.6 + vec2(seed * 4.4));
+            highp float temp = (1.18 - fireNorm) * (1.0 - fireT * 0.90)
+                             + (crackNoise - 0.44) * 0.78
+                             + (detailFbm - 0.5) * 0.24
+                             - fireT * 0.28;
+
+            highp vec3 cloudCol;
+            if (temp > 0.76)
+                cloudCol = vec3(1.00, 0.99, 0.90);
+            else if (temp > 0.55)
+                cloudCol = vec3(1.00, 0.84, 0.30);
+            else if (temp > 0.36)
+                cloudCol = vec3(0.98, 0.42, 0.07);
+            else if (temp > 0.22)
+                cloudCol = vec3(0.66, 0.12, 0.03);
+            else if (temp > 0.12)
+                cloudCol = vec3(0.26, 0.09, 0.05);
+            else
+            {
+                highp float shade = clamp(cloudFbm * 0.85 + detailFbm * 0.25 - radialNorm * 0.18, 0.0, 1.0);
+                if (shade > 0.62)
+                    cloudCol = vec3(0.21, 0.20, 0.19);
+                else if (shade > 0.38)
+                    cloudCol = vec3(0.13, 0.12, 0.12);
+                else
+                    cloudCol = vec3(0.07, 0.065, 0.065);
+            }
+
+            if (temp <= 0.12 && fireT < 0.88)
+            {
+                highp float rimGlow = (1.0 - fireT / 0.88) * clamp(1.0 - radialNorm * 1.05, 0.0, 1.0) * 0.28;
+                cloudCol += vec3(0.92, 0.32, 0.05) * rimGlow;
+            }
+
+            highp float cloudAlpha = temp > 0.22 ? 0.99 : mix(0.78, 0.95, clamp(cloudMask, 0.0, 1.0));
+            finalCol = mix(finalCol, cloudCol, cloudAlpha);
+            finalAlpha = max(finalAlpha, cloudAlpha);
+        }
+    }
+
+    // 4. Ослепительное детонационное ядро и лучи вспышки (~0.18 сек)
+    if (elapsed < 0.18)
+    {
+        highp float flashT = elapsed / 0.18;
+        highp float inv = 1.0 - flashT;
+        highp float coreR = fireMaxR * (0.45 + flashT * 0.65);
+        highp float angle = atan(p.y, p.x);
+        highp float rays = 0.72 + 0.55 * vnoise(vec2(angle * 4.5 + seed * 9.0, r * 1.6));
+        highp float coreMask = (1.0 - r / max(coreR * rays, 0.05)) * inv;
+
+        if (coreMask > dither * 0.50)
+        {
+            finalCol = coreMask > 0.32 ? vec3(1.0, 0.99, 0.94) : vec3(1.0, 0.84, 0.40);
+            finalAlpha = 1.0;
+        }
+    }
+
+    if (finalAlpha <= 0.01)
+        discard;
+
+    COLOR = vec4(finalCol, finalAlpha);
+}

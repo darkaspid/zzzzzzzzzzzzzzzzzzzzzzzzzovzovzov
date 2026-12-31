@@ -1,21 +1,6 @@
-// This is a shader simulation of cataracts. Not exactly a realistic/faithful one (the faithful route would be bloom and blur strong enough to make anyone's eyes bleed), but rather, a stylized one!
-// This description and explainer here is mostly for the sake of future reference, and to make sure the artistic intent doesn't end up lost throughout the years to come.
-// The effects this goes for are based largely off reports from blind friends and colleagues alike. Mostly reported experiences of cataracts, but also other forms of blindness, such as neuro-opthalmic injuries.
-// The distortion here does the bulk of the work. This simulates the most common thing that those with the condition report: of everything being an amorphous blur, of seeing double even out of one eye, and more.
-// Of course, it'd be incredibly straight-forward to go for blur. However, this runs into a notable issue: making a blur strong enough to actually be debilitating would be pretty intense on GPU performance.
-// There's additional issues with blur as well, but the main sour point is that it *really* doesn't work well in 2D, where everything has the same effective focal point.
-// However, distortion is surprisingly suitable for the purpose of making everything amorphous, even if it's less a blur and more a haze.
-// This distortion also moves a bit. This definitely leans far more towards simulating neuro-opthalmic injuries than cataracts specifically (this is effectively oscillopsia), but it does make sure you can't negate the effect by memorizing what part of the screen correlates to exactly where.
-// As a bonus: this also simulates less-talked-about experiences, such as always seeing multiple, and attempts to rely on far-sighted vision being immensely disorienting.
-// But being unable to make out what's happening in your vision is far from the only pain that blind folks have to put up with.
-// Notably: another very common report is that it can be hard (but not impossible) to make out color, and that every light source is incredibly *bright* to the point of causing pain.
-// This, too, would be far more straight-forward to implement by slapping a heavy bloom filter on the effect.
-// ... However, this is a bad idea for a pretty obvious reason: heavy bloom almost always causes eyestrain. The idea here is to simulate blindness, not *cause* blindness!
-// So instead, this takes a slightly more creative route: aggressively tonemapping the distorted output, and pulling in a distorted lightmap to blend on top.
-// These two steps combined create a foggy and surprisingly blurry image. The result is deliberately muted a bit to reduce eyestrain, but it does lead to any amount of light overpowering everything else, which lines up with reported experiences.
-// All of this in combination manages to achieve an experience that hits the same notes of what's common for blind folks to report, but in a *very* stylized manner.
-// And of course, more importantly: the combination ensures that if your character is blind, then you simply can't see shit. You can certainly *try*, just as blind folks IRL are able to, but that'll be fruitless!
-// Oh. God. We're already at 18 lines of header comments. We rambled, huh? Anyway, thank you for coming to our TED talk. - Bhijn & Myr
+// Stylized yet optically grounded cataract & neuro-ophthalmic vision simulation:
+// linear-light Mie lens scattering, jittered disc blur, monocular polyopia, nuclear sclerosis,
+// cortical spokes, and subtle drifting vitreous floaters.
 
 // Boilerplate vars
 uniform sampler2D SCREEN_TEXTURE;
@@ -23,98 +8,135 @@ uniform sampler2D LIGHT_TEXTURE;
 uniform highp float Zoom;
 
 // Base distortion
-uniform highp float DistortionScalar; // Scales the total distortion applied to the final image.
-const highp float DistortionCoordScalar = 0.1125; //Scales the coordinates for the distortion texture
-const highp float DistortionCenterRadius = 200.0; // radius of the gradient used to tone down the distortion effect
-const highp float DistortionCenterMinDist = 0.25; // minimum distance from the center of the screen for the distortion to appear at all
-const highp float DistortionCenterPow = 1.1; // the exponent used for the distortion center
-const highp float DistortionGradientMax = 8.0; // Maximum value for the gradient used for the distortion
-const highp float DistortionZoomPow = 0.5; // exponent for the zoom uniform when applied to distortion. The math is funky
-const highp float NoiseScalar = 10.0; // Multiplies the size of the FBM noise
+uniform highp float DistortionScalar;
+const highp float DistortionCoordScalar = 0.1125;
+const highp float DistortionCenterRadius = 200.0;
+const highp float DistortionCenterMinDist = 0.25;
+const highp float DistortionCenterPow = 1.1;
+const highp float DistortionGradientMax = 8.0;
+const highp float DistortionZoomPow = 0.5;
+const highp float NoiseScalar = 10.0;
 
 // Base cloudiness
 uniform highp float CloudinessScalar;
-const highp float CloudinessCenterRadius = 125.0; // radius of the gradient used to tone down the cloudiness
-const highp float CloudinessCenterMinDist = 0.2; // minimum distance from the center of the screen for cloudiness to appear at all
-const highp float CloudinessCenterPow = 2.0; // the exponent used for the distortion center
-const highp float CloudinessGradientMax = 8.0; // Maximum value for the gradient used for cloudiness
-const highp float CloudinessGrayscaleMax = 0.8; // maximum desaturation for the cloudiness effect
-const highp float CloudinessGrayscaleMult = 0.15; // multiplier applied to the gradient for the desaturation scalar
-const highp float CloudinessZoomPow = 0.85; // exponent for the zoom uniform when applied to cloudiness
+const highp float CloudinessCenterRadius = 125.0;
+const highp float CloudinessCenterMinDist = 0.2;
+const highp float CloudinessCenterPow = 2.0;
+const highp float CloudinessGradientMax = 8.0;
+const highp float CloudinessGrayscaleMax = 0.8;
+const highp float CloudinessGrayscaleMult = 0.15;
+const highp float CloudinessZoomPow = 0.85;
 
 // Additional lightmap pass for the cloudiness
-const highp float CloudyLightDistortionMult = 0.5; // multiplier applied to the total amount of distortion added to the lightmap during the lightmap pass
-const highp float CloudyLightMult = 0.05; // multiplier for scaling the lightmap's brightness
-const highp float CloudyLightGrayscaleMax = 0.25; // maximum amount of grayscale effect for the lightmap
-const highp float CloudyLightGrayscaleMult = 0.15; // multiplier used to scale the grayscale effect
+const highp float CloudyLightDistortionMult = 0.5;
+const highp float CloudyLightMult = 0.05;
+const highp float CloudyLightGrayscaleMax = 0.25;
+const highp float CloudyLightGrayscaleMult = 0.15;
 
 const highp float TimeScale = 0.25;
 
+highp vec3 toLinear(highp vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(2.2));
+}
 
-// Cortical "spokes": wedge-shaped opacities growing from the lens rim.
+highp vec3 toSrgb(highp vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+}
+
+// Cortical "spokes": wedge-shaped opacities creeping inward from the lens rim.
 highp float spokes(highp vec2 p) {
-    highp vec2 d = p / max(length(p), 0.001);
-    highp float n = zNoise(d * 7.0) * 0.65 + zNoise(d * 17.0 + 4.0) * 0.35;
-    return smoothstep(0.52, 0.72, n) * smoothstep(0.12, 0.65, length(p));
+    highp float r = length(p);
+    highp vec2 d = p / max(r, 0.001);
+    highp float n = zNoise(d * 6.5) * 0.60 + zNoise(d * 16.0 + 4.2) * 0.28 + zNoise(d * 29.0 - 2.1) * 0.12;
+    return smoothstep(0.50, 0.72, n) * smoothstep(0.10, 0.62, r);
+}
+
+// Subtle vitreous floaters drifting slowly across the lens.
+highp float floaters(highp vec2 p, highp float t) {
+    highp vec2 drift = vec2(sin(t * 0.31) * 0.06, cos(t * 0.23) * 0.05);
+    highp float f1 = zNoise((p + drift) * 9.0 + vec2(3.1, 1.7));
+    highp float f2 = zNoise((p - drift * 0.7) * 14.0 + vec2(8.4, 5.2));
+    return smoothstep(0.76, 0.90, f1 * f2 * 1.45);
 }
 
 void fragment() {
-    highp vec2 aspect = vec2(1.0/SCREEN_PIXEL_SIZE.x, 1.0/SCREEN_PIXEL_SIZE.y);
+    highp vec2 aspect = vec2(1.0 / SCREEN_PIXEL_SIZE.x, 1.0 / SCREEN_PIXEL_SIZE.y);
     highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
     highp vec2 centered = (uv - 0.5) * vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
 
     highp float timesin = (sin(TIME * TimeScale) + 0.5) * 0.2;
     highp float timecos = (cos(TIME * TimeScale) + 0.5) * 0.2;
 
-    highp float distortionZoom = pow(Zoom, DistortionZoomPow);
+    highp float distortionZoom = pow(max(Zoom, 0.01), DistortionZoomPow);
     highp float centergradient = zCircleGradient(aspect, FRAGCOORD.xy, DistortionGradientMax, DistortionCenterRadius / distortionZoom, DistortionCenterMinDist / distortionZoom, DistortionCenterPow);
     highp vec2 coord = uv * centergradient * DistortionCoordScalar;
-    highp vec2 offset = vec2((zFBM(coord * NoiseScalar + timesin) - 0.5) * centergradient, (zFBM(coord * NoiseScalar + timecos) - 0.5) * centergradient);
-    highp vec2 st = Pos + offset * DistortionScalar;
+    highp vec2 offset = vec2(
+        (zFBM(coord * NoiseScalar + timesin) - 0.5) * centergradient,
+        (zFBM(coord * NoiseScalar + timecos) - 0.5) * centergradient
+    );
+    highp vec2 st = clamp(Pos + offset * DistortionScalar, vec2(0.001), vec2(0.999));
 
-    highp float cloudyZoom = pow(Zoom, CloudinessZoomPow);
+    highp float cloudyZoom = pow(max(Zoom, 0.01), CloudinessZoomPow);
     highp float cloudygradient = zCircleGradient(aspect, FRAGCOORD.xy, CloudinessGradientMax, CloudinessCenterRadius / cloudyZoom, CloudinessCenterMinDist / cloudyZoom, CloudinessCenterPow) * CloudinessScalar;
     highp float severity = clamp(CloudinessScalar, 0.0, 1.0);
 
-    // Light scattering inside the clouded lens: a disc blur that grows with density.
-    highp float radius = (1.5 + min(cloudygradient, 6.0) * 2.0) * severity;
-    highp vec3 col = zTextureSpec(SCREEN_TEXTURE, st).rgb;
+    // Per-pixel interleaved gradient noise spin eliminates ring artifacts in the 16-tap disc blur.
+    highp float spin = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+
+    // Linear-light forward scattering inside the clouded lens.
+    highp float radius = (1.6 + min(cloudygradient, 6.0) * 2.15) * severity;
+    highp vec3 colLin = toLinear(zTextureSpec(SCREEN_TEXTURE, st).rgb);
     highp vec3 lamp = vec3(0.0);
     for (int i = 0; i < 16; i++) {
         highp float fi = float(i);
-        highp float a = fi * 2.3999632;
+        highp float a = fi * 2.3999632 + spin;
         highp vec2 dir = vec2(cos(a), sin(a)) * SCREEN_PIXEL_SIZE;
         highp float d = sqrt((fi + 0.5) / 16.0);
-        col += zTextureSpec(SCREEN_TEXTURE, st + dir * d * radius).rgb;
-        // Glare: wide halo gathered from the lightmap.
-        lamp += texture2D(LIGHT_TEXTURE, st + dir * d * 60.0).rgb;
+        highp vec2 sUv = clamp(st + dir * d * radius, vec2(0.001), vec2(0.999));
+        colLin += toLinear(zTextureSpec(SCREEN_TEXTURE, sUv).rgb);
+        // Wide Mie-scattering glare halo gathered from the lightmap.
+        highp vec2 lUv = clamp(st + dir * d * 64.0, vec2(0.001), vec2(0.999));
+        lamp += texture2D(LIGHT_TEXTURE, lUv).rgb;
     }
-    col /= 17.0;
+    colLin /= 17.0;
     lamp /= 16.0;
 
-    // Monocular ghost image (polyopia).
-    highp vec2 ghost = vec2(9.0, 5.0) * SCREEN_PIXEL_SIZE * severity;
-    col = mix(col, zTextureSpec(SCREEN_TEXTURE, st + ghost).rgb, 0.3 * severity);
+    // Dual-offset monocular polyopia (double/triple ghosting with subtle prismatic dispersion).
+    highp vec2 ghost1 = vec2(9.5, 5.0) * SCREEN_PIXEL_SIZE * severity;
+    highp vec2 ghost2 = vec2(-6.0, 7.5) * SCREEN_PIXEL_SIZE * severity;
+    highp vec3 gCol1 = vec3(
+        toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(st + ghost1 * 1.12, vec2(0.001), vec2(0.999))).rgb).r,
+        toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(st + ghost1, vec2(0.001), vec2(0.999))).rgb).g,
+        toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(st + ghost1 * 0.88, vec2(0.001), vec2(0.999))).rgb).b
+    );
+    highp vec3 gCol2 = toLinear(zTextureSpec(SCREEN_TEXTURE, clamp(st + ghost2, vec2(0.001), vec2(0.999))).rgb);
+    colLin = mix(colLin, gCol1, 0.24 * severity);
+    colLin = mix(colLin, gCol2, 0.12 * severity);
+
+    highp vec3 col = toSrgb(colLin);
 
     col = mix(col, vec3(zGrayscale(col)), min(cloudygradient * CloudinessGrayscaleMult, CloudinessGrayscaleMax));
-    col = pow(col, vec3(cloudygradient * CloudinessScalar + 1.0));
+    col = pow(max(col, vec3(0.0)), vec3(cloudygradient * CloudinessScalar + 1.0));
 
-    highp vec3 lightsample = texture2D(LIGHT_TEXTURE, Pos + offset * DistortionScalar * CloudyLightDistortionMult).rgb * pow(cloudygradient, 1.0 / CloudinessCenterPow) * CloudyLightMult;
+    highp vec2 lightUv = clamp(Pos + offset * DistortionScalar * CloudyLightDistortionMult, vec2(0.001), vec2(0.999));
+    highp vec3 lightsample = texture2D(LIGHT_TEXTURE, lightUv).rgb * pow(max(cloudygradient, 0.0), 1.0 / CloudinessCenterPow) * CloudyLightMult;
     lightsample = mix(lightsample, vec3(zGrayscale(lightsample)), min(cloudygradient * CloudyLightGrayscaleMult, CloudyLightGrayscaleMax));
     col += lightsample;
 
-    // Nuclear sclerosis: the lens turns amber and swallows blue.
-    col *= mix(vec3(1.0), vec3(1.06, 0.95, 0.70), severity);
+    // Nuclear sclerosis: aging lens turns warm amber and absorbs blue wavelengths.
+    col *= mix(vec3(1.0), vec3(1.07, 0.94, 0.66), severity);
 
-    // Milky veil and blooming around bright sources.
+    // Milky cataract veil & soft halation blooming around bright light sources.
     highp float glare = clamp(zGrayscale(lamp), 0.0, 1.5);
-    highp float milk = clamp(cloudygradient * 0.25 + 0.15, 0.0, 1.0) * severity;
-    col += vec3(1.0, 0.93, 0.76) * glare * glare * milk * 0.14;
+    highp float milk = clamp(cloudygradient * 0.25 + 0.16, 0.0, 1.0) * severity;
+    highp vec3 scatterColor = mix(vec3(1.0, 0.92, 0.74), lamp * 1.15, 0.30);
+    col += scatterColor * glare * glare * milk * 0.16;
 
-    // Spoke opacities: they darken dim areas and flare under strong light.
+    // Cortical spokes & subtle vitreous floaters: darken dim zones and flare under bright lamps.
     highp float sp = spokes(centered) * severity;
-    col *= 1.0 - sp * 0.35;
-    col += vec3(0.9, 0.85, 0.7) * sp * glare * 0.07;
+    highp float fl = floaters(centered, TIME) * severity;
+    col *= 1.0 - sp * 0.36 - fl * 0.16;
+    col += vec3(0.95, 0.88, 0.70) * (sp * 0.08 + fl * 0.03) * glare;
 
-    COLOR = vec4(col, 1.0);
+    COLOR = vec4(clamp(col, 0.0, 1.0), 1.0);
 }

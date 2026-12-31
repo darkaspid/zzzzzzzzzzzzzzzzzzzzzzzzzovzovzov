@@ -1,6 +1,6 @@
-// Наркотический трип: дыхание поверхностей, плывущая геометрия, шлейфы,
-// переливы цвета, неоновые контуры и фрактальные узоры на периферии.
-// Все движение зависит от timeScale (0 = режим уменьшенного движения).
+// Psychedelic sensory trip: fluid dual-domain warp, luminous spectral echoes,
+// Sobel neon contours, kaleidoscopic peripheral geometry & clean dark preservation.
+// All motion scales with timeScale (0 = reduced motion mode).
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp float colorScale;
 uniform highp float warpScale;
@@ -11,7 +11,7 @@ highp vec3 spectrum(highp float h) {
     return 0.5 + 0.5 * cos(6.2831853 * (h + vec3(0.0, 0.33, 0.67)));
 }
 
-// Калейдоскопический фрактал: "геометрия" перед глазами.
+// Kaleidoscopic fractal geometry appearing in the periphery.
 highp float mandala(highp vec2 p, highp float t) {
     highp float a = atan(p.y, p.x + 0.00001);
     highp float r = length(p);
@@ -22,8 +22,10 @@ highp float mandala(highp vec2 p, highp float t) {
     for (int i = 0; i < 4; i++) {
         q = abs(q) - vec2(0.55, 0.28);
         highp float s = 0.62 + 0.05 * sin(t * 0.4);
-        q = vec2(q.x * cos(s) - q.y * sin(s), q.x * sin(s) + q.y * cos(s)) * 1.18;
-        acc += exp(-9.0 * abs(sin(length(q) * 3.0 - t * 0.9)));
+        highp float cs = cos(s);
+        highp float sn = sin(s);
+        q = vec2(q.x * cs - q.y * sn, q.x * sn + q.y * cs) * 1.18;
+        acc += exp(-8.5 * abs(sin(length(q) * 3.0 - t * 0.9)));
     }
     return acc * 0.25;
 }
@@ -38,56 +40,62 @@ void fragment() {
     highp float k = clamp(colorScale, 0.0, 1.0);
     k *= k;
 
-    highp float edge = smoothstep(0.08, 0.7, r);
+    highp float edge = smoothstep(0.08, 0.72, r);
 
-    // Жидкое искажение (двойной доменный варп).
+    // Fluid liquid distortion (dual-domain warp + breathing pulse + gentle melting).
     highp vec2 q = vec2(zNoise(c * 2.6 + t * 0.21), zNoise(c * 2.6 - t * 0.17 + 5.2));
-    highp vec2 flow = vec2(zNoise(c * 3.4 + q * 2.6 + t * 0.13),
-                           zNoise(c * 3.4 + q * 2.6 - t * 0.19 + 9.1)) - 0.5;
-    highp vec2 offs = flow * 0.055 * w * (0.25 + edge);
-    offs -= c * sin(t * 1.4 - r * 5.0) * 0.022 * w * edge;   // дыхание
-    offs.y += zNoise(vec2(uv.x * 14.0, t * 0.15)) * 0.018 * w * edge; // стекание
+    highp vec2 flow = vec2(
+        zNoise(c * 3.4 + q * 2.6 + t * 0.13),
+        zNoise(c * 3.4 + q * 2.6 - t * 0.19 + 9.1)
+    ) - 0.5;
+    highp vec2 offs = flow * 0.052 * w * (0.25 + edge);
+    offs -= c * sin(t * 1.4 - r * 5.0) * 0.020 * w * edge;
+    offs.y += (zNoise(vec2(uv.x * 14.0, t * 0.15)) - 0.35) * 0.016 * w * edge;
 
-    highp vec2 st = uv + offs;
-    highp vec2 disp = offs * 0.35 + c * 0.006 * w;
+    highp vec2 st = clamp(uv + offs, vec2(0.001), vec2(0.999));
+    highp vec2 disp = offs * 0.36 + c * 0.0055 * w;
     highp vec4 col = zTextureSpec(SCREEN_TEXTURE, st);
-    col.r = zTextureSpec(SCREEN_TEXTURE, st + disp).r;
-    col.b = zTextureSpec(SCREEN_TEXTURE, st - disp).b;
+    col.r = zTextureSpec(SCREEN_TEXTURE, clamp(st + disp, vec2(0.001), vec2(0.999))).r;
+    col.b = zTextureSpec(SCREEN_TEXTURE, clamp(st - disp, vec2(0.001), vec2(0.999))).b;
 
-    // Шлейфы: расходящиеся цветные копии.
-    highp vec2 drift = vec2(cos(t * 0.8), sin(t * 0.63)) * 0.022 * w;
+    highp float baseLuma = zGrayscale(col.rgb);
+    highp float visible = smoothstep(0.015, 0.12, baseLuma);
+
+    // Luminous drifting spectral tracers (highlights leave glowing iridescent trails).
+    highp vec2 drift = vec2(cos(t * 0.8), sin(t * 0.63)) * 0.020 * w;
     for (int i = 1; i <= 3; i++) {
         highp float fi = float(i);
-        highp vec3 echo = zTextureSpec(SCREEN_TEXTURE, st + drift * fi / aspect).rgb;
-        highp vec3 tinted = echo * spectrum(fi * 0.29 + t * 0.07) * 1.6;
-        col.rgb = mix(col.rgb, max(col.rgb, tinted), k * (0.55 - fi * 0.13));
+        highp vec2 eUv = clamp(st + drift * fi / aspect, vec2(0.001), vec2(0.999));
+        highp vec3 echo = zTextureSpec(SCREEN_TEXTURE, eUv).rgb;
+        highp float eLuma = zGrayscale(echo);
+        highp vec3 tinted = echo * spectrum(fi * 0.29 + t * 0.07) * (1.45 + smoothstep(0.45, 0.9, eLuma) * 0.55);
+        col.rgb = mix(col.rgb, max(col.rgb, tinted), k * (0.52 - fi * 0.12));
     }
 
-    // Насыщенность и медленное вращение оттенка.
+    // Vivid saturation & smooth Rodrigues hue rotation.
     highp float luma = zGrayscale(col.rgb);
-    col.rgb = max(mix(vec3(luma), col.rgb, 1.0 + 0.9 * k), 0.0);
+    col.rgb = max(mix(vec3(luma), col.rgb, 1.0 + 0.85 * k), 0.0);
     highp float ha = (sin(t * 0.37) * 1.3 + (q.x - 0.5) * 3.0) * k * (0.2 + edge);
     highp vec3 axis = vec3(0.57735);
     col.rgb = col.rgb * cos(ha) + cross(axis, col.rgb) * sin(ha)
             + axis * dot(axis, col.rgb) * (1.0 - cos(ha));
     col.rgb = max(col.rgb, 0.0);
 
-    // Неоновые контуры по границам предметов.
-    highp vec2 px = SCREEN_PIXEL_SIZE * 2.0;
-    highp float gx = zGrayscale(zTextureSpec(SCREEN_TEXTURE, st + vec2(px.x, 0.0)).rgb)
-                   - zGrayscale(zTextureSpec(SCREEN_TEXTURE, st - vec2(px.x, 0.0)).rgb);
-    highp float gy = zGrayscale(zTextureSpec(SCREEN_TEXTURE, st + vec2(0.0, px.y)).rgb)
-                   - zGrayscale(zTextureSpec(SCREEN_TEXTURE, st - vec2(0.0, px.y)).rgb);
-    highp float outline = smoothstep(0.02, 0.25, length(vec2(gx, gy)));
-    highp vec3 neon = spectrum(r * 1.3 - t * 0.22 + q.y);
-    col.rgb += neon * outline * k * 0.75;
+    // Crisp diagonal + cardinal neon edge contours around lit silhouettes.
+    highp vec2 px = SCREEN_PIXEL_SIZE * 1.75;
+    highp float gx = zGrayscale(zTextureSpec(SCREEN_TEXTURE, clamp(st + vec2(px.x, 0.0), vec2(0.001), vec2(0.999))).rgb)
+                   - zGrayscale(zTextureSpec(SCREEN_TEXTURE, clamp(st - vec2(px.x, 0.0), vec2(0.001), vec2(0.999))).rgb);
+    highp float gy = zGrayscale(zTextureSpec(SCREEN_TEXTURE, clamp(st + vec2(0.0, px.y), vec2(0.001), vec2(0.999))).rgb)
+                   - zGrayscale(zTextureSpec(SCREEN_TEXTURE, clamp(st - vec2(0.0, px.y), vec2(0.001), vec2(0.999))).rgb);
+    highp float outline = smoothstep(0.025, 0.24, length(vec2(gx, gy)));
+    highp vec3 neon = spectrum(r * 1.35 - t * 0.22 + q.y);
+    col.rgb += neon * outline * k * 0.78;
 
-    // Фрактальная геометрия: на периферии и там, где что-то видно.
+    // Peripheral kaleidoscopic sacred geometry, kept off pure black FOV shadow.
     highp float m = mandala(c + flow * 0.12 * w, t);
-    highp float visible = clamp(luma * 4.0 + 0.12, 0.0, 1.0);
-    col.rgb += spectrum(m * 1.7 + r - t * 0.11) * m * k * edge * visible * 2.2 * smoothstep(0.08, 0.6, m);
+    col.rgb += spectrum(m * 1.7 + r - t * 0.11) * m * k * edge * visible * 2.1 * smoothstep(0.08, 0.6, m);
 
-    // Мягкое свечение воздуха.
-    col.rgb += spectrum(q.x + q.y + t * 0.05) * smoothstep(0.25, 0.9, r) * k * 0.05;
+    // Subtle iridescent atmospheric shimmer over visible areas.
+    col.rgb += spectrum(q.x + q.y + t * 0.05) * smoothstep(0.25, 0.9, r) * k * visible * 0.055;
     COLOR = vec4(clamp(col.rgb, 0.0, 1.0), col.a);
 }

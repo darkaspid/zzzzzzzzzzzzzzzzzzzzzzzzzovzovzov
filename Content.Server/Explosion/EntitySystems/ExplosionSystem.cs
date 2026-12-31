@@ -1,4 +1,5 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+using Content.Server._Gore;
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
@@ -304,6 +305,12 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         int zDepth = 0,
         bool zBreachOnly = false)
     {
+        if (totalIntensity > 0 && slope > 0 && epicenter.MapId != MapId.Nullspace)
+        {
+            var realisticOrigin = _transformSystem.ToCoordinates(epicenter);
+            var realisticBlast = new RealisticBlastEvent(realisticOrigin, totalIntensity, slope, cause);
+            RaiseLocalEvent(ref realisticBlast);
+        }
         if (totalIntensity <= 0 || slope <= 0)
             return;
 

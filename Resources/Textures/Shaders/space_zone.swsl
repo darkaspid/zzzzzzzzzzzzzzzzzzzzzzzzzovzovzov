@@ -1,18 +1,43 @@
-// Туман разгерметизации.
+// Rapid depressurization & cryo-condensation mist: billowing cold vapor, visor frost blur & crisp center.
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp float fog;
 
 void fragment() {
     highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
-    highp vec4 col = texture2D(SCREEN_TEXTURE, uv);
-
     highp vec2 d = uv - vec2(0.5);
-    d.x *= SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x; // аспект
-    highp float dist = length(d);
+    highp float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+    highp vec2 da = vec2(d.x * aspect, d.y);
+    highp float dist = length(da);
+    highp float f = clamp(fog, 0.0, 1.0);
 
-    // туман: почти непрозрачный белый за пределами ~0.06 высоты экрана
-    highp float fogMask = smoothstep(0.03, 0.10, dist) * fog;
-    col.rgb = mix(col.rgb, vec3(0.88, 0.92, 0.96), clamp(fogMask * 0.97, 0.0, 1.0));
+    // Billowing two-layer cryo-vapor rushing outward from depressurization.
+    highp vec2 dir = da / max(dist, 0.001);
+    highp float n1 = zNoise(da * 7.5 - dir * TIME * 0.45 + vec2(TIME * 0.12, -TIME * 0.08));
+    highp float n2 = zNoise(da * 16.0 - dir * TIME * 0.85 + vec2(-TIME * 0.18, TIME * 0.14) + 5.1);
+    highp float cloud = n1 * 0.65 + n2 * 0.35;
 
+    highp float radialMask = smoothstep(0.025, 0.115, dist + (cloud - 0.5) * 0.032);
+    highp float fogMask = clamp(radialMask * f, 0.0, 1.0);
+
+    // Soft optical blur through condensing ice-fog before blending.
+    highp vec2 blurStep = SCREEN_PIXEL_SIZE * (2.5 * fogMask);
+    highp vec4 col = texture2D(SCREEN_TEXTURE, uv);
+    if (fogMask > 0.02) {
+        highp vec3 blurred = (
+            col.rgb +
+            texture2D(SCREEN_TEXTURE, clamp(uv + vec2( blurStep.x,  blurStep.y), vec2(0.001), vec2(0.999))).rgb +
+            texture2D(SCREEN_TEXTURE, clamp(uv + vec2(-blurStep.x,  blurStep.y), vec2(0.001), vec2(0.999))).rgb +
+            texture2D(SCREEN_TEXTURE, clamp(uv + vec2( blurStep.x, -blurStep.y), vec2(0.001), vec2(0.999))).rgb +
+            texture2D(SCREEN_TEXTURE, clamp(uv + vec2(-blurStep.x, -blurStep.y), vec2(0.001), vec2(0.999))).rgb
+        ) * 0.2;
+        col.rgb = mix(col.rgb, blurred, fogMask * 0.85);
+    }
+
+    // Layered icy white-blue vapor with subtle internal cloud depth.
+    highp vec3 mistDeep = vec3(0.76, 0.85, 0.94);
+    highp vec3 mistBright = vec3(0.93, 0.96, 1.0);
+    highp vec3 mistColor = mix(mistDeep, mistBright, smoothstep(0.2, 0.85, cloud));
+
+    col.rgb = mix(col.rgb, mistColor, clamp(fogMask * 0.96, 0.0, 1.0));
     COLOR = col;
 }

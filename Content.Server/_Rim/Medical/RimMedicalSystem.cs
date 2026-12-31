@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.Chat.Systems;
 using Content.Shared.Body.Events;
+using Content.Shared.Camera;
 using Content.Shared.Medical.Cryogenics;
 using Content.Shared.Zombies;
 using Content.Shared._Rim.Medical;
@@ -41,6 +42,7 @@ public sealed partial class RimMedicalSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedBloodstreamSystem _blood = default!;
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private WoundSystem _wounds = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedStunSystem _stun = default!;
@@ -56,10 +58,14 @@ public sealed partial class RimMedicalSystem : EntitySystem
         new SoundPathSpecifier("/Audio/_Shitmed/ReBELL/Woundables/WoundableDestroyed1.ogg");
     private static readonly SoundSpecifier SeverSound =
         new SoundPathSpecifier("/Audio/_Shitmed/ReBELL/Woundables/WoundableAmputated1.ogg");
+    private static readonly SoundSpecifier CollapseSound =
+        new SoundPathSpecifier("/Audio/Effects/bodyfall1.ogg");
 
     private readonly Dictionary<ProtoId<RimBodyPrototype>, RimPart[]> _cache = new();
     private readonly Dictionary<EntityUid, TimeSpan> _nextScream = new();
     private float _accumulator;
+    private bool _syncingMobState;
+
     /// <summary>Недолитые капли: кровоток не любит микроскопические порции.</summary>
     private const float MlPerUnit = 5000f / 300f;
 
@@ -126,7 +132,6 @@ public sealed partial class RimMedicalSystem : EntitySystem
                 list.AddRange(names);
         }
 
-        // двойное имя = двойной шанс: по хвосту и крыльям попадают реже
         Check(TargetBodyPart.Head, "Head", "Head", "Head", "Neck");
         Check(TargetBodyPart.Chest, "Chest", "Chest", "Chest", "Wings");
         Check(TargetBodyPart.Groin, "Groin", "Groin", "Groin", "Tail");
@@ -141,7 +146,6 @@ public sealed partial class RimMedicalSystem : EntitySystem
         return list.Count == 0 ? null : list;
     }
 
-    /// <summary>С какой стороны пациента прилетело: от этого зависит, какие органы на пути.</summary>
     private RimSide Side(EntityUid patient, EntityUid? origin)
     {
         if (origin is not { } from || from == patient || !Exists(from))
@@ -169,17 +173,32 @@ public sealed partial class RimMedicalSystem : EntitySystem
         var regions = Regions(args.Target);
         var side = Side(ent, args.Origin);
         var hits = new List<RimHit>();
+        var totalPositive = 0f;
+
         foreach (var (type, value) in args.Damage.DamageDict)
         {
             var amount = value.Float();
             if (amount > 0)
+            {
+                totalPositive += amount;
                 hits.AddRange(state.Apply(type == "Structural" ? "Blunt" : type, amount, regions, side));
+            }
             else if (amount < 0)
+            {
                 state.Heal(type, -amount);
+            }
+        }
+
+        // Резкая травма запускает естественный выброс адреналина (смягчает первый болевой шок)
+        if (totalPositive >= 12f && state.TriggerAcuteAdrenaline(totalPositive))
+        {
+            ent.Comp.SurgeCount++;
+            _popup.PopupEntity(Loc.GetString("rim-popup-adrenaline-surge"), ent, ent, PopupType.Small);
         }
 
         React(ent, state, hits);
         state.CheckDeath();
+        state.EvaluateDowned(0f);
         Sync(ent, state, args.Origin, args.Interrupts);
     }
 
@@ -212,25 +231,31 @@ public sealed partial class RimMedicalSystem : EntitySystem
             }
 
             if (part.Cavity == RimCavity.Skull && hit.Severity > 6)
-                _stun.TryUpdateStunDuration(ent.Owner, TimeSpan.FromSeconds(2));
+            {
+                _stun.TryUpdateStunDuration(ent.Owner, TimeSpan.FromSeconds(1.6));
+                _recoil.KickCamera(ent, new Vector2(_random.NextFloat(-0.6f, 0.6f), _random.NextFloat(-0.6f, 0.6f)));
+            }
         }
 
         if (broken != null)
-        {
             _audio.PlayPvs(CrackSound, ent);
-        }
-        if (lungs && !_mobState.IsIncapacitated(ent))
-            _chat.TryEmoteWithChat(ent, "Cough");
 
-        if (painful >= 6 && state.Species.Pain > 0.3f && !_mobState.IsIncapacitated(ent)
+        // В отключке / при остановке сердца персонаж не спамит крики и кашель
+        var canReact = !_mobState.IsIncapacitated(ent) && !state.IsDowned && !state.Arrest && state.Consciousness >= 0.35f;
+        if (lungs && canReact && (!_nextScream.TryGetValue(ent, out var nextCough) || _timing.CurTime >= nextCough))
+        {
+            _nextScream[ent] = _timing.CurTime + TimeSpan.FromSeconds(5);
+            _chat.TryEmoteWithChat(ent, "Cough");
+        }
+
+        if (painful >= 8 && state.Species.Pain > 0.3f && canReact
             && (!_nextScream.TryGetValue(ent, out var next) || _timing.CurTime >= next))
         {
-            _nextScream[ent] = _timing.CurTime + TimeSpan.FromSeconds(4);
+            _nextScream[ent] = _timing.CurTime + TimeSpan.FromSeconds(6);
             _chat.TryEmoteWithChat(ent, "Scream");
         }
     }
 
-    /// <summary>Отрывает настоящую конечность Shitmed, чтобы она пропала со спрайта и упала на пол.</summary>
     private void Amputate(EntityUid uid, string region)
     {
         _audio.PlayPvs(SeverSound, uid);
@@ -291,7 +316,7 @@ public sealed partial class RimMedicalSystem : EntitySystem
     {
         base.Update(frameTime);
         _accumulator += frameTime;
-        if (_accumulator < 1)
+        if (_accumulator < 0.5f)
             return;
         var dt = _accumulator;
         _accumulator = 0;
@@ -316,17 +341,14 @@ public sealed partial class RimMedicalSystem : EntitySystem
         UpdateViewers();
     }
 
-    /// <summary>Стазис-кровать и криокамера замедляют и кровотечение, и гипоксию, и инфекцию.</summary>
     private float TimeFor(EntityUid uid, float dt)
     {
         var metabolism = new GetMetabolicMultiplierEvent();
         RaiseLocalEvent(uid, ref metabolism);
-        // емагнутая кровать ускоряет; шаг ограничен, чтобы симуляция не прыгала
         var step = Math.Min(dt / Math.Max(0.01f, metabolism.Multiplier), dt * 3);
         return HasComp<InsideCryoPodComponent>(uid) ? step * 0.25f : step;
     }
 
-    // зомби живёт по своим правилам
     private void OnZombified(Entity<RimBodyComponent> ent, ref EntityZombifiedEvent args)
     {
         RemCompDeferred<RimBodyComponent>(ent);
@@ -343,7 +365,6 @@ public sealed partial class RimMedicalSystem : EntitySystem
         if (state.PendingLossMl < MlPerUnit * 0.5f || !TryComp<BloodstreamComponent>(uid, out var blood))
             return;
 
-        // кровоток сам сделает лужу
         _blood.TryModifyBloodLevel((uid, blood), Content.Goobstation.Maths.FixedPoint.FixedPoint2.New(-state.PendingLossMl / MlPerUnit));
         state.PendingLossMl = 0;
     }
@@ -355,12 +376,10 @@ public sealed partial class RimMedicalSystem : EntitySystem
 
         var gut = state.Capacity(RimCap.Digestion) * (0.4f + 0.6f * state.Capacity(RimCap.Eating));
         state.Nutrition = Math.Clamp(_hunger.GetHunger(hunger) / 100f, 0, 1) * (0.3f + 0.7f * gut);
-        // разорванный кишечник и сломанная челюсть: еда впрок не идёт
         if (gut < 0.95f)
             _hunger.ModifyHunger(uid, -(1 - gut) * 0.25f * dt, hunger);
     }
 
-    /// <summary>То, что замечают окружающие и сам раненый.</summary>
     private void Symptoms(Entity<RimBodyComponent> ent, RimBodyState state, RimRhythm rhythm, RimShock shock)
     {
         if (rhythm == RimRhythm.Sinus && state.Rhythm != RimRhythm.Sinus)
@@ -370,23 +389,33 @@ public sealed partial class RimMedicalSystem : EntitySystem
         if (state.Arrest)
             return;
 
-        if ((state.Temperature < 35 && !state.Species.Machine || state.IntracranialPressure > 40) && _random.Prob(0.25f))
-            _jitter.DoJitter(ent, TimeSpan.FromSeconds(2), true, 8f, 6f);
-        if (state.SpO2 < 0.85f && _random.Prob(0.12f))
+        // Дрожь при переохлаждении, ВЧД или тяжёлом болевом предкрите
+        if ((state.Temperature < 35 && !state.Species.Machine || state.IntracranialPressure > 40 || state.Pain > 0.72f)
+            && _random.Prob(0.14f))
+        {
+            _jitter.DoJitter(ent, TimeSpan.FromSeconds(1.2), true, 6f, 4f);
+        }
+
+        if (state.SpO2 < 0.85f && _random.Prob(0.06f)
+            && (!_nextScream.TryGetValue(ent, out var nextGasp) || _timing.CurTime >= nextGasp))
+        {
+            _nextScream[ent] = _timing.CurTime + TimeSpan.FromSeconds(7);
             _chat.TryEmoteWithChat(ent, "Gasp");
+        }
 
         var grip = state.Manipulation;
-        if (grip < 0.5f && _random.Prob((0.5f - grip) * 0.15f) && _hands.TryGetActiveItem(ent.Owner, out var held))
+        if (!state.IsDowned && grip < 0.45f && _random.Prob((0.45f - grip) * 0.08f) && _hands.TryGetActiveItem(ent.Owner, out var held))
         {
             _hands.TryDrop(ent.Owner, held.Value);
             _popup.PopupEntity(Loc.GetString("rim-popup-grip"), ent, ent);
         }
     }
 
-    /// <summary>Переносит состояние тела в игру: сознание, смерть, скорость, чувства, конечности.</summary>
     private void Sync(Entity<RimBodyComponent> ent, RimBodyState state, EntityUid? origin = null, bool interrupts = false)
     {
         var comp = ent.Comp;
+        state.EvaluateDowned(0f);
+
         var desired = state.Dead ? MobState.Dead : state.Downed || state.Arrest ? MobState.Critical : MobState.Alive;
 
         for (var p = 0; p < state.Parts.Length; p++)
@@ -396,34 +425,90 @@ public sealed partial class RimMedicalSystem : EntitySystem
                 Amputate(ent, part.Region);
         }
 
-        // мёртвое тело оживляют только извне, не тик
+        var collapsedNow = false;
+
         if (!_mobState.IsDead(ent) || state.Dead)
         {
             if (desired == MobState.Critical && !_mobState.IsCritical(ent))
-                _popup.PopupEntity(Loc.GetString("rim-popup-downed"), ent, PopupType.MediumCaution);
-            _mobState.ChangeMobState(ent, desired, origin: origin);
+            {
+                collapsedNow = true;
+                comp.CollapseCount++;
+
+                // Физичный момент падения: тяжёлый удар камеры, звук падения и выпадение предмета при обмороке
+                _recoil.KickCamera(ent, new Vector2(_random.NextFloat(-0.55f, 0.55f), -1.15f));
+                _audio.PlayPvs(
+                    CollapseSound,
+                    ent,
+                    AudioParams.Default.WithVolume(-0.5f).WithPitchScale(_random.NextFloat(0.90f, 1.08f)));
+
+                if ((state.Consciousness < 0.28f || state.Arrest) && _hands.TryGetActiveItem(ent.Owner, out var activeItem))
+                    _hands.TryDrop(ent.Owner, activeItem.Value);
+
+                var msgKey = state.Arrest
+                    ? "rim-popup-arrest"
+                    : state.DownedByPain
+                        ? "rim-popup-pain-downed"
+                        : "rim-popup-downed";
+
+                _popup.PopupEntity(Loc.GetString(msgKey), ent, PopupType.LargeCaution);
+            }
+
+            _syncingMobState = true;
+            try
+            {
+                _mobState.ChangeMobState(ent, desired, origin: origin);
+            }
+            finally
+            {
+                _syncingMobState = false;
+            }
         }
 
         var moving = state.Moving;
         var speed = Math.Clamp(moving, 0.2f, 1f);
         if (moving < 0.15f && desired == MobState.Alive)
-            _standing.Down(ent, dropHeldItems: false); // без ног только ползком
+            _standing.Down(ent, dropHeldItems: false);
 
         var speedChanged = MathF.Abs(speed - comp.Speed) > 0.02f;
         var pain = state.Pain;
         var consciousness = state.Consciousness;
         var sight = state.Capacity(RimCap.Sight);
         var hearing = state.Capacity(RimCap.Hearing);
+        var blood = state.EffectiveBlood;
+        var spo2 = state.SpO2;
+        var hr = state.HeartRate;
+        var adrenaline = state.Adrenaline;
+        var shock = state.Shock;
+        var arrest = state.Arrest;
+        var downedByPain = state.DownedByPain;
 
-        if (speedChanged || MathF.Abs(pain - comp.Pain) > 0.02f || MathF.Abs(hearing - comp.Hearing) > 0.02f
-            || MathF.Abs(consciousness - comp.Consciousness) > 0.02f || MathF.Abs(sight - comp.Sight) > 0.02f)
+        if (collapsedNow || speedChanged
+            || MathF.Abs(pain - comp.Pain) > 0.015f
+            || MathF.Abs(hearing - comp.Hearing) > 0.02f
+            || MathF.Abs(consciousness - comp.Consciousness) > 0.015f
+            || MathF.Abs(sight - comp.Sight) > 0.02f
+            || MathF.Abs(blood - comp.Blood) > 0.02f
+            || MathF.Abs(spo2 - comp.SpO2) > 0.02f
+            || MathF.Abs(hr - comp.HeartRate) > 3f
+            || MathF.Abs(adrenaline - comp.Adrenaline) > 0.02f
+            || shock != comp.Shock
+            || arrest != comp.Arrest
+            || downedByPain != comp.DownedByPain)
         {
             comp.Speed = speed;
             comp.Pain = pain;
             comp.Consciousness = consciousness;
             comp.Sight = sight;
             comp.Hearing = hearing;
+            comp.Blood = blood;
+            comp.SpO2 = spo2;
+            comp.HeartRate = hr;
+            comp.Adrenaline = adrenaline;
+            comp.Shock = shock;
+            comp.Arrest = arrest;
+            comp.DownedByPain = downedByPain;
             Dirty(ent);
+
             if (speedChanged)
                 _movement.RefreshMovementSpeedModifiers(ent);
         }
@@ -469,14 +554,40 @@ public sealed partial class RimMedicalSystem : EntitySystem
 
         state.Reset();
         ent.Comp.Severed.Clear();
-        _mobState.ChangeMobState(ent, MobState.Alive);
+        _syncingMobState = true;
+        try
+        {
+            _mobState.ChangeMobState(ent, MobState.Alive);
+        }
+        finally
+        {
+            _syncingMobState = false;
+        }
         Sync(ent, state);
     }
 
     private void OnMobStateChanged(Entity<RimBodyComponent> ent, ref MobStateChangedEvent args)
     {
+        if (_syncingMobState || ent.Comp.State is not { } state)
+            return;
+
         if (args.OldMobState == MobState.Dead && args.NewMobState != MobState.Dead)
-            ent.Comp.State?.Revive();
+        {
+            state.Revive();
+            return;
+        }
+
+        // Совместимость с «Волевым рывком» / Second Wind: если внешняя система подняла моба из крита,
+        // даём ему окно воли и всплеск адреналина, чтобы _Rim не уронил его обратно на следующем тике!
+        if (args.OldMobState == MobState.Critical && args.NewMobState == MobState.Alive && !state.Dead && !state.Arrest)
+        {
+            state.GrantWillpowerSurge(8f);
+            ent.Comp.SurgeCount++;
+            ent.Comp.Adrenaline = state.Adrenaline;
+            Dirty(ent);
+            _recoil.KickCamera(ent, new Vector2(0f, 0.45f));
+            _popup.PopupEntity(Loc.GetString("rim-popup-willpower-surge"), ent, ent, PopupType.Medium);
+        }
     }
 
     private void OnSpeak(Entity<RimBodyComponent> ent, ref SpeakAttemptEvent args)

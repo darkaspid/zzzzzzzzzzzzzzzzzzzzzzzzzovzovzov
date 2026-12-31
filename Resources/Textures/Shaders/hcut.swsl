@@ -4,10 +4,12 @@ const highp float c = 0.3;
 const highp float alphaModifier = 0.2;
 const bool below = true;
 
-void fragment()
-{
+void fragment() {
     highp vec4 tex = zTexture(UV);
-    highp float modifier = (UV.y > c ^^ !below) ? 1.0 : alphaModifier;
+    highp float edge = max(TEXTURE_PIXEL_SIZE.y * 1.25, 0.004);
+    highp float mask = smoothstep(c - edge, c + edge, UV.y);
+    highp float keep = below ? mask : (1.0 - mask);
+    highp float modifier = mix(alphaModifier, 1.0, keep);
 
     COLOR = vec4(tex.rgb * modifier, tex.a * modifier);
 }

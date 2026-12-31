@@ -1,0 +1,115 @@
+uniform sampler2D SCREEN_TEXTURE;
+
+uniform highp float aspectRatio;
+uniform highp vec2 blastPos0;
+uniform highp vec4 blastData0;
+uniform highp vec2 blastPos1;
+uniform highp vec4 blastData1;
+uniform highp vec2 blastPos2;
+uniform highp vec4 blastData2;
+
+uniform highp vec4 screenFx;   // x: flashAlpha, y: exposureWarmth, z: chromaPulse, w: concussion
+uniform highp vec2 shakeOffset;
+
+highp vec3 computeShock(highp vec2 uv, highp vec2 center, highp vec4 data)
+{
+    if (data.z <= 0.0001 && data.w <= 0.0001)
+        return vec3(0.0);
+
+    highp vec2 delta = uv - center;
+    delta.x *= aspectRatio;
+    highp float dist = length(delta);
+    highp vec2 dir = dist > 0.0001 ? (delta / dist) : vec2(0.0);
+
+    highp vec2 totalOffset = vec2(0.0);
+    highp float edgeChroma = 0.0;
+
+    if (data.z > 0.0001 && data.y > 0.0001)
+    {
+        highp float diff = (dist - data.x) / data.y;
+        if (abs(diff) < 1.0)
+        {
+            highp float wave = sin(diff * 3.14159265) * (1.0 - abs(diff));
+            highp float disp = wave * data.z;
+            totalOffset += vec2(dir.x / aspectRatio, dir.y) * disp;
+            edgeChroma += abs(wave) * data.z * 0.65;
+        }
+    }
+
+    if (data.w > 0.0001 && dist < data.w)
+    {
+        highp float falloff = 1.0 - (dist / data.w);
+        falloff = falloff * falloff;
+        highp float n1 = sin(uv.y * 185.0 + TIME * 22.0 + dist * 46.0);
+        highp float n2 = cos(uv.x * 170.0 - TIME * 18.0 + dist * 38.0);
+        totalOffset += vec2(n1, n2) * 0.0030 * falloff * clamp(data.w * 4.5, 0.25, 1.0);
+    }
+
+    return vec3(totalOffset, edgeChroma);
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 shakenUv = uv + shakeOffset;
+
+    highp vec3 s0 = computeShock(shakenUv, blastPos0, blastData0);
+    highp vec3 s1 = computeShock(shakenUv, blastPos1, blastData1);
+    highp vec3 s2 = computeShock(shakenUv, blastPos2, blastData2);
+
+    highp vec2 offset = s0.xy + s1.xy + s2.xy;
+    highp vec2 baseUv = clamp(shakenUv + offset, vec2(0.001), vec2(0.999));
+
+    highp vec2 fromCenter = uv - vec2(0.5);
+    highp float centerDist = length(fromCenter);
+    highp vec2 radialDir = centerDist > 0.0001 ? (fromCenter / centerDist) : vec2(0.0);
+
+    highp float totalChroma = (s0.z + s1.z + s2.z) + screenFx.z * (0.0032 + centerDist * 0.015);
+
+    highp vec3 col;
+    if (totalChroma > 0.0003)
+    {
+        highp vec2 shift = radialDir * totalChroma;
+        highp float r = zTextureSpec(SCREEN_TEXTURE, clamp(baseUv + shift, vec2(0.001), vec2(0.999))).r;
+        highp float g = zTextureSpec(SCREEN_TEXTURE, baseUv).g;
+        highp float b = zTextureSpec(SCREEN_TEXTURE, clamp(baseUv - shift, vec2(0.001), vec2(0.999))).b;
+        col = vec3(r, g, b);
+    }
+    else
+    {
+        col = zTextureSpec(SCREEN_TEXTURE, baseUv).rgb;
+    }
+
+    // Контузия при ударе волны в игрока: радиальный блюр, лёгкое обесцвечивание и драматичная виньетка
+    if (screenFx.w > 0.005)
+    {
+        highp vec2 blurStep = radialDir * (0.0072 * screenFx.w * centerDist);
+        highp vec3 blurCol =
+            zTextureSpec(SCREEN_TEXTURE, clamp(baseUv - blurStep, vec2(0.001), vec2(0.999))).rgb * 0.34 +
+            col * 0.32 +
+            zTextureSpec(SCREEN_TEXTURE, clamp(baseUv + blurStep, vec2(0.001), vec2(0.999))).rgb * 0.34;
+        col = mix(col, blurCol, clamp(screenFx.w * 0.78, 0.0, 0.78));
+
+        highp float luma = dot(col, vec3(0.299, 0.587, 0.114));
+        col = mix(col, vec3(luma), clamp(screenFx.w * 0.45, 0.0, 0.45));
+
+        highp float vig = smoothstep(0.24, 0.84, centerDist) * screenFx.w * 0.62;
+        col *= (1.0 - vig);
+    }
+
+    // Кинематографичный тёплый золотой пересвет и отблеск после детонации
+    if (screenFx.y > 0.005)
+    {
+        highp float expStr = clamp(screenFx.y, 0.0, 1.0);
+        col += (col * vec3(0.65, 0.44, 0.20) + vec3(0.14, 0.08, 0.02)) * expStr;
+    }
+
+    // Ослепляющая бело-золотая вспышка в момент взрыва
+    if (screenFx.x > 0.005)
+    {
+        highp vec3 flashColor = mix(vec3(1.0, 0.91, 0.70), vec3(1.0, 0.99, 0.96), clamp(screenFx.x * 1.35, 0.0, 1.0));
+        col = mix(col, flashColor, clamp(screenFx.x, 0.0, 0.96));
+    }
+
+    COLOR = vec4(col, 1.0);
+}

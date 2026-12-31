@@ -1,4 +1,4 @@
-// Clear inner circle, solid colour past the outer one, organic gradient between.
+// Clear inner circle, solid colour past the outer one, organic multi-octave tendrils between.
 light_mode unshaded;
 
 uniform highp vec3 color;
@@ -17,11 +17,20 @@ void fragment() {
     highp float outerRadius = outerCircleRadius + time * (outerCircleMaxRadius - outerCircleRadius);
     highp float band = max(outerRadius - innerRadius, 1.0);
 
-    // Noise in direction space gives ragged, creeping tendrils without a seam.
+    // 3-octave noise in direction space creates seamless, creeping organic tendrils.
     highp vec2 dir = fromCenter / max(dist, 1.0);
-    highp float n = zNoise(dir * 4.0 + TIME * 0.15) - 0.5;
-    n += (zNoise(dir * 11.0 + dist * 0.012 - TIME * 0.3) - 0.5) * 0.5;
+    highp float n1 = zNoise(dir * 3.8 + TIME * 0.14) - 0.5;
+    highp float n2 = zNoise(dir * 10.5 + dist * 0.011 - TIME * 0.28) - 0.5;
+    highp float n3 = zNoise(dir * 23.0 - dist * 0.018 + TIME * 0.41) - 0.5;
+    highp float n = n1 * 0.58 + n2 * 0.29 + n3 * 0.13;
 
-    highp float ratio = smoothstep(0.0, 1.0, (dist + n * band * 0.45 - innerRadius) / band);
-    COLOR = vec4(color, darknessAlphaOuter * ratio);
+    highp float ratio = smoothstep(0.0, 1.0, (dist + n * band * 0.52 - innerRadius) / band);
+    highp float alpha = darknessAlphaOuter * ratio;
+
+    // Anti-banding dither on smooth darkness transitions.
+    highp float r1 = fract(zRandom(FRAGCOORD.xy * 0.013).x * 13.7);
+    highp float r2 = fract(zRandom(FRAGCOORD.xy * 0.013 + vec2(2.3, 4.1)).x * 19.1);
+    alpha += (r1 + r2 - 1.0) / 255.0 * step(0.002, alpha);
+
+    COLOR = vec4(color, clamp(alpha, 0.0, 1.0));
 }
